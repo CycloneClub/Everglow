@@ -1168,6 +1168,11 @@ JellyBallCube: {
 	Tooltip: 看起来软软弹弹的
 }
 
+JellyBallFat_SlimeGel_Transformer_Item: {
+	DisplayName: 球冻脂肪史莱姆胶转化器
+	Tooltip: ""
+}
+
 JellyballNerveCable_Item: {
 	DisplayName: 球冻神经缆线
 	Tooltip: ""

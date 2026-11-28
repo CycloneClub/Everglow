@@ -1148,6 +1148,11 @@ JellyBallCube: {
 	Tooltip: Looks soft and bouncy
 }
 
+JellyBallFat_SlimeGel_Transformer_Item: {
+	DisplayName: Jelly Ball Fat Slime-Gel Transformer
+	Tooltip: ""
+}
+
 JellyballNerveCable_Item: {
 	DisplayName: Jellyball Nerve Cable
 	Tooltip: ""

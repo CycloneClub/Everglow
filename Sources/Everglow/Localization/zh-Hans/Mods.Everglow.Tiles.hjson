@@ -59,6 +59,7 @@ HeatproofBathtub.MapEntry: "{$Mods.Everglow.Items.Placeables.HeatproofBathtub_It
 HeatproofCandelabra.MapEntry: "{$Mods.Everglow.Items.Placeables.HeatproofCandelabra_Item.DisplayName}"
 HeatproofCandle.MapEntry: "{$Mods.Everglow.Items.Placeables.HeatproofCandle_Item.DisplayName}"
 HeatproofChandelier.MapEntry: "{$Mods.Everglow.Items.Placeables.HeatproofChandelier_Item.DisplayName}"
+JellyBallFat_SlimeGel_Transformer.MapEntry: "{$Mods.Everglow.Items.Placeables.JellyBallFat_SlimeGel_Transformer_Item.DisplayName}"
 
 HeatproofChest: {
 	MapEntry0: "{$Mods.Everglow.Items.Placeables.HeatproofChest_Item.DisplayName}"

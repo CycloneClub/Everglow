@@ -1,4 +1,9 @@
+using Everglow.Yggdrasil.KelpCurtain.Projectiles.TileEffect;
+using Everglow.Yggdrasil.KelpCurtain.Tiles.DeathJadeLake.LightningMechanism;
+using Everglow.Yggdrasil.YggdrasilTown.Projectiles.TileEffects;
 using ModLiquidLib.ModLoader;
+using Terraria.DataStructures;
+using static Everglow.Yggdrasil.KelpCurtain.Tiles.DeathJadeLake.LightningMechanism.UnderwaterLightningMechanismEntity;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Liquids;
 
