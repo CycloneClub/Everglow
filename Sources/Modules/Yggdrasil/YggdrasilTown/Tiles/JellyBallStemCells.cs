@@ -1,5 +1,6 @@
 using Everglow.Yggdrasil.YggdrasilTown.Dusts;
 using Everglow.Yggdrasil.YggdrasilTown.Liquids;
+using Everglow.Yggdrasil.YggdrasilTown.NPCs;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.TileEffects;
 using ModLiquidLib.ModLoader;
 
@@ -65,6 +66,20 @@ public class JellyBallStemCells : ModTile
 			Dust d = Dust.NewDustDirect(surface + new Vector2(-20, -60), 40, 160, ModContent.DustType<TinyJellyball>());
 			d.alpha = 255;
 			d.scale = Main.rand.NextFloat(1.5f, 3f);
+		}
+		if (Main.rand.NextBool(16) && NPC.CountNPCS(ModContent.NPCType<JellyBall>()) < 32)
+		{
+			Vector2 surface = originPos;
+			for (int k = 0; k < 30; k++)
+			{
+				var tile = TileUtils.SafeGetTile(i, j - k - 2);
+				if (tile.LiquidType != LiquidLoader.LiquidType<JellyBallNutritionLiquid>() || tile.LiquidAmount == 0)
+				{
+					surface = new Point(i, j - k).ToWorldCoordinates();
+					break;
+				}
+			}
+			NPC npc = NPC.NewNPCDirect(WorldGen.GetItemSource_FromTileBreak(i, j), surface, ModContent.NPCType<JellyBall>());
 		}
 		Vector2 pos0 = originPos;
 		Vector2 pos1 = originPos;
