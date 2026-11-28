@@ -22,7 +22,7 @@ public class JellyBallNutrition_Lightning : ModProjectile
 	{
 		Projectile.width = 16;
 		Projectile.height = 16;
-		Projectile.friendly = true;
+		Projectile.friendly = false;
 		Projectile.hostile = true;
 		Projectile.trap = true;
 		Projectile.penetrate = -1;

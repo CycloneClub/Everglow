@@ -40,15 +40,35 @@ public class JellyBallStemCells : ModTile
 
 	public override void RandomUpdate(int i, int j)
 	{
+		if (Main.rand.NextBool(2))
+		{
+			return;
+		}
 		Vector2 originPos = new Point(i, j - 1).ToWorldCoordinates();
 		var topTile = TileUtils.SafeGetTile(i, j - 2);
 		if (topTile.LiquidType != LiquidLoader.LiquidType<JellyBallNutritionLiquid>() || topTile.LiquidAmount == 0)
 		{
 			return;
 		}
+		if(Main.rand.NextBool(2))
+		{
+			Vector2 surface = originPos;
+			for (int k = 0; k < 30; k++)
+			{
+				var tile = TileUtils.SafeGetTile(i, j - k - 2);
+				if (tile.LiquidType != LiquidLoader.LiquidType<JellyBallNutritionLiquid>() || tile.LiquidAmount == 0)
+				{
+					surface = new Point(i, j - k - 3).ToWorldCoordinates();
+					break;
+				}
+			}
+			Dust d = Dust.NewDustDirect(surface + new Vector2(-20, -60), 40, 160, ModContent.DustType<TinyJellyball>());
+			d.alpha = 255;
+			d.scale = Main.rand.NextFloat(1.5f, 3f);
+		}
 		Vector2 pos0 = originPos;
 		Vector2 pos1 = originPos;
-		Projectile proj = Projectile.NewProjectileDirect(WorldGen.GetProjectileSource_PlayerOrWires(i, j, true, Main.LocalPlayer), originPos, Vector2.zeroVector, ModContent.ProjectileType<JellyBallNutrition_Lightning>(), 250, 1.5f, -1, Main.rand.NextFloat(30f));
+		Projectile proj = Projectile.NewProjectileDirect(WorldGen.GetProjectileSource_PlayerOrWires(i, j, true, Main.LocalPlayer), originPos, Vector2.zeroVector, ModContent.ProjectileType<JellyBallNutrition_Lightning>(), 25, 1.5f, -1, Main.rand.NextFloat(30f));
 		JellyBallNutrition_Lightning jBNL = proj.ModProjectile as JellyBallNutrition_Lightning;
 		Vector2 dir = new Vector2(0, -4).RotatedByRandom(1.2f);
 		if (jBNL is not null)

@@ -72,7 +72,7 @@ public partial class YggdrasilTownGeneration
 				tile.TileType = material switch
 				{
 					JellyBallHotbedLayout.Jelly => jelly,
-					JellyBallHotbedLayout.Crystal => TileID.DiamondGemspark,
+					JellyBallHotbedLayout.Crystal => (ushort)ModContent.TileType<JellyBallNerveCrystal>(),
 					JellyBallHotbedLayout.Fresh => (ushort)ModContent.TileType<JellyBallSecretion_Fresh>(),
 					JellyBallHotbedLayout.Membrane => (ushort)ModContent.TileType<JellyBallStemCells>(),
 					_ => jelly,
