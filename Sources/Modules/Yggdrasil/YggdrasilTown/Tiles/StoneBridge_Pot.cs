@@ -19,9 +19,9 @@ public class StoneBridge_Pot : ModTile
 		Main.tileSpelunker[Type] = true;
 		DustType = ModContent.DustType<StoneBridgeDust>();
 
-		// Placement
-		TileObjectData.newTile.CopyFrom(TileObjectData.Style2x2); // this style already takes care of direction for us
+		TileObjectData.newTile.CopyFrom(TileObjectData.Style1x2);
 		TileObjectData.newTile.CoordinateHeights = new[] { 16, 16 };
+		TileObjectData.newTile.StyleHorizontal = true;
 		TileObjectData.addTile(Type);
 
 		HitSound = SoundID.Shatter;
@@ -41,6 +41,12 @@ public class StoneBridge_Pot : ModTile
 
 	public override void KillMultiTile(int i, int j, int frameX, int frameY)
 	{
+		// 额外 1/5 掉落坠落之星，不替换原有战利品。
+		if (Main.rand.NextBool(5))
+		{
+			Item.NewItem(WorldGen.GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 48, 48, ItemID.FallenStar);
+		}
+
 		DropVanillaSupplies(i, j);
 		if (RollSpecialSupplies(Main.rand) is { } reward)
 		{
