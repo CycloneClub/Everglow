@@ -54,8 +54,8 @@ public class Lamorch : ModTile
 
 	public override float GetTorchLuck(Player player)
 	{
-		bool inYggdrasilUndergroundBiome = player.InModBiome<YggdrasilTownBiome>();
-		return inYggdrasilUndergroundBiome ? 1f : -0.1f;
+		bool inLampWoodForestBiome = player.InModBiome<LampWoodForest>();
+		return inLampWoodForestBiome ? 1f : -0.1f;
 	}
 
 	public override void NumDust(int i, int j, bool fail, ref int num) => num = Main.rand.Next(1, 3);
