@@ -1,10 +1,15 @@
 using Everglow.Commons.Graphics;
+using Everglow.Yggdrasil.Common;
+using Everglow.Yggdrasil.YggdrasilTown.Liquids;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.TileEffects;
 
 public class JellyBallNutrition_Lightning : ModProjectile
 {
 	public override string LocalizationCategory => LocalizationUtils.Categories.MiscsProjectiles;
+
+	internal const int BaseDamage = 2;
+	private const int MaxDamage = 5;
 
 	public Vector2 StartPos;
 
@@ -187,6 +192,26 @@ public class JellyBallNutrition_Lightning : ModProjectile
 			value += MathF.Sin((i + index) * MathF.Pow(2, i) + (float)Main.time / 256f + Projectile.ai[0]) * MathF.Pow(2, -i);
 		}
 		return value;
+	}
+
+	private static int DamageAboveLifeFloor(Player target) => target.statLife - (target.statLifeMax2 + 19) / 20;
+
+	public override bool CanHitPlayer(Player target) => DamageAboveLifeFloor(target) > 0;
+
+	public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
+	{
+		int stacks = target.GetModPlayer<YggdrasilPlayer>().ConsumedJellyBallNutrition;
+		int damage = BaseDamage + (MaxDamage - BaseDamage) * stacks / JellyBallNutritionLiquid.MaxUse;
+		for (int i = 1; i < LightningTrail.Count; i++)
+		{
+			if (Collision.CheckAABBvLineCollision(target.Hitbox.TopLeft(), target.Hitbox.Size(), LightningTrail[i - 1], LightningTrail[i]))
+			{
+				damage *= 2;
+				break;
+			}
+		}
+		modifiers.SourceDamage *= damage / (float)BaseDamage;
+		modifiers.SetMaxDamage(DamageAboveLifeFloor(target));
 	}
 
 	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)

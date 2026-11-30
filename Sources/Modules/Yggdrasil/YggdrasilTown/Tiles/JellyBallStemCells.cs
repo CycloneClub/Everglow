@@ -81,9 +81,13 @@ public class JellyBallStemCells : ModTile
 			}
 			NPC npc = NPC.NewNPCDirect(WorldGen.GetItemSource_FromTileBreak(i, j), surface, ModContent.NPCType<JellyBall>());
 		}
+		if (!Main.rand.NextBool(16))
+		{
+			return;
+		}
 		Vector2 pos0 = originPos;
 		Vector2 pos1 = originPos;
-		Projectile proj = Projectile.NewProjectileDirect(WorldGen.GetProjectileSource_PlayerOrWires(i, j, true, Main.LocalPlayer), originPos, Vector2.zeroVector, ModContent.ProjectileType<JellyBallNutrition_Lightning>(), 25, 1.5f, -1, Main.rand.NextFloat(30f));
+		Projectile proj = Projectile.NewProjectileDirect(WorldGen.GetProjectileSource_PlayerOrWires(i, j, true, Main.LocalPlayer), originPos, Vector2.zeroVector, ModContent.ProjectileType<JellyBallNutrition_Lightning>(), JellyBallNutrition_Lightning.BaseDamage, 1.5f, -1, Main.rand.NextFloat(30f));
 		JellyBallNutrition_Lightning jBNL = proj.ModProjectile as JellyBallNutrition_Lightning;
 		Vector2 dir = new Vector2(0, -4).RotatedByRandom(1.2f);
 		if (jBNL is not null)
