@@ -39,7 +39,8 @@ public partial class YggdrasilTownGeneration
 			}
 		}
 
-		byte[,] layout = JellyBallHotbedLayout.Generate(source, GenRand.Next());
+		int layoutSeed = GenRand.Next();
+		byte[,] layout = JellyBallHotbedLayout.Generate(source, layoutSeed);
 		int nutritionType = LiquidLoader.LiquidType<JellyBallNutritionLiquid>();
 		for (int x = 0; x < bounds.Width; x++)
 		{
@@ -82,8 +83,8 @@ public partial class YggdrasilTownGeneration
 			}
 		}
 
-		// 固定曲线作为独立总 pass，只替换已有球冻物块，空洞不放置神经或背景墙。
-		byte[,] nerves = JellyBallHotbedLayout.TraceReferenceNerves(layout);
+		// 独立随机流：调整神经不改变后续缆线、装饰的世界生成序列。
+		byte[,] nerves = JellyBallHotbedLayout.GenerateNerves(layout, layoutSeed);
 		for (int x = 4; x < bounds.Width - 4; x++)
 		{
 			for (int y = 4; y < bounds.Height - 4; y++)

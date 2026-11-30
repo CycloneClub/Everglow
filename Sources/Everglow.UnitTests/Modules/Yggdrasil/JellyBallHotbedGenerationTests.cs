@@ -878,81 +878,21 @@ public class JellyBallHotbedGenerationTests
 		}
 	}
 
-	[TestMethod]
-	[DataRow(354f, 497f)]
-	[DataRow(362f, 643.5f)]
-	[DataRow(493f, 867f)]
-	[DataRow(506f, 814f)]
-	[DataRow(556.5f, 826.5f)]
-	[DataRow(601.5f, 801.5f)]
-	[DataRow(662f, 806f)]
-	[DataRow(414f, 824f)]
-	[DataRow(347f, 796f)]
-	public void ImpliedNerveLinksReplaceTissueBetweenCurveFragments(float referenceX, float referenceY)
+	private static byte[,] Nerves(byte[,] layout, int seed)
 	{
 		var type = typeof(YggdrasilTownGeneration).Assembly.GetType("Everglow.Yggdrasil.WorldGeneration.JellyBallHotbedLayout")!;
-		var trace = type.GetMethod("TraceReferenceNerves", BindingFlags.Public | BindingFlags.Static)!;
-		var layout = new byte[330, 486];
-		for (int x = 0; x < 330; x++)
-		{
-			for (int y = 0; y < 486; y++)
-			{
-				layout[x, y] = 2;
-			}
-		}
-		const float surface = 413;
-		float underPool = surface + (476 - surface) * 0.54f;
-		int px = (int)MathF.Round(165 + (referenceX - 420) * 330 / 760f);
-		int py = (int)MathF.Round(referenceY <= 780 ? surface + (referenceY - 780) * 330 / 720f
-			: referenceY <= 820 ? surface + (referenceY - 780) / 40 * (underPool - surface)
-			: underPool + (referenceY - 820) / 90 * (476 - underPool));
-		var result = (byte[,])trace.Invoke(null, [layout])!;
-		Assert.AreNotEqual((byte)0, result[px, py], "The implied connecting curve skipped an existing jelly block.");
-		foreach (byte material in new byte[] { 0, 1, 3, 4, 5, 8, 9, 10 })
-		{
-			layout[px, py] = material;
-			var masked = (byte[,])trace.Invoke(null, [layout])!;
-			Assert.AreEqual((byte)0, masked[px, py], "A connecting curve must not overwrite empty space or protected material.");
-		}
+		var method = type.GetMethod("GenerateNerves", BindingFlags.Public | BindingFlags.Static);
+		Assert.IsNotNull(method, "The world generator must accept an independent nerve seed.");
+		return (byte[,])method.Invoke(null, [layout, seed])!;
 	}
 
 	[TestMethod]
-	[DataRow(187, 448, 189, 450)]
-	[DataRow(248, 425, 251, 425)]
-	public void NearbyReferenceFragmentsJoinLocallyInsideSolidTissue(int startX, int startY, int endX, int endY)
+	public void NerveSeedChangesTheOverlayOnTheSameTerrain()
 	{
-		var type = typeof(YggdrasilTownGeneration).Assembly.GetType("Everglow.Yggdrasil.WorldGeneration.JellyBallHotbedLayout")!;
-		var layout = new byte[330, 486];
-		for (int x = 0; x < 330; x++)
-		{
-			for (int y = 0; y < 486; y++)
-			{
-				layout[x, y] = 2;
-			}
-		}
-		var nerves = (byte[,])type.GetMethod("TraceReferenceNerves", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, [layout])!;
-		Assert.AreNotEqual((byte)0, nerves[startX, startY], "The original fragment endpoint must remain.");
-		Assert.AreNotEqual((byte)0, nerves[endX, endY], "The original parent curve must remain.");
-		var reached = new HashSet<(int X, int Y)> { (startX, startY) };
-		var pending = new Queue<(int X, int Y)>();
-		(int X, int Y)[] directions = [(-1, 0), (1, 0), (0, -1), (0, 1)];
-		pending.Enqueue((startX, startY));
-		while (pending.TryDequeue(out var point))
-		{
-			foreach (var direction in directions)
-			{
-				int x = point.X + direction.X;
-				int y = point.Y + direction.Y;
-				if (x < Math.Min(startX, endX) - 4 || x > Math.Max(startX, endX) + 4
-					|| y < Math.Min(startY, endY) - 4 || y > Math.Max(startY, endY) + 4
-					|| nerves[x, y] == 0 || !reached.Add((x, y)))
-				{
-					continue;
-				}
-				pending.Enqueue((x, y));
-			}
-		}
-		Assert.IsTrue(reached.Contains((endX, endY)), "A short reference stroke is detached from its nearby parent curve.");
+		var layout = Generate(OldHotbed(330, 486), 42);
+		var first = Nerves(layout, 731).Cast<byte>().ToArray();
+		CollectionAssert.AreEqual(first, Nerves(layout, 731).Cast<byte>().ToArray());
+		CollectionAssert.AreNotEqual(first, Nerves(layout, 392).Cast<byte>().ToArray());
 	}
 
 	[TestMethod]
@@ -962,8 +902,7 @@ public class JellyBallHotbedGenerationTests
 	public void GeneratedNerveTilesMeetAlongAnEdge(int seed)
 	{
 		var layout = Generate(OldHotbed(330, 486), seed);
-		var type = typeof(YggdrasilTownGeneration).Assembly.GetType("Everglow.Yggdrasil.WorldGeneration.JellyBallHotbedLayout")!;
-		var nerves = (byte[,])type.GetMethod("TraceReferenceNerves")!.Invoke(null, [layout])!;
+		var nerves = Nerves(layout, seed);
 		int[] diagonalOffsets = [-1, 1];
 		for (int x = 1; x < nerves.GetLength(0) - 1; x++)
 		{
@@ -988,29 +927,59 @@ public class JellyBallHotbedGenerationTests
 	}
 
 	[TestMethod]
-	public void TrunkBelowPoolMembraneStaysOneTileWide()
+	[DataRow(284)]
+	[DataRow(731)]
+	public void EveryThinBranchReachesATrunkThroughTileEdges(int seed)
 	{
-		var layout = Generate(OldHotbed(330, 486), 42);
-		var type = typeof(YggdrasilTownGeneration).Assembly.GetType("Everglow.Yggdrasil.WorldGeneration.JellyBallHotbedLayout")!;
-		var nerves = (byte[,])type.GetMethod("TraceReferenceNerves")!.Invoke(null, [layout])!;
-
-		// In this seed the vertical trunk crosses rows 431–440 before branching below the pool.
-		for (int y = 431; y <= 440; y++)
+		var nerves = Nerves(Generate(OldHotbed(330, 486), 42), seed);
+		var remaining = new HashSet<(int X, int Y)>();
+		var queue = new Queue<(int X, int Y)>();
+		for (int x = 0; x < nerves.GetLength(0); x++)
 		{
-			Assert.AreEqual((byte)1, nerves[135, y], $"Missing trunk at (135, {y}).");
-			Assert.AreEqual((byte)0, nerves[134, y], $"Doubled trunk at (134, {y}).");
-			Assert.AreEqual((byte)0, nerves[136, y], $"Doubled trunk at (136, {y}).");
+			for (int y = 0; y < nerves.GetLength(1); y++)
+			{
+				if (nerves[x, y] == 1)
+				{
+					queue.Enqueue((x, y));
+				}
+				else if (nerves[x, y] == 2)
+				{
+					remaining.Add((x, y));
+				}
+			}
 		}
+		Assert.IsTrue(remaining.Count > 100);
+		(int X, int Y)[] steps = [(-1, 0), (1, 0), (0, -1), (0, 1)];
+		bool hasSecondaryFork = remaining.Any(p => steps.Count(s => remaining.Contains((p.X + s.X, p.Y + s.Y))) >= 3
+			&& steps.All(s => nerves[p.X + s.X, p.Y + s.Y] != 1));
+		Assert.IsTrue(hasSecondaryFork, "Expected a secondary fork within a thin branch.");
+		while (queue.TryDequeue(out var p))
+		{
+			foreach (var step in steps)
+			{
+				var next = (p.X + step.X, p.Y + step.Y);
+				if (remaining.Remove(next))
+				{
+					queue.Enqueue(next);
+				}
+			}
+		}
+		Assert.AreEqual(0, remaining.Count, "A thin branch is detached from its parent.");
 	}
 
 	[TestMethod]
-	public void ReferenceNervesPreserveTheLayoutAndProtectedMaterials()
+	public void GeneratedNervesPreserveTheLayoutAndProtectedMaterials()
 	{
-		var type = typeof(YggdrasilTownGeneration).Assembly.GetType("Everglow.Yggdrasil.WorldGeneration.JellyBallHotbedLayout")!;
-		var trace = type.GetMethod("TraceReferenceNerves", BindingFlags.Public | BindingFlags.Static)!;
 		var layout = Generate(OldHotbed(), 42);
+		for (int x = 8; x < layout.GetLength(0) - 8; x += 11)
+		{
+			for (int y = 8; y < layout.GetLength(1) - 8; y += 11)
+			{
+				layout[x, y] = 9; // protected structure inside the generation bounds
+			}
+		}
 		var before = (byte[,])layout.Clone();
-		var nerves = (byte[,])trace.Invoke(null, [layout])!;
+		var nerves = Nerves(layout, 42);
 		CollectionAssert.AreEqual(before.Cast<byte>().ToArray(), layout.Cast<byte>().ToArray(), "The reference overlay must not regenerate or carve the biome.");
 		int tissue = 0;
 		for (int x = 0; x < 350; x++)
@@ -1029,10 +998,8 @@ public class JellyBallHotbedGenerationTests
 	}
 
 	[TestMethod]
-	public void ReferenceNerveSkeletonKeepsSolidCoverageButSkipsEmptySpace()
+	public void GeneratedNerveSkeletonKeepsSolidCoverageButSkipsEmptySpace()
 	{
-		var type = typeof(YggdrasilTownGeneration).Assembly.GetType("Everglow.Yggdrasil.WorldGeneration.JellyBallHotbedLayout")!;
-		var trace = type.GetMethod("TraceReferenceNerves", BindingFlags.Public | BindingFlags.Static)!;
 		var solid = new byte[330, 486];
 		var empty = new byte[330, 486];
 		for (int x = 0; x < 330; x++)
@@ -1043,8 +1010,8 @@ public class JellyBallHotbedGenerationTests
 				empty[x, y] = 1;
 			}
 		}
-		var nerves = (byte[,])trace.Invoke(null, [solid])!;
-		var throughGaps = (byte[,])trace.Invoke(null, [empty])!;
+		var nerves = Nerves(solid, 42);
+		var throughGaps = Nerves(empty, 42);
 		Assert.IsTrue(throughGaps.Cast<byte>().All(value => value == 0), "Empty cells must not receive nerves, including background nerves.");
 		var points = new HashSet<(int X, int Y)>();
 		for (int x = 0; x < 330; x++)
@@ -1071,7 +1038,7 @@ public class JellyBallHotbedGenerationTests
 			}
 		}
 		Assert.IsTrue(solidSquares < points.Count * 0.05f, "Nerve strokes have become broad pixel bands instead of thin curves.");
-		Assert.IsTrue(points.Max(point => point.X) - points.Min(point => point.X) > 250, "Reference nerves must cover the lower region instead of shrinking into its center.");
+		Assert.IsTrue(points.Max(point => point.X) - points.Min(point => point.X) > 250, "Generated nerves must extend across both sides of the lower region.");
 		Assert.IsTrue(points.Min(point => point.Y) < 270, "Upper nerves must reach the lower part of the old region.");
 	}
 
