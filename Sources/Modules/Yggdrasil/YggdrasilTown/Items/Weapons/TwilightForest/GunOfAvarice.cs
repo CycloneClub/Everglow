@@ -20,13 +20,13 @@ public class GunOfAvarice : ModItem
 		Item.scale = 0.75f;
 
 		Item.DamageType = DamageClass.Ranged;
-		Item.damage = 30;
+		Item.damage = 42;
 		Item.knockBack = 1.5f;
 		Item.crit = 2;
 		Item.noMelee = true;
 
-		Item.useTime = 24;
-		Item.useAnimation = 24;
+		Item.useTime = 18;
+		Item.useAnimation = 18;
 		Item.useStyle = ItemUseStyleID.Shoot;
 		Item.autoReuse = false;
 
@@ -41,12 +41,12 @@ public class GunOfAvarice : ModItem
 	private const int MagazineCapacity = 14;
 
 	public const int AutoReloadDuration = 90;
-	public const float AutoReloadSuccessChance = 0.8f;
-	public const float AutoReloadFailureDamageRatio = 1.5f;
+	public const float AutoReloadSuccessChance = 0.9f;
+	public const float AutoReloadFailureDamageRatio = 1f;
 
 	public const int ManualReloadDuration = 30;
 
-	public const float DamageBonusPerLevel = 0.18f;
+	public const float DamageBonusPerLevel = 0.2f;
 	public const int MaxLevel = 10;
 
 	public const int TargetValueBonusInCopper = 75;
@@ -94,7 +94,7 @@ public class GunOfAvarice : ModItem
 				}
 
 				// save damage value for hurting player while fail.
-				Projectile.NewProjectile(source, position, Vector2.Zero, ModContent.ProjectileType<GunOfAvariceAutoReload>(), (int)(Item.damage * (1 + DamageBonusPerLevel * OldLevel) * 1.5f), 0, player.whoAmI, ai0: result, ai1: Level);
+				Projectile.NewProjectile(source, position, Vector2.Zero, ModContent.ProjectileType<GunOfAvariceAutoReload>(), (int)(Item.damage * (1 + DamageBonusPerLevel * OldLevel) * AutoReloadFailureDamageRatio), 0, player.whoAmI, ai0: result, ai1: Level);
 				AmmoAmount = MagazineCapacity;
 			}
 		}
