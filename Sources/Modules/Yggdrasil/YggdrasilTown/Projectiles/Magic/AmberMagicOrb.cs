@@ -74,7 +74,7 @@ public class AmberMagicOrb : HandheldProjectile
 	{
 		Player player = Main.player[Projectile.owner];
 		var texMain = (Texture2D)ModContent.Request<Texture2D>(Texture);
-		var texGlow = ModAsset.AmberMagicOrb_Glow.Value;
+
 		SpriteEffects se = SpriteEffects.None;
 		if (player.direction * player.gravDir == -1)
 		{
@@ -83,7 +83,6 @@ public class AmberMagicOrb : HandheldProjectile
 
 		float rot = Projectile.rotation - (float)(Math.PI * 0.25) + TextureRotation * player.direction * player.gravDir;
 		Main.spriteBatch.Draw(texMain, Projectile.Center - Main.screenPosition + GravityDrawOffset, null, lightColor, rot + (float)Main.timeForVisualEffects * 0.25f, texMain.Size() / 2f, 1f, se, 0);
-		Main.spriteBatch.Draw(texGlow, Projectile.Center - Main.screenPosition + GravityDrawOffset, null, new Color(1f, 1f, 1f, 0), rot + (float)Main.timeForVisualEffects * 0.25f, texGlow.Size() / 2f, 1f, se, 0);
 
 		var bars = new List<Vertex2D>();
 		for (int t = 0; t < 3; t++)

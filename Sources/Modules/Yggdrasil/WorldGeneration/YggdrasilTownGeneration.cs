@@ -3,7 +3,6 @@ using Everglow.Yggdrasil.Common.Tiles;
 using Everglow.Yggdrasil.KelpCurtain.Walls;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Accessories;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Ammos;
-using Everglow.Yggdrasil.YggdrasilTown.Items.Potions;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Fishing.FishingRods;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Materials;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Miscs;
@@ -11,6 +10,7 @@ using Everglow.Yggdrasil.YggdrasilTown.Items.Pets;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Furniture.TwilightForest;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Ores;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Potions;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Tools;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Tools.Developer;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Weapons;
@@ -894,7 +894,7 @@ public partial class YggdrasilTownGeneration
 		int bottomBound = Main.maxTilesY - 40;
 		int leftBound = Main.maxTilesX - 350;
 		int rightBound = Main.maxTilesX;
-		Vector2 Center = new Vector2((leftBound + rightBound) / 2f, (upBound + bottomBound) / 2f - 120f);
+		Vector2 center = new Vector2((leftBound + rightBound) / 2f, (upBound + bottomBound) / 2f - 120f);
 		float a = 150;
 		float b = 83;
 		for (int x = leftBound; x <= rightBound; x++)
@@ -902,7 +902,7 @@ public partial class YggdrasilTownGeneration
 			for (int y = upBound; y <= bottomBound; y++)
 			{
 				Tile tile = SafeGetTile(x, y);
-				Vector2 toCenter = Center - new Vector2(x, y);
+				Vector2 toCenter = center - new Vector2(x, y);
 				float r = a - b * MathF.Sin(toCenter.ToRotation());
 				toCenter.Y /= 1.2f;
 				float valueNoise = GetLargeSmokeTexturePixelG((int)((toCenter.ToRotation() + MathHelper.TwoPi + 0.5f) * 400), (int)(toCenter.Length() * 0.7f));
@@ -945,7 +945,7 @@ public partial class YggdrasilTownGeneration
 				}
 				if (toCenter.Y > -120)
 				{
-					if (valueNoise > 1 && x > Center.X)
+					if (valueNoise > 1 && x > center.X)
 					{
 						if (valueNoise2 < 0.5f)
 						{
@@ -960,11 +960,17 @@ public partial class YggdrasilTownGeneration
 			}
 		}
 
+		for (int h = 0; h < 60; h++)
+		{
+			Vector2 pos = center + new Vector2(-h * 4f, 0);
+			PlaceCircleAreaOfBlockWithRandomNoise(pos, MathF.Pow(8, 1 + h / 120f), -1);
+		}
+
 		for (int x = leftBound; x <= rightBound; x++)
 		{
 			for (int y = upBound; y <= bottomBound; y++)
 			{
-				Vector2 toCenter = Center - new Vector2(x, y);
+				Vector2 toCenter = center - new Vector2(x, y);
 				toCenter.Y /= 1.2f;
 				float r = a - b * MathF.Sin(toCenter.ToRotation());
 				if (toCenter.Length() <= r)
@@ -979,14 +985,14 @@ public partial class YggdrasilTownGeneration
 
 		// SmoothTile_XXYY(leftBound, upBound, rightBound, bottomBound);
 		string mapIOPath = ModAsset.HotbedObervatory_66x44_Path;
-		QuickBuild(rightBound - 100, (int)Center.Y, mapIOPath);
+		QuickBuild(rightBound - 100, (int)center.Y, mapIOPath);
 
 		for (int x = leftBound; x <= rightBound; x++)
 		{
 			for (int y = upBound; y <= bottomBound; y++)
 			{
 				Tile tile = SafeGetTile(x, y);
-				Vector2 toCenter = Center - new Vector2(x, y);
+				Vector2 toCenter = center - new Vector2(x, y);
 				float r = a - b * MathF.Sin(toCenter.ToRotation());
 				toCenter.Y /= 1.2f;
 				float valueNoise = GetLargeSmokeTexturePixelG((int)((toCenter.ToRotation() + MathHelper.TwoPi + 0.5f) * 400), (int)(toCenter.Length() * 0.7f));
@@ -1028,7 +1034,7 @@ public partial class YggdrasilTownGeneration
 				}
 				if (toCenter.Y > -120)
 				{
-					if (valueNoise > 1 && x > Center.X)
+					if (valueNoise > 1 && x > center.X)
 					{
 						if (valueNoise2 < 0.45f)
 						{
@@ -2217,7 +2223,7 @@ public partial class YggdrasilTownGeneration
 			float lerpValue = (x - minX) / (float)(maxX - minX);
 			if (directionSubTower > 0)
 			{
-			lerpValue = 1 - lerpValue;
+				lerpValue = 1 - lerpValue;
 			}
 			float value = (float)Utils.Lerp(subTowerFloor, connectedRoomOriginY + 8, lerpValue);
 			PlaceRectangleAreaOfBlock(x, (int)value - 12, x + 1, (int)value + 4, ModContent.TileType<GreenRelicBrick>());

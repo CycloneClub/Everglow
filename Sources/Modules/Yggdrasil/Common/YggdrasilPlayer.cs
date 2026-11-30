@@ -11,6 +11,7 @@ using Everglow.Yggdrasil.YggdrasilTown.Buffs;
 using Everglow.Yggdrasil.YggdrasilTown.Cooldowns;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Armors.Auburn;
 using Everglow.Yggdrasil.YggdrasilTown.Items.PermanentBoosters;
+using Everglow.Yggdrasil.YggdrasilTown.VFXs;
 using SubworldLibrary;
 using Terraria.GameInput;
 using Terraria.ModLoader.IO;
@@ -21,31 +22,65 @@ namespace Everglow.Yggdrasil.Common;
 
 public class YggdrasilPlayer : ModPlayer
 {
+	// Vanilla bonuses are 80% reduced in Yggdrasil, while Yggdrasil bonuses are reduced in vanilla worlds.
+	// Vanilla bonuses can provide +60 life(life crystal) and +36 mana(mana crystal) in Yggdrasil.
+	// In YggdrasilTown, players can gain +160 life and +100 mana (Life 320, Mana 156).
+	// In KelpCurtain, players can gain +50 life (Life 370, Mana 156).
 	#region Permanent Boosters
 
 	/// <summary>
 	/// <see cref="AntiHeavenSicknessPill"/>
+	/// Provide total 20 + 10 + 5 + 3 + 2 = 40 life bonus.
+	/// YggdrasilTown
 	/// </summary>
 	public int ConsumedAntiHeavenSicknessPill { get; set; }
 
 	/// <summary>
 	/// <see cref="JadeFruit"/>"/>
+	/// Provide 5 life bonus per fruit, max 10 fruits (50 life).
+	/// KelpCurtain
 	/// </summary>
 	public int ConsumedJadeGlazeFruit { get; set; }
 
 	/// <summary>
 	/// <see cref="LampBorerHoney"/>
+	/// Provide 1 life bonus per honey, max 40 uses (40 life).
+	/// YggdrasilTown
 	/// </summary>
 	public int ConsumedLampBorerHoney { get; set; }
 
 	/// <summary>
 	/// <see cref="SquamousCore"/>
+	/// Provide 30 life bonus per core, max 1 cores (30 life).
+	/// YggdrasilTown
 	/// </summary>
 	public int ConsumedSquamousCore { get; set; }
 
+	/// <summary>
+	/// <see cref="MagicOrganExtract"/>
+	/// Provide 5 mana bonus per extract, max 6 extracts (30 mana).
+	/// YggdrasilTown
+	/// </summary>
 	public int ConsumedMagicOrganExtract { get; set; }
 
+	/// <summary>
+	/// <see cref="ActivatedManaSpringPowder"/>
+	/// Provide 5 mana bonus per powder, max 4 powders (20 mana).
+	/// YggdrasilTown
+	/// </summary>
 	public int ConsumedActivatedManaSpringPowder { get; set; }
+
+	/// <summary>
+	/// Permanent health and mana gained by staying submerged in Jelly Ball nutrition liquid.
+	/// </summary>
+	public const int MaxJellyBallNutritionBonuses = 10;
+
+	/// <summary>
+	/// Provide 5 life and 5 mana bonus, max 10 times(50 life, 50 mana).
+	/// </summary>
+	public int ConsumedJellyBallNutrition { get; set; }
+
+	public int JellyBallNutritionTimer;
 
 	public bool UseAntiHeavenSicknessPill()
 	{
@@ -131,21 +166,57 @@ public class YggdrasilPlayer : ModPlayer
 	{
 		base.ModifyMaxStats(out health, out mana);
 
-		health.Base += AntiHeavenSicknessPill.LifeBonusTable.Take(ConsumedAntiHeavenSicknessPill).Sum(p => p.Value);
-		health.Base += ConsumedJadeGlazeFruit * JadeFruit.LifePerJadeFruit;
-		health.Base += ConsumedSquamousCore * SquamousCore.SquamousCoreLife;
-		health.Base += ConsumedLampBorerHoney * LampBorerHoney.LifePerHoney;
+		bool inYggdrasil = YggdrasilWorld.InYggdrasil;
+		bool inVanillaWorld = !SubworldSystem.AnyActive();
+		float yggdrasilBonusMultiplier = inYggdrasil ? 1f : inVanillaWorld ? 0.2f : 1f;
+		health.Base += (AntiHeavenSicknessPill.LifeBonusTable.Take(ConsumedAntiHeavenSicknessPill).Sum(p => p.Value)
+			+ (ConsumedJadeGlazeFruit * JadeFruit.LifePerJadeFruit)
+			+ (ConsumedSquamousCore * SquamousCore.SquamousCoreLife)
+			+ (ConsumedLampBorerHoney * LampBorerHoney.LifePerHoney)
+			+ (ConsumedJellyBallNutrition * 5)) * yggdrasilBonusMultiplier;
 
-		mana.Base += ConsumedMagicOrganExtract * MagicOrganExtract.ManaPerUse;
-		mana.Base += ConsumedActivatedManaSpringPowder * ActivatedManaSpringPowder.ManaPerUse;
+		mana.Base += (ConsumedMagicOrganExtract * MagicOrganExtract.ManaPerUse
+			+ ConsumedActivatedManaSpringPowder * ActivatedManaSpringPowder.ManaPerUse
+			+ ConsumedJellyBallNutrition * 5) * yggdrasilBonusMultiplier;
 
-		if (SubworldSystem.IsActive<YggdrasilWorld>())
+		if (inYggdrasil)
 		{
 			health.Base -= Player.ConsumedLifeCrystals * 16;
 			health.Base -= Player.ConsumedLifeFruit * 4;
-			// Nine vanilla mana crystals add 30 mana here, keeping each step integral.
-			int crystalMana = Player.ConsumedManaCrystals * 30 / 9;
-			mana.Base += crystalMana - Player.ConsumedManaCrystals * 20;
+			mana.Base -= Player.ConsumedManaCrystals * 16;
+		}
+	}
+
+	public void UpdateInJellyBallNutritionLiquid()
+	{
+		if (ConsumedJellyBallNutrition >= MaxJellyBallNutritionBonuses)
+		{
+			JellyBallNutritionTimer = 0;
+			return;
+		}
+
+		if (JellyBallNutritionTimer == 0)
+		{
+			JellyBallNutritionChargeRing jRing = new JellyBallNutritionChargeRing();
+			jRing.Owner = Player;
+			jRing.Active = true;
+			jRing.Visible = true;
+			jRing.Timer = 0;
+			Ins.VFXManager.Add(jRing);
+		}
+		JellyBallNutritionTimer++;
+		if (JellyBallNutritionTimer < 10 * 60)
+		{
+			return;
+		}
+
+		JellyBallNutritionTimer = 0;
+		ConsumedJellyBallNutrition++;
+		Player.HealLife(5, true);
+		Player.HealMana(5, true);
+		if (Main.netMode == NetmodeID.Server)
+		{
+			SyncPlayer(toWho: -1, fromWho: -1, newPlayer: false);
 		}
 	}
 
@@ -231,12 +302,15 @@ public class YggdrasilPlayer : ModPlayer
 		tag[nameof(ConsumedLampBorerHoney)] = ConsumedLampBorerHoney;
 		tag[nameof(ConsumedMagicOrganExtract)] = ConsumedMagicOrganExtract;
 		tag[nameof(ConsumedActivatedManaSpringPowder)] = ConsumedActivatedManaSpringPowder;
+		tag[nameof(ConsumedJellyBallNutrition)] = ConsumedJellyBallNutrition;
 	}
 
 	public override void LoadData(TagCompound tag)
 	{
 		ConsumedMagicOrganExtract = Math.Clamp(tag.GetInt(nameof(ConsumedMagicOrganExtract)), 0, MagicOrganExtract.MaxUse);
 		ConsumedActivatedManaSpringPowder = Math.Clamp(tag.GetInt(nameof(ConsumedActivatedManaSpringPowder)), 0, ActivatedManaSpringPowder.MaxUse);
+		ConsumedJellyBallNutrition = Math.Clamp(tag.GetInt(nameof(ConsumedJellyBallNutrition)), 0, MaxJellyBallNutritionBonuses);
+		JellyBallNutritionTimer = 0;
 		if (tag.TryGet(nameof(ConsumedAntiHeavenSicknessPill), out int life1))
 		{
 			ConsumedAntiHeavenSicknessPill = life1;
@@ -267,6 +341,7 @@ public class YggdrasilPlayer : ModPlayer
 				consumedLampBorerHoney = ConsumedLampBorerHoney,
 				consumedMagicOrganExtract = ConsumedMagicOrganExtract,
 				consumedActivatedManaSpringPowder = ConsumedActivatedManaSpringPowder,
+				consumedJellyBallNutrition = ConsumedJellyBallNutrition,
 			}, toWho, fromWho);
 	}
 
@@ -279,6 +354,7 @@ public class YggdrasilPlayer : ModPlayer
 		clone.ConsumedSquamousCore = ConsumedSquamousCore;
 		clone.ConsumedMagicOrganExtract = ConsumedMagicOrganExtract;
 		clone.ConsumedActivatedManaSpringPowder = ConsumedActivatedManaSpringPowder;
+		clone.ConsumedJellyBallNutrition = ConsumedJellyBallNutrition;
 	}
 
 	public override void SendClientChanges(ModPlayer clientPlayer)
@@ -286,7 +362,8 @@ public class YggdrasilPlayer : ModPlayer
 		var clone = (YggdrasilPlayer)clientPlayer;
 		if (ConsumedLampBorerHoney != clone.ConsumedLampBorerHoney
 			|| ConsumedMagicOrganExtract != clone.ConsumedMagicOrganExtract
-			|| ConsumedActivatedManaSpringPowder != clone.ConsumedActivatedManaSpringPowder)
+			|| ConsumedActivatedManaSpringPowder != clone.ConsumedActivatedManaSpringPowder
+			|| ConsumedJellyBallNutrition != clone.ConsumedJellyBallNutrition)
 		{
 			SyncPlayer(toWho: -1, fromWho: Main.myPlayer, newPlayer: false);
 		}

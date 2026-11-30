@@ -13,6 +13,7 @@ public class PermanentBoostPacket : IPacket
 	public int consumedSquamousCore = 0;
 	public int consumedMagicOrganExtract = 0;
 	public int consumedActivatedManaSpringPowder = 0;
+	public int consumedJellyBallNutrition = 0;
 
 	public void Receive(BinaryReader reader, int whoAmI)
 	{
@@ -23,6 +24,7 @@ public class PermanentBoostPacket : IPacket
 		consumedSquamousCore = reader.ReadInt32();
 		consumedMagicOrganExtract = reader.ReadInt32();
 		consumedActivatedManaSpringPowder = reader.ReadInt32();
+		consumedJellyBallNutrition = reader.ReadInt32();
 	}
 
 	public void Send(BinaryWriter writer)
@@ -34,6 +36,7 @@ public class PermanentBoostPacket : IPacket
 		writer.Write(consumedSquamousCore);
 		writer.Write(consumedMagicOrganExtract);
 		writer.Write(consumedActivatedManaSpringPowder);
+		writer.Write(consumedJellyBallNutrition);
 	}
 
 	[HandlePacket(typeof(PermanentBoostPacket))]
@@ -55,6 +58,7 @@ public class PermanentBoostPacket : IPacket
 			mp.ConsumedSquamousCore = packetData.consumedSquamousCore;
 			mp.ConsumedMagicOrganExtract = Math.Clamp(packetData.consumedMagicOrganExtract, 0, MagicOrganExtract.MaxUse);
 			mp.ConsumedActivatedManaSpringPowder = Math.Clamp(packetData.consumedActivatedManaSpringPowder, 0, ActivatedManaSpringPowder.MaxUse);
+			mp.ConsumedJellyBallNutrition = Math.Clamp(packetData.consumedJellyBallNutrition, 0, YggdrasilPlayer.MaxJellyBallNutritionBonuses);
 
 			if (Main.netMode == NetmodeID.Server)
 			{

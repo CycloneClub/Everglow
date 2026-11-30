@@ -1,4 +1,6 @@
 using Everglow.Yggdrasil.Common;
+using Everglow.Yggdrasil.YggdrasilTown.Dusts;
+using Spine;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Biomes;
 
@@ -30,6 +32,16 @@ public class JellyBallHotbedBiome : ModBiome
 
 	public override void OnInBiome(Player player)
 	{
+		if (Main.rand.NextBool(10))
+		{
+			Dust d = Dust.NewDustDirect(Main.screenPosition, Main.screenWidth, Main.screenHeight, ModContent.DustType<TinyJellyball>());
+			if (Collision.IsWorldPointSolid(d.position))
+			{
+				d.active = false;
+			}
+			d.alpha = 255;
+			d.scale = Main.rand.NextFloat(1.5f, 3f);
+		}
 		base.OnInBiome(player);
 	}
 }

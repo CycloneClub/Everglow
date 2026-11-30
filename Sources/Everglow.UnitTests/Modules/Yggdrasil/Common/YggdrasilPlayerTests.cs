@@ -72,6 +72,35 @@ public class YggdrasilPlayerTests
 	}
 
 	[TestMethod]
+	public void ModifyMaxStats_ScalesJellyBallBonusByWorld()
+	{
+		modPlayer.ConsumedJellyBallNutrition = YggdrasilPlayer.MaxJellyBallNutritionBonuses;
+		CurrentSubworldField.SetValue(null, new YggdrasilWorld());
+		modPlayer.ModifyMaxStats(out var insideHealth, out var insideMana);
+		CurrentSubworldField.SetValue(null, null);
+		modPlayer.ModifyMaxStats(out var outsideHealth, out var outsideMana);
+
+		Assert.AreEqual(550f, insideHealth.ApplyTo(500f), 0.001f);
+		Assert.AreEqual(510f, outsideHealth.ApplyTo(500f), 0.001f);
+		Assert.AreEqual(250f, insideMana.ApplyTo(200f), 0.001f);
+		Assert.AreEqual(210f, outsideMana.ApplyTo(200f), 0.001f);
+	}
+
+	[TestMethod]
+	public void VanillaPermanentBonusesAreReducedByEightyPercentInYggdrasil()
+	{
+		player.ConsumedLifeCrystals = 1;
+		player.ConsumedLifeFruit = 1;
+		player.ConsumedManaCrystals = 1;
+		CurrentSubworldField.SetValue(null, new YggdrasilWorld());
+
+		modPlayer.ModifyMaxStats(out var health, out var mana);
+
+		Assert.AreEqual(-20f, health.Base);
+		Assert.AreEqual(-16f, mana.Base);
+	}
+
+	[TestMethod]
 	public void ModifyMaxStats_ComposesAsBaseWithOtherModifiersRegardlessOfOrder()
 	{
 		player.ConsumedLifeCrystals = 1;
@@ -94,6 +123,7 @@ public class YggdrasilPlayerTests
 		for (int crystals = 1; crystals <= 9; crystals++)
 		{
 			float current = ManaAfterCrystals(crystals);
+			Assert.AreEqual(20f + crystals * 4f, current, 0.001f);
 			Assert.AreEqual(MathF.Round(current), current, 0.001f);
 			Assert.IsTrue(current >= previous);
 			previous = current;
@@ -115,6 +145,7 @@ public class YggdrasilPlayerTests
 	public void ManaBoostersHaveIndependentCapsAndSurviveSaveAndClone(bool springFirst)
 	{
 		player.ConsumedManaCrystals = 9;
+		modPlayer.ConsumedJellyBallNutrition = 7;
 		CurrentSubworldField.SetValue(null, new YggdrasilWorld());
 		int springs = 0;
 		int extracts = 0;
@@ -170,6 +201,8 @@ public class YggdrasilPlayerTests
 		restored.CopyClientState(clone);
 		Assert.AreEqual(extracts, clone.ConsumedMagicOrganExtract);
 		Assert.AreEqual(springs, clone.ConsumedActivatedManaSpringPowder);
+		Assert.AreEqual(7, restored.ConsumedJellyBallNutrition);
+		Assert.AreEqual(7, clone.ConsumedJellyBallNutrition);
 		CurrentSubworldField.SetValue(null, null);
 		restored.ModifyMaxStats(out _, out var outside);
 		Assert.IsTrue((int)outside.ApplyTo(200) > completeMana);
@@ -195,9 +228,11 @@ public class YggdrasilPlayerTests
 		{
 			[nameof(YggdrasilPlayer.ConsumedMagicOrganExtract)] = -1,
 			[nameof(YggdrasilPlayer.ConsumedActivatedManaSpringPowder)] = 99,
+			[nameof(YggdrasilPlayer.ConsumedJellyBallNutrition)] = 99,
 		});
 		Assert.AreEqual(0, modPlayer.ConsumedMagicOrganExtract);
 		Assert.AreEqual(springCap, modPlayer.ConsumedActivatedManaSpringPowder);
+		Assert.AreEqual(YggdrasilPlayer.MaxJellyBallNutritionBonuses, modPlayer.ConsumedJellyBallNutrition);
 	}
 
 	[TestMethod]
@@ -212,6 +247,7 @@ public class YggdrasilPlayerTests
 			consumedSquamousCore = 4,
 			consumedMagicOrganExtract = 5,
 			consumedActivatedManaSpringPowder = 2,
+			consumedJellyBallNutrition = 6,
 		};
 		using var stream = new MemoryStream();
 		using (var writer = new BinaryWriter(stream, System.Text.Encoding.UTF8, leaveOpen: true))
@@ -230,6 +266,7 @@ public class YggdrasilPlayerTests
 		Assert.AreEqual(4, received.consumedSquamousCore);
 		Assert.AreEqual(5, received.consumedMagicOrganExtract);
 		Assert.AreEqual(2, received.consumedActivatedManaSpringPowder);
+		Assert.AreEqual(6, received.consumedJellyBallNutrition);
 	}
 
 	[TestMethod]
@@ -248,6 +285,10 @@ public class YggdrasilPlayerTests
 		Assert.IsTrue(tracked.UseActivatedManaSpringPowder());
 		tracked.SendClientChanges(copy);
 		Assert.AreEqual(2, tracked.SyncCalls);
+		tracked.CopyClientState(copy);
+		tracked.ConsumedJellyBallNutrition++;
+		tracked.SendClientChanges(copy);
+		Assert.AreEqual(3, tracked.SyncCalls);
 	}
 
 	[TestMethod]
@@ -275,9 +316,11 @@ public class YggdrasilPlayerTests
 					playerId = server ? PlayerIndex + 1 : PlayerIndex,
 					consumedMagicOrganExtract = 99,
 					consumedActivatedManaSpringPowder = 99,
+					consumedJellyBallNutrition = 99,
 				}, server ? PlayerIndex : 255);
 			Assert.AreEqual(6, tracked.ConsumedMagicOrganExtract);
 			Assert.AreEqual(4, tracked.ConsumedActivatedManaSpringPowder);
+			Assert.AreEqual(YggdrasilPlayer.MaxJellyBallNutritionBonuses, tracked.ConsumedJellyBallNutrition);
 			Assert.AreEqual(server ? 1 : 0, tracked.SyncCalls);
 			if (server)
 			{

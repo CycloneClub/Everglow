@@ -66,6 +66,15 @@ public class JellyBallSecretion : ModTile
 		//		}
 		//	}
 		//}
+
+		Vector2 pos = new Point(i, j).ToWorldCoordinates();
+		if (!Collision.IsWorldPointSolid(pos + new Vector2(0, -120)) && TileUtils.SafeGetTile(i, j - 7).LiquidAmount <= 0)
+		{
+			Dust d = Dust.NewDustDirect(pos + new Vector2(-20, -120), 40, 40, ModContent.DustType<TinyJellyball>());
+			d.alpha = 255;
+			d.scale = Main.rand.NextFloat(1.5f, 3f);
+		}
+
 	}
 }
 
