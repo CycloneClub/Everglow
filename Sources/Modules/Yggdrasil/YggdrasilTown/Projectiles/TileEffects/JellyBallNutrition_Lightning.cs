@@ -8,7 +8,7 @@ public class JellyBallNutrition_Lightning : ModProjectile
 {
 	public override string LocalizationCategory => LocalizationUtils.Categories.MiscsProjectiles;
 
-	internal const int BaseDamage = 2;
+	private const int BaseDamage = 2;
 	private const int MaxDamage = 5;
 
 	public Vector2 StartPos;
@@ -210,7 +210,8 @@ public class JellyBallNutrition_Lightning : ModProjectile
 				break;
 			}
 		}
-		modifiers.SourceDamage *= damage / (float)BaseDamage;
+		modifiers.FinalDamage *= 0f;
+		modifiers.FinalDamage.Flat = damage;
 		modifiers.SetMaxDamage(DamageAboveLifeFloor(target));
 	}
 
