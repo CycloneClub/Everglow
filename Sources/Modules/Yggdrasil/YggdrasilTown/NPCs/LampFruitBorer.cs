@@ -281,6 +281,6 @@ public class LampFruitBorer : Caterpillar
 
 	public override void ModifyNPCLoot(NPCLoot npcLoot)
 	{
-		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<LampBorerHoney>(), 10));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<LampBorerHoney>(), 3));
 	}
 }
