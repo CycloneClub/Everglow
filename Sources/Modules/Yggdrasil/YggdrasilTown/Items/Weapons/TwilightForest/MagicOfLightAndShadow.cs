@@ -20,7 +20,7 @@ public class MagicOfLightAndShadow : ModItem
 		Item.DamageType = DamageClass.Magic;
 		Item.damage = 48;
 		Item.knockBack = 0.5f;
-		Item.mana = 8;
+		Item.mana = 7;
 
 		Item.useStyle = ItemUseStyleID.Shoot;
 		Item.UseSound = SoundID.Item20;

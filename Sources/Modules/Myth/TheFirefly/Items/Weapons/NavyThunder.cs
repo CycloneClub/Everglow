@@ -15,7 +15,7 @@ public class NavyThunder : ModItem
 	{
 		Item.damage = 42;
 		Item.DamageType = DamageClass.Magic;
-		Item.mana = 10;
+		Item.mana = 9;
 		Item.width = 104;
 		Item.height = 38;
 		Item.useTime = 35;

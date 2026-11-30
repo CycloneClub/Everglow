@@ -59,7 +59,7 @@ internal class GlowBeadGun : ModProjectile
 
 	public override void AI()
 	{
-		if (Projectile.timeLeft % 5 == 0 && energy < 180)
+		if (Projectile.timeLeft % 6 == 0 && energy < 180)
 		{
 			Owner.statMana--;
 		}

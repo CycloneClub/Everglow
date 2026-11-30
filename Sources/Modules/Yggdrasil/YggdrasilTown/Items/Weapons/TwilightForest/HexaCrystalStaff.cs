@@ -20,7 +20,7 @@ public class HexaCrystalStaff : ModItem
 		Item.DamageType = DamageClass.Magic;
 		Item.damage = 10;
 		Item.knockBack = 1f;
-		Item.mana = 7;
+		Item.mana = 6;
 
 		Item.useStyle = ItemUseStyleID.Shoot;
 		Item.UseSound = SoundID.Item20;

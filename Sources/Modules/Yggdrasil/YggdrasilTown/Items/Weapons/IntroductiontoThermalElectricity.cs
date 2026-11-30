@@ -16,7 +16,7 @@ public class IntroductiontoThermalElectricity : ModItem
 		Item.DamageType = DamageClass.Magic;
 		Item.damage = 18;
 		Item.knockBack = 2;
-		Item.mana = 12;
+		Item.mana = 10;
 
 		Item.useStyle = ItemUseStyleID.Shoot;
 		Item.useTime = Item.useAnimation = 40;

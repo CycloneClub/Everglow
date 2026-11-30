@@ -16,7 +16,7 @@ public class TwilightShamanStaff : ModItem
 
 		Item.DamageType = DamageClass.Magic;
 		Item.damage = 30;
-		Item.mana = 8;
+		Item.mana = 7;
 		Item.knockBack = 0.4f;
 		Item.crit = 4;
 

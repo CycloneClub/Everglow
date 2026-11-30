@@ -16,7 +16,7 @@ public class SmeltingStaff : ModItem
 		Item.useAnimation = 30;
 		Item.damage = 32;
 		Item.knockBack = 2.4f;
-		Item.mana = 10;
+		Item.mana = 9;
 		Item.noMelee = true;
 		Item.DamageType = DamageClass.Magic;
 		Item.holdStyle = ItemHoldStyleID.HoldGuitar;

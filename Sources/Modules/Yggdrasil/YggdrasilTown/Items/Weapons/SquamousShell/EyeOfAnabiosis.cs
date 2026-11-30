@@ -21,7 +21,7 @@ public class EyeOfAnabiosis : ModItem
 		Item.damage = 30;
 		Item.knockBack = 3f;
 		Item.crit = 14;
-		Item.mana = 9;
+		Item.mana = 8;
 
 		Item.useTime = Item.useAnimation = UseTime;
 		Item.useStyle = ItemUseStyleID.Shoot;

@@ -20,7 +20,7 @@ public class BloodySwamp : ModItem
 		Item.DamageType = DamageClass.Magic;
 		Item.damage = 36;
 		Item.knockBack = 0.5f;
-		Item.mana = 7;
+		Item.mana = 6;
 
 		Item.useStyle = ItemUseStyleID.Shoot;
 		Item.UseSound = SoundID.Item20;
@@ -46,7 +46,7 @@ public class BloodySwamp : ModItem
 		}
 		else
 		{
-			Item.mana = 7;
+			Item.mana = 6;
 		}
 		return base.CanUseItem(player);
 	}

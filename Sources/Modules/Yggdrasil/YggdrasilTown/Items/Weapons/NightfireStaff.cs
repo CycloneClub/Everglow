@@ -17,7 +17,7 @@ public class NightfireStaff : ModItem
 		Item.DamageType = DamageClass.Magic;
 		Item.damage = 20;
 		Item.knockBack = 0.5f;
-		Item.mana = 7;
+		Item.mana = 6;
 
 		Item.useStyle = ItemUseStyleID.Swing;
 		Item.UseSound = SoundID.Item20;

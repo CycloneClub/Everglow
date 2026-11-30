@@ -22,7 +22,7 @@ public class CyanVineStaff : ModItem
 		Item.value = 4000;
 		Item.autoReuse = false;
 		Item.DamageType = DamageClass.Magic;
-		Item.mana = 6;
+		Item.mana = 5;
 		Item.channel = true;
 
 		Item.noMelee = true;

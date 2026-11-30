@@ -11,7 +11,7 @@ public class DarkFlower : ModItem
 		Item.CloneDefaults(ItemID.FlowerofFrost);
 		Item.magic = true;
 		Item.damage = 24;
-		Item.mana = 7;
+		Item.mana = 6;
 		Item.shootSpeed = 11;
 		Item.useTime = 28;
 		Item.useAnimation = 28;

@@ -25,7 +25,7 @@ public class CyanAmberStaff : ModItem
 		Item.value = 4000;
 		Item.autoReuse = false;
 		Item.DamageType = DamageClass.Magic;
-		Item.mana = 8;
+		Item.mana = 7;
 		Item.noMelee = true;
 		Item.shoot = ModContent.ProjectileType<AmberLiquidProj>();
 		Item.shootSpeed = 6;

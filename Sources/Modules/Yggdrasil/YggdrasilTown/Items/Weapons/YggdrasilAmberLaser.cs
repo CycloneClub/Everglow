@@ -14,7 +14,7 @@ public class YggdrasilAmberLaser : ModItem
 		Item.DamageType = DamageClass.Magic;
 		Item.damage = 16;
 		Item.knockBack = 4f;
-		Item.mana = 12;
+		Item.mana = 10;
 
 		Item.rare = ItemRarityID.Blue;
 		Item.value = Item.buyPrice(silver: 31, copper: 6);
