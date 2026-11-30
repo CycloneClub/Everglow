@@ -41,7 +41,7 @@ public class JellyBallStemCells : ModTile
 
 	public override void RandomUpdate(int i, int j)
 	{
-		if (Main.rand.NextBool(2))
+		if (!Main.rand.NextBool(4))
 		{
 			return;
 		}
