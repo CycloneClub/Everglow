@@ -18,7 +18,7 @@ public class BloodySwamp : ModItem
 		Item.height = 48;
 
 		Item.DamageType = DamageClass.Magic;
-		Item.damage = 24;
+		Item.damage = 36;
 		Item.knockBack = 0.5f;
 		Item.mana = 7;
 

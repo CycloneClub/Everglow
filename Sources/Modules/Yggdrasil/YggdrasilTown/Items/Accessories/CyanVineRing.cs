@@ -7,7 +7,7 @@ public class CyanVineRing : ModItem
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.Accessories;
 
-	public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(3, 1.5f, 5, BuffDuration / 60f);
+	public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(6, 1.5f, 5, BuffDuration / 60f);
 
 	public const int BuffDuration = 600;
 
@@ -22,8 +22,8 @@ public class CyanVineRing : ModItem
 
 	public override void UpdateAccessory(Player player, bool hideVisual)
 	{
-		// 1. 3% Crit chance.
-		player.GetCritChance(DamageClass.Generic) += 3;
+		// 1. 6% Crit chance.
+		player.GetCritChance(DamageClass.Generic) += 6;
 		player.GetModPlayer<CyanVineRingPlayer>().HasCyanVineRing = true;
 	}
 }

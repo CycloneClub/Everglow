@@ -15,7 +15,7 @@ public class WiltedForestLamp : ModItem
 		Item.height = 48;
 
 		Item.DamageType = DamageClass.Summon;
-		Item.damage = 14;
+		Item.damage = 20;
 		Item.knockBack = 0.5f;
 		Item.mana = 18;
 

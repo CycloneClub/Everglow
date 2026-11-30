@@ -6,7 +6,7 @@ public class SpikedParma : ModItem
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.Accessories;
 
-	public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(3, 3, ThornBuffDuration / 60f);
+	public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(5, 5, ThornBuffDuration / 60f);
 
 	public const int ThornBuffDuration = 1200;
 
@@ -21,11 +21,11 @@ public class SpikedParma : ModItem
 
 	public override void UpdateAccessory(Player player, bool hideVisual)
 	{
-		// 1. + 3 Defense
-		player.statDefense += 3;
+		// 1. + 5 Defense
+		player.statDefense += 5;
 
-		// 2. + 3% All damage
-		player.allDamage += 0.03f;
+		// 2. + 5% All damage
+		player.allDamage += 0.05f;
 
 		// 3. Add a 20s thorn buff after hurt
 		player.GetModPlayer<SpikedParmaPlayer>().HasSpikedParma = true;

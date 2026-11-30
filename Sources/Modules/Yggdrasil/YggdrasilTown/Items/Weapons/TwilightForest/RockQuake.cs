@@ -18,7 +18,7 @@ public class RockQuake : ModItem
 		Item.height = 48;
 
 		Item.DamageType = DamageClass.Magic;
-		Item.damage = 22;
+		Item.damage = 32;
 		Item.knockBack = 0.5f;
 		Item.mana = 9;
 

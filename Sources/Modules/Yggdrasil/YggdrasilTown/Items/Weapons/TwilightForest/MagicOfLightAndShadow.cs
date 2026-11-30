@@ -18,7 +18,7 @@ public class MagicOfLightAndShadow : ModItem
 		Item.height = 48;
 
 		Item.DamageType = DamageClass.Magic;
-		Item.damage = 40;
+		Item.damage = 48;
 		Item.knockBack = 0.5f;
 		Item.mana = 8;
 

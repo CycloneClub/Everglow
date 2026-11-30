@@ -27,7 +27,7 @@ public class EvilMusicRemnant : ModItem
 		Item.scale = 0.8f;
 
 		Item.DamageType = DamageClass.Summon;
-		Item.damage = 24;
+		Item.damage = 36;
 		Item.mana = 9;
 		Item.knockBack = 1.1f;
 

@@ -23,7 +23,7 @@ public class BronzeLotusLamp : ModItem
 		Item.height = 52;
 
 		Item.DamageType = DamageClass.Magic;
-		Item.damage = 10;
+		Item.damage = 16;
 		Item.knockBack = 0.7f;
 		Item.mana = 2;
 

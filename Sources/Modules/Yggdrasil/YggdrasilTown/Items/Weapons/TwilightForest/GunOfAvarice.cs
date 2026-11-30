@@ -20,7 +20,7 @@ public class GunOfAvarice : ModItem
 		Item.scale = 0.75f;
 
 		Item.DamageType = DamageClass.Ranged;
-		Item.damage = 20;
+		Item.damage = 30;
 		Item.knockBack = 1.5f;
 		Item.crit = 2;
 		Item.noMelee = true;
