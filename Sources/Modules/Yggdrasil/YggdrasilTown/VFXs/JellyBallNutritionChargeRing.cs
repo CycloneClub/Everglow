@@ -10,23 +10,23 @@ public class JellyBallNutritionChargeRing : Visual
 
 	public int Timer;
 
-	public int MaxTime = 610;
+	public int MaxTime = YggdrasilPlayer.JellyBallNutritionTimerMax + 10;
 
 	public Player Owner;
 
 	public override void Update()
 	{
-		if (Owner is null || !Owner.active)
+		if (Owner is null || !Owner.active || Owner.dead)
 		{
 			Active = false;
 			return;
 		}
 		YggdrasilPlayer yPlayer = Owner.GetModPlayer<YggdrasilPlayer>();
-		if (!Owner.InModBiome<JellyBallHotbedBiome>() || yPlayer.JellyBallNutritionTimer <= 0)
+		if (yPlayer.JellyBallNutritionTimer <= 0)
 		{
-			if (Timer < 600)
+			if (Timer < YggdrasilPlayer.JellyBallNutritionTimerMax)
 			{
-				Timer = 600;
+				Timer = YggdrasilPlayer.JellyBallNutritionTimerMax;
 			}
 		}
 		Timer++;
@@ -39,7 +39,7 @@ public class JellyBallNutritionChargeRing : Visual
 
 	public override void Draw()
 	{
-		if (Owner is null || !Owner.active)
+		if (Owner is null || !Owner.active || Owner.dead)
 		{
 			Active = false;
 			return;

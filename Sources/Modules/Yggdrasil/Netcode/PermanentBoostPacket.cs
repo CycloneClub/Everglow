@@ -1,6 +1,7 @@
 using Everglow.Commons.Netcode.Abstracts;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.YggdrasilTown.Items.PermanentBoosters;
+using Everglow.Yggdrasil.YggdrasilTown.Liquids;
 
 namespace Everglow.Yggdrasil.Netcode;
 
@@ -58,7 +59,7 @@ public class PermanentBoostPacket : IPacket
 			mp.ConsumedSquamousCore = packetData.consumedSquamousCore;
 			mp.ConsumedMagicOrganExtract = Math.Clamp(packetData.consumedMagicOrganExtract, 0, MagicOrganExtract.MaxUse);
 			mp.ConsumedActivatedManaSpringPowder = Math.Clamp(packetData.consumedActivatedManaSpringPowder, 0, ActivatedManaSpringPowder.MaxUse);
-			mp.ConsumedJellyBallNutrition = Math.Clamp(packetData.consumedJellyBallNutrition, 0, YggdrasilPlayer.MaxJellyBallNutritionBonuses);
+			mp.ConsumedJellyBallNutrition = Math.Clamp(packetData.consumedJellyBallNutrition, 0, JellyBallNutritionLiquid.MaxUse);
 
 			if (Main.netMode == NetmodeID.Server)
 			{

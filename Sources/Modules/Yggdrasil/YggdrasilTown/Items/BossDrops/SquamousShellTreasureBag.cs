@@ -36,7 +36,7 @@ public class SquamousShellTreasureBag : ModItem
 
 	private sealed class NeedsSquamousCoreCondition : IItemDropRuleCondition
 	{
-		public bool CanDrop(DropAttemptInfo info) => info.player.GetModPlayer<YggdrasilPlayer>().ConsumedSquamousCore < SquamousCore.SquamousCoreMax;
+		public bool CanDrop(DropAttemptInfo info) => info.player.GetModPlayer<YggdrasilPlayer>().ConsumedSquamousCore < SquamousCore.MaxUse;
 
 		public bool CanShowItemDropInUI() => true;
 

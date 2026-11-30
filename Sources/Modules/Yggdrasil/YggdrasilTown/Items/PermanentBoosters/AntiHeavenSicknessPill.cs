@@ -7,7 +7,7 @@ public class AntiHeavenSicknessPill : ModItem
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.PermanentBoosters;
 
-	public const int AntiHeavenSicknessPillMax = 5;
+	public const int MaxUse = 5;
 	public static readonly Dictionary<int, int> LifeBonusTable = new()
 	{
 		{ 1, 20 },
@@ -18,7 +18,7 @@ public class AntiHeavenSicknessPill : ModItem
 	};
 
 	public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(
-		AntiHeavenSicknessPillMax,
+		MaxUse,
 		LifeBonusTable[1], LifeBonusTable[2], LifeBonusTable[3], LifeBonusTable[4], LifeBonusTable[5]);
 
 	public override void SetDefaults()
@@ -36,6 +36,8 @@ public class AntiHeavenSicknessPill : ModItem
 		Item.rare = ItemRarityID.Green;
 		Item.value = Item.buyPrice(platinum: 0, gold: 2);
 	}
+
+	public override bool CanUseItem(Player player) => player.GetModPlayer<YggdrasilPlayer>().ConsumedAntiHeavenSicknessPill < MaxUse;
 
 	public override bool? UseItem(Player player) => player.GetModPlayer<YggdrasilPlayer>().UseAntiHeavenSicknessPill();
 }

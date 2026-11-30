@@ -10,10 +10,10 @@ public class JadeFruit : ModItem
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.PermanentBoosters;
 
-	public static readonly int MaxJadeFruits = 10;
+	public static readonly int MaxUse = 10;
 	public static readonly int LifePerJadeFruit = 5;
 
-	public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MaxJadeFruits, LifePerJadeFruit);
+	public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MaxUse, LifePerJadeFruit);
 
 	public override void SetStaticDefaults()
 	{
@@ -30,6 +30,8 @@ public class JadeFruit : ModItem
 		Item.maxStack = Item.CommonMaxStack;
 		Item.useStyle = ItemUseStyleID.EatFood;
 	}
+
+	public override bool CanUseItem(Player player) => player.GetModPlayer<YggdrasilPlayer>().ConsumedJadeGlazeFruit < MaxUse;
 
 	public override bool? UseItem(Player player) => player.GetModPlayer<YggdrasilPlayer>().UseJadeGlazeFruit();
 }
