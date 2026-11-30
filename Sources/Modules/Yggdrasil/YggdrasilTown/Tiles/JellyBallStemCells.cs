@@ -67,7 +67,7 @@ public class JellyBallStemCells : ModTile
 			d.alpha = 255;
 			d.scale = Main.rand.NextFloat(1.5f, 3f);
 		}
-		if (Main.rand.NextBool(16) && NPC.CountNPCS(ModContent.NPCType<JellyBall>()) < 32)
+		if (Main.rand.NextBool(120) && NPC.CountNPCS(ModContent.NPCType<JellyBall>()) < 16)
 		{
 			Vector2 surface = originPos;
 			for (int k = 0; k < 30; k++)
@@ -80,10 +80,6 @@ public class JellyBallStemCells : ModTile
 				}
 			}
 			NPC npc = NPC.NewNPCDirect(WorldGen.GetItemSource_FromTileBreak(i, j), surface, ModContent.NPCType<JellyBall>());
-		}
-		if (!Main.rand.NextBool(16))
-		{
-			return;
 		}
 		Vector2 pos0 = originPos;
 		Vector2 pos1 = originPos;
