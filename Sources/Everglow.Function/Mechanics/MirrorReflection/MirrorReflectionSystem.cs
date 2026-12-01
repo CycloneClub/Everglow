@@ -279,7 +279,7 @@ public class MirrorReflectionSystem : ModSystem
 					{
 						blurTarget ??= Ins.RenderTargetPool.GetRenderTarget2D();
 					}
-					renderer.ProcessReflection(projected, reflectionTargets[i], blurTarget?.Resource, definition, normal, sampleCount);
+					renderer.ProcessReflection(projected, reflectionTargets[i], blurTarget?.Resource, group, normal, sampleCount);
 				}
 			}
 		}

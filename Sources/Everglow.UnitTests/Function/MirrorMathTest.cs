@@ -18,6 +18,32 @@ public class MirrorMathTest
 		Bind<Func<Vector2, Vector2, Vector2, Matrix, Rectangle>>("GetScreenRectangle");
 
 	[TestMethod]
+	public void FilterRegions_ClipPanesAcrossBucketsAndResetBetweenGroups()
+	{
+		var type = typeof(MirrorReflectionDefinition).Assembly.GetType("Everglow.Commons.Mechanics.MirrorReflection.Core.MirrorReflectionRenderer", true)!;
+		var collect = type.GetMethod("GetFilterRegions", BindingFlags.Instance | BindingFlags.NonPublic)!
+			.CreateDelegate<Func<List<(Rectangle, Color)>, Vector2, Matrix, Rectangle, ArraySegment<Rectangle>>>(Activator.CreateInstance(type));
+		Rectangle viewport = new(0, 0, 530, 210);
+		Vector2 camera = new(10, 10);
+		var view = Matrix.CreateScale(2);
+		var regions = collect([(new(70, 20, 10, 8), Color.White), (new(270, 112, 16, 16), Color.White)], camera, view, viewport);
+		CollectionAssert.AreEquivalent(new[] { new Rectangle(120, 20, 8, 16), new Rectangle(128, 20, 12, 16), new Rectangle(520, 204, 10, 6) }, regions.ToArray());
+		Assert.AreEqual(0, collect([(new(0, 0, 5, 5), Color.White)], camera, view, viewport).Count);
+		CollectionAssert.AreEqual(new[] { viewport }, collect([(viewport, Color.White)], Vector2.Zero, Matrix.Identity, viewport).ToArray());
+	}
+
+	[TestMethod]
+	public void FilterPadding_CoversTransformedBlurAndLinearSampling()
+	{
+		var padding = Bind<Func<Vector2, Matrix, Point>>("GetSamplePadding");
+		var view = Matrix.Identity;
+		view.M21 = -0.6f;
+		view.M22 = 1.5f;
+		Assert.AreEqual(new Point(4, 7), padding(new(0, 4), view));
+		Assert.AreEqual(Point.Zero, padding(Vector2.Zero, view));
+	}
+
+	[TestMethod]
 	public void GaussianKernel_IsNormalizedSymmetricAndPeaksAtCenter()
 	{
 		float[] kernel = CreateGaussianKernel(1.5f, 9);
