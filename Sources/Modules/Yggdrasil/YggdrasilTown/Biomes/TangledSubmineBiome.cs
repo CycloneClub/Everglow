@@ -21,7 +21,7 @@ public class TangledSubmineBiome : ModBiome
 	public override void SpecialVisuals(Player player, bool isActive)
 	{
 		// 从镇内看向矿道时，视野内的洞口也要遮住远景。
-		if (Main.dedServ || player.whoAmI != Main.myPlayer || !YggdrasilWorld.InYggdrasil || TangledSubmineBackground.GetVisibleMineBounds().IsEmpty)
+		if (Main.dedServ || TangledSubmineBackground.GetVisibleMineBounds().IsEmpty)
 		{
 			return;
 		}
