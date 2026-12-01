@@ -470,12 +470,12 @@ public partial class YggdrasilTownGeneration
 			(x, y) => !town.Contains(x, y));
 	}
 
-	private static Rectangle GetMineBounds(int worldWidth, int worldHeight)
+	internal static Rectangle GetMineBounds(int worldWidth, int worldHeight)
 	{
 		return new Rectangle(40, worldHeight - 820, worldWidth / 2 + 10, 770);
 	}
 
-	private static Rectangle GetMineTownBounds() => new(230, Main.maxTilesY - 600, 706, 275);
+	internal static Rectangle GetMineTownBounds() => new(230, Main.maxTilesY - 600, 706, 275);
 
 	internal static bool IsInTangledSubmine(Point tile)
 	{
@@ -484,8 +484,15 @@ public partial class YggdrasilTownGeneration
 			return false;
 		}
 
-		int localX = tile.X - MineRoofStartX;
-		return localX >= 0 && localX < MineRoofWidth && tile.Y > Main.maxTilesY - MineRoofBottomOffset + GetMineRoofOffset(localX);
+		return tile.Y >= GetFirstMineRow(tile.X);
+	}
+
+	internal static int GetFirstMineRow(int x)
+	{
+		int localX = x - MineRoofStartX;
+		return localX >= 0 && localX < MineRoofWidth
+			? (int)MathF.Floor(Main.maxTilesY - MineRoofBottomOffset + GetMineRoofOffset(localX)) + 1
+			: int.MaxValue;
 	}
 
 	/// <summary>挖掘千回矿道并布置矿道小屋。</summary>

@@ -1,5 +1,7 @@
+using Everglow.Commons.Mechanics.CustomBackground;
 using Everglow.Commons.Utilities;
 using Everglow.Yggdrasil.WorldGeneration;
+using Everglow.Yggdrasil.YggdrasilTown.Background;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Biomes;
 
@@ -15,4 +17,15 @@ public class TangledSubmineBiome : ModBiome
 
 	public override bool IsBiomeActive(Player player) =>
 		YggdrasilWorld.InYggdrasil && YggdrasilTownGeneration.IsInTangledSubmine(player.Center.ToTileCoordinates());
+
+	public override void SpecialVisuals(Player player, bool isActive)
+	{
+		// 从镇内看向矿道时，视野内的洞口也要遮住远景。
+		if (Main.dedServ || player.whoAmI != Main.myPlayer || !YggdrasilWorld.InYggdrasil || TangledSubmineBackground.GetVisibleMineBounds().IsEmpty)
+		{
+			return;
+		}
+
+		ModContent.GetInstance<BackgroundSystem>().AddBackgroundSlide(new TangledSubmineBackground());
+	}
 }
