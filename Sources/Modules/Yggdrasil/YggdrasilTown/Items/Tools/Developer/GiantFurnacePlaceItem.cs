@@ -1,3 +1,4 @@
+using Everglow.Yggdrasil.YggdrasilTown.Tiles;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles.Union;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Items.Tools.Developer;
@@ -8,7 +9,7 @@ public class GiantFurnacePlaceItem : ModItem
 
 	public override void SetDefaults()
 	{
-		Item.DefaultToPlaceableTile(ModContent.TileType<TraineeEquipmentsShelf>());
+		Item.DefaultToPlaceableTile(ModContent.TileType<PylonSquare_SceneTile>());
 	}
 
 	public override void HoldItem(Player player)
@@ -18,7 +19,7 @@ public class GiantFurnacePlaceItem : ModItem
 
 	public override bool CanUseItem(Player player)
 	{
-		TileUtils.PlaceFrameImportantTilesAtTileObjectDataOrigin(Main.MouseWorld.ToTileCoordinates(), ModContent.TileType<TraineeEquipmentsShelf>());
+		//TileUtils.PlaceFrameImportantTilesAtTileObjectDataOrigin(Main.MouseWorld.ToTileCoordinates(), ModContent.TileType<TraineeEquipmentsShelf>());
 		return true;
 	}
 

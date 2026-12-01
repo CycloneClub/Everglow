@@ -139,26 +139,9 @@ public class MidnightBayouBiome : ModBiome
 			pSC1.TileAnchor = commonTileAnchor;
 			pSC1.Texture = ModAsset.PylonSquare_Chain_Flip.Value;
 			bgSystem.AddBackgroundSlide(pSC1);
-			Main.NewText(commonTileAnchor);
-
-			AddFlag(commonTileAnchor.X, commonTileAnchor.Y, ModAsset.PylonSquare_Flags_0.Value, new Vector2(528, 16), false);
-			AddFlag(commonTileAnchor.X, commonTileAnchor.Y, ModAsset.PylonSquare_Flags_1.Value, new Vector2(568, 16), false);
-			AddFlag(commonTileAnchor.X, commonTileAnchor.Y, ModAsset.PylonSquare_Flags_2.Value, new Vector2(608, 16), false);
-			AddFlag(commonTileAnchor.X, commonTileAnchor.Y, ModAsset.PylonSquare_Flags_3.Value, new Vector2(648, 16), false);
-			AddFlag(commonTileAnchor.X, commonTileAnchor.Y, ModAsset.PylonSquare_Flags_4.Value, new Vector2(688, 16), false);
-			AddFlag(commonTileAnchor.X, commonTileAnchor.Y, ModAsset.PylonSquare_Flags_5.Value, new Vector2(728, 16), false);
 		}
 		base.OnInBiome(player);
 	}
 
-	public void AddFlag(int i, int j, Texture2D texture, Vector2 offset, bool flip_H)
-	{
-		Vector2 anchor = offset + new Vector2(-16, -8);
-		if (flip_H)
-		{
-			anchor.X = -offset.X;
-		}
-		var flag_Scene = new FlagLikeVFX { Position = new Vector2(i, j) * 16, Active = true, Visible = true, OriginTilePos = new Point(i, j), OriginTileType = TileUtils.SafeGetTile(i, j).TileType, Texture = texture, AnchorOffset = anchor, Flip_H = flip_H };
-		Ins.VFXManager.Add(flag_Scene);
-	}
+
 }
