@@ -28,7 +28,8 @@ public class YggdrasilPlayerTests
 		originalSubworld = (Subworld?)CurrentSubworldField.GetValue(null);
 		CurrentSubworldField.SetValue(null, null);
 
-		player = new Player();
+		// Keep booster use from displaying local combat text during headless tests.
+		player = new Player { whoAmI = -1 };
 		modPlayer = (YggdrasilPlayer)new YggdrasilPlayer().NewInstance(player);
 	}
 
@@ -94,7 +95,6 @@ public class YggdrasilPlayerTests
 	public void PermanentBoostersApplyWorldScaledLifeAndManaImmediately(bool inYggdrasil, int coreLife, int nutritionBonus)
 	{
 		CurrentSubworldField.SetValue(null, inYggdrasil ? new YggdrasilWorld() : null);
-		player.whoAmI = -1;
 		player.statLife = 50;
 		player.statMana = 10;
 
@@ -110,7 +110,6 @@ public class YggdrasilPlayerTests
 	[DataRow(4, 9)]
 	public void PillsRoundIndependentlyOfHoney(int honeyCount, int expectedLifeBonus)
 	{
-		player.whoAmI = -1;
 		player.statLife = 50;
 		modPlayer.ConsumedAntiHeavenSicknessPill = 3;
 		modPlayer.ConsumedLampBorerHoney = honeyCount;
@@ -129,7 +128,6 @@ public class YggdrasilPlayerTests
 	[TestMethod]
 	public void ThirdHoneyRoundsUpIndependentlyOfPills()
 	{
-		player.whoAmI = -1;
 		player.statLife = 50;
 		modPlayer.ConsumedAntiHeavenSicknessPill = 4; // 38 unscaled life.
 
@@ -331,7 +329,7 @@ public class YggdrasilPlayerTests
 	[TestMethod]
 	public void EitherManaCountChangeTriggersTheExistingSynchronizationPath()
 	{
-		var tracked = new TrackingYggdrasilPlayer();
+		var tracked = (TrackingYggdrasilPlayer)new TrackingYggdrasilPlayer().NewInstance(player);
 		var copy = new YggdrasilPlayer();
 		tracked.SendClientChanges(copy);
 		Assert.AreEqual(0, tracked.SyncCalls);

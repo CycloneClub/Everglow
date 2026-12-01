@@ -157,7 +157,7 @@ public class BlackTileRendererTests
 	}
 
 	[TestMethod]
-	public void EliminationKeepsNeutralMinimumAndLocalEmission()
+	public void EliminationClearsAmbientLightAndPreservesLocalEmission()
 	{
 		var apply = typeof(EliminateLightSystem).GetMethod("On_TileLightScanner_ApplyWallLight", BindingFlags.Instance | BindingFlags.NonPublic)!
 			.CreateDelegate<On_TileLightScanner.hook_ApplyWallLight>(new EliminateLightSystem());
@@ -166,10 +166,10 @@ public class BlackTileRendererTests
 		EliminateLightManager.Add(50, 50);
 		var light = Vector3.One;
 		apply(Emit, null!, default, 50, 50, ref random, ref light);
-		Assert.AreEqual(new Vector3(0.01f, 0.01f, 0.5f), light);
+		Assert.AreEqual(new Vector3(0f, 0f, 0.5f), light);
 		light = new Vector3(1f, 0f, 0.7f);
 		apply(Emit, null!, default, 51, 50, ref random, ref light);
-		Assert.AreEqual(new Vector3(1f, 0.01f, 0.7f), light);
+		Assert.AreEqual(new Vector3(1f, 0f, 0.7f), light);
 	}
 
 	private void Clear<T>(Tile tile)
