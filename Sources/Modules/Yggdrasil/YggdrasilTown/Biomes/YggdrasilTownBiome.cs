@@ -1,5 +1,4 @@
 using Everglow.Commons.Mechanics.CustomBackground;
-using Everglow.Yggdrasil.WorldGeneration;
 using Everglow.Yggdrasil.YggdrasilTown.Background;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles.FurnaceTiles;
@@ -136,42 +135,65 @@ public class YggdrasilTownBiome : ModBiome
 		}
 		Main.bloodMoon = false;
 
-		BackgroundSystem bgSystem = ModContent.GetInstance<BackgroundSystem>();
-		if (!bgSystem.HasBgSlide("Everglow.Yggdrasil.YggdrasilTown.Background.YggdrasilTownBackgroundSky"))
+		if (!Main.dedServ)
 		{
-			YggdrasilTownBackgroundSky sky = new YggdrasilTownBackgroundSky
-			{
-				WorldAnchor = BiomeCenter,
-			};
-			bgSystem.AddBackgroundSlide(sky);
+			AddBackground(ModContent.GetInstance<BackgroundSystem>());
 		}
-
-		if (!bgSystem.HasBgSlide("Everglow.Yggdrasil.YggdrasilTown.Background.Town_Close"))
-		{
-			Town_Sky town_Sky = new Town_Sky();
-			town_Sky.WorldAnchor = BiomeCenter;
-			bgSystem.AddBackgroundSlide(town_Sky);
-
-			Town_Far town_Far = new Town_Far();
-			town_Far.WorldAnchor = BiomeCenter;
-			bgSystem.AddBackgroundSlide(town_Far);
-
-			Town_Middle town_Middle = new Town_Middle();
-			town_Middle.WorldAnchor = BiomeCenter + new Vector2(0, -500);
-			bgSystem.AddBackgroundSlide(town_Middle);
-
-			Town_Close town_Close = new Town_Close();
-			town_Close.WorldAnchor = BiomeCenter + new Vector2(0, -900);
-			bgSystem.AddBackgroundSlide(town_Close);
-			AddBackground(bgSystem);
-		}
-		base.OnInBiome(player);
 	}
 
-	public void AddBackground(BackgroundSystem bgSystem)
+	private static void AddBackground(BackgroundSystem bgSystem)
 	{
+		var screenCenter = Main.screenPosition + new Vector2(Main.screenWidth, Main.screenHeight) * 0.5f;
+		if (IsTownLayer(screenCenter))
+		{
+			bgSystem.AddBackgroundSlide(new YggdrasilTownBackgroundSky { WorldAnchor = BiomeCenter });
+		}
+		bool inYggdrasil = YggdrasilWorld.InYggdrasil;
+		if (inYggdrasil && GreenRelicCentralWall.IsCameraInRange())
+		{
+			bgSystem.AddBackgroundSlide(new GreenRelicCentralWall());
+		}
+		else if (YggdrasilTownCentralSystem.InYggdrasilTown(screenCenter))
+		{
+			if (!bgSystem.HasBgSlide(typeof(Town_Close).FullName))
+			{
+				Town_Sky town_Sky = new Town_Sky();
+				town_Sky.WorldAnchor = BiomeCenter;
+				bgSystem.AddBackgroundSlide(town_Sky);
+
+				Town_Far town_Far = new Town_Far();
+				town_Far.WorldAnchor = BiomeCenter;
+				bgSystem.AddBackgroundSlide(town_Far);
+
+				Town_Middle town_Middle = new Town_Middle();
+				town_Middle.WorldAnchor = BiomeCenter + new Vector2(0, -500);
+				bgSystem.AddBackgroundSlide(town_Middle);
+
+				Town_Close town_Close = new Town_Close();
+				town_Close.WorldAnchor = BiomeCenter + new Vector2(0, -900);
+				bgSystem.AddBackgroundSlide(town_Close);
+			}
+			if (inYggdrasil)
+			{
+				Point tileAnchor = BiomeCenter.ToTileCoordinates();
+				var anchor = TileUtils.SafeGetTile(tileAnchor);
+				if (anchor.HasTile && anchor.TileType == ModContent.TileType<YggdrasilCommandBlock>())
+				{
+					var areaOrigin = BiomeCenter + new Vector2(228, -464);
+					AddTownBackgrounds(bgSystem, areaOrigin);
+				}
+			}
+		}
+	}
+
+	private static void AddTownBackgrounds(BackgroundSystem bgSystem, Vector2 centerPosWorld)
+	{
+		if (bgSystem.HasBgSlide(typeof(YggdrasilTown_Construct).FullName))
+		{
+			return;
+		}
+
 		List<Vector2> polygon = new List<Vector2>();
-		Vector2 centerPosWorld = BiomeCenter + new Vector2(228, -464);
 		polygon.Add(centerPosWorld + new Vector2(-210, 0) * 16);
 		polygon.Add(centerPosWorld + new Vector2(-210, -30) * 16);
 		polygon.Add(centerPosWorld + new Vector2(-150, -60) * 16);
@@ -213,10 +235,5 @@ public class YggdrasilTownBiome : ModBiome
 		fSS.BgTiles = TileUtils.GetAABBAreaOfTile((int)centerPosWorld.X / 16 + 102, (int)centerPosWorld.Y / 16 + 78, 20, 14);
 		fSS.TileAnchor = centerPosWorld.ToTileCoordinates() + new Point(-14, 29);
 		bgSystem.AddBackgroundSlide(fSS);
-
-		GreenRelicCentralWall centralWall = new GreenRelicCentralWall();
-		centralWall.WorldAnchor = YggdrasilTownGeneration.TwilightRelicCenter.ToWorldCoordinates();
-		centralWall.BgTiles = TileUtils.GetAABBAreaOfTile((int)YggdrasilTownGeneration.TwilightRelicCenter.X - 24, (int)YggdrasilTownGeneration.TwilightRelicCenter.Y - 98, 47, 245);
-		bgSystem.AddBackgroundSlide(centralWall);
 	}
 }

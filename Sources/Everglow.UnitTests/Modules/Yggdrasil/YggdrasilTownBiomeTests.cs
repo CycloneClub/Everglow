@@ -1,6 +1,8 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using Everglow.Commons.Mechanics.CustomBackground;
 using Everglow.Yggdrasil;
+using Everglow.Yggdrasil.YggdrasilTown.Background;
 using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Microsoft.Xna.Framework;
 using SubworldLibrary;
@@ -71,6 +73,40 @@ public class YggdrasilTownBiomeTests
 		}
 		lowerPlayer.Center = new Vector2(160, boundary);
 		Assert.IsFalse(biome.IsBiomeActive(lowerPlayer), "The existing strict lower-bound comparison is preserved.");
+	}
+
+	[TestMethod]
+	public void UpperElevatorShaftDoesNotRecreateTownScenery()
+	{
+		YggdrasilTownBiome.BiomeCenter = new Point(487, 20711).ToWorldCoordinates();
+		var camera = YggdrasilTownBiome.BiomeCenter + new Vector2(-240, -220) * 16;
+		Assert.IsTrue(YggdrasilTownBiome.IsTownLayer(camera));
+		Main.screenPosition = camera - new Vector2(Main.screenWidth, Main.screenHeight) * 0.5f;
+		Assert.IsFalse(new Town_Close().CanActive());
+
+		var system = new BackgroundSystem();
+		system.Load();
+		// 上行时地层天空已经加载；直接放入已有图层，避免测试初始化图形资源。
+		var slides = (List<BackgroundSlideBase>)typeof(BackgroundSystem).GetField("backgroundSlides", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(system)!;
+		var sky = new YggdrasilTownBackgroundSky { WorldAnchor = YggdrasilTownBiome.BiomeCenter };
+		slides.Add(sky);
+		typeof(YggdrasilTownBiome).GetMethod("AddBackground", BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, [system]);
+		Assert.AreSame(sky, slides.Single());
+	}
+
+	[TestMethod]
+	public void RegisteredTownBuildingSkipsFurnaceInitialization()
+	{
+		var system = new BackgroundSystem();
+		system.Load();
+		var slides = (List<BackgroundSlideBase>)typeof(BackgroundSystem).GetField("backgroundSlides", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(system)!;
+		var town = new YggdrasilTown_Construct();
+		slides.Add(town);
+
+		var addTownBackgrounds = typeof(YggdrasilTownBiome).GetMethod("AddTownBackgrounds", BindingFlags.Static | BindingFlags.NonPublic)!
+			.CreateDelegate<Action<BackgroundSystem, Vector2>>();
+		addTownBackgrounds(system, YggdrasilTownBiome.BiomeCenter + new Vector2(228, -464));
+		Assert.AreSame(town, slides.Single());
 	}
 
 	[TestMethod]
