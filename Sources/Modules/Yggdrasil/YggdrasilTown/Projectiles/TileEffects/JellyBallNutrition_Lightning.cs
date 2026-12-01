@@ -8,9 +8,6 @@ public class JellyBallNutrition_Lightning : ModProjectile
 {
 	public override string LocalizationCategory => LocalizationUtils.Categories.MiscsProjectiles;
 
-	private const int BaseDamage = 2;
-	private const int MaxDamage = 5;
-
 	public Vector2 StartPos;
 
 	public Vector2 EndPos;
@@ -22,6 +19,11 @@ public class JellyBallNutrition_Lightning : ModProjectile
 	public int Timer = 0;
 
 	public List<Point> ContinueAirTilesArea = new List<Point>();
+
+	public override void SetStaticDefaults()
+	{
+		ProjectileID.Sets.PlayerHurtDamageIgnoresDifficultyScaling[Type] = true;
+	}
 
 	public override void SetDefaults()
 	{
@@ -200,13 +202,20 @@ public class JellyBallNutrition_Lightning : ModProjectile
 
 	public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
 	{
+		var (minDamage, maxDamage) = (Main.masterMode, Main.expertMode, Main.getGoodWorld) switch
+		{
+			(true, _, true) => (20, 30),
+			(true, _, _) => (15, 25),
+			(_, true, _) => (10, 20),
+			_ => (5, 10),
+		};
 		int stacks = target.GetModPlayer<YggdrasilPlayer>().ConsumedJellyBallNutrition;
-		int damage = BaseDamage + (MaxDamage - BaseDamage) * stacks / JellyBallNutritionLiquid.MaxUse;
+		int damage = minDamage + (maxDamage - minDamage) * stacks / JellyBallNutritionLiquid.MaxUse;
 		for (int i = 1; i < LightningTrail.Count; i++)
 		{
 			if (Collision.CheckAABBvLineCollision(target.Hitbox.TopLeft(), target.Hitbox.Size(), LightningTrail[i - 1], LightningTrail[i]))
 			{
-				damage *= 2;
+				damage = maxDamage;
 				break;
 			}
 		}
