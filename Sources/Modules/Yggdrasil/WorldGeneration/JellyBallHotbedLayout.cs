@@ -3,7 +3,7 @@ namespace Everglow.Yggdrasil.WorldGeneration;
 /// <summary>
 /// 球冻温床的局部物块布局。只处理材料掩码，不访问 Main，便于离线预览和检查液体密封。
 /// </summary>
-internal sealed partial class JellyBallHotbedLayout
+internal sealed class JellyBallHotbedLayout
 {
 	public const byte Terrain = 0;
 	public const byte Air = 1;
@@ -112,6 +112,11 @@ internal sealed partial class JellyBallHotbedLayout
 			}
 		}
 	}
+
+	/// <summary>
+	/// 在既有材料布局上生成独立的神经层。1 为主脉，2 为支脉；0 表示保留原物块。
+	/// </summary>
+	public static byte[,] GenerateNerves(byte[,] layout, int seed) => new HotbedNerveGenerator(layout, seed).Generate();
 
 	public static byte[,] Generate(byte[,] source, int seed)
 	{

@@ -6,17 +6,18 @@ namespace Everglow.Yggdrasil.WorldGeneration;
 internal sealed partial class HotbedNerveGenerator
 {
 	private const float Degrees = MathF.PI / 180;
+	// 修边补出的格子也属于主脉，但不参与分支选根。
+	private const int TrunkBridge = int.MaxValue;
 	private readonly byte[,] layout;
 	private readonly int width;
 	private readonly int height;
 	private readonly int surface;
 	private readonly float scale;
 	private readonly int[,] owner;
-	private readonly byte[,] overlay;
 	private readonly List<List<Cell>> trunks = [];
 	private readonly List<Cell> forks = [];
 	private readonly int[] density = new int[3];
-	private readonly int[] budget;
+	private readonly bool hasTissue;
 	private readonly float tissueCenter;
 	private readonly int seed;
 	private long trunkMoment;
@@ -33,7 +34,6 @@ internal sealed partial class HotbedNerveGenerator
 		height = layout.GetLength(1);
 		scale = width / 330f;
 		owner = new int[width, height];
-		overlay = new byte[width, height];
 		surface = height;
 		for (int y = 4; y < height - 4 && y < surface; y++)
 		{
@@ -63,20 +63,20 @@ internal sealed partial class HotbedNerveGenerator
 				}
 			}
 		}
-		tissueCenter = count == 0 ? width / 2f : (float)sumX / count;
-		budget = count == 0 ? [0, 0, 0] : [(int)(535 * scale), (int)(95 * scale), (int)(420 * scale)];
+		hasTissue = count > 0;
+		tissueCenter = hasTissue ? (float)sumX / count : 0;
 	}
 
 	public byte[,] Generate()
 	{
-		if (width < 12 || height < 12 || budget[0] == 0)
+		var overlay = new byte[width, height];
+		if (width < 12 || height < 12 || !hasTissue)
 		{
 			return overlay;
 		}
 		for (int attempt = 0; attempt < 4; attempt++)
 		{
 			Array.Clear(owner);
-			Array.Clear(overlay);
 			Array.Clear(density);
 			trunkMoment = 0;
 			trunks.Clear();
@@ -89,36 +89,29 @@ internal sealed partial class HotbedNerveGenerator
 			PlaceTrunk(2, true);
 			AddFork(0);
 			AddFork(2);
-			foreach (int zone in new[] { 0, 2 })
+			if (density[0] < (int)(535 * scale) * 0.72f)
 			{
-				if (density[zone] < budget[zone] * 0.72f)
-				{
-					PlaceTrunk(zone, true);
-				}
+				PlaceTrunk(0, true);
+			}
+			if (density[2] < (int)(420 * scale) * 0.72f)
+			{
+				PlaceTrunk(2, true);
 			}
 			if (JoinTrunks(attempt == 3))
 			{
 				break;
 			}
 		}
-		ConnectNerveEdges(overlay, layout);
-		// 修边裁去的格子不能再作根；新补的格子只作占位，不作独立根点。
+		ConnectTrunkEdges();
+		random = new Random(seed ^ 0x73824bf1);
+		GrowBranches();
 		for (int x = 4; x < width - 4; x++)
 		{
 			for (int y = 4; y < height - 4; y++)
 			{
-				if (overlay[x, y] == 0)
-				{
-					owner[x, y] = 0;
-				}
-				else if (owner[x, y] == 0)
-				{
-					owner[x, y] = int.MaxValue;
-				}
+				overlay[x, y] = owner[x, y] switch { > 0 => 1, < 0 => 2, _ => 0 };
 			}
 		}
-		random = new Random(seed ^ 0x73824bf1);
-		GrowBranches();
 		return overlay;
 	}
 
@@ -200,8 +193,7 @@ internal sealed partial class HotbedNerveGenerator
 
 	private void PlaceTrunk(int zone, bool far)
 	{
-		List<Cell> best = null;
-		float score = 0;
+		TrunkCandidate best = null;
 		for (int attempt = 0; attempt < 180; attempt++)
 		{
 			float x = zone switch
@@ -225,64 +217,58 @@ internal sealed partial class HotbedNerveGenerator
 			var knots = Extend(anchor, angle + MathF.PI, 5);
 			knots.Reverse();
 			knots.AddRange(Extend(anchor, angle, 6).Skip(1));
-			Evaluate(Rasterize(knots), zone, 0, anchor, ref best, ref score);
+			Evaluate(Rasterize(knots), zone, 0, anchor, ref best);
 		}
 		if (best != null)
 		{
-			PaintTrunk(best);
+			PaintCandidate(best);
 		}
 	}
 
 	private void AddFork(int zone)
 	{
-		var roots = Anchors(trunks, zone);
-		if (roots.Count == 0)
+		var roots = trunks.SelectMany(line => Anchors(line, zone)).ToArray();
+		if (roots.Length == 0)
 		{
 			return;
 		}
-		List<Cell> best = null;
-		float score = 0;
+		TrunkCandidate best = null;
 		for (int i = 0; i < 150; i++)
 		{
-			var root = roots[random.Next(roots.Count)];
+			var root = roots[random.Next(roots.Length)];
 			float angle = root.Angle + (Sign() < 0 ? MathF.PI : 0) + Sign() * Range(0.52f, 1.10f);
-			Evaluate(Rasterize(Extend(Position(root.Cell), angle, 6)), zone, root.Owner, Position(root.Cell), ref best, ref score);
+			Evaluate(Rasterize(Extend(Position(root.Cell), angle, 6)), zone, root.Owner, Position(root.Cell), ref best);
 		}
 		if (best != null)
 		{
-			forks.Add(best[0]);
-			PaintTrunk(best);
+			forks.Add(best.Line[best.Start]);
+			PaintCandidate(best);
 		}
 	}
 
 	private readonly record struct Anchor(Cell Cell, float Angle, int Owner);
 
-	private List<Anchor> Anchors(List<List<Cell>> strokes, int zone = -1)
+	private IEnumerable<Anchor> Anchors(List<Cell> stroke, int zone = -1)
 	{
-		var roots = new List<Anchor>();
-		foreach (var stroke in strokes)
+		for (int j = 6; j < stroke.Count - 6; j += 3)
 		{
-			for (int j = 6; j < stroke.Count - 6; j += 3)
+			var p = stroke[j];
+			if (!Jelly(p) || owner[p.X, p.Y] is 0 or TrunkBridge || (zone >= 0 && Zone(p.Y) != zone))
 			{
-				var p = stroke[j];
-				if (!Jelly(p) || owner[p.X, p.Y] is 0 or int.MaxValue || (zone >= 0 && Zone(p.Y) != zone))
-				{
-					continue;
-				}
-				int id = owner[p.X, p.Y];
-				var a = stroke[j - 4];
-				var b = stroke[j + 4];
-				if (!Jelly(a) || !Jelly(b) || owner[a.X, a.Y] != id || owner[b.X, b.Y] != id || a == b)
-				{
-					continue;
-				}
-				if (!forks.Any(f => Vec.DistanceSquared(Position(f), Position(p)) < 36))
-				{
-					roots.Add(new(p, MathF.Atan2(b.Y - a.Y, b.X - a.X), id));
-				}
+				continue;
+			}
+			int id = owner[p.X, p.Y];
+			var a = stroke[j - 4];
+			var b = stroke[j + 4];
+			if (!Jelly(a) || !Jelly(b) || owner[a.X, a.Y] != id || owner[b.X, b.Y] != id || a == b)
+			{
+				continue;
+			}
+			if (!forks.Any(f => Vec.DistanceSquared(Position(f), Position(p)) < 36))
+			{
+				yield return new(p, MathF.Atan2(b.Y - a.Y, b.X - a.X), id);
 			}
 		}
-		return roots;
 	}
 
 	private bool[] Visibility(List<Cell> line, int parent)
@@ -311,8 +297,10 @@ internal sealed partial class HotbedNerveGenerator
 
 	private static float Alignment(Vec a, Vec b) => Vec.Dot(a, b) / Math.Max(0.01f, a.Length() * b.Length());
 
+	private sealed record TrunkCandidate(List<Cell> Line, bool[] Visible, int Start, int End, float Score);
+
 	// 先生成整笔，短缺口两端切线与缺口方向相符时才保留对岸的延续段。
-	private void Evaluate(List<Cell> line, int zone, int parent, Vec anchor, ref List<Cell> best, ref float bestScore)
+	private void Evaluate(List<Cell> line, int zone, int parent, Vec anchor, ref TrunkCandidate best)
 	{
 		var visible = Visibility(line, parent);
 		int start = -1, previous = -1, gaps = 0, inZone = 0, length = 0;
@@ -347,10 +335,9 @@ internal sealed partial class HotbedNerveGenerator
 						float offset = Math.Abs((float)(trunkMoment + moment) / (total + length) - tissueCenter);
 						score *= 1 - Math.Min(0.24f, offset / width);
 					}
-					if (score > bestScore)
+					if (best == null || score > best.Score)
 					{
-						bestScore = score;
-						best = line.GetRange(start, previous - start + 1);
+						best = new(line, visible, start, previous, score);
 					}
 				}
 				if (parent != 0)
@@ -378,42 +365,43 @@ internal sealed partial class HotbedNerveGenerator
 		}
 	}
 
-	private void PaintTrunk(List<Cell> line, bool join = false)
+	private void PaintCandidate(TrunkCandidate candidate)
 	{
-		int parent = owner[line[0].X, line[0].Y];
-		var visible = join ? null : Visibility(line, parent);
+		var line = candidate.Line.GetRange(candidate.Start, candidate.End - candidate.Start + 1);
+		var visible = candidate.Visible.AsSpan(candidate.Start, line.Count);
 		// 进入已接受的短缺口：旁边有一条线本身不构成遮挡，只有实际交叉时才藏起后方笔画。
-		if (visible != null)
+		for (int i = 0; i < line.Count;)
 		{
-			for (int i = 0; i < line.Count;)
+			if (visible[i])
 			{
-				if (visible[i])
-				{
-					i++;
-					continue;
-				}
-				int end = i;
-				bool crossed = false;
-				while (end < line.Count && !visible[end])
-				{
-					var p = line[end++];
-					crossed |= Jelly(p) && owner[p.X, p.Y] != 0;
-				}
-				if (!crossed && i > 0 && end < line.Count)
-				{
-					Array.Fill(visible, true, i, end - i);
-				}
-				i = end;
+				i++;
+				continue;
 			}
+			int end = i;
+			bool crossed = false;
+			while (end < line.Count && !visible[end])
+			{
+				var p = line[end++];
+				crossed |= Jelly(p) && owner[p.X, p.Y] != 0;
+			}
+			if (!crossed)
+			{
+				visible[i..end].Fill(true);
+			}
+			i = end;
 		}
+		PaintTrunk(line, visible);
+	}
+
+	private void PaintTrunk(List<Cell> line, ReadOnlySpan<bool> visible = default)
+	{
 		trunks.Add(line);
 		for (int i = 0; i < line.Count; i++)
 		{
 			var p = line[i];
-			if ((visible == null || visible[i]) && Jelly(p) && owner[p.X, p.Y] == 0)
+			if ((visible.IsEmpty || visible[i]) && Jelly(p) && owner[p.X, p.Y] == 0)
 			{
 				owner[p.X, p.Y] = trunks.Count;
-				overlay[p.X, p.Y] = 1;
 				density[Zone(p.Y)]++;
 				trunkMoment += p.X;
 			}
@@ -503,7 +491,7 @@ internal sealed partial class HotbedNerveGenerator
 			{
 				continue;
 			}
-			PaintTrunk(line, join: true);
+			PaintTrunk(line);
 			used.Add(a.Cell);
 			used.Add(b.Cell);
 			group[Root(b.Stroke)] = Root(a.Stroke);
@@ -535,7 +523,6 @@ internal sealed partial class HotbedNerveGenerator
 					if (Jelly(cell) && owner[cell.X, cell.Y] == i + 1)
 					{
 						owner[cell.X, cell.Y] = 0;
-						overlay[cell.X, cell.Y] = 0;
 					}
 				}
 			}
@@ -600,10 +587,56 @@ internal sealed partial class HotbedNerveGenerator
 
 	private sealed record Branch(List<Cell> Cells, Cell Root, float Length);
 
+	private Branch TraceBranch(Anchor anchor, float length, bool secondary)
+	{
+		float angle = anchor.Angle + (secondary || Sign() > 0 ? 0 : MathF.PI) + Sign() * BranchAngles[random.Next(BranchAngles.Length)] * Degrees;
+		float size = length * Range(0.90f, 1.16f);
+		int curl = Sign();
+		List<Vec> controls = [Position(anchor.Cell)];
+		foreach (var (fraction, turn) in BranchShapes[random.Next(BranchShapes.Length)])
+		{
+			angle += curl * turn * Degrees * Range(0.88f, 1.12f);
+			controls.Add(controls[^1] + size * fraction * 0.01f * Range(0.88f, 1.12f) * Direction(angle));
+		}
+		var root = anchor.Cell;
+		var cells = new List<Cell>();
+		foreach (var p in Rasterize(controls).Skip(1))
+		{
+			if (!Jelly(p))
+			{
+				break;
+			}
+			if (cells.Count == 0 && owner[p.X, p.Y] == anchor.Owner && Vec.Distance(Position(p), Position(anchor.Cell)) <= 3)
+			{
+				root = p;
+				continue;
+			}
+			int except = Vec.Distance(Position(p), Position(root)) <= 5 ? anchor.Owner : 0;
+			if (owner[p.X, p.Y] != 0 || cells.Contains(p) || Near(p, 2, except))
+			{
+				break;
+			}
+			cells.Add(p);
+		}
+		if (cells.Count < Math.Max(8, 11 * scale))
+		{
+			return null;
+		}
+		float arc = 0;
+		var previous = root;
+		for (int i = 3; i < cells.Count; i += 4)
+		{
+			arc += Vec.Distance(Position(previous), Position(cells[i]));
+			previous = cells[i];
+		}
+		arc += Vec.Distance(Position(previous), Position(cells[^1]));
+		return arc >= length * 0.66f ? new(cells, root, arc) : null;
+	}
+
 	private void GrowBranches()
 	{
-		var anchors = Anchors(trunks);
-		if (anchors.Count == 0)
+		var anchors = trunks.SelectMany(line => Anchors(line)).ToArray();
+		if (anchors.Length == 0)
 		{
 			return;
 		}
@@ -682,7 +715,7 @@ internal sealed partial class HotbedNerveGenerator
 			return aligned > samples * 0.40f;
 		}
 
-		Branch GrowOne(List<Anchor> pool, float length, bool secondary)
+		Branch GrowOne(IEnumerable<Anchor> pool, float length, bool secondary)
 		{
 			float spacing = (secondary ? 8 : 13) * scale;
 			var available = pool.Where(a => !branches.Any(b => Vec.DistanceSquared(Position(a.Cell), Position(b.Root)) < spacing * spacing)).ToArray();
@@ -695,50 +728,15 @@ internal sealed partial class HotbedNerveGenerator
 			for (int attempt = 0; attempt < (secondary ? 130 : 270); attempt++)
 			{
 				var anchor = available[random.Next(available.Length)];
-				float angle = anchor.Angle + (secondary || Sign() > 0 ? 0 : MathF.PI) + Sign() * BranchAngles[random.Next(BranchAngles.Length)] * Degrees;
-				float size = length * Range(0.90f, 1.16f);
-				int curl = Sign();
-				List<Vec> controls = [Position(anchor.Cell)];
-				foreach (var (fraction, turn) in BranchShapes[random.Next(BranchShapes.Length)])
-				{
-					angle += curl * turn * Degrees * Range(0.88f, 1.12f);
-					controls.Add(controls[^1] + size * fraction * 0.01f * Range(0.88f, 1.12f) * Direction(angle));
-				}
-				var root = anchor.Cell;
-				var cells = new List<Cell>();
-				float arc = 0;
-				foreach (var p in Rasterize(controls).Skip(1))
-				{
-					if (!Jelly(p))
-					{
-						break;
-					}
-					if (cells.Count == 0 && owner[p.X, p.Y] == anchor.Owner && Vec.Distance(Position(p), Position(anchor.Cell)) <= 3)
-					{
-						root = p;
-						continue;
-					}
-					int except = Vec.Distance(Position(p), Position(root)) <= 5 ? anchor.Owner : 0;
-					if (owner[p.X, p.Y] != 0 || cells.Contains(p) || Near(p, 2, except))
-					{
-						break;
-					}
-					cells.Add(p);
-					if (cells.Count % 4 == 0)
-					{
-						arc += Vec.Distance(Position(p), Position(cells.Count == 4 ? root : cells[^5]));
-					}
-				}
-				if (cells.Count < Math.Max(8, 11 * scale))
+				var candidate = TraceBranch(anchor, length, secondary);
+				if (candidate == null)
 				{
 					continue;
 				}
-				if (cells.Count % 4 != 0)
-				{
-					arc += Vec.Distance(Position(cells[^1]), Position(cells[cells.Count - cells.Count % 4 - 1]));
-				}
+				var (cells, root, arc) = candidate;
 				var chord = Position(cells[^1]) - Position(root);
-				if (arc < length * 0.66f || chord.Length() < Math.Max(6, length * 0.43f) || TracksNeighbor(cells))
+				float span = chord.Length();
+				if (span < Math.Max(6, length * 0.43f) || TracksNeighbor(cells))
 				{
 					continue;
 				}
@@ -748,29 +746,22 @@ internal sealed partial class HotbedNerveGenerator
 					continue;
 				}
 				float bow = 0, need = 0;
-				int steep = 0, longestSteep = 0;
+				if (Zone(root.Y) == 2 && Math.Abs(chord.Y) < Math.Abs(chord.X) * 0.62f && !TurnsIntoBasin(cells, Math.Min(16 * scale, length * 0.55f)))
+				{
+					continue;
+				}
 				foreach (var p in cells)
 				{
 					var v = Position(p) - Position(root);
-					bow = Math.Max(bow, Math.Abs(chord.X * v.Y - chord.Y * v.X) / chord.Length());
+					bow = Math.Max(bow, Math.Abs(chord.X * v.Y - chord.Y * v.X) / span);
 					int q = Quadrant(p);
 					need += Math.Clamp((target[q] - quadrants[q]) / Math.Max(65, target[q]), -0.8f, 1);
-				}
-				for (int j = 0; j + 6 < cells.Count; j += 4)
-				{
-					var v = Vec.Abs(Position(cells[j + 6]) - Position(cells[j]));
-					steep = v.Y >= v.X ? steep + 4 : 0;
-					longestSteep = Math.Max(steep, longestSteep);
-				}
-				if (Zone(root.Y) == 2 && Math.Abs(chord.Y) < Math.Abs(chord.X) * 0.62f && longestSteep < Math.Min(16 * scale, length * 0.55f))
-				{
-					continue;
 				}
 				float fit = 1 - Math.Min(1, Math.Abs(arc - length) / length);
 				float score = (24 * fit + Math.Min(6, bow) * 1.2f) * (1 + 0.43f * need / cells.Count) * Range(0.9f, 1.1f);
 				if (score > bestScore && HasCleanContact(cells))
 				{
-					best = new(cells, root, arc);
+					best = candidate;
 					bestScore = score;
 				}
 			}
@@ -780,12 +771,26 @@ internal sealed partial class HotbedNerveGenerator
 				foreach (var p in best.Cells)
 				{
 					owner[p.X, p.Y] = -branches.Count;
-					overlay[p.X, p.Y] = 2;
 					quadrants[Quadrant(p)]++;
 				}
 				MarkDirections(best.Cells, 20);
 			}
 			return best;
+		}
+
+		static bool TurnsIntoBasin(List<Cell> cells, float minimumRun)
+		{
+			int steep = 0;
+			for (int j = 0; j + 6 < cells.Count; j += 4)
+			{
+				var delta = Vec.Abs(Position(cells[j + 6]) - Position(cells[j]));
+				steep = delta.Y >= delta.X ? steep + 4 : 0;
+				if (steep >= minimumRun)
+				{
+					return true;
+				}
+			}
+			return false;
 		}
 
 		bool HasCleanContact(List<Cell> cells)
@@ -808,7 +813,7 @@ internal sealed partial class HotbedNerveGenerator
 			return true;
 		}
 
-		int daughters = 0;
+		bool hasDaughter = false;
 		var mothers = new List<Branch>();
 		for (int round = 0; round < 9 && quadrants.Sum() < mainCount; round++)
 		{
@@ -820,18 +825,18 @@ internal sealed partial class HotbedNerveGenerator
 				if (mother != null && mother.Length > 31 * scale && mothers.Count < 7)
 				{
 					mothers.Add(mother);
-					if (random.NextSingle() < 0.8f && GrowOne(Anchors([mother.Cells]), Math.Clamp(mother.Length * Range(0.28f, 0.57f), 10 * scale, 33 * scale), true) != null)
+					if (random.NextSingle() < 0.8f && GrowOne(Anchors(mother.Cells), Math.Clamp(mother.Length * Range(0.28f, 0.57f), 10 * scale, 33 * scale), true) != null)
 					{
-						daughters++;
+						hasDaughter = true;
 					}
 				}
 			}
 		}
-		if (daughters == 0)
+		if (!hasDaughter)
 		{
 			foreach (var mother in mothers.OrderByDescending(b => b.Length))
 			{
-				if (GrowOne(Anchors([mother.Cells]), Range(13, 20) * scale, true) != null)
+				if (GrowOne(Anchors(mother.Cells), Range(13, 20) * scale, true) != null)
 				{
 					break;
 				}

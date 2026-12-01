@@ -1,13 +1,5 @@
 namespace Everglow.Yggdrasil.WorldGeneration;
 
-internal sealed partial class JellyBallHotbedLayout
-{
-	/// <summary>
-	/// 在既有材料布局上生成独立的神经层。1 为主脉，2 为支脉；0 表示保留原物块。
-	/// </summary>
-	public static byte[,] GenerateNerves(byte[,] layout, int seed) => new HotbedNerveGenerator(layout, seed).Generate();
-}
-
 internal sealed partial class HotbedNerveGenerator
 {
 	// 参考支脉的相对段长（百分比）与转向角（度）。只记录笔势，起点、尺度、镜像和分生位置由种子决定。
@@ -52,12 +44,10 @@ internal sealed partial class HotbedNerveGenerator
 
 	private static readonly int[] BranchAngles = [31, 34, 64, 39, 74, 27, 75, 84, 43, 57, 45, 69, 48, 73, 72, 25, 79, 50, 74, 80, 77];
 
-	private static void ConnectNerveEdges(byte[,] nerves, byte[,] layout)
+	private void ConnectTrunkEdges()
 	{
-		int width = nerves.GetLength(0);
-		int height = nerves.GetLength(1);
-		int Neighbors(int x, int y) => Math.Sign(nerves[x - 1, y]) + Math.Sign(nerves[x + 1, y])
-			+ Math.Sign(nerves[x, y - 1]) + Math.Sign(nerves[x, y + 1]);
+		int Neighbors(int x, int y) => Math.Sign(owner[x - 1, y]) + Math.Sign(owner[x + 1, y])
+			+ Math.Sign(owner[x, y - 1]) + Math.Sign(owner[x, y + 1]);
 
 		// 被膜或空洞夹住的对角无法补格，截短一端并保留断口。
 		var trimmed = new HashSet<(int X, int Y)>();
@@ -71,9 +61,9 @@ internal sealed partial class HotbedNerveGenerator
 				for (int x = 4; x < width - 5; x++)
 				{
 					// 在 2×2 格中只处理恰好互为对角的两个神经格。
-					int top = nerves[x, y] != 0 ? x : x + 1;
+					int top = owner[x, y] != 0 ? x : x + 1;
 					int bottom = top == x ? x + 1 : x;
-					if (nerves[top, y] == 0 || nerves[bottom, y + 1] == 0 || nerves[bottom, y] != 0 || nerves[top, y + 1] != 0)
+					if (owner[top, y] == 0 || owner[bottom, y + 1] == 0 || owner[bottom, y] != 0 || owner[top, y + 1] != 0)
 					{
 						continue;
 					}
@@ -82,14 +72,14 @@ internal sealed partial class HotbedNerveGenerator
 					bool lowerBend = CanBridge(top, y + 1);
 					if (upperBend || lowerBend)
 					{
-						// 选邻格更少的一侧，避免转角扩成双线；粗细交会处用支脉补格。
+						// 选邻格更少的一侧，避免转角扩成双线。
 						bool useUpper = upperBend && (!lowerBend || Neighbors(bottom, y) < Neighbors(top, y + 1));
-						nerves[useUpper ? bottom : top, useUpper ? y : y + 1] = Math.Max(nerves[top, y], nerves[bottom, y + 1]);
+						owner[useUpper ? bottom : top, useUpper ? y : y + 1] = TrunkBridge;
 					}
 					else
 					{
 						(int X, int Y) end = Neighbors(top, y) < Neighbors(bottom, y + 1) ? (top, y) : (bottom, y + 1);
-						nerves[end.X, end.Y] = 0;
+						owner[end.X, end.Y] = 0;
 						trimmed.Add(end);
 					}
 					changed = true;
@@ -102,9 +92,9 @@ internal sealed partial class HotbedNerveGenerator
 		{
 			for (int y = 4; y < height - 4; y++)
 			{
-				if (nerves[x, y] != 0 && Neighbors(x, y) == 0)
+				if (owner[x, y] != 0 && Neighbors(x, y) == 0)
 				{
-					nerves[x, y] = 0;
+					owner[x, y] = 0;
 				}
 			}
 		}
