@@ -12,13 +12,17 @@ internal sealed class MirrorReflectionRenderer
 	private int cachedSampleCount;
 	private float[] blurWeights;
 
-	public void ProcessForeground(Texture2D foreground, RenderTarget2D projected, RenderTarget2D processed, MirrorReflectionDefinition definition, Texture2D normalMap, int sampleCount)
+	public Matrix GetProjection(MirrorReflectionDefinition definition)
 	{
 		Player viewer = Main.LocalPlayer;
 		// 整张前景使用同一个观察基准，不按对象或镜墙拼接范围分别翻转。
 		Vector2 anchor = viewer.Bottom + new Vector2(0, viewer.gfxOffY) - Main.screenPosition;
-		Matrix projection = CreateScreenProjection(anchor, definition.Offset, definition.ReflectionScale,
+		return CreateScreenProjection(anchor, definition.Offset, definition.ReflectionScale,
 			definition.FlipHorizontally, definition.Angles, definition.Distance, Main.GameViewMatrix.TransformationMatrix);
+	}
+
+	public void ProjectForeground(Texture2D foreground, RenderTarget2D projected, Matrix projection)
+	{
 		Main.graphics.GraphicsDevice.SetRenderTarget(projected);
 		Main.graphics.GraphicsDevice.Clear(Color.Transparent);
 		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Opaque, SamplerState.LinearClamp,
@@ -31,7 +35,6 @@ internal sealed class MirrorReflectionRenderer
 		{
 			Main.spriteBatch.End();
 		}
-		ProcessReflection(projected, processed, definition, normalMap, sampleCount);
 	}
 
 	public void DrawReflection(RenderTarget2D[] reflections, IReadOnlyList<MirrorWallReflectionCollector.ReflectionGroup> groups)
@@ -40,11 +43,12 @@ internal sealed class MirrorReflectionRenderer
 			DepthStencilState.None, RasterizerState.CullNone);
 		try
 		{
-			for (int index = 0; index < groups.Count; index++)
+			foreach (var group in groups)
 			{
-				foreach (var wall in groups[index].Walls)
+				var reflection = reflections[group.ReflectionTargetIndex];
+				foreach (var wall in group.Walls)
 				{
-					DrawWallReflection(wall.Bounds, reflections[index], wall.Tint);
+					DrawWallReflection(wall.Bounds, reflection, wall.Tint);
 				}
 			}
 		}
@@ -54,19 +58,24 @@ internal sealed class MirrorReflectionRenderer
 		}
 	}
 
-	private void ProcessReflection(RenderTarget2D captured, RenderTarget2D processed, MirrorReflectionDefinition definition, Texture2D normalMap, int sampleCount)
+	public void ProcessReflection(RenderTarget2D projected, RenderTarget2D processed, RenderTarget2D blurTarget, MirrorReflectionDefinition definition, Texture2D normalMap, int sampleCount)
 	{
 		Effect effect = ModAsset.MirrorReflectionShader.Value;
 		Matrix view = Main.GameViewMatrix.TransformationMatrix;
-		Vector3 angles = definition.Angles;
-		effect.Parameters["uTransform"].SetValue(Matrix.CreateOrthographicOffCenter(0, captured.Width, captured.Height, 0, 0, 1));
-		effect.Parameters["uSize"].SetValue(captured.Size());
-		effect.Parameters["uScreenToWorld"].SetValue(Matrix.Invert(view) * Matrix.CreateTranslation(Main.screenPosition.X, Main.screenPosition.Y, 0));
-		effect.Parameters["uWorldToScreen"].SetValue(view);
-		effect.Parameters["uSurfaceRotation"].SetValue(Matrix.CreateRotationX(angles.X) * Matrix.CreateRotationY(angles.Y) * Matrix.CreateRotationZ(angles.Z));
-		effect.Parameters["uNormalStrength"].SetValue(definition.NormalStrength);
-		effect.Parameters["uNormalPeriod"].SetValue(definition.NormalPeriod);
-		RenderPass(captured, processed, effect, "NormalDistortion", normalMap);
+		effect.Parameters["uTransform"].SetValue(Matrix.CreateOrthographicOffCenter(0, projected.Width, projected.Height, 0, 0, 1));
+		Texture2D blurSource = projected;
+		if (normalMap != null)
+		{
+			Vector3 angles = definition.Angles;
+			effect.Parameters["uSize"].SetValue(projected.Size());
+			effect.Parameters["uScreenToWorld"].SetValue(Matrix.Invert(view) * Matrix.CreateTranslation(Main.screenPosition.X, Main.screenPosition.Y, 0));
+			effect.Parameters["uWorldToScreen"].SetValue(view);
+			effect.Parameters["uSurfaceRotation"].SetValue(Matrix.CreateRotationX(angles.X) * Matrix.CreateRotationY(angles.Y) * Matrix.CreateRotationZ(angles.Z));
+			effect.Parameters["uNormalStrength"].SetValue(definition.NormalStrength);
+			effect.Parameters["uNormalPeriod"].SetValue(definition.NormalPeriod);
+			RenderPass(projected, processed, effect, "NormalDistortion", normalMap);
+			blurSource = processed;
+		}
 		if (definition.Blur > 0)
 		{
 			if (cachedSigma != definition.Sigma || cachedSampleCount != sampleCount)
@@ -86,10 +95,10 @@ internal sealed class MirrorReflectionRenderer
 			};
 			Vector2 horizontal = Vector2.TransformNormal(new Vector2(spacing, 0), view);
 			Vector2 vertical = Vector2.TransformNormal(new Vector2(0, spacing), view);
-			effect.Parameters["uBlurStep"].SetValue(horizontal / captured.Size());
-			RenderPass(processed, captured, effect, technique, normalMap);
-			effect.Parameters["uBlurStep"].SetValue(vertical / captured.Size());
-			RenderPass(captured, processed, effect, technique, normalMap);
+			effect.Parameters["uBlurStep"].SetValue(horizontal / projected.Size());
+			RenderPass(blurSource, blurTarget, effect, technique, null);
+			effect.Parameters["uBlurStep"].SetValue(vertical / projected.Size());
+			RenderPass(blurTarget, processed, effect, technique, null);
 		}
 	}
 

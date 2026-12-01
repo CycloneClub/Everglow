@@ -11,6 +11,8 @@ internal sealed class MirrorWallReflectionCollector
 	{
 		public readonly MirrorReflectionDefinition Definition = definition;
 		public readonly List<(Rectangle Bounds, Color Tint)> Walls = [];
+
+		public int ReflectionTargetIndex { get; set; }
 	}
 
 	public MirrorWallReflectionCollector(IReadOnlyDictionary<int, MirrorReflectionDefinition> defaults)

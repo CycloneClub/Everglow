@@ -192,7 +192,6 @@ public class MirrorReflectionSystem : ModSystem
 		}
 		bool foregroundSaved = false;
 		bool composed = false;
-		ResourceLocker<RenderTarget2D> projectionTarget = null;
 		ResourceLocker<RenderTarget2D[]> reflectionTargets = null;
 		try
 		{
@@ -202,9 +201,8 @@ public class MirrorReflectionSystem : ModSystem
 
 			if (drawReflection)
 			{
-				projectionTarget = Ins.RenderTargetPool.GetRenderTarget2D();
 				reflectionTargets = Ins.RenderTargetPool.GetRenderTarget2DArray(groups.Count);
-				ProcessReflections(projectionTarget.Resource, reflectionTargets.Resource);
+				ProcessReflections(reflectionTargets.Resource);
 			}
 
 			sceneCapture.RestoreBackground();
@@ -233,7 +231,6 @@ public class MirrorReflectionSystem : ModSystem
 				try
 				{
 					reflectionTargets?.Release();
-					projectionTarget?.Release();
 					sceneCapture.Release();
 					captureRenderHooks.Reset();
 				}
@@ -248,15 +245,48 @@ public class MirrorReflectionSystem : ModSystem
 		}
 	}
 
-	/// <summary>取得法线纹理，并为各组生成共用的倒影。</summary>
-	private void ProcessReflections(RenderTarget2D projectionTarget, RenderTarget2D[] reflectionTargets)
+	/// <summary>共享同一帧内相同的前景投影，并按材质执行扰动与模糊。</summary>
+	private void ProcessReflections(RenderTarget2D[] reflectionTargets)
 	{
 		int sampleCount = ModContent.GetInstance<MirrorReflectionConfig>().GetBlurSampleCount();
-		for (int i = 0; i < groups.Count; i++)
+		var projections = Enumerable.Range(0, groups.Count).GroupBy(i => renderer.GetProjection(groups[i].Definition));
+		ResourceLocker<RenderTarget2D> projectionTarget = null;
+		ResourceLocker<RenderTarget2D> blurTarget = null;
+		try
 		{
-			var definition = groups[i].Definition;
-			Texture2D normal = normalMaps.GetTexture(definition.NormalPattern);
-			renderer.ProcessForeground(sceneCapture.Foreground, projectionTarget, reflectionTargets[i], definition, normal, sampleCount);
+			foreach (var projection in projections)
+			{
+				// 清晰材质直接持有投影结果；其它材质只读取它。
+				int clearIndex = projection.FirstOrDefault(i => groups[i].Definition is { NormalStrength: 0, Blur: 0 }, -1);
+				if (clearIndex < 0)
+				{
+					projectionTarget ??= Ins.RenderTargetPool.GetRenderTarget2D();
+				}
+				var projected = clearIndex >= 0 ? reflectionTargets[clearIndex] : projectionTarget.Resource;
+				renderer.ProjectForeground(sceneCapture.Foreground, projected, projection.Key);
+				foreach (int i in projection)
+				{
+					var group = groups[i];
+					var definition = group.Definition;
+					if (definition is { NormalStrength: 0, Blur: 0 })
+					{
+						group.ReflectionTargetIndex = clearIndex;
+						continue;
+					}
+					group.ReflectionTargetIndex = i;
+					Texture2D normal = definition.NormalStrength > 0 ? normalMaps.GetTexture(definition.NormalPattern) : null;
+					if (definition.Blur > 0)
+					{
+						blurTarget ??= Ins.RenderTargetPool.GetRenderTarget2D();
+					}
+					renderer.ProcessReflection(projected, reflectionTargets[i], blurTarget?.Resource, definition, normal, sampleCount);
+				}
+			}
+		}
+		finally
+		{
+			blurTarget?.Release();
+			projectionTarget?.Release();
 		}
 	}
 }

@@ -26,7 +26,7 @@ flowchart TB
 1. 解析定义，收集可见墙格并分组；没有反光墙就不捕获。
 2. 保存背景，清为透明，让原版继续绘制前景。
 3. 保存前景，排除单独保存的地图层。
-4. 每组取得法线纹理，执行投影、扰动及可选的横纵高斯模糊。
+4. 相同投影矩阵的材质共用一次前景投影。法线强度大于零时执行扰动，模糊半径大于零时执行横纵高斯模糊。
 5. 恢复背景，绘制倒影，再恢复原前景与地图。
 6. 执行延迟特效，归还临时纹理，恢复 SpriteBatch 状态。
 
@@ -49,10 +49,14 @@ sequenceDiagram
     S->>G: orig：绘制物品
     G-->>S: 返回
     S->>C: SaveForeground
-    loop 每个采样分组
-        S->>N: GetTexture
-        N-->>S: 法线纹理
-        S->>R: ProcessForeground
+    loop 每个可见投影矩阵
+        S->>R: ProjectForeground
+        loop 需要滤波的材质组
+            opt 法线强度大于零
+                S->>N: GetTexture
+            end
+            S->>R: ProcessReflection
+        end
     end
     S->>C: RestoreBackground
     S->>R: DrawReflection
