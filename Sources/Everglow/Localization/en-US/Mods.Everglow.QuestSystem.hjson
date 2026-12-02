@@ -44,7 +44,11 @@ Actions: {
 UI: {
 	OpenPanel: "Quests"
 	Close: "Close"
+	Maximize: "Maximize"
+	Restore: "Restore"
 	QuestDetail: "Quest Details"
+	FilterType: "Type: {0}"
+	FilterState: "State: {0}"
 	Description: "Description:"
 	Objectives: "Objectives:"
 	RemainingTime: "Time remaining: {0}"

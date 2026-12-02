@@ -48,7 +48,13 @@ public class QuestContainer : UIContainerElement
 	private UIQuestFilter _questFilter;
 	private QuestSourceBase _sourceFilter;
 
-	private UIBlock _close;
+	private UIImage _maximize;
+	private UIImage _close;
+	private bool _isMaximized;
+	private int _restorePanelWidth;
+	private int _restorePanelHeight;
+	private BaseElement.PositionStyle _restorePanelLeft;
+	private BaseElement.PositionStyle _restorePanelTop;
 
 	// ==================== Private data fields ==================== //
 	private float resolutionFactor = 1;
@@ -193,42 +199,78 @@ public class QuestContainer : UIContainerElement
 		_questList.BorderWidth = 0;
 		_panel.Register(_questList);
 
-		// Close button
-		_close = new UIBlock();
-		_close.PanelColor = Color.Transparent;
-		_close.BorderColor = Color.Transparent;
-		_close.Info.IsSensitive = true;
-		_close.Info.SetMargin(0);
-		_close.Events.OnLeftDown += e => Close();
-		_close.Events.OnMouseHover += e =>
+		// Window controls
+		_maximize = new UIImage(ModAsset.QuestBoard_Maximize.Value, Color.White);
+		ConfigureWindowButton(_maximize, TogglePanelSize, () => QuestText.Get(_isMaximized ? "UI.Restore" : "UI.Maximize"));
+		_panel.Register(_maximize);
+
+		_close = new UIImage(ModAsset.QuestBoard_Close.Value, Color.White);
+		ConfigureWindowButton(_close, () => Close(), () => QuestText.Get("UI.Close"));
+		_panel.Register(_close);
+	}
+
+	private void ConfigureWindowButton(UIImage button, Action onClick, Func<string> tooltip)
+	{
+		button.Info.IsSensitive = true;
+		button.Info.SetMargin(0);
+		button.Events.OnLeftDown += _ => onClick();
+		button.Events.OnMouseHover += _ =>
 		{
-			MouseText = QuestText.Get("UI.Close");
-			_close.PanelColor = Color.Gray;
+			MouseText = tooltip();
+			button.Color = Color.Gray;
 		};
-		_close.Events.OnMouseOver += e => _close.PanelColor = Color.Gray;
-		_close.Events.OnMouseOut += e =>
+		button.Events.OnMouseOver += _ => button.Color = Color.Gray;
+		button.Events.OnMouseOut += _ =>
 		{
 			MouseText = string.Empty;
-			_close.PanelColor = Color.Transparent;
+			button.Color = Color.White;
 		};
-		_panel.Register(_close);
+	}
+
+	private void TogglePanelSize()
+	{
+		if (_isMaximized)
+		{
+			_isMaximized = false;
+			CurrentPanelWidth = _restorePanelWidth;
+			CurrentPanelHeight = _restorePanelHeight;
+			_panel.Info.Width.SetValue(_restorePanelWidth, 0);
+			_panel.Info.Height.SetValue(_restorePanelHeight, 0);
+			_panel.Info.Left.SetValue(_restorePanelLeft);
+			_panel.Info.Top.SetValue(_restorePanelTop);
+		}
+		else
+		{
+			_restorePanelWidth = CurrentPanelWidth;
+			_restorePanelHeight = CurrentPanelHeight;
+			_restorePanelLeft = _panel.Info.Left;
+			_restorePanelTop = _panel.Info.Top;
+			_isMaximized = true;
+		}
+
+		Calculation();
 	}
 
 	public override void Calculation()
 	{
 		base.Calculation();
 		bool shouldSetToCenter = false;
-		if (CurrentPanelWidth > Main.screenWidth)
+		if (_isMaximized)
+		{
+			CurrentPanelWidth = Main.screenWidth;
+			CurrentPanelHeight = Main.screenHeight;
+		}
+		else if (CurrentPanelWidth > Main.screenWidth)
 		{
 			_panel.Info.Width.SetValue(Main.screenWidth, 0);
 			shouldSetToCenter = true;
 		}
-		if (CurrentPanelHeight > Main.screenHeight)
+		if (!_isMaximized && CurrentPanelHeight > Main.screenHeight)
 		{
 			_panel.Info.Height.SetValue(Main.screenHeight, 0);
 			shouldSetToCenter = true;
 		}
-		if (_panel.Info.Width.Pixel > 0 && _panel.Info.Height.Pixel > 0)
+		if (!_isMaximized && _panel.Info.Width.Pixel > 0 && _panel.Info.Height.Pixel > 0)
 		{
 			CurrentPanelWidth = (int)_panel.Info.Width.Pixel;
 			CurrentPanelHeight = (int)_panel.Info.Height.Pixel;
@@ -251,6 +293,11 @@ public class QuestContainer : UIContainerElement
 		if (shouldSetToCenter)
 		{
 			_panel.Info.SetToCenter();
+		}
+		if (_isMaximized)
+		{
+			_panel.Info.Left.SetValue(0);
+			_panel.Info.Top.SetValue(0);
 		}
 
 		_panelBackground.Info.Width.SetFull();
@@ -289,6 +336,13 @@ public class QuestContainer : UIContainerElement
 		{
 			questListWidth = 660 - (squzzeLeftLimit - width);
 		}
+		bool questList_hasOverflow = _questList.QuestItems.Any(element =>
+			element.Info.Top.GetPixelBaseParent(_questList.Info.Size.Y)
+				+ element.Info.Height.GetPixelBaseParent(_questList.Info.Size.Y) > _questList.Info.Size.Y);
+		if (!questList_hasOverflow)
+		{
+			questListWidth += 33;
+		}
 
 		_questList.Info.Top.SetValue(410f * ResolutionFactor, 0);
 		_questList.Info.Left.SetValue(40f * ResolutionFactor, 0);
@@ -300,9 +354,17 @@ public class QuestContainer : UIContainerElement
 		_questFilter.Info.Width.SetValue(350);
 		_questFilter.Info.Height.SetValue(350);
 
-		_close.Info.Width.SetValue(88 * ResolutionFactor);
-		_close.Info.Height.SetValue(38 * ResolutionFactor);
-		_close.Info.Left.SetValue(PositionStyle.Full - _close.Info.Width + (1, 0));
+		float windowButtonSize = 42 * ResolutionFactor;
+		float windowButtonRightMargin = 20 * ResolutionFactor;
+		float windowButtonGap = 8 * ResolutionFactor;
+		_maximize.Info.Width.SetValue(windowButtonSize);
+		_maximize.Info.Height.SetValue(windowButtonSize);
+		_maximize.Info.Left.SetValue(-2 * windowButtonSize - windowButtonGap - windowButtonRightMargin, 1);
+		_maximize.Info.Top.SetValue(18 * ResolutionFactor);
+		_close.Info.Width.SetValue(windowButtonSize);
+		_close.Info.Height.SetValue(windowButtonSize);
+		_close.Info.Left.SetValue(-windowButtonSize - windowButtonRightMargin, 1);
+		_close.Info.Top.SetValue(18 * ResolutionFactor);
 
 		// _panelCoverContainer.Info.Width.SetFull();
 		// _panelCoverContainer.Info.Height.SetFull();
@@ -425,9 +487,22 @@ public class QuestContainer : UIContainerElement
 	/// <summary>
 	/// 刷新任务列表
 	/// </summary>
-	public void RefreshList()
+	public void RefreshList(bool animateFilterChange = false)
 	{
 		QuestIdentity? selectedQuest = _selectedQuest;
+		Action refresh = () => RefreshListImmediately(selectedQuest);
+		if (animateFilterChange)
+		{
+			_questList.BeginFilterTransition(refresh);
+		}
+		else
+		{
+			_questList.QueueRefresh(refresh);
+		}
+	}
+
+	private void RefreshListImmediately(QuestIdentity? selectedQuest)
+	{
 		_questList.RefreshList(_questFilter.QuestStateValue, _questFilter.QuestTypeValue, _sourceFilter);
 
 		if (selectedQuest is QuestIdentity identity)

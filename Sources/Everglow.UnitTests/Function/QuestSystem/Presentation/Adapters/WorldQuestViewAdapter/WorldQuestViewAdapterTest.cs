@@ -27,6 +27,8 @@ public partial class WorldQuestViewAdapterTest
 
 		public QuestSourceBase SourceValue { get; set; } = QuestSourceBase.Default;
 
+		public QuestIconBase? QuestIconValue { get; set; }
+
 		public QuestType TypeValue { get; set; } = QuestType.None;
 
 		public QuestHideMode HideModeValue { get; set; }
@@ -44,6 +46,8 @@ public partial class WorldQuestViewAdapterTest
 		public override string Hint => HintValue;
 
 		public override QuestSourceBase Source => SourceValue;
+
+		public override QuestIconBase? QuestIcon => QuestIconValue;
 
 		public override QuestType Type => TypeValue;
 

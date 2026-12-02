@@ -49,6 +49,10 @@ public partial class PlayerQuestViewAdapterTest
 
 		public override QuestSourceBase SubSource => SubSourceValue!;
 
+		public QuestIconBase? QuestIconValue { get; set; }
+
+		public override QuestIconBase? QuestIcon => QuestIconValue;
+
 		public override QuestType Type => TypeValue;
 
 		public override float Progress => ProgressValue;

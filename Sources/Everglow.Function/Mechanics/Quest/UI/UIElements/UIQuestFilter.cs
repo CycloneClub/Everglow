@@ -5,12 +5,18 @@ using Everglow.Commons.Mechanics.Quest.Presentation.Views;
 using Everglow.Commons.UI.UIElements;
 using Everglow.Commons.Utilities;
 using Everglow.Commons.Vertex;
+using ReLogic.Graphics;
+using Terraria.GameContent;
 
 namespace Everglow.Commons.Mechanics.Quest.UI.UIElements;
 
 public class UIQuestFilter : BaseElement
 {
 	private const float RotationSnapThreshold = 0.01f;
+	private const int FilterTextFadeDuration = 10;
+	private string _previousTypeText = string.Empty;
+	private string _previousStateText = string.Empty;
+	private int _filterTextFadeTimer = FilterTextFadeDuration;
 
 	// Outer ring rotation state
 	private float _outerRotation;
@@ -206,20 +212,25 @@ public class UIQuestFilter : BaseElement
 
 	public override void Update(GameTime gt)
 	{
-		// Update quest type
-		var questType = RotationToQuestTypeCheckGemMisalignment(_outerRotation);
-		if (QuestTypeValue != questType)
-		{
-			QuestTypeValue = questType;
-			QuestContainer.Instance.RefreshList();
-		}
+		QuestType? questType = RotationToQuestTypeCheckGemMisalignment(_outerRotation);
+		QuestViewState? questState = RotationToQuestStateCheckGemMisalignment(_innerRotation);
+		bool filterChanged = QuestTypeValue != questType || QuestStateValue != questState;
+		//Main.NewText(_outerClickTargetRotation.Value - _outerRotation);
+		bool _outerRotating = _outerClickTargetRotation != null && Math.Abs(Vector3.Cross(new Vector3(_outerClickTargetRotation.Value.ToRotationVector2(), 0), new Vector3(_outerRotation.ToRotationVector2(), 0)).Z) >= 0.05f && Vector2.Dot(_outerClickTargetRotation.Value.ToRotationVector2(), _outerRotation.ToRotationVector2()) <= 0.95f;
+		bool _innerRotating = _innerClickTargetRotation != null && Math.Abs(Vector3.Cross(new Vector3(_innerClickTargetRotation.Value.ToRotationVector2(), 0), new Vector3(_innerRotation.ToRotationVector2(), 0)).Z) >= 0.05f && Vector2.Dot(_innerClickTargetRotation.Value.ToRotationVector2(), _innerRotation.ToRotationVector2()) <= 0.95f;
 
-		// Update quest state
-		var questState = RotationToQuestStateCheckGemMisalignment(_innerRotation);
-		if (QuestStateValue != questState)
+		if (filterChanged && !_outerRotating && !_innerRotating)
 		{
+			_previousTypeText = GetTypeFilterText(QuestTypeValue);
+			_previousStateText = GetStateFilterText(QuestStateValue);
+			QuestTypeValue = questType;
 			QuestStateValue = questState;
-			QuestContainer.Instance.RefreshList();
+			_filterTextFadeTimer = 0;
+			QuestContainer.Instance.RefreshList(animateFilterChange: true);
+		}
+		else if (_filterTextFadeTimer < FilterTextFadeDuration)
+		{
+			_filterTextFadeTimer++;
 		}
 
 		ManageAutoRotation();
@@ -468,5 +479,38 @@ public class UIQuestFilter : BaseElement
 			var frame1 = new Rectangle(0, sideLength, sideLength, sideLength);
 			sb.Draw(type_highlight, drawPos, frame0, new Color(1f, 1f, 1f, 0) * timeValue, _outerRotation - _outerHoverTargetRotation.Value, frame1.Size() / 2, scale, SpriteEffects.None, 0);
 		}
+
+		var font = FontAssets.MouseText.Value;
+		const float textScale = 1f;
+		float lineSpacing = font.LineSpacing * textScale;
+		string typeText = GetTypeFilterText(QuestTypeValue);
+		string stateText = GetStateFilterText(QuestStateValue);
+		if (_filterTextFadeTimer < FilterTextFadeDuration)
+		{
+			float fadeProgress = _filterTextFadeTimer / (float)FilterTextFadeDuration;
+			DrawCenteredText(sb, font, _previousTypeText, new Vector2(drawPos.X, drawPos.Y - lineSpacing), textScale, 1f - fadeProgress);
+			DrawCenteredText(sb, font, _previousStateText, new Vector2(drawPos.X, drawPos.Y), textScale, 1f - fadeProgress);
+			DrawCenteredText(sb, font, typeText, new Vector2(drawPos.X, drawPos.Y - lineSpacing), textScale, fadeProgress);
+			DrawCenteredText(sb, font, stateText, new Vector2(drawPos.X, drawPos.Y), textScale, fadeProgress);
+		}
+		else
+		{
+			DrawCenteredText(sb, font, typeText, new Vector2(drawPos.X, drawPos.Y - lineSpacing), textScale, 1f);
+			DrawCenteredText(sb, font, stateText, new Vector2(drawPos.X, drawPos.Y), textScale, 1f);
+		}
+	}
+
+	private static string GetTypeFilterText(QuestType? questType) =>
+		QuestText.Get("UI.FilterType", TextDefinition.GetQuestTypeText(questType));
+
+	private static string GetStateFilterText(QuestViewState? questState) =>
+		QuestText.Get("UI.FilterState", TextDefinition.GetQuestStateText(questState));
+
+	private static void DrawCenteredText(SpriteBatch sb, DynamicSpriteFont font, string text, Vector2 center, float textScale, float opacity)
+	{
+		Vector2 textSize = font.MeasureString(text) * textScale;
+		Vector2 position = center - new Vector2(textSize.X / 2f, 0f);
+		sb.DrawString(font, text, position + Vector2.One, Color.Black * (0.8f * opacity), 0f, Vector2.Zero, textScale, SpriteEffects.None, 0f);
+		sb.DrawString(font, text, position, Color.White * opacity, 0f, Vector2.Zero, textScale, SpriteEffects.None, 0f);
 	}
 }

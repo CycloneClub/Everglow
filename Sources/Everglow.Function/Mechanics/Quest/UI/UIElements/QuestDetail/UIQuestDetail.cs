@@ -67,6 +67,7 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		Register(_description);
 
 		_descriptionTextScrollbar = new UIQuestTextVerticalScrollbar();
+		_descriptionTextScrollbar.Info.IsVisible = false;
 		_description.Register(_descriptionTextScrollbar);
 
 		_descriptionContainer = new UIContainerPanel();
@@ -84,6 +85,7 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		_objective.Register(_source);
 
 		_objectiveTextScrollbar = new UIQuestTextVerticalScrollbar();
+		_objectiveTextScrollbar.Info.IsVisible = false;
 		_objective.Register(_objectiveTextScrollbar);
 
 		_objectiveContainer = new UIContainerPanel();
@@ -167,6 +169,9 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 			}
 		}
 
+		UpdateScrollbarVisibility(_descriptionContainer, _descriptionTextScrollbar);
+		UpdateScrollbarVisibility(_objectiveContainer, _objectiveTextScrollbar);
+
 		oldWidth = Info.Width.Pixel;
 		oldHeight = Info.Height.Pixel;
 	}
@@ -214,6 +219,8 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		des.StringDrawer.Init(des.Text);
 		_descriptionContainer.AddElement(des);
 		des.StringDrawer.SetWordWrap(_descriptionContainer.HitBox.Width - _descriptionTextScrollbar.InnerScale.X);
+		des.Calculation();
+		_descriptionContainer.Calculation();
 
 		SetObjectiveText(quest);
 	}
@@ -272,6 +279,21 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		_objectiveContainer.AddElements(elements);
 	}
 
+	private static void UpdateScrollbarVisibility(UIContainerPanel container, UIQuestTextVerticalScrollbar scrollbar)
+	{
+		float contentBottom = container.Elements
+			.Select(element => element.Info.Top.GetPixelBaseParent(container.Info.Size.Y)
+				+ element.Info.Height.GetPixelBaseParent(container.Info.Size.Y))
+			.DefaultIfEmpty(0f)
+			.Max();
+		bool hasOverflow = contentBottom > container.Info.Size.Y;
+		scrollbar.Info.IsVisible = hasOverflow;
+		if (!hasOverflow)
+		{
+			scrollbar.WheelValue = 0f;
+		}
+	}
+
 	private void LayoutObjectiveItems()
 	{
 		const float itemSpacing = 6f;
@@ -293,9 +315,11 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 	private void ResetTexts()
 	{
 		_descriptionTextScrollbar.WheelValue = 0f;
+		_descriptionTextScrollbar.Info.IsVisible = false;
 		_descriptionContainer.ClearAllElements();
 
 		_objectiveTextScrollbar.WheelValue = 0f;
+		_objectiveTextScrollbar.Info.IsVisible = false;
 		_objectiveContainer.ClearAllElements();
 		_objectiveHeader = null;
 		_objectiveItems.Clear();

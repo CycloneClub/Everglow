@@ -14,9 +14,11 @@ using Terraria.ModLoader.IO;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Quests.Request;
 
-public abstract class WardenInvasionQuest : WorldQuestBase
+public abstract class WardenInvasionQuest : YggdrasilRequestQuestBase
 {
 	public override QuestType Type => QuestType.Request;
+
+	protected override Texture2D PortraitTexture => ModAsset.Howard_Warden_Portrait.Value;
 
 	public override void Initialize()
 	{

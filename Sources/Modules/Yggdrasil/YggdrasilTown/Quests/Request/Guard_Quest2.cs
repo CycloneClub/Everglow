@@ -8,9 +8,11 @@ using Everglow.Yggdrasil.YggdrasilTown.NPCs.TownNPCs;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Quests.Request;
 
-public sealed class Guard_Quest2 : WorldQuestBase
+public sealed class Guard_Quest2 : YggdrasilRequestQuestBase
 {
 	public override QuestType Type => QuestType.Request;
+
+	protected override Texture2D PortraitTexture => ModAsset.Guard_Of_YggdrasilTown_Portrait.Value;
 
 	public override void Initialize()
 	{

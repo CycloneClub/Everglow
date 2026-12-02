@@ -1,4 +1,5 @@
 using Everglow.Commons.Mechanics.Quest.Core;
+using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Terraria.Localization;
 
 namespace Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
@@ -20,6 +21,8 @@ public abstract partial class WorldQuestBase
 	public virtual QuestType Type => QuestType.None;
 
 	public virtual QuestSourceBase Source => QuestSourceBase.Default;
+
+	public virtual QuestIconBase? QuestIcon => null;
 
 	public List<Item> RewardItems { get; protected set; } = [];
 

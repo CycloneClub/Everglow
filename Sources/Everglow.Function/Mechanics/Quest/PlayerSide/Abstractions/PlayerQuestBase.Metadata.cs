@@ -1,4 +1,5 @@
 using Everglow.Commons.Mechanics.Quest.Core;
+using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Terraria.Localization;
 
 namespace Everglow.Commons.Mechanics.Quest.PlayerSide.Abstractions;
@@ -51,6 +52,8 @@ public abstract partial class PlayerQuestBase : ITagCompoundEntity
 	/// 任务类型
 	/// </summary>
 	public virtual QuestType Type => QuestType.None;
+
+	public virtual QuestIconBase? QuestIcon => null;
 
 	/// <summary>
 	/// 任务奖励物品

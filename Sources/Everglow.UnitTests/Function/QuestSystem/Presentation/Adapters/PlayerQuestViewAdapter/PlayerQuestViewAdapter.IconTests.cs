@@ -23,6 +23,22 @@ public partial class PlayerQuestViewAdapterTest
 	}
 
 	[TestMethod]
+	public void Create_QuestIconReplacesFirstCurrentObjectiveIcon()
+	{
+		var questIcon = new StubIcon();
+		var firstObjectiveIcon = new StubIcon();
+		var followingObjectiveIcon = new StubIcon();
+		var quest = new StubQuest { QuestIconValue = questIcon };
+		quest.Objectives.AddParallel(
+			new StubObjective("current") { Icon = firstObjectiveIcon },
+			new StubObjective("current") { Icon = followingObjectiveIcon });
+
+		QuestView view = PlayerQuestViewAdapter.Create(quest);
+
+		CollectionAssert.AreEqual(new[] { questIcon, followingObjectiveIcon }, view.Icons.ToArray());
+	}
+
+	[TestMethod]
 	public void Create_ParallelObjectivesBothContributeIcons()
 	{
 		var firstIcon = new StubIcon();

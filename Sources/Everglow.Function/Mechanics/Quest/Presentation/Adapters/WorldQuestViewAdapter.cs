@@ -53,7 +53,18 @@ public static class WorldQuestViewAdapter
 		{
 			quest.Objectives.AllObjectives[objective.Id].GetObjectivesIcon(iconGroup);
 		}
-		return iconGroup.Icons.ToArray();
+
+		QuestIconBase[] icons = iconGroup.Icons.ToArray();
+		if (quest.QuestIcon is QuestIconBase questIcon)
+		{
+			if (icons.Length == 0)
+			{
+				return [questIcon];
+			}
+
+			icons[0] = questIcon;
+		}
+		return icons;
 	}
 
 	private static ObjectiveNodeView[] CreateObjectiveNodes(WorldQuestBase quest)

@@ -23,6 +23,22 @@ public partial class WorldQuestViewAdapterTest
 	}
 
 	[TestMethod]
+	public void Create_QuestIconReplacesFirstCurrentObjectiveIcon()
+	{
+		var questIcon = new StubIcon();
+		var firstObjectiveIcon = new StubIcon();
+		var followingObjectiveIcon = new StubIcon();
+		var quest = new StubQuest { QuestIconValue = questIcon };
+		quest.Objectives.AddParallel(
+			new StubObjective { Icon = firstObjectiveIcon },
+			new StubObjective { Icon = followingObjectiveIcon });
+
+		QuestView view = WorldQuestViewAdapter.Create(quest);
+
+		CollectionAssert.AreEqual(new[] { questIcon, followingObjectiveIcon }, view.Icons.ToArray());
+	}
+
+	[TestMethod]
 	public void Create_ParallelObjectivesBothContributeIcons()
 	{
 		var firstIcon = new StubIcon();

@@ -44,7 +44,11 @@ Actions: {
 UI: {
 	OpenPanel: "任务"
 	Close: "关闭"
+	Maximize: "最大化"
+	Restore: "还原"
 	QuestDetail: "任务详情"
+	FilterType: "类型：{0}"
+	FilterState: "状态：{0}"
 	Description: "描述："
 	Objectives: "目标："
 	RemainingTime: "剩余时间：{0}"
