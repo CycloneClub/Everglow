@@ -1,5 +1,4 @@
 using Everglow.Yggdrasil.KelpCurtain.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.KelpCurtain.Projectiles.Magic;
 
@@ -19,8 +18,6 @@ public class MossySpell_Proj : ModProjectile
 		Projectile.tileCollide = true;
 		Projectile.scale = 0.85f;
 	}
-
-	public override void OnSpawn(IEntitySource source) => base.OnSpawn(source);
 
 	public override void AI()
 	{
@@ -135,6 +132,5 @@ public class MossySpell_Proj : ModProjectile
 			};
 			Ins.VFXManager.Add(dustVFX4);
 		}
-		base.OnKill(timeLeft);
 	}
 }

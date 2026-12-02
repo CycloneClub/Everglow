@@ -48,11 +48,6 @@ public class FryingPan : MeleeProj
 		}
 	}
 
-	public override string TrailShapeTex()
-	{
-		return Commons.ModAsset.Melee_Mod;
-	}
-
 	public override string TrailColorTex()
 	{
 		return ModAsset.Pan_Color_Mod;

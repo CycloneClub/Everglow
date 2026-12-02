@@ -8,8 +8,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Tiles;
 [Pipeline(typeof(WCSPipeline))]
 public class PylonSquare_FlagsVFX : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	public Vector2[,] Meshgrid;
 
 	public Vector2 AnchorOffset = Vector2.zeroVector;

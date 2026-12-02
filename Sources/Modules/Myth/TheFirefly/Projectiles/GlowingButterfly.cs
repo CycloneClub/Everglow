@@ -332,10 +332,6 @@ public class GlowingButterfly : ModProjectile
 		Lighting.AddLight(Projectile.Center, new Vector3(0, 0.05f * (255 - Projectile.alpha) / 255f, 0.12f * (255 - Projectile.alpha) / 255f));
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
-
 	public override void OnKill(int timeLeft)
 	{
 		if (Projectile.alpha > 180)

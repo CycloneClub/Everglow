@@ -32,7 +32,6 @@ public class DarkCocoonGrass : ModTile
 		{
 			tile.TileFrameX += 108;
 		}
-		base.RandomUpdate(i, j);
 	}
 
 	public override void PlaceInWorld(int i, int j, Item item)
@@ -40,16 +39,10 @@ public class DarkCocoonGrass : ModTile
 		Tile tile = Main.tile[i, j];
 		short frameXStyle = (short)(Main.rand.Next(6) * 18);
 		tile.TileFrameX = frameXStyle;
-		base.PlaceInWorld(i, j, item);
 	}
 
 	public override IEnumerable<Item> GetItemDrops(int i, int j)
 	{
 		yield break;
-	}
-
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		return true;
 	}
 }

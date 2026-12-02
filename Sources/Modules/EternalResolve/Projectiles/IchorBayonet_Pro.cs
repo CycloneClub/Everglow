@@ -116,7 +116,6 @@ namespace Everglow.EternalResolve.Projectiles
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 		{
 			target.AddBuff(BuffID.Ichor, 600);
-			base.OnHitNPC(target, hit, damageDone);
 		}
 	}
 }

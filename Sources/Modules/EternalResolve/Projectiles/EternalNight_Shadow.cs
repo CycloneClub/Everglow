@@ -310,11 +310,6 @@ namespace Everglow.EternalResolve.Projectiles
 			return false;
 		}
 
-		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-		{
-			base.OnHitNPC(target, hit, damageDone);
-		}
-
 		public void DrawWarp(VFXBatch sb)
 		{
 			if (Projectile.timeLeft < 180)

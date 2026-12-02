@@ -161,7 +161,6 @@ public class Fevens_Wing_Slash_Down : ModProjectile, IWarpProjectile
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		target.AddBuff(ModContent.BuffType<ShortImmune12>(), 10);
-		base.OnHitPlayer(target, info);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

@@ -64,7 +64,6 @@ public class StoneBridge_Pot : ModTile
 				Gore.NewGore(WorldGen.GetItemSource_FromTileBreak(i, j), new Vector2(i * 16, j * 16), new Vector2(0, Main.rand.NextFloat(0f, 3f)).RotatedByRandom(MathHelper.TwoPi), ModContent.Find<ModGore>("Everglow/StoneBridge_Pot_Gore_" + Main.rand.Next(13)).Type, 1);
 			}
 		}
-		base.KillMultiTile(i, j, frameX, frameY);
 	}
 
 	private static (int RewardIndex, int Stack)? RollSpecialSupplies(UnifiedRandom random)
@@ -262,6 +261,5 @@ public class StoneBridge_Pot : ModTile
 	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
 	{
 		noItem = true;
-		base.KillTile(i, j, ref fail, ref effectOnly, ref noItem);
 	}
 }

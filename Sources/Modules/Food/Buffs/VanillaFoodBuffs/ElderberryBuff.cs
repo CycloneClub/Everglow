@@ -114,8 +114,6 @@ public class ElderberryDashCooldown : CooldownBase
 
 	public override bool AutomaticTick => false;
 
-	public override bool CanTickDown => true;
-
 	public override bool PersistentCooldown => true;
 
 	public override bool CooldownNoSave => true;

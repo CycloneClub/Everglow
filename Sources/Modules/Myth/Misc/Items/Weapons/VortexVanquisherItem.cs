@@ -211,7 +211,6 @@ public class VortexVanquisherItem : ModItem
 			clickTime = 0;
 		}
 		LeftClick = Main.mouseLeft;
-		base.HoldItem(player);
 	}
 
 	private int clickTime = 0;

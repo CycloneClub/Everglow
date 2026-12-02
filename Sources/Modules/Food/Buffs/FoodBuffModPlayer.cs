@@ -186,7 +186,6 @@ public class FoodBuffModPlayer : ModPlayer
 	public override void PostUpdate()
 	{
 		CriticalDamage += AddCritDamage;
-		base.PostUpdate();
 	}
 
 	public override bool FreeDodge(Player.HurtInfo info)

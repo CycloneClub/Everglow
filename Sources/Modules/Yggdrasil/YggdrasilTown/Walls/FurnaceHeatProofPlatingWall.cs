@@ -13,11 +13,6 @@ public class FurnaceHeatProofPlatingWall : ModWall
 		AddMapEntry(new Color(56, 16, 28));
 	}
 
-	public override bool WallFrame(int i, int j, bool randomizeFrame, ref int style, ref int frameNumber)
-	{
-		return base.WallFrame(i, j, randomizeFrame, ref style, ref frameNumber);
-	}
-
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
 	{
 		Tile tile = Main.tile[i, j];

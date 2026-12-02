@@ -615,6 +615,5 @@ public class LightBulb : ModNPC
 	{
 		Texture2D glow = ModAsset.LightBulb_Glow.Value;
 		spriteBatch.Draw(glow, NPC.Bottom - Main.screenPosition, NPC.frame, new Color(1f, 1f, 1f, 0) * 0.5f, NPC.rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, SpriteEffects.None, 0);
-		base.PostDraw(spriteBatch, screenPos, drawColor);
 	}
 }

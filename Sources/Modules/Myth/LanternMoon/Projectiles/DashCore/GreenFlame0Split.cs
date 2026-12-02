@@ -23,10 +23,6 @@ internal class GreenFlame0Split : ModProjectile
 		ProjectileID.Sets.TrailCacheLength[Projectile.type] = 40;
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
-
 	public override Color? GetAlpha(Color lightColor)
 	{
 		return new Color(0, 0, 0, 0);

@@ -71,9 +71,4 @@ public class DarkDragon_Scene : ModTile, ISceneTile
 		bool flipH = otD.FlipHorizontally(otD.OriginTilePos.X, otD.OriginTilePos.Y);
 		Ins.Batch.Draw(tex0, otD.Position, null, Color.White, 0, flipH ? new Vector2(tex0.Width - 16, 0) : Vector2.zeroVector, 1, flipH ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
 	}
-
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
-		base.NearbyEffects(i, j, closer);
-	}
 }

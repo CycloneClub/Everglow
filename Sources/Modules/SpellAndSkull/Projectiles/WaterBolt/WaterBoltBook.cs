@@ -24,7 +24,6 @@ internal class WaterBoltBook : MagicBookProjectile
 		PaperTexture = ModAsset.WaterBolt_C.Value;
 		BackTexture = ModAsset.WaterBolt_B.Value;
 		GlowTexture = ModAsset.WaterBolt_E.Value;
-		base.OnSpawn(source);
 	}
 
 	public override void SpecialAI()

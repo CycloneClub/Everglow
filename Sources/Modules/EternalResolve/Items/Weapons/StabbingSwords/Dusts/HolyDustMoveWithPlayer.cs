@@ -19,7 +19,6 @@ namespace Everglow.EternalResolve.Items.Weapons.StabbingSwords.Dusts
 		public override void OnSpawn(Dust dust)
 		{
 			dust.frame = new Rectangle(0, Main.rand.Next(3) * 10, 10, 10);
-			base.OnSpawn(dust);
 		}
 	}
 }

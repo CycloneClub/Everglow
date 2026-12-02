@@ -104,7 +104,6 @@ public class TsunamiShark_Marking : ModProjectile, IWarpProjectile
 				}
 			}
 		}
-		base.OnKill(timeLeft);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

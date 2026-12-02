@@ -44,10 +44,6 @@ public class CrimsonSpell : ModNPC
 		NPC.alpha = 0;
 	}
 
-	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-	{
-	}
-
 	public override void OnSpawn(IEntitySource source)
 	{
 		NPC.ai[0] = 0;
@@ -180,10 +176,6 @@ public class CrimsonSpell : ModNPC
 			}
 		}
 		NPC.active = false;
-	}
-
-	public override void FindFrame(int frameHeight)
-	{
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

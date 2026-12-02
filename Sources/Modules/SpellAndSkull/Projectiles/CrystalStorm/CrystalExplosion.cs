@@ -2,7 +2,6 @@ using Everglow.Commons.MEAC;
 using Everglow.Commons.Vertex;
 using Everglow.Commons.VFX;
 using Everglow.SpellAndSkull.Common;
-using Terraria.DataStructures;
 
 namespace Everglow.SpellAndSkull.Projectiles.CrystalStorm;
 
@@ -35,10 +34,6 @@ public class CrystalExplosion : ModProjectile, IWarpProjectile
 		bool bool2 = (targetHitbox.BottomLeft() - projHitbox.Center()).Length() < maxDis;
 		bool bool3 = (targetHitbox.BottomRight() - projHitbox.Center()).Length() < maxDis;
 		return bool0 || bool1 || bool2 || bool3;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public override void AI()

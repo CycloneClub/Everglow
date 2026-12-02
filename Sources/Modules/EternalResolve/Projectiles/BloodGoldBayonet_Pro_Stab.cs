@@ -19,11 +19,6 @@ namespace Everglow.EternalResolve.Projectiles
 			HitTileSparkColor = new Color(255, 0, 20, 185);
 		}
 
-		public override void DrawEffect(Color lightColor)
-		{
-			base.DrawEffect(lightColor);
-		}
-
 		public override IEnumerator<ICoroutineInstruction> Generate3DRingVFX(Vector2 velocity)
 		{
 			yield return new WaitForFrames(45);
@@ -75,7 +70,6 @@ namespace Everglow.EternalResolve.Projectiles
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 		{
 			target.AddBuff(ModContent.BuffType<BloodDrinking>(), 180);
-			base.OnHitNPC(target, hit, damageDone);
 		}
 	}
 
@@ -83,7 +77,6 @@ namespace Everglow.EternalResolve.Projectiles
 	{
 		public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 		{
-			base.PostDraw(npc, spriteBatch, screenPos, drawColor);
 			if (npc.HasBuff(ModContent.BuffType<BloodDrinking>()))
 			{
 				float light = 1;

@@ -1,14 +1,8 @@
-using Terraria.DataStructures;
-
 namespace Everglow.Myth.Misc.Projectiles.Weapon.Melee;
 
 public class GoldRound : ModProjectile
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MeleeProjectiles;
-
-	public override void SetStaticDefaults()
-	{
-	}
 
 	public override void SetDefaults()
 	{
@@ -26,11 +20,6 @@ public class GoldRound : ModProjectile
 	}
 
 	private float omega = 0.4f;
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		base.OnSpawn(source);
-	}
 
 	public override void AI()
 	{
@@ -83,10 +72,6 @@ public class GoldRound : ModProjectile
 			Main.dust[num].velocity *= v;
 			Main.dust[num].noGravity = true;
 		}
-	}
-
-	public override void OnKill(int timeLeft)
-	{
 	}
 
 	public override bool PreDraw(ref Color lightColor)

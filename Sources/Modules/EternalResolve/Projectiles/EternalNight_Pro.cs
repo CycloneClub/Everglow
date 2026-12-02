@@ -32,7 +32,6 @@ namespace Everglow.EternalResolve.Projectiles
 					Projectile.damage, Projectile.knockBack * 0.6f, Projectile.owner, target.whoAmI);
 				p0.timeLeft = 240;
 			}
-			base.OnHitNPC(target, hit, damageDone);
 		}
 
 		public override void VisualParticle()

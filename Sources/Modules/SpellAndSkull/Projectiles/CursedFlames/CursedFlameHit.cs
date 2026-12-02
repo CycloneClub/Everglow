@@ -94,7 +94,6 @@ public class CursedFlameHit : ModProjectile, IWarpProjectile
 		{
 			modifiers.HitDirectionOverride = 0;
 		}
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

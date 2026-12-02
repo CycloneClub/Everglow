@@ -26,7 +26,6 @@ namespace Everglow.EternalResolve.Items.Weapons.StabbingSwords
 				AddIngredient(ItemID.ShadowScale, 5).
 				AddTile(TileID.Anvils).
 				Register();
-			base.AddRecipes();
 		}
 
 		public override bool AltFunctionUse(Player player)

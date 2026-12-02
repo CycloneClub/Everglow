@@ -195,6 +195,4 @@ public class FurnaceCopperPipe_Large_Corner : ModTile
 			}
 		}
 	}
-
-	public override void PlaceInWorld(int i, int j, Item item) => base.PlaceInWorld(i, j, item);
 }

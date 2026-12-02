@@ -34,10 +34,6 @@ public class SquamousMoonBladePredict : ModProjectile
 		ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 180000;
 	}
 
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) => base.Colliding(projHitbox, targetHitbox);
-
-	public override void OnHitPlayer(Player target, Player.HurtInfo info) => base.OnHitPlayer(target, info);
-
 	public override void AI()
 	{
 		Projectile.velocity *= 0;

@@ -11,10 +11,6 @@ public class EvilChrysalis : ModItem
 
 	private FireflyBiome fireflyBiome = ModContent.GetInstance<FireflyBiome>();
 
-	public override void SetStaticDefaults()
-	{
-	}
-
 	public override void SetDefaults()
 	{
 		Item.damage = 24;

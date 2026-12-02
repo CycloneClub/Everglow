@@ -43,7 +43,5 @@ public class GlowWoodSink : ModTile
 
 		Texture2D tex = ModAsset.GlowWoodSinkGlow.Value;
 		spriteBatch.Draw(tex, new Vector2(i * 16, j * 16) - Main.screenPosition + zero, new Rectangle(tile.TileFrameX, tile.TileFrameY, 16, 16), new Color(0.8f, 0.8f, 0.8f, 0), 0, new Vector2(0), 1, SpriteEffects.None, 0);
-
-		base.PostDraw(i, j, spriteBatch);
 	}
 }

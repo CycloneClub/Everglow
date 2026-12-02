@@ -125,10 +125,6 @@ internal class DarkFanFly : ModProjectile
 		}
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-	}
-
 	private Vector2 posRot0 = new Vector2(-16, -100);
 	private Vector2 posRot1 = new Vector2(100, 0);
 	private Vector2 posRot2 = new Vector2(-100, 100);

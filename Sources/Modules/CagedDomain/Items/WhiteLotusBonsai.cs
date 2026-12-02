@@ -14,14 +14,8 @@ public class WhiteLotusBonsai : ModItem
 		Item.rare = ItemRarityID.Blue;
 	}
 
-	public override bool? UseItem(Player player)
-	{
-		return base.UseItem(player);
-	}
-
 	public override void HoldItem(Player player)
 	{
 		Item.placeStyle = Math.Max(player.direction, 0);
-		base.HoldItem(player);
 	}
 }

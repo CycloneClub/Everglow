@@ -45,30 +45,6 @@ public class ExampleTrailingProjectile : TrailingProjectile
 		return false;
 	}
 
-	public override void DestroyEntity()
-	{
-		base.DestroyEntity();
-	}
-
-	public override void DestroyEntityEffect()
-	{
-	}
-
-	public override void DrawTrail()
-	{
-		base.DrawTrail();
-	}
-
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return base.PreDraw(ref lightColor);
-	}
-
-	public override void DrawSelf()
-	{
-		base.DrawSelf();
-	}
-
 	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0)
 	{
 		factor *= 5;

@@ -24,7 +24,6 @@ internal class DreamWeaverBook : MagicBookProjectile
 		BackGlowTexture = ModAsset.DreamWeaverBackGlow.Value;
 		PaperTexture = ModAsset.DreamWeaverPaper.Value;
 		FrontTexture = ModAsset.DreamWeaverFront.Value;
-		base.OnSpawn(source);
 	}
 
 	public int UseCount = 0;

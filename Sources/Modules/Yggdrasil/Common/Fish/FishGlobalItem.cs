@@ -1,5 +1,4 @@
 using ReLogic.Graphics;
-using Terraria.DataStructures;
 using Terraria.GameContent;
 
 namespace Everglow.Yggdrasil.Common.Fish;
@@ -57,37 +56,12 @@ public class FishGlobalItem : GlobalItem
 		}
 	}
 
-	public override void OnSpawn(Item item, IEntitySource source)
-	{
-		base.OnSpawn(item, source);
-	}
-
 	public override bool OnPickup(Item item, Player player)
 	{
 		HookedBy = null;
 		Hookable = false;
 		Hovered = false;
 		return base.OnPickup(item, player);
-	}
-
-	public override void OnStack(Item destination, Item source, int numToTransfer)
-	{
-		base.OnStack(destination, source, numToTransfer);
-	}
-
-	public override void SplitStack(Item destination, Item source, int numToTransfer)
-	{
-		base.SplitStack(destination, source, numToTransfer);
-	}
-
-	public override void OnConsumeItem(Item item, Player player)
-	{
-		base.OnConsumeItem(item, player);
-	}
-
-	public override bool ConsumeItem(Item item, Player player)
-	{
-		return base.ConsumeItem(item, player);
 	}
 
 	public void CheckHover(Item item)
@@ -194,7 +168,6 @@ public class FishGlobalItem : GlobalItem
 		CheckHover(item);
 		CheckHookable(item);
 		CheckRightClick(item);
-		base.Update(item, ref gravity, ref maxFallSpeed);
 	}
 
 	public override void GrabRange(Item item, Player player, ref int grabRange)
@@ -203,7 +176,6 @@ public class FishGlobalItem : GlobalItem
 		{
 			grabRange = 0;
 		}
-		base.GrabRange(item, player, ref grabRange);
 	}
 
 	public override bool CanPickup(Item item, Player player)
@@ -230,6 +202,5 @@ public class FishGlobalItem : GlobalItem
 			// Vector2 size = font.MeasureString(hint);
 			// spriteBatch.DrawString(font, hint, basePos - size / 2 - new Vector2(0, item.height / 2 + 20), Color.Gold);
 		}
-		base.PostDrawInWorld(item, spriteBatch, lightColor, alphaColor, rotation, scale, whoAmI);
 	}
 }

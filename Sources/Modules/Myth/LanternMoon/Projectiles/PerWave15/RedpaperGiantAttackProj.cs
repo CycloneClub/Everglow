@@ -43,7 +43,6 @@ public class RedpaperGiantAttackProj : ModProjectile
 		{
 			target.AddBuff(BuffID.Bleeding, 600);
 		}
-		base.OnHitPlayer(target, info);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

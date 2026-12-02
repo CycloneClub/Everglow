@@ -96,7 +96,6 @@ public class MeltingFireRing : ModProjectile
                 Ins.VFXManager.Add(dust);
             }*/
 		}
-		base.AI();
 	}
 
 	public override bool PreDraw(ref Color lightColor)

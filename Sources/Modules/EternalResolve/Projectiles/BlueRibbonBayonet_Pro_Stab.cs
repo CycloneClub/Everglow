@@ -11,15 +11,5 @@ namespace Everglow.EternalResolve.Projectiles
 			StabDistance = 1.64f;
 			StabEffectWidth = 0.4f;
 		}
-
-		public override void DrawEffect(Color lightColor)
-		{
-			base.DrawEffect(lightColor);
-		}
-
-		public override void AI()
-		{
-			base.AI();
-		}
 	}
 }

@@ -73,12 +73,4 @@ public class RedPackBomber : LanternMoonNPC
 			NPC.frame.Y = 108;
 		}
 	}
-
-	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-	{
-	}
-
-	public override void HitEffect(NPC.HitInfo hit)
-	{
-	}
 }

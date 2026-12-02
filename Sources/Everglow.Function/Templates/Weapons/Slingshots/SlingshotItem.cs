@@ -15,10 +15,6 @@ public abstract class SlingshotItem : ModItem
 {
 	public override string LocalizationCategory => LocalizationUtils.Categories.RangedWeapons;
 
-	public override void SetStaticDefaults()
-	{
-	}
-
 	public override void SetDefaults()
 	{
 		Item.damage = 6;

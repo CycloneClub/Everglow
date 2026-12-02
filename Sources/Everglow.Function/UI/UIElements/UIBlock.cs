@@ -33,7 +33,6 @@ namespace Everglow.Commons.UI.UIElements
 
 		public override void LoadEvents()
 		{
-			base.LoadEvents();
 			Events.OnMouseHover += (element) =>
 			{
 				Vector2 mouseScreenCenterPixelPos = Main.MouseScreen - new Vector2(Main.screenWidth, Main.screenHeight) * 0.5f;
@@ -167,7 +166,6 @@ namespace Everglow.Commons.UI.UIElements
 
 		protected override void DrawSelf(SpriteBatch sb)
 		{
-			base.DrawSelf(sb);
 			Texture2D texture = TextureAssets.MagicPixel.Value;
 			sb.Draw(texture, Info.TotalHitBox, PanelColor);
 			if (ShowBorder.LeftBorder)

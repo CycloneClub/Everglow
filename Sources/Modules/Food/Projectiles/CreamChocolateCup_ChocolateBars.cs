@@ -17,20 +17,17 @@ internal class CreamChocolateCup_ChocolateBars : ModProjectile
 		Projectile.timeLeft = 180;
 		Projectile.tileCollide = true;
 		Projectile.DamageType = DamageClass.Magic;
-		base.SetDefaults();
 	}
 
 	public override void OnSpawn(IEntitySource source)
 	{
 		Projectile.frame = Main.rand.Next(10);
-		base.OnSpawn(source);
 	}
 
 	public override void AI()
 	{
 		Projectile.velocity.Y += 0.15f;
 		Projectile.rotation = MathF.Atan2(Projectile.velocity.X, Projectile.velocity.Y) + MathHelper.PiOver4;
-		base.AI();
 	}
 
 	public override void OnKill(int timeLeft)
@@ -42,7 +39,6 @@ internal class CreamChocolateCup_ChocolateBars : ModProjectile
 			d.rotation = Main.rand.NextFloat(6.283f);
 			d.scale = Main.rand.NextFloat(0.8f, 1.6f);
 		}
-		base.OnKill(timeLeft);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

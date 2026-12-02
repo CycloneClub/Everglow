@@ -33,7 +33,6 @@ public class HaloGrass : ModTile
 		{
 			tile.TileFrameX += 108;
 		}
-		base.RandomUpdate(i, j);
 	}
 
 	public override void PlaceInWorld(int i, int j, Item item)
@@ -41,7 +40,6 @@ public class HaloGrass : ModTile
 		Tile tile = Main.tile[i, j];
 		short frameXStyle = (short)(Main.rand.Next(6) * 18);
 		tile.TileFrameX = frameXStyle;
-		base.PlaceInWorld(i, j, item);
 	}
 
 	public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
@@ -49,6 +47,5 @@ public class HaloGrass : ModTile
 		r = 0.36f;
 		g = 0.62f;
 		b = 0.9f;
-		base.ModifyLight(i, j, ref r, ref g, ref b);
 	}
 }

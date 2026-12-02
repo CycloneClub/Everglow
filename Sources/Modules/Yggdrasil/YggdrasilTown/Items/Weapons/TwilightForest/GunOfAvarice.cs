@@ -131,7 +131,6 @@ public class GunOfAvarice : ModItem
 		{
 			LevelChangeTimer = 0;
 		}
-		base.UpdateInventory(player);
 	}
 
 	public override Vector2? HoldoutOffset()

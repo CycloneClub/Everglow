@@ -268,7 +268,6 @@ public abstract class MeleeProj : ModProjectile, IWarpProjectile, IBloomProjecti
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{
 		ScreenShake();
-		base.OnHitNPC(target, hit, damageDone);
 	}
 
 	public virtual void Attack()

@@ -98,7 +98,6 @@ public class Fevens_Slash : ModProjectile, IWarpProjectile_WarpStyle2
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		target.AddBuff(ModContent.BuffType<ShortImmune12>(), 10);
-		base.OnHitPlayer(target, info);
 	}
 
 	public List<Vector2> SmoothTrail = new List<Vector2>();

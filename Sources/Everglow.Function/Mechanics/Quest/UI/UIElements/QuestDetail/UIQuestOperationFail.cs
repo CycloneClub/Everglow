@@ -147,9 +147,4 @@ public class UIQuestOperationFail : UIQuestDetailMaskContentBase<UIQuestDetailTi
 		sb.Draw(band, HitBox.Center() - new Vector2(0, HitBox.Height * 0.5f - 40), frame, Color.White * 0.25f, 0, frame.Size() * 0.5f, 1f, SpriteEffects.None, 0);
 		base.Draw(sb);
 	}
-
-	protected override void DrawChildren(SpriteBatch sb)
-	{
-		base.DrawChildren(sb);
-	}
 }

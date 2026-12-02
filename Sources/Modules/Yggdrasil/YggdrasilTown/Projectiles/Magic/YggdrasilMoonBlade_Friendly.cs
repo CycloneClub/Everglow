@@ -27,7 +27,6 @@ public class YggdrasilMoonBlade_Friendly : ModProjectile, IWarpProjectile
 	{
 		Projectile.ai[0] = Main.rand.NextFloat(0.7f, 1.4f);
 		startVelocity = Vector2.Normalize(Projectile.velocity);
-		base.OnSpawn(source);
 	}
 
 	public void GenerateSmog(int Frequency)
@@ -180,16 +179,6 @@ public class YggdrasilMoonBlade_Friendly : ModProjectile, IWarpProjectile
 		{
 			spriteBatch.Draw(t, bars, PrimitiveType.TriangleStrip);
 		}
-	}
-
-	public override bool OnTileCollide(Vector2 oldVelocity)
-	{
-		return true;
-	}
-
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-	{
-		return base.Colliding(projHitbox, targetHitbox);
 	}
 
 	public override void OnKill(int timeLeft)

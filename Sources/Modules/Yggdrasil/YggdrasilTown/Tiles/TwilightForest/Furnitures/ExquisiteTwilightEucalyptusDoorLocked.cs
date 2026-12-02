@@ -103,11 +103,6 @@ public class ExquisiteTwilightEucalyptusDoorLocked : ModTile
 		return true;
 	}
 
-	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
-	{
-		// fail = true;
-	}
-
 	private bool IsLockedColumn(int x, int top)
 	{
 		for (int y = 0; y < 3; y++)

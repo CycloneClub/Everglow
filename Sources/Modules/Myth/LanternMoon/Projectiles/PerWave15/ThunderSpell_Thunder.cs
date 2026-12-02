@@ -84,13 +84,10 @@ public class ThunderSpell_Thunder : ModProjectile, IBloomProjectile
 		}
 	}
 
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) => base.Colliding(projHitbox, targetHitbox);
-
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		// Main.NewText(info.Damage);
 		target.AddBuff(ModContent.BuffType<ShortImmune3>(), 6);
-		base.OnHitPlayer(target, info);
 	}
 
 	public void DrawLightningBolt()

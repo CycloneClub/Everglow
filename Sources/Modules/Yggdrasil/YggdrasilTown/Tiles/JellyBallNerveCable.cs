@@ -46,11 +46,6 @@ public class JellyBallNerveCable : CableTile
 		}
 	}
 
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		return true;
-	}
-
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
 	{
 		Texture2D tex = ModAsset.JellyBallNerveCable.Value;

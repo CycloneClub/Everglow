@@ -52,7 +52,6 @@ public class ConcealSpellPlayer : ModPlayer
 				SoundEngine.PlaySound(SoundID.MaxMana with { Volume = 0.3f, Pitch = -0.35f }, Player.Center);
 			}
 		}
-		base.PostUpdate();
 	}
 
 	public override bool FreeDodge(Player.HurtInfo info)
@@ -85,6 +84,5 @@ public class ConcealSpellPlayer : ModPlayer
 				a *= value;
 			}
 		}
-		base.DrawEffects(drawInfo, ref r, ref g, ref b, ref a, ref fullBright);
 	}
 }

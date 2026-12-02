@@ -17,11 +17,6 @@ public class WitherWoodColdFlameTorch_Item : ModItem
 		Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 8));
 	}
 
-	public override void Update(ref float gravity, ref float maxFallSpeed)
-	{
-		base.Update(ref gravity, ref maxFallSpeed);
-	}
-
 	public override void SetDefaults()
 	{
 		// DefaultToTorch sets various properties common to torch placing items. Hover over DefaultToTorch in Visual Studio to see the specific properties set.
@@ -77,11 +72,4 @@ public class WitherWoodColdFlameTorch_Item : ModItem
 		// Create a white (1.0, 1.0, 1.0) light when the item is in world, and isn't underwater.
 		Lighting.AddLight(Item.Center, 0.7f, 0.6f, 0.1f);
 	}
-
-	public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
-	{
-		return base.PreDrawInWorld(spriteBatch, lightColor, alphaColor, ref rotation, ref scale, whoAmI);
-	}
-
-	public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale) => base.PreDrawInInventory(spriteBatch, position, frame, drawColor, itemColor, origin, scale);
 }

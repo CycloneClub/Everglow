@@ -2,7 +2,6 @@ using Everglow.Commons.DataStructures;
 using Everglow.Yggdrasil.KelpCurtain.Buffs;
 using Everglow.Yggdrasil.KelpCurtain.Items.Weapons;
 using Everglow.Yggdrasil.KelpCurtain.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.KelpCurtain.Projectiles.Magic;
 
@@ -32,8 +31,6 @@ public class RedAlgaeMagicSpellBook_Proj : ModProjectile, IRedAlgaeToxinProjecti
 		Projectile.usesLocalNPCImmunity = true;
 		Projectile.localNPCHitCooldown = 120;
 	}
-
-	public override void OnSpawn(IEntitySource source) => base.OnSpawn(source);
 
 	public override void AI()
 	{
@@ -183,7 +180,6 @@ public class RedAlgaeMagicSpellBook_Proj : ModProjectile, IRedAlgaeToxinProjecti
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		overPlayers.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public override bool PreDraw(ref Color lightColor)
@@ -372,6 +368,5 @@ public class RedAlgaeMagicSpellBook_Proj : ModProjectile, IRedAlgaeToxinProjecti
 			redAlgaeDust.Active = true;
 			Ins.VFXManager.Add(redAlgaeDust);
 		}
-		base.OnKill(timeLeft);
 	}
 }

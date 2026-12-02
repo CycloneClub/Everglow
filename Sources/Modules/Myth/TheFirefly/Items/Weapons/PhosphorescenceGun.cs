@@ -12,10 +12,6 @@ public class PhosphorescenceGun : ModItem
 
 	private FireflyBiome fireflyBiome = ModContent.GetInstance<FireflyBiome>();
 
-	public override void SetStaticDefaults()
-	{
-	}
-
 	public override void SetDefaults()
 	{
 		Item.width = 70;

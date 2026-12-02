@@ -28,6 +28,4 @@ public sealed class Guard_Quest1 : YggdrasilRequestQuestBase
 	private int GiverNpcType => ModContent.NPCType<Guard_Of_YggdrasilTown>();
 
 	public override QuestSourceBase Source => YggdrasilQuestSources.Guard;
-
-	public override bool CanUnlock() => true;
 }

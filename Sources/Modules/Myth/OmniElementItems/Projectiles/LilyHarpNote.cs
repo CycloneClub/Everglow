@@ -7,10 +7,6 @@ public class LilyHarpNote : ModProjectile
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MagicProjectiles;
 
-	public override void SetStaticDefaults()
-	{
-	}
-
 	public override void SetDefaults()
 	{
 		Projectile.DamageType = DamageClass.Magic;
@@ -124,6 +120,5 @@ public class LilyHarpNote : ModProjectile
 			int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, ModContent.DustType<LilyLeaf>(), Projectile.velocity.X * 0.5f, Projectile.velocity.Y * 0.5f, 0, default, Main.rand.NextFloat(1.7f, 3.1f));
 			Main.dust[index2].velocity = new Vector2(0, Main.rand.NextFloat(2f, 4f)).RotatedByRandom(6.283);
 		}
-		base.OnKill(timeLeft);
 	}
 }

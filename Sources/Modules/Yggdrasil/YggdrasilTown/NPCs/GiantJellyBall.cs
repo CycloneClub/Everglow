@@ -65,10 +65,6 @@ public class GiantJellyBall : ModNPC
 		Rest,
 	}
 
-	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-	{
-	}
-
 	public override void FindFrame(int frameHeight)
 	{
 		NPC.frame.Width = 100;
@@ -297,7 +293,6 @@ public class GiantJellyBall : ModNPC
 				d.velocity = new Vector2(Main.rand.NextFloat(2, 4f), 0).RotatedByRandom(MathHelper.TwoPi);
 			}
 		}
-		base.HitEffect(hit);
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
@@ -317,10 +312,6 @@ public class GiantJellyBall : ModNPC
 		// spriteBatch.Draw(textureG, NPC.Center - Main.screenPosition, NPC.frame, new Color(1f, 1f, 1f, 0f) * glowStrength, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0);
 
 		return false;
-	}
-
-	public override void OnKill()
-	{
 	}
 
 	public override void ModifyNPCLoot(NPCLoot npcLoot)

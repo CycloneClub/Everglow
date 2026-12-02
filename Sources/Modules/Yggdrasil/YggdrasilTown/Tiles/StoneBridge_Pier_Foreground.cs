@@ -6,8 +6,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Tiles;
 [Pipeline(typeof(WCSPipeline))]
 public class StoneBridge_Pier_Foreground : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	public override void Update()
 	{
 		if (!SubworldSystem.IsActive<YggdrasilWorld>())

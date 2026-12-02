@@ -38,7 +38,6 @@ public class Titanium_Fragment : ModProjectile
 		Projectile.ai[1] = Main.rand.NextFloat(-0.4f, 0.4f);
 		Projectile.scale = Main.rand.NextFloat(0.9f, 1.7f);
 		MulRange = 1f;
-		base.OnSpawn(source);
 	}
 
 	public void GenerateSpark(int frequency)
@@ -207,6 +206,5 @@ public class Titanium_Fragment : ModProjectile
 			Dust.NewDustDirect(Projectile.Center - new Vector2(4), 0, 0, DustID.Titanium);
 		}
 		GenerateSpark(3);
-		base.OnHitNPC(target, hit, damageDone);
 	}
 }

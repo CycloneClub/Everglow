@@ -18,8 +18,6 @@ public class StoneCageOfChallenges : ModBiome
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<Water.YggdrasilTownWaterStyle>();
 
-	public override Color? BackgroundColor => base.BackgroundColor;
-
 	public override bool IsBiomeActive(Player player)
 	{
 		Vector2 center = StoneCageOfChallengesBackgroundBase.GetCenter();
@@ -47,7 +45,5 @@ public class StoneCageOfChallenges : ModBiome
 			StoneCageOfChallengesClose2 close2 = new StoneCageOfChallengesClose2 { WorldOffset = new Vector2(0, -500) };
 			bgSystem.AddBackgroundSlide(close2);
 		}
-
-		base.OnInBiome(player);
 	}
 }

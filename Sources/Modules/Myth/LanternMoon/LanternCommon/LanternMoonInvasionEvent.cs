@@ -242,7 +242,6 @@ public class LanternMoonInvasionEvent : ReplicaEvent
 	public override void ModifyInvasionProgress(ref string text, ref Color c)
 	{
 		text = "Lantern Moon";
-		base.ModifyInvasionProgress(ref text, ref c);
 	}
 
 	public string GetWaveEnemiesMessage()

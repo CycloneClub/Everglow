@@ -21,11 +21,6 @@ namespace Everglow.EternalResolve.Projectiles
 			HitTileSparkColor = new Color(209, 187, 107, 100);
 		}
 
-		public override void AI()
-		{
-			base.AI();
-		}
-
 		private ulong nextSpikeTick;
 
 		public override void VisualParticle()

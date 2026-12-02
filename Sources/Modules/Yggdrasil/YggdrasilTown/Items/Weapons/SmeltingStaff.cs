@@ -32,7 +32,6 @@ public class SmeltingStaff : ModItem
 		{
 			Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.zeroVector, ModContent.ProjectileType<MeltingFireRing>(), 0, 0, player.whoAmI);
 		}
-		base.HoldItem(player);
 	}
 
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)

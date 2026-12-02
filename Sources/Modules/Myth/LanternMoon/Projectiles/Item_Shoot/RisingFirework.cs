@@ -136,11 +136,6 @@ public class RisingFirework : ModProjectile
 		}
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-		base.OnKill(timeLeft);
-	}
-
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{
 		Projectile.velocity *= Main.rand.NextFloat(0.3f, 0.8f);

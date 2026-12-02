@@ -56,10 +56,6 @@ public class FreezeFeatherMagic : SpellTomeItem
 		return false;
 	}
 
-	public override void HoldItem(Player player)
-	{
-	}
-
 	public override void AddRecipes()
 	{
 		CreateRecipe()

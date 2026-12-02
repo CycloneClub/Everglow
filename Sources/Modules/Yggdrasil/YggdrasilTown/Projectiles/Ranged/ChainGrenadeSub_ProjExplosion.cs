@@ -1,7 +1,6 @@
 using Everglow.Commons.DataStructures;
 using Everglow.Commons.VFX.CommonVFXDusts;
 using Everglow.Yggdrasil.CityOfMagicFlute.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Ranged;
 
@@ -33,11 +32,6 @@ public class ChainGrenadeSub_ProjExplosion : ModProjectile, IWarpProjectile
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCsAndTiles.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public void LargeFlame(int count)
@@ -199,13 +193,6 @@ public class ChainGrenadeSub_ProjExplosion : ModProjectile, IWarpProjectile
 		// spriteBatch.Draw(Commons.ModAsset.Noise_Melting_H.Value, bars2, PrimitiveType.TriangleStrip);
 		// }
 	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-		base.OnHitNPC(target, hit, damageDone);
-	}
-
-	public override void OnKill(int timeLeft) => base.OnKill(timeLeft);
 
 	public override bool PreDraw(ref Color lightColor)
 	{

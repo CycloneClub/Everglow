@@ -74,7 +74,6 @@ public class VampireMat_Attack_Proj_Tusk : ModProjectile
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		VampireMat.OnVampireMatHitPlayer(target, info.Damage);
-		base.OnHitPlayer(target, info);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

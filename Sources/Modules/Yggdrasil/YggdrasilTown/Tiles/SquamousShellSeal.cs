@@ -44,7 +44,6 @@ public class SquamousShellSeal : ModTile
 	public override void NumDust(int i, int j, bool fail, ref int num)
 	{
 		num = 0;
-		base.NumDust(i, j, fail, ref num);
 	}
 
 	public override bool CanKillTile(int i, int j, ref bool blockDamaged)
@@ -128,16 +127,6 @@ public class SquamousShellSeal : ModTile
 			}
 		}
 		return false;
-	}
-
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
-		base.NearbyEffects(i, j, closer);
-	}
-
-	public override void MouseOver(int i, int j)
-	{
-		base.MouseOver(i, j);
 	}
 
 	public override bool RightClick(int i, int j)

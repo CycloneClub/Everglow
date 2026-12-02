@@ -127,7 +127,6 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 		IL_MysticLogFairiesEvent.StartNight += SkipEventInYggdrasil;
 		IL_MysticLogFairiesEvent.UpdateTime += SkipEventInYggdrasil;
 		IL_Main.UpdateTime_SpawnTownNPCs += SkipVanillaResidents;
-		base.Load();
 	}
 
 	public override void Unload()
@@ -202,7 +201,6 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 				}
 			}
 		}
-		base.PostUpdateEverything();
 	}
 
 	public override bool HijackGetData(ref byte messageType, ref BinaryReader reader, int playerNumber)

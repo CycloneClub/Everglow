@@ -24,22 +24,10 @@ public class JellyBallCrystal : ModProjectile
 	{
 	}
 
-	public override void AI()
-	{
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		var texMain = (Texture2D)ModContent.Request<Texture2D>(Texture);
 		Main.spriteBatch.Draw(texMain, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation + MathF.PI, texMain.Size() / 2f, Projectile.scale, SpriteEffects.None, 0);
 		return false;
-	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
-
-	public override void OnKill(int timeLeft)
-	{
 	}
 }

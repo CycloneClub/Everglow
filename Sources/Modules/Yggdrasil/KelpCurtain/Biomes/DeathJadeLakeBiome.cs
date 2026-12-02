@@ -72,8 +72,6 @@ public class DeathJadeLakeBiome : ModBiome
 	/// </summary>
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<KelpCurtainWaterStyle>();
 
-	public override Color? BackgroundColor => base.BackgroundColor;
-
 	public override bool IsBiomeActive(Player player)
 	{
 		bool flag1 = player.Center.X / 16 > Main.maxTilesX * 0.05f && player.Center.X / 16 < Main.maxTilesX * 0.75f;
@@ -157,6 +155,5 @@ public class DeathJadeLakeBiome : ModBiome
 				}
 			}
 		}
-		base.OnInBiome(player);
 	}
 }

@@ -24,7 +24,6 @@ public class MythrilClub_SmashMagicBall : ModProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		Projectile.scale = 0;
-		base.OnSpawn(source);
 	}
 
 	public override bool PreAI()
@@ -85,7 +84,6 @@ public class MythrilClub_SmashMagicBall : ModProjectile
 
 			Lighting.AddLight(Projectile.Center, new Vector3(0.1f, 0.4f, 0.6f) * Projectile.scale);
 		}
-		base.AI();
 	}
 
 	public override bool PreDraw(ref Color lightColor)
@@ -107,10 +105,5 @@ public class MythrilClub_SmashMagicBall : ModProjectile
 		Main.EntitySpriteDraw(light, Projectile.Center - Main.screenPosition, null, color, 0 + Projectile.ai[1], light.Size() / 2f, new Vector2(1f, dark * dark) * 0.75f, SpriteEffects.None, 0);
 		Main.EntitySpriteDraw(light, Projectile.Center - Main.screenPosition, null, color, MathHelper.PiOver2 + Projectile.ai[1], light.Size() / 2f, new Vector2(0.5f, dark * 2f) * 0.75f, SpriteEffects.None, 0);
 		return false;
-	}
-
-	public override void OnKill(int timeLeft)
-	{
-		base.OnKill(timeLeft);
 	}
 }

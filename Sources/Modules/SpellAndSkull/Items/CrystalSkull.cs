@@ -23,7 +23,6 @@ public class CrystalSkull : ModItem
 	public override void UpdateAccessory(Player player, bool hideVisual)
 	{
 		player.GetModPlayer<GlobalItems.MagicBookPlayer>().MagicBookLevel = 1;
-		base.UpdateAccessory(player, hideVisual);
 	}
 
 	public override void AddRecipes()

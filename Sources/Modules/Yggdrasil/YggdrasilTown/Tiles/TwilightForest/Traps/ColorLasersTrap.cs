@@ -14,8 +14,6 @@ public class ColorLasersTrap : TileVFX
 	public int Style;
 	private int length;
 
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	public override void OnSpawn()
 	{
 		Texture = ModAsset.ColorLasersTrap.Value;
@@ -134,10 +132,5 @@ public class ColorLaserPlayer : ModPlayer
 			ImmuneTimer = 0;
 			ImmuneStyle = -1;
 		}
-	}
-
-	public override void ModifyDrawInfo(ref PlayerDrawSet drawInfo)
-	{
-		base.ModifyDrawInfo(ref drawInfo);
 	}
 }

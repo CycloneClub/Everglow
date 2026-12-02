@@ -1,5 +1,4 @@
 using Everglow.Yggdrasil.KelpCurtain.Projectiles.Legacies;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.KelpCurtain.Items.Weapons.Legacies;
 
@@ -24,10 +23,5 @@ public class BacterialAgent : ModItem
 		Item.shoot = ModContent.ProjectileType<BacterialAgent_Proj>();
 		Item.shootSpeed = 12f;
 		Item.value = Item.sellPrice(gold: 1);
-	}
-
-	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
-	{
-		return true;
 	}
 }

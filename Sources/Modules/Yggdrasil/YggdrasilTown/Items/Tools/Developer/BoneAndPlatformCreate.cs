@@ -19,21 +19,4 @@ public class BoneAndPlatformCreate : ModItem
 	{
 		Item.DefaultToPlaceableTile(ModContent.TileType<GreenRelicSpiralStairs_Tile_Top>());
 	}
-
-	public override bool CanUseItem(Player player)
-	{
-		// int x0 = (int)(Main.MouseWorld.X / 16);
-		// int y0 = (int)(Main.MouseWorld.Y / 16);
-		// if (player.direction == -1)
-		// {
-		// 	x0 -= 60;
-		// }
-		// TileUtils.PlaceFrameImportantTiles(x0, y0, 60, 1, ModContent.TileType<BoneAndPlatform_Tile>(), 0, 0);
-		return true;
-	}
-
-	public override bool? UseItem(Player player)
-	{
-		return base.UseItem(player);
-	}
 }

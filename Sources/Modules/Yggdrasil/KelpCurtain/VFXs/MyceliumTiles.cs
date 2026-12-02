@@ -26,11 +26,6 @@ public class MyceliumTiles : Visual
 
 	public List<Projectile> SporeZones = new List<Projectile>();
 
-	public override void OnSpawn()
-	{
-		base.OnSpawn();
-	}
-
 	public override void Update()
 	{
 		Timer++;

@@ -7,11 +7,6 @@ public class MarbleGate_UnionMarblePost : TileVFX
 {
 	public override CodeLayer DrawLayer => CodeLayer.PostDrawDusts;
 
-	public override void Update()
-	{
-		base.Update();
-	}
-
 	public override void OnSpawn()
 	{
 		Texture = ModAsset.MarbleGate_UnionMarblePost.Value;

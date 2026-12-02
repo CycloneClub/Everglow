@@ -32,7 +32,6 @@ public class JellyBallNerveCrystal : ModTile
 		r = 0.75f;
 		g = 1f;
 		b = 1f;
-		base.ModifyLight(i, j, ref r, ref g, ref b);
 	}
 
 	public override void ModifyFrameMerge(int i, int j, ref int up, ref int down, ref int left, ref int right, ref int upLeft, ref int upRight, ref int downLeft, ref int downRight)

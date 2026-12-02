@@ -12,8 +12,6 @@ public class VampireMatCave_WoodenBoardingCore : ModTile, ISceneTile
 		AddMapEntry(new Color(63, 44, 44));
 	}
 
-	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem) => base.KillTile(i, j, ref fail, ref effectOnly, ref noItem);
-
 	public void AddScene(int i, int j)
 	{
 		var vfx = new VampireMatCave_WoodenBoardingCore_VFX

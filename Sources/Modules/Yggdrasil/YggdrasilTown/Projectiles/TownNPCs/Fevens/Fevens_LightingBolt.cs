@@ -26,13 +26,10 @@ public class Fevens_LightingBolt : ModProjectile
 
 	public override void OnSpawn(IEntitySource source)
 	{
-		base.OnSpawn(source);
 		FailureVFX(8);
 		ShakerManager.AddShaker(Projectile.Center, Vector2.One.RotatedByRandom(MathHelper.Pi), 40, 20f, 120, 0.9f, 0.8f, 150);
 		SoundEngine.PlaySound(SoundID.DD2_GoblinBomb, Projectile.Center);
 	}
-
-	public override void AI() => base.AI();
 
 	public override bool PreDraw(ref Color lightColor)
 	{

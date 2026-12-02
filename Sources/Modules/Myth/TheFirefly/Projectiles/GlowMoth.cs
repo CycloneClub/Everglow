@@ -416,11 +416,6 @@ public class GlowMoth : ModProjectile
 			}
 		}
 	}
-
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return true;
-	}
 }
 
 internal class MothOwner : ModPlayer

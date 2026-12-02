@@ -83,7 +83,6 @@ public class RedAlgaeMinionGyroscope_Proj : GyroscopeProjectile, IRedAlgaeToxinP
 			float targetRot = (1.5f - Power / 100f) * MathF.Sin((float)Main.timeForVisualEffects * 0.24f + Projectile.whoAmI);
 			Projectile.rotation = targetRot * 0.1f + Projectile.rotation * 0.9f;
 		}
-		base.FindFrame();
 	}
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
@@ -109,14 +108,6 @@ public class RedAlgaeMinionGyroscope_Proj : GyroscopeProjectile, IRedAlgaeToxinP
 		else
 		{
 			Projectile.Kill();
-		}
-	}
-
-	public override void KillingSpark(int count = 20)
-	{
-		if (!Main.dedServ)
-		{
-			base.KillingSpark(count);
 		}
 	}
 

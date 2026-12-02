@@ -45,8 +45,4 @@ public class EvilMusicRemnant_Minion_Flame : ModProjectile
 	{
 		return false;
 	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
 }

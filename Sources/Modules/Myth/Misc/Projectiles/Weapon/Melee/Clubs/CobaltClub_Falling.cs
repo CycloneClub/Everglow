@@ -1,6 +1,5 @@
 using Everglow.Commons.DataStructures;
 using Everglow.Commons.Templates.Weapons;
-using Terraria.DataStructures;
 
 namespace Everglow.Myth.Misc.Projectiles.Weapon.Melee.Clubs;
 
@@ -34,10 +33,6 @@ public class CobaltClub_Falling : TrailingProjectile
 
 	private bool hasHitTile = false;
 
-	public override void OnSpawn(IEntitySource source)
-	{
-	}
-
 	public override bool OnTileCollide(Vector2 oldVelocity)
 	{
 		hasHitTile = true;
@@ -51,7 +46,6 @@ public class CobaltClub_Falling : TrailingProjectile
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCsAndTiles.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	private int timeCounter = 0;
@@ -92,11 +86,6 @@ public class CobaltClub_Falling : TrailingProjectile
 		}
 	}
 
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return base.PreDraw(ref lightColor);
-	}
-
 	public override void DrawSelf()
 	{
 		Texture2D texture = ModAsset.CobaltClub_Falling.Value;
@@ -133,11 +122,6 @@ public class CobaltClub_Falling : TrailingProjectile
 		{
 			Main.spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation, texture.Size() / 2f, Projectile.scale, SpriteEffects.None, 0);
 		}
-	}
-
-	public override void DrawTrail()
-	{
-		base.DrawTrail();
 	}
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

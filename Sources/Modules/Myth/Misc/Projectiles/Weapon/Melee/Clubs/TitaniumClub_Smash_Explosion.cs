@@ -204,12 +204,4 @@ public class TitaniumClub_Smash_Explosion : ModProjectile, IWarpProjectile
 
 		DrawTexCircle_VFXBatch(spriteBatch, timeValue * 24 * Projectile.ai[0], 17 * Projectile.ai[0], new Color(colorV, colorV * 0.04f, colorV, 0f), Projectile.Center - Main.screenPosition, t, Math.PI * 0.5);
 	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
-
-	public override void OnHitPlayer(Player target, Player.HurtInfo info)
-	{
-	}
 }

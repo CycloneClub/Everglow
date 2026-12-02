@@ -5,8 +5,6 @@ namespace Everglow.Yggdrasil.KelpCurtain.Tiles;
 
 public class KelpMoss_Large_Fore : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	public override void OnSpawn()
 	{
 		Texture = ModAsset.KelpMoss_Large.Value;

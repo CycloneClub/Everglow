@@ -100,14 +100,6 @@ public class SplieSpineBullet : ModProjectile
 		return false;
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-	}
-
-	public override void PostDraw(Color lightColor)
-	{
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		if (tokill > 0)

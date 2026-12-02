@@ -1,5 +1,4 @@
 using Everglow.Commons.Templates.Weapons;
-using Terraria.DataStructures;
 
 namespace Everglow.Myth.TheFirefly.Projectiles;
 
@@ -18,11 +17,6 @@ public class PylonStonePostProj_Corrupt : TrailingProjectile
 		TrailTextureBlack = Commons.ModAsset.Trail_3_Black.Value;
 		TrailWidth = 80;
 		TrailLength = 60;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		base.OnSpawn(source);
 	}
 
 	public override void Behaviors()

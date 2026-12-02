@@ -23,7 +23,6 @@ namespace Everglow.EternalResolve.Items.Weapons.StabbingSwords
 				AddIngredient(ItemID.HallowedBar, 10).
 				AddTile(TileID.MythrilAnvil).
 				Register();
-			base.AddRecipes();
 		}
 	}
 }

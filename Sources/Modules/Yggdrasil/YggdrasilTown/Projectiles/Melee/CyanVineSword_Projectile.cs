@@ -30,11 +30,6 @@ public class CyanVineSword_Projectile : MeleeProj
 		autoEnd = false;
 	}
 
-	public override string TrailShapeTex()
-	{
-		return Commons.ModAsset.Melee_Mod;
-	}
-
 	public override string TrailColorTex()
 	{
 		return ModAsset.Cyan_Vine_Sword_Melee_Color_Mod;
@@ -160,16 +155,9 @@ public class CyanVineSword_Projectile : MeleeProj
 		Main.spriteBatch.Begin(batchState);
 	}
 
-	public override void DrawWarp(VFXBatch spriteBatch) => base.DrawWarp(spriteBatch);
-
 	public override void DrawSelf(SpriteBatch spriteBatch, Color lightColor, Vector4 diagonal = default, Vector2 drawScale = default, Texture2D glowTexture = null)
 	{
 		drawScale = new Vector2(-0.1f, 1.02f);
 		base.DrawSelf(spriteBatch, lightColor, diagonal, drawScale, glowTexture);
-	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-		base.OnHitNPC(target, hit, damageDone);
 	}
 }

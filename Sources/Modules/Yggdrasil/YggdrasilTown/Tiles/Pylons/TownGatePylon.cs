@@ -20,14 +20,6 @@ public class TownGatePylon : EverglowPylonBase<TownGatePylonTileEntity>
 
 	public override bool ValidTeleportCheck_AnyDanger(TeleportPylonInfo pylonInfo) => true;
 
-	public override bool ValidTeleportCheck_BiomeRequirements(TeleportPylonInfo pylonInfo, SceneMetrics sceneData) => true;
-
-	public override void ValidTeleportCheck_DestinationPostCheck(TeleportPylonInfo destinationPylonInfo, ref bool destinationPylonValid, ref string errorKey) => base.ValidTeleportCheck_DestinationPostCheck(destinationPylonInfo, ref destinationPylonValid, ref errorKey);
-
-	public override void ValidTeleportCheck_NearbyPostCheck(TeleportPylonInfo nearbyPylonInfo, ref bool destinationPylonValid, ref bool anyNearbyValidPylon, ref string errorKey) => base.ValidTeleportCheck_NearbyPostCheck(nearbyPylonInfo, ref destinationPylonValid, ref anyNearbyValidPylon, ref errorKey);
-
-	public override void ModifyTeleportationPosition(TeleportPylonInfo destinationPylonInfo, ref Vector2 teleportationPosition) => base.ModifyTeleportationPosition(destinationPylonInfo, ref teleportationPosition);
-
 	public override void SpecialDraw(int i, int j, SpriteBatch spriteBatch)
 	{
 		DrawModPylon(spriteBatch, i, j, CrystalTexture, CrystalHighlightTexture, new Vector2(0, DefaultVerticalOffset), Color.White * 0.1f, new Color(0.1f, 0.1f, 0.2f, 0.5f), CrystalVerticalFrameCount, true, PylonSparkDustType);

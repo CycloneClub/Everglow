@@ -2,7 +2,6 @@ using Everglow.Commons.DataStructures;
 using Everglow.Yggdrasil.YggdrasilTown.NPCs;
 using Everglow.Yggdrasil.YggdrasilTown.NPCs.KingJellyBall;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Bosses.KingJellyBall;
 
@@ -24,10 +23,6 @@ public class JellyBallElectricKill : ModProjectile
 		Projectile.ignoreWater = true;
 		Projectile.tileCollide = false;
 		ProjectileID.Sets.PlayerHurtDamageIgnoresDifficultyScaling[Projectile.type] = true;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public override void AI()

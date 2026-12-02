@@ -1,5 +1,4 @@
 using Everglow.Myth.LanternMoon.VFX;
-using Terraria.DataStructures;
 
 namespace Everglow.Myth.LanternMoon.Projectiles.Weapons;
 
@@ -40,11 +39,6 @@ public class GoldenLotusStaff_Subproj : ModProjectile
 		Projectile.usesLocalNPCImmunity = true;
 		Projectile.localNPCHitCooldown = 10;
 		Timer = 0;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		base.OnSpawn(source);
 	}
 
 	public override void AI()
@@ -281,7 +275,6 @@ public class GoldenLotusStaff_Subproj : ModProjectile
 			modifiers.Knockback *= 0;
 			modifiers.HideCombatText();
 		}
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

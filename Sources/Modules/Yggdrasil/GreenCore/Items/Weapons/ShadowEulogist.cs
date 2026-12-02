@@ -27,20 +27,6 @@ namespace Everglow.Yggdrasil.GreenCore.Items.Weapons
 
 		public static BlendState bs;
 
-		public override void PostDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI)
-		{
-			/*
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate,CustomBlendStates.Reverse, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-
-
-            Main.spriteBatch.Draw(Commons.ModAsset.Trail.Value, new Vector2(500, 500), null, Color.White, 0, Vector2.Zero, 1, 0, 0);
-
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-            */
-		}
-
 		public override bool CanUseItem(Player player)
 		{
 			if (Main.myPlayer == player.whoAmI)

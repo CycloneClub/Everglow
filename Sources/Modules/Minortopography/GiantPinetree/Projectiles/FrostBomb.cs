@@ -136,11 +136,6 @@ public class FrostBomb : ModProjectile
 		dust.noGravity = true;
 	}
 
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return true;
-	}
-
 	public override bool OnTileCollide(Vector2 oldVelocity)
 	{
 		Projectile.velocity *= 0f;

@@ -18,11 +18,6 @@ internal class StabLightDust : Visual
 	public int Timeleft = 30;
 	public float Scale = 0.5f;
 
-	public override void OnSpawn()
-	{
-		base.OnSpawn();
-	}
-
 	public override void Update()
 	{
 		float t = MaxTime * 3 / 2f;

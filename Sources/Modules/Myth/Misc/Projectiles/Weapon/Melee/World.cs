@@ -168,10 +168,6 @@ public class World : ModProjectile, IWarpProjectile
 		UpdateOldWidth(ref OldWidthV);
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		return false;

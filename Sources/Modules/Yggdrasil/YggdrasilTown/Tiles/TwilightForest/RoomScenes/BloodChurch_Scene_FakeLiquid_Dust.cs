@@ -23,10 +23,6 @@ public class BloodChurch_Scene_FakeLiquid_Dust : Visual
 
 	public Rectangle Frame;
 
-	public override void OnSpawn()
-	{
-	}
-
 	public override void Update()
 	{
 		Timer++;

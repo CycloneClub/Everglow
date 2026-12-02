@@ -83,9 +83,4 @@ public class GreenRelicSlotTable : ModTile
 		player.cursorItemIconEnabled = true;
 		player.cursorItemIconID = ModContent.ItemType<CelticKeyStone>();
 	}
-
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		return base.PreDraw(i, j, spriteBatch);
-	}
 }

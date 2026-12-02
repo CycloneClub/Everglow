@@ -101,9 +101,4 @@ public class MossyChest : ModTile
 	{
 		return FurnitureUtils.ChestRightClick(i, j);
 	}
-
-	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		base.PostDraw(i, j, spriteBatch);
-	}
 }

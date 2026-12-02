@@ -102,44 +102,6 @@ public class AcytaeaScratch_TownNPC : ModProjectile
 		OwnerNPC = (int)Projectile.ai[0];
 	}
 
-	public override void OnHitPlayer(Player target, Player.HurtInfo info)
-	{
-		// for (int x = 0; x < 25; x++)
-		// {
-		// Vector2 newVec = new Vector2(0, Main.rand.NextFloat(4f, 12f)).RotatedByRandom(6.238f);
-		// var positionVFX = target.Center + newVec * Main.rand.NextFloat(0.7f, 0.9f);
-
-		// var acytaeaFlame = new AcytaeaFlameDust
-		// {
-		// velocity = newVec,
-		// Active = true,
-		// Visible = true,
-		// position = positionVFX,
-		// maxTime = Main.rand.Next(14, 16),
-		// ai = new float[] { Main.rand.NextFloat(0.1f, 1f), Main.rand.NextFloat(-0.04f, 0.04f), Main.rand.NextFloat(18f, 30f) },
-		// };
-		// Ins.VFXManager.Add(acytaeaFlame);
-		// }
-		// for (int x = 0; x < 60; x++)
-		// {
-		// Vector2 newVec = new Vector2(0, Main.rand.NextFloat(4f, 12f)).RotatedByRandom(6.238f);
-		// var positionVFX = target.Center + newVec * Main.rand.NextFloat(0.7f, 0.9f);
-
-		// var acytaeaSpark = new AcytaeaSparkDust
-		// {
-		// velocity = newVec,
-		// Active = true,
-		// Visible = true,
-		// position = positionVFX,
-		// maxTime = Main.rand.Next(14, 30),
-		// ai = new float[] { Main.rand.NextFloat(0.1f, 1f), Main.rand.NextFloat(-0.01f, 0.01f), Main.rand.NextFloat(8f, 10f) },
-		// };
-		// Ins.VFXManager.Add(acytaeaSpark);
-		// }
-		// target.AddBuff(ModContent.BuffType<AcytaeaInferno>(), 450);
-		base.OnHitPlayer(target, info);
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		return false;

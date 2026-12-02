@@ -102,7 +102,6 @@ public class BoneFeather_Spine : ModProjectile
 				modifiers.HitDirectionOverride = 1;
 			}
 		}
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)

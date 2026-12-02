@@ -5,8 +5,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.LampWood;
 [Pipeline(typeof(WCSPipeline))]
 public class DarkForestGrass_Grass_Fore : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	public override void OnSpawn()
 	{
 		Texture = ModAsset.DarkForestGrass_Grass.Value;

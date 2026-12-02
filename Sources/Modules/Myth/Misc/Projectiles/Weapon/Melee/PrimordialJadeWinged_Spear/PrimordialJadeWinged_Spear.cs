@@ -1,5 +1,3 @@
-using Terraria.DataStructures;
-
 namespace Everglow.Myth.Misc.Projectiles.Weapon.Melee.PrimordialJadeWinged_Spear;
 
 public class PrimordialJadeWinged_Spear : MeleeProj
@@ -32,11 +30,6 @@ public class PrimordialJadeWinged_Spear : MeleeProj
 		autoEnd = false;
 	}
 
-	public override string TrailShapeTex()
-	{
-		return Commons.ModAsset.Melee_Mod;
-	}
-
 	public override string TrailColorTex()
 	{
 		return ModAsset.Primordial_Jade_Winged_Spear_Melee_Color_Mod;
@@ -61,10 +54,6 @@ public class PrimordialJadeWinged_Spear : MeleeProj
 		player.legPosition = Vector2.Zero;
 		Projectile.Kill();
 		player.GetModPlayer<MEACPlayer>().isUsingMeleeProj = false;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public override void AI()

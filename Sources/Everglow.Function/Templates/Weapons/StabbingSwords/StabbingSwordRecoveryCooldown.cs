@@ -11,8 +11,6 @@ public class StabbingSwordRecoveryCooldown : CooldownBase
 	// The stamina player advances this only while idle and below full stamina.
 	public override bool AutomaticTick => false;
 
-	public override bool CanTickDown => true;
-
 	public override bool PersistentCooldown => true;
 
 	public override bool CooldownNoSave => true;

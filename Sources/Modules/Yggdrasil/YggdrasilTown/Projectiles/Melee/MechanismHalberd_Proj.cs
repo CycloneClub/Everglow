@@ -252,9 +252,4 @@ public class MechanismHalberd_Proj : MeleeProj
 		Projectile.Kill();
 		player.GetModPlayer<MEACPlayer>().isUsingMeleeProj = false;
 	}
-
-	public override void DrawTrail(Color color)
-	{
-		base.DrawTrail(color);
-	}
 }

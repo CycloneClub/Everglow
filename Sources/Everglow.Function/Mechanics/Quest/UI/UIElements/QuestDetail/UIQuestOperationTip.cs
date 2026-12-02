@@ -237,9 +237,4 @@ public class UIQuestOperationTip : UIQuestDetailMaskContentBase<UIQuestDetailTip
 		}
 		base.Draw(sb);
 	}
-
-	protected override void DrawChildren(SpriteBatch sb)
-	{
-		base.DrawChildren(sb);
-	}
 }

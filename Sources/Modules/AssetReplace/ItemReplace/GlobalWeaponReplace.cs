@@ -15,7 +15,6 @@ public class GlobalWeaponReplace : GlobalItem
 		{
 			entity.shoot = ModContent.ProjectileType<PiercingStarlight_New>();
 		}
-		base.SetDefaults(entity);
 	}
 
 	public override bool InstancePerEntity => true;
@@ -38,7 +37,6 @@ public class GlobalWeaponReplace : GlobalItem
 				CurrentPowerfulStabCD_Starlight = 0;
 			}
 		}
-		base.UpdateInventory(entity, player);
 	}
 
 	public override bool AltFunctionUse(Item entity, Player player)

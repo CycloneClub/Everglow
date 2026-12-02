@@ -84,6 +84,5 @@ public class EvilMusicRemnant : ModItem
 				maxFallSpeed *= -0.4f;
 			}
 		}
-		base.Update(ref gravity, ref maxFallSpeed);
 	}
 }

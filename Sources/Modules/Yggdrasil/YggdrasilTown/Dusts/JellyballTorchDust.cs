@@ -2,10 +2,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Dusts;
 
 public class JellyballTorchDust : ModDust
 {
-	public override void OnSpawn(Dust dust)
-	{
-	}
-
 	public override bool Update(Dust dust)
 	{
 		Lighting.AddLight(dust.position, new Vector3(0f, 0f, 0.8f) * dust.scale);

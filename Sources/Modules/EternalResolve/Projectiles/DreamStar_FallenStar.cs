@@ -44,7 +44,6 @@ namespace Everglow.EternalResolve.Projectiles
 		public override void OnSpawn(IEntitySource source)
 		{
 			SoundEngine.PlaySound(SoundID.Item9);
-			base.OnSpawn(source);
 		}
 
 		public override void AI()

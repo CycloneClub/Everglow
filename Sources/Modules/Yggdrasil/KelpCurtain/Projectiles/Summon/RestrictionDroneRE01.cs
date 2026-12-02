@@ -53,8 +53,6 @@ public class RestrictionDroneRE01 : ModProjectile
 		Projectile.timeLeft = 2;
 	}
 
-	public override bool MinionContactDamage() => false;
-
 	public override void AI()
 	{
 		Player owner = Main.player[Projectile.owner];

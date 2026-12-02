@@ -23,7 +23,6 @@ public class UnderwaterGuillotine_Projectile : ModProjectile
 		Projectile.friendly = true;
 		Projectile.hostile = true;
 		Projectile.trap = true;
-		base.SetDefaults();
 	}
 
 	public override void OnSpawn(IEntitySource source)
@@ -127,7 +126,6 @@ public class UnderwaterGuillotine_Projectile : ModProjectile
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCsAndTiles.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

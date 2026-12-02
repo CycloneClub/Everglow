@@ -17,11 +17,6 @@ public class FlameDust1 : Visual
 	public float Rotation;
 	public int Frame = 0;
 
-	public override void OnSpawn()
-	{
-		base.OnSpawn();
-	}
-
 	public override void Update()
 	{
 		Timer++;

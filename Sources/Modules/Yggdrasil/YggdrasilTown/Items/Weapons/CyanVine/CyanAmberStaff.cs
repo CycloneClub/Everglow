@@ -41,11 +41,6 @@ public class CyanAmberStaff : ModItem
 			.Register();
 	}
 
-	public override bool CanUseItem(Player player)
-	{
-		return base.CanUseItem(player);
-	}
-
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 	{
 		Projectile.NewProjectile(source, position + Vector2.Normalize(velocity) * 40, velocity, type, damage, knockback, player.whoAmI);

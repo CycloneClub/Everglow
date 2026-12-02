@@ -381,9 +381,4 @@ public class TeahouseLady : TownNPC_LiveInYggdrasil, INPCQuestIconFrameProvider
 		// Main.spriteBatch.Draw(block, checkPoint.ToWorldCoordinates() - Main.screenPosition, null, new Color(1f, 0f, 0f, 0.5f), 0, block.Size() * 0.5f, 1, SpriteEffects.None, 0);
 		return false;
 	}
-
-	public override void FindFrame(int frameHeight)
-	{
-		base.FindFrame(frameHeight);
-	}
 }

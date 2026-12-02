@@ -82,7 +82,6 @@ public class NormalCableCar : BoxEntity
 			}
 		}
 		Lighting.AddLight(Position + Size * 0.5f, new Vector3(1f, 0.9f, 0.6f));
-		base.AI();
 	}
 
 	public void CheckMouseClick()

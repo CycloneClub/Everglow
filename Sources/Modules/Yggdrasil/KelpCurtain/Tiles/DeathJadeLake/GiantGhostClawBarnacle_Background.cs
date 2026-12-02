@@ -7,11 +7,6 @@ public class GiantGhostClawBarnacle_Background : TileVFX
 {
 	public override CodeLayer DrawLayer => CodeLayer.PostDrawBG;
 
-	public override void Update()
-	{
-		base.Update();
-	}
-
 	public override void OnSpawn()
 	{
 		Texture = ModAsset.GiantGhostClawBarnacle_Background.Value;

@@ -62,10 +62,6 @@ public class LightSeed : ModProjectile
 		target.AddBuff(BuffID.Poisoned, 600);
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Texture2D texture = ModAsset.LightSeed.Value;

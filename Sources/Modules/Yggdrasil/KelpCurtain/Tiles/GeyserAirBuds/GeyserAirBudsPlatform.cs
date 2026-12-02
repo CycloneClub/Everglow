@@ -34,11 +34,6 @@ public class GeyserAirBudsPlatform : ModTile, ITileFluentlyDrawn
 		AddMapEntry(new Color(110, 239, 48));
 	}
 
-	public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)
-	{
-		return base.TileFrame(i, j, ref resetFrame, ref noBreak);
-	}
-
 	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
 	{
 		Tile tile = Main.tile[i, j];

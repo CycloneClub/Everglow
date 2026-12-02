@@ -23,6 +23,5 @@ public class ClothesShopSofa_Feature_Nature_Item : ModItem
 			PlaceState = (PlaceState + 1) % 2;
 		}
 		Item.placeStyle = Math.Max(player.direction, 0) + PlaceState * 2;
-		base.HoldItem(player);
 	}
 }

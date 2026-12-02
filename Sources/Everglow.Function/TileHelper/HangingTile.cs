@@ -207,7 +207,6 @@ public abstract class HangingTile : ModTile, ITileFluentlyDrawn
 			tile.TileFrameX = 0;
 			tile.TileFrameY = 0;
 		}
-		base.HitWire(i, j);
 	}
 
 	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
@@ -216,7 +215,6 @@ public abstract class HangingTile : ModTile, ITileFluentlyDrawn
 		{
 			RopesOfAllThisTileInTheWorld.Remove(new Point(i, j));
 		}
-		base.KillTile(i, j, ref fail, ref effectOnly, ref noItem);
 	}
 
 	/// <summary>
@@ -231,7 +229,6 @@ public abstract class HangingTile : ModTile, ITileFluentlyDrawn
 		{
 			AddRope(i, j);
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	/// <summary>
@@ -486,16 +483,6 @@ public abstract class HangingTile : ModTile, ITileFluentlyDrawn
 		}
 	}
 
-	/// <summary>
-	/// Highlight a knob which can adjust the rope.
-	/// </summary>
-	/// <param name="i"></param>
-	/// <param name="j"></param>
-	public override void MouseOver(int i, int j)
-	{
-		base.MouseOver(i, j);
-	}
-
 	public override void MouseOverFar(int i, int j)
 	{
 		Player player = Main.LocalPlayer;
@@ -545,17 +532,6 @@ public abstract class HangingTile : ModTile, ITileFluentlyDrawn
 				}
 			}
 		}
-	}
-
-	/// <summary>
-	/// Right click to adjust cable length.
-	/// </summary>
-	/// <param name="i"></param>
-	/// <param name="j"></param>
-	/// <returns></returns>
-	public override bool RightClick(int i, int j)
-	{
-		return base.RightClick(i, j);
 	}
 
 	/// <summary>

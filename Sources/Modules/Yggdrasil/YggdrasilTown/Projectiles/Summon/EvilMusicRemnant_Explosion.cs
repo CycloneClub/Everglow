@@ -21,10 +21,6 @@ public class EvilMusicRemnant_Explosion : ModProjectile
 
 	public override string Texture => ModAsset.EvilMusicRemnant_Minion_Mod;
 
-	public override void AI()
-	{
-	}
-
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		if (Main.expertMode)

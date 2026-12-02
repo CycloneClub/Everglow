@@ -100,9 +100,4 @@ public class GlowWoodChest : ModTile
 	// string chestName = ContainerName.GetDefault();
 	// FurnitureUtils.ChestMouseFar<Items.Furnitures.GlowWoodChest>(chestName, i, j);
 	// }
-
-	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		base.PostDraw(i, j, spriteBatch);
-	}
 }

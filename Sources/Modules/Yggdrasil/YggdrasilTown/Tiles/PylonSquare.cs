@@ -20,11 +20,6 @@ public class PylonSquare : BackgroundSlideBase
 		Shader = Effects.XWrap_YWrap_Shader;
 	}
 
-	public override void Update()
-	{
-		base.Update();
-	}
-
 	public override void Draw()
 	{
 		Texture2D chain = ModAsset.PylonSquare_Chain.Value;

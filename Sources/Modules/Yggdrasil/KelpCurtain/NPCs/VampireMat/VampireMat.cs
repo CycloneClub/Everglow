@@ -926,7 +926,6 @@ public class VampireMat : ModNPC
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		OnVampireMatHitPlayer(target, info.Damage);
-		base.OnHitPlayer(target, info);
 	}
 
 	public static void OnVampireMatHitPlayer(Player target, int damage)
@@ -1004,12 +1003,6 @@ public class VampireMat : ModNPC
 		npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<VampireMatRelic>()));
 		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<VampireMatTrophy>(), 10));
 		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<FleshOfVampireMat>(), 1, 1, 1));
-		base.ModifyNPCLoot(npcLoot);
-	}
-
-	public override float SpawnChance(NPCSpawnInfo spawnInfo)
-	{
-		return 0;
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

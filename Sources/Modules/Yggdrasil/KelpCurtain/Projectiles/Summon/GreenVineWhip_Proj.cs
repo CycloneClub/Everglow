@@ -12,10 +12,6 @@ public class GreenVineWhip_Proj : WhipProjectile
 		DustType = ModContent.DustType<YggdrasilCyatheaLeafDust>();
 	}
 
-	public override void GenerateDusts() => base.GenerateDusts();
-
-	public override void DrawWhip(float foreStep = 0) => base.DrawWhip(foreStep);
-
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{
 		Player player = Main.player[Projectile.owner];
@@ -24,6 +20,5 @@ public class GreenVineWhip_Proj : WhipProjectile
 		{
 			target.AddBuff(BuffID.Poisoned, 300);
 		}
-		base.OnHitNPC(target, hit, damageDone);
 	}
 }

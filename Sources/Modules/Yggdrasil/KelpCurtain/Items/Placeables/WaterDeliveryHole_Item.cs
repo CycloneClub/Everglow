@@ -58,7 +58,6 @@ public class WaterDeliveryHole_Item : ModItem
 		{
 			Main.placementPreview = true;
 		}
-		base.HoldItem(player);
 	}
 
 	public override bool CanUseItem(Player player)

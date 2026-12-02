@@ -47,7 +47,6 @@ public class DeadBeetleEgg_Beetle : ModProjectile
 		Projectile.ai[0] = 0;
 		Projectile.ai[1] = 0;
 		EnemyTarget = -1;
-		base.OnSpawn(source);
 	}
 
 	public override void AI()

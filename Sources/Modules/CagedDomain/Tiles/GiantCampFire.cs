@@ -80,7 +80,6 @@ public class GiantCampFire : ModTile, ISceneTile
 				Ins.VFXManager.Add(smog);
 			}
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 }
 

@@ -190,9 +190,4 @@ public class Pycnidium_Explosion : ModProjectile, IWarpProjectile
 
 		// target.AddBuff(ModContent.BuffType<LichenInfected>(), 300);
 	}
-
-	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
-	{
-		base.ModifyHitNPC(target, ref modifiers);
-	}
 }

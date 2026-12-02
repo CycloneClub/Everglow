@@ -58,7 +58,6 @@ public class TuskBloodPool : ModProjectile
 		Projectile projectile = Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<TuskBloodPool_Open>(), 0, 0, Projectile.owner, Main.rand.NextFloat(1), Main.rand.NextFloat(1));
 		TuskBloodPool_Open tbpo = projectile.ModProjectile as TuskBloodPool_Open;
 		tbpo.DissolvingTile = DissolvingTile;
-		base.OnSpawn(source);
 	}
 
 	public override void AI()

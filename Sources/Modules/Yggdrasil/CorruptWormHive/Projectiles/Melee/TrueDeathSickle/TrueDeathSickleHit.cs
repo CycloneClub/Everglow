@@ -9,8 +9,6 @@ public class TrueDeathSickleHit : ModProjectile, IWarpProjectile
 
 	public override string Texture => "Everglow/Myth/TheFirefly/Projectiles/MothBall";
 
-	public override bool CloneNewInstances => false;
-
 	public override bool IsCloneable => false;
 
 	public override void SetDefaults()

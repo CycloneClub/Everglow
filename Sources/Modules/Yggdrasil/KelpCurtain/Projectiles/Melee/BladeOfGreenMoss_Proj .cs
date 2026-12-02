@@ -18,11 +18,6 @@ public class BladeOfGreenMoss_Proj : MeleeProj
 		maxClickTimer = 240;
 	}
 
-	public override string TrailShapeTex()
-	{
-		return Commons.ModAsset.Melee_Mod;
-	}
-
 	public override string TrailColorTex()
 	{
 		return ModAsset.Blade_Of_Green_Moss_Color_Mod;

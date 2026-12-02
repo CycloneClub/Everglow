@@ -13,8 +13,4 @@ public class Casserole_Item : ModItem
 		Item.height = 40;
 		Item.value = 1000;
 	}
-
-	public override void HoldItem(Player player)
-	{
-	}
 }

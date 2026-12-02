@@ -84,7 +84,6 @@ public class GreenSungloSpore : TrailingProjectile
 
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
-		base.ModifyHitNPC(target, ref modifiers);
 		modifiers.FinalDamage *= 0;
 		modifiers.HideCombatText();
 	}
@@ -98,11 +97,6 @@ public class GreenSungloSpore : TrailingProjectile
 			Main.spriteBatch.Draw(texMain, Projectile.Center - Main.screenPosition - Projectile.velocity, null, lightColor, Projectile.velocity.ToRotation() + MathHelper.PiOver2 * 0.5f, texMain.Size() / 2f, 0.8f, SpriteEffects.None, 0);
 		}
 		return false;
-	}
-
-	public override void DrawTrail()
-	{
-		base.DrawTrail();
 	}
 
 	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue)

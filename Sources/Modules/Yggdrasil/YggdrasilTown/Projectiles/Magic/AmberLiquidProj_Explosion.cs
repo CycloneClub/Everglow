@@ -1,5 +1,4 @@
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
 
@@ -92,10 +91,6 @@ public class AmberLiquidProj_Explosion : ModProjectile, IWarpProjectile
 			ai = new float[] { Main.rand.NextFloat(0.0f, 0.93f), 0 },
 		};
 		Ins.VFXManager.Add(somg);
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public override void AI()

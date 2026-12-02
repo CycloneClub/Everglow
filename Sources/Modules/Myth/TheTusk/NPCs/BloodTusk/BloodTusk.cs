@@ -220,23 +220,6 @@ public class BloodTusk : ModNPC
 		BottomDissolvePoint = NPC.Bottom;
 	}
 
-	public override void BossHeadSlot(ref int index)
-	{
-		// if (firstIcon == 9999999)
-		// {
-		// firstIcon = index;
-		// }
-		// int slot = SecondStageHeadSlot;
-		// if (NPC.alpha == 0 && slot != -1)
-		// {
-		// index = slot;
-		// }
-		// if (NPC.alpha > 0)
-		// {
-		// index = firstIcon;
-		// }
-	}
-
 	public override void AI()
 	{
 		if (State != (int)States.Sleep)
@@ -1495,11 +1478,6 @@ public class BloodTusk : ModNPC
 		bars.Add(position, Lighting.GetColor(position.ToTileCoordinates()) * alpha, coord);
 	}
 
-	public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
-	{
-		return base.DrawHealthBar(hbPosition, ref scale, ref position);
-	}
-
 	public override void ModifyHoverBoundingBox(ref Rectangle boundingBox)
 	{
 		Rectangle rectangle = NPC.Hitbox;
@@ -1535,6 +1513,5 @@ public class BloodTusk : ModNPC
 		rule.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<ToothStaff>(), ModContent.ItemType<ToothBow>(), ModContent.ItemType<ToothSpear>(), ModContent.ItemType<TuskLace>(), ModContent.ItemType<ToothMagicBall>(), ModContent.ItemType<BloodyBoneYoyo>(), ModContent.ItemType<SpineGun>(), ModContent.ItemType<ToothKnife>()));
 
 		npcLoot.Add(rule);
-		base.ModifyNPCLoot(npcLoot);
 	}
 }

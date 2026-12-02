@@ -30,10 +30,6 @@ public class StoneTuskSmall : ModTile
 		num = fail ? 1 : 3;
 	}
 
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
-	}
-
 	public override IEnumerable<Item> GetItemDrops(int i, int j)
 	{
 		yield return new Item(ModContent.ItemType<Items.Materials.StoneTusk>(), 2);

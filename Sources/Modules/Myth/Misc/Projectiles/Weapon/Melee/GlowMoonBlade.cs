@@ -34,7 +34,6 @@ public class GlowMoonBlade : ModProjectile
 	{
 		SoundEngine.PlaySound(SoundID.Item60);
 		Energy = 400;
-		base.OnSpawn(source);
 	}
 
 	public override void AI()
@@ -138,6 +137,5 @@ public class GlowMoonBlade : ModProjectile
 		{
 			p0.scale = Energy / 50f * 0.6f;
 		}
-		base.OnHitNPC(target, hit, damageDone);
 	}
 }

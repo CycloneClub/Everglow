@@ -160,7 +160,6 @@ public class ToothBow_BloodArrow : ModProjectile
 		{
 			Projectile.friendly = false;
 		}
-		base.OnHitNPC(target, hit, damageDone);
 	}
 
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
@@ -177,6 +176,5 @@ public class ToothBow_BloodArrow : ModProjectile
 			gore.velocity = Projectile.velocity;
 			gore.rotation = Projectile.rotation;
 		}
-		base.OnKill(timeLeft);
 	}
 }

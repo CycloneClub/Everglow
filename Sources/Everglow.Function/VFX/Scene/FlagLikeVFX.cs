@@ -1,4 +1,3 @@
-using Everglow.Commons.Enums;
 using Everglow.Commons.Utilities;
 using Everglow.Commons.Vertex;
 using Everglow.Commons.VFX.Pipelines;
@@ -11,8 +10,6 @@ namespace Everglow.Commons.VFX.Scene;
 [Pipeline(typeof(WCSPipeline))]
 public class FlagLikeVFX : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	public Vector2[,] Meshgrid;
 
 	public Vector2 AnchorOffset = Vector2.zeroVector;

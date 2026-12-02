@@ -51,9 +51,4 @@ public class DarkMassacreDagger : ModItem
 	{
 		return true;
 	}
-
-	public override bool? UseItem(Player player)
-	{
-		return null;
-	}
 }

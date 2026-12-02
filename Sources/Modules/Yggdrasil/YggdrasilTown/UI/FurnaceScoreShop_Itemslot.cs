@@ -63,9 +63,4 @@ public class FurnaceScoreShop_Itemslot : UIItemSlot
 	{
 		return false;
 	}
-
-	public override void Update(GameTime gameTime)
-	{
-		base.Update(gameTime);
-	}
 }

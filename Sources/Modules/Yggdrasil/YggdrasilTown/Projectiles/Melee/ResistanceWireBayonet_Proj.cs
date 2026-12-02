@@ -103,11 +103,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Melee
 			}
 		}
 
-		public override void DrawItem(Color lightColor)
-		{
-			base.DrawItem(lightColor);
-		}
-
 		public override void AI()
 		{
 			Player player = Main.player[Projectile.owner];

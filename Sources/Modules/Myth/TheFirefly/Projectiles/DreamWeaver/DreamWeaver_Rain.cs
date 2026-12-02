@@ -1,7 +1,6 @@
 using Everglow.Commons.Templates.Weapons;
 using Everglow.Myth.TheFirefly.Dusts;
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace Everglow.Myth.TheFirefly.Projectiles.DreamWeaver;
 
@@ -26,11 +25,6 @@ public class DreamWeaver_Rain : TrailingProjectile
 	}
 
 	private int breakTime = 200;
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		base.OnSpawn(source);
-	}
 
 	public override void Behaviors()
 	{
@@ -120,14 +114,5 @@ public class DreamWeaver_Rain : TrailingProjectile
 			d0.velocity = new Vector2(0, -Main.rand.NextFloat(0.5f, 2f)) * 2;
 		}
 		Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<DreamWeaver_Hit>(), Projectile.damage, Projectile.knockBack, Projectile.owner, Main.rand.NextFloat(0.7f, 1.3f));
-	}
-
-	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0) => base.GetTrailColor(style, worldPos, index, ref factor, extraValue0, extraValue1);
-
-	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue) => base.ModifyTrailTextureCoordinate(factor, timeValue, phase, widthValue);
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-		base.OnHitNPC(target, hit, damageDone);
 	}
 }

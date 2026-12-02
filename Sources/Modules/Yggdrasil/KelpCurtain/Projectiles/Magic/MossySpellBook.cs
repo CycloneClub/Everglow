@@ -29,7 +29,6 @@ public class MossySpellBook : MagicBookProjectile
 		BackTexture = ModAsset.MossySpellBack.Value;
 		PaperTexture = ModAsset.MossySpellPaper.Value;
 		FrontTexture = ModAsset.MossySpellFront.Value;
-		base.OnSpawn(source);
 	}
 
 	public int UseCount = 0;

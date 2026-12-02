@@ -4,10 +4,6 @@ namespace Everglow.Yggdrasil.KelpCurtain.Buffs;
 
 public class DevilHeartSetBuff : ModBuff
 {
-	public override void SetStaticDefaults()
-	{
-	}
-
 	public override void Update(Player player, ref int buffIndex)
 	{
 		player.GetDamage<MagicDamageClass>() += 0.06f; // +6% magic damage

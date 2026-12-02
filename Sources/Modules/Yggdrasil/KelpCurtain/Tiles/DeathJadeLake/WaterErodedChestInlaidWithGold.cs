@@ -158,9 +158,4 @@ public class WaterErodedChestInlaidWithGold : ModTile
 			player.cursorItemIconID = ItemID.None;
 		}
 	}
-
-	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		base.PostDraw(i, j, spriteBatch);
-	}
 }

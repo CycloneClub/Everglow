@@ -98,10 +98,6 @@ public class DreamWeaverII : TrailingProjectile
 		Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<DreamWeaver_Hit>(), Projectile.damage, Projectile.knockBack, Projectile.owner, power);
 	}
 
-	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0) => base.GetTrailColor(style, worldPos, index, ref factor, extraValue0, extraValue1);
-
-	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue) => base.ModifyTrailTextureCoordinate(factor, timeValue, phase, widthValue);
-
 	public override void DrawSelf()
 	{
 		var texMain = Commons.ModAsset.Drop.Value;
@@ -111,10 +107,5 @@ public class DreamWeaverII : TrailingProjectile
 			power = 0.2f;
 		}
 		Main.spriteBatch.Draw(texMain, Projectile.Center - Main.screenPosition - Projectile.velocity * 0.1f, null, new Color(0, 0.6f, 1f, 0), Projectile.rotation, texMain.Size() / 2f, power, SpriteEffects.None, 0);
-	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-		base.OnHitNPC(target, hit, damageDone);
 	}
 }

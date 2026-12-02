@@ -1,5 +1,3 @@
-using Terraria.DataStructures;
-
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
 
 public class VitalizedRocksProj_Explosion : ModProjectile
@@ -22,10 +20,6 @@ public class VitalizedRocksProj_Explosion : ModProjectile
 		Projectile.usesLocalNPCImmunity = true;
 		Projectile.localNPCHitCooldown = 20;
 		Projectile.DamageType = DamageClass.Magic;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public override void AI()
@@ -97,6 +91,5 @@ public class VitalizedRocksProj_Explosion : ModProjectile
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		modifiers.HitDirectionOverride = target.Center.X > Projectile.Center.X ? 1 : -1;
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 }

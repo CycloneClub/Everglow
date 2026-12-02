@@ -8,10 +8,6 @@ namespace Everglow.Myth.Misc.Projectiles.Weapon.Ranged.Slingshots;
 
 public class GlowSporeBead : SlingshotAmmo
 {
-	public override void SetDef()
-	{
-	}
-
 	public override void AI()
 	{
 		if (timeTokill >= 0 && timeTokill <= 2)

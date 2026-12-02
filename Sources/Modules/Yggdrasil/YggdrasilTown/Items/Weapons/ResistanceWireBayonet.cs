@@ -49,8 +49,6 @@ public class ResistanceWireBayonet : StabbingSwordItem
 		return true;
 	}
 
-	public override void Update(ref float gravity, ref float maxFallSpeed) => base.Update(ref gravity, ref maxFallSpeed);
-
 	public override void UpdateInventory(Player player)
 	{
 		if (Power < 100)
@@ -62,11 +60,6 @@ public class ResistanceWireBayonet : StabbingSwordItem
 			Power = 100;
 		}
 		base.UpdateInventory(player);
-	}
-
-	public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
-	{
-		return base.PreDrawInWorld(spriteBatch, lightColor, alphaColor, ref rotation, ref scale, whoAmI);
 	}
 
 	public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)

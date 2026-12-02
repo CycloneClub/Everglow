@@ -466,6 +466,5 @@ public class AcytaeaSword_Projectile_Tornado : ModProjectile, IWarpProjectile, I
 			Ins.VFXManager.Add(acytaeaFlame);
 		}
 		target.AddBuff(ModContent.BuffType<AcytaeaInferno>(), 450);
-		base.OnHitPlayer(target, info);
 	}
 }

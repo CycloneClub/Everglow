@@ -17,11 +17,6 @@ public class BrownCaterpillar : Caterpillar
 		DustType = ModContent.DustType<VerdantBlood>();
 	}
 
-	public override float SpawnChance(NPCSpawnInfo spawnInfo)
-	{
-		return 0f;
-	}
-
 	public override bool PreKill()
 	{
 		for (int j = 0; j < Segments.Count; j++)

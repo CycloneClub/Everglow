@@ -121,7 +121,6 @@ public class AncientPhantom_Sheild : Fighter
 	public override void ModifyHitByItem(Player player, Item item, ref NPC.HitModifiers modifiers)
 	{
 		HitInSheild(ref modifiers);
-		base.ModifyHitByItem(player, item, ref modifiers);
 	}
 
 	public override void ModifyHitByProjectile(Projectile projectile, ref NPC.HitModifiers modifiers)
@@ -130,7 +129,6 @@ public class AncientPhantom_Sheild : Fighter
 		{
 			HitInSheild(ref modifiers);
 		}
-		base.ModifyHitByProjectile(projectile, ref modifiers);
 	}
 
 	public void HitInSheild(ref NPC.HitModifiers modifiers)
@@ -171,7 +169,6 @@ public class AncientPhantom_Sheild : Fighter
 		{
 			HurtValue = 60f;
 		}
-		base.HitEffect(hit);
 	}
 
 	public override void OnKill()
@@ -197,11 +194,6 @@ public class AncientPhantom_Sheild : Fighter
 			};
 			Ins.VFXManager.Add(dustVFX);
 		}
-	}
-
-	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		return true;
 	}
 
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
@@ -265,9 +257,5 @@ public class AncientPhantom_Sheild : Fighter
 		Main.spriteBatch.Draw(progressTexture, progressPosition + linePositionOffset, null, frameColor, 0, progressTexture.Size() / 2, lineScaleOuter, SpriteEffects.None, 0);
 		Main.spriteBatch.Draw(progressTexture, progressPosition + linePositionOffset, null, lineColor, 0, progressTexture.Size() / 2, lineScale, SpriteEffects.None, 0);
 		Main.spriteBatch.Draw(progressTexture, progressPosition + linePositionOffset, null, lineColorInner, 0, progressTexture.Size() / 2, lineScale2, SpriteEffects.None, 0);
-	}
-
-	public override void ModifyNPCLoot(NPCLoot npcLoot)
-	{
 	}
 }

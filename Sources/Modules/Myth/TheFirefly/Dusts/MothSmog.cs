@@ -2,10 +2,6 @@ namespace Everglow.Myth.TheFirefly.Dusts;
 
 public class MothSmog : ModDust
 {
-	public override void OnSpawn(Dust dust)
-	{
-	}
-
 	public override bool Update(Dust dust)
 	{
 		dust.position += dust.velocity;

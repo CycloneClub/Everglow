@@ -33,11 +33,6 @@ namespace Everglow.EternalResolve.Projectiles
 			base.OnSpawn(source);
 		}
 
-		public override void DrawEffect(Color lightColor)
-		{
-			base.DrawEffect(lightColor);
-		}
-
 		public override void AI()
 		{
 			if (Main.rand.NextBool(7))

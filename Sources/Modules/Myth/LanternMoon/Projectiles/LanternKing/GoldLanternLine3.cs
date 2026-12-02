@@ -31,11 +31,6 @@ public class GoldLanternLine3 : TrailingProjectile
 		Lighting.AddLight(Projectile.Center, new Vector3(1f, 1f, 0) * TrailWidth / 7f);
 	}
 
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return base.PreDraw(ref lightColor);
-	}
-
 	public override void DrawSelf()
 	{
 		Texture2D star = Commons.ModAsset.StarSlash.Value;
@@ -54,10 +49,6 @@ public class GoldLanternLine3 : TrailingProjectile
 		Texture2D spot = Commons.ModAsset.LightPoint2.Value;
 		Main.spriteBatch.Draw(spot, Projectile.Center - Main.screenPosition, null, new Color(1f, 1f, 0.7f, 0), (float)Main.timeForVisualEffects * 0.04f, spot.Size() / 2f, width, SpriteEffects.None, 0);
 	}
-
-	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0) => base.GetTrailColor(style, worldPos, index, ref factor, extraValue0, extraValue1);
-
-	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue) => base.ModifyTrailTextureCoordinate(factor, timeValue, phase, widthValue);
 
 	public override void DestroyEntityEffect()
 	{

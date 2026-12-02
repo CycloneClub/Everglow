@@ -75,8 +75,6 @@ public class FemaleLampLeaves_Leaf : TileVFX
 
 public class FemaleLampLeaves_Leaf_Fore : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	public override void OnSpawn()
 	{
 		Texture = ModAsset.FemaleLampWood_Leaves.Value;

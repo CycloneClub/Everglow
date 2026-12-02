@@ -228,7 +228,6 @@ internal class DrawIIID : ModSystem
 		{
 			CreateRender();
 		}
-		base.OnModLoad();
 	}
 
 	public void CreateRender()

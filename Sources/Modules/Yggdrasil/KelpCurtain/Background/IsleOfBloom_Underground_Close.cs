@@ -17,11 +17,6 @@ public class IsleOfBloom_Underground_Close : BackgroundSlideBase
 		Shader = Effects.XWrap_YClamp_Shader;
 	}
 
-	public override void Update()
-	{
-		base.Update();
-	}
-
 	public override void Draw()
 	{
 		var bars = new List<Vertex2D>();

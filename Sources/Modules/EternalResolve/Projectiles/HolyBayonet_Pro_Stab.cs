@@ -44,7 +44,6 @@ namespace Everglow.EternalResolve.Projectiles
 			Projectile.NewProjectileDirect(Projectile.GetSource_OnHit(target), target.Center + newAddPos * 0.9f, -newAddPos * 0.14f, ModContent.ProjectileType<HolyBayonet_Slash>(), Projectile.damage / 6, Projectile.knockBack, Projectile.owner);
 			newAddPos = addPos;
 			Projectile.NewProjectileDirect(Projectile.GetSource_OnHit(target), target.Center + newAddPos * 1.2f, -newAddPos * 0.3f, ModContent.ProjectileType<HolyBayonet_Slash>(), Projectile.damage / 6, Projectile.knockBack, Projectile.owner);
-			base.OnHitNPC(target, hit, damageDone);
 		}
 	}
 }

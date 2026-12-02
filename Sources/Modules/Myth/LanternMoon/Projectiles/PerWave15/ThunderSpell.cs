@@ -106,13 +106,11 @@ public class ThunderSpell : ModProjectile
 		target.AddBuff(ModContent.BuffType<ShortImmune3>(), 6);
 		KillEffect();
 		Projectile.Kill();
-		base.OnHitPlayer(target, info);
 	}
 
 	public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
 	{
 		modifiers.Knockback *= 0;
-		base.ModifyHitPlayer(target, ref modifiers);
 	}
 
 	public override bool OnTileCollide(Vector2 oldVelocity)
@@ -162,7 +160,6 @@ public class ThunderSpell : ModProjectile
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCs.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

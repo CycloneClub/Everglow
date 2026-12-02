@@ -28,11 +28,6 @@ public class BronzeLotusLamp_Weapon : ModProjectile
 		Projectile.rotation = mouseToPlayer.ToRotation() + MathHelper.PiOver4;
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-		base.OnHitNPC(target, hit, damageDone);
-	}
-
 	public override void AI()
 	{
 		HeldProjectileAI();

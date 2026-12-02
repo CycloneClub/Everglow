@@ -60,6 +60,5 @@ public class CanteenDoor : RoomDoorTile
 		}
 		var texture = ModContent.Request<Texture2D>(Texture).Value;
 		spriteBatch.Draw(texture, new Vector2(i, j) * 16 - Main.screenPosition + zero, new Rectangle(tile.TileFrameX + 90, tile.TileFrameY, 16, 16), new Color(0.4f, 0.4f, 0.4f, 0), 0, Vector2.zeroVector, 1, SpriteEffects.None, 0);
-		base.PostDraw(i, j, spriteBatch);
 	}
 }

@@ -4,7 +4,6 @@ using Terraria.GameContent.Bestiary;
 using Everglow.Myth.LanternMoon.Gores;
 using Everglow.Myth.LanternMoon.Projectiles.PerWave15;
 using Everglow.Myth.LanternMoon.VFX;
-using Terraria.DataStructures;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -45,10 +44,6 @@ public class GreenFlameLantern : LanternMoonNPC
 		NPC.noTileCollide = true;
 		NPC.HitSound = SoundID.NPCHit3;
 		LanternMoonScore = 40;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public override void FindFrame(int frameHeight)
@@ -128,8 +123,6 @@ public class GreenFlameLantern : LanternMoonNPC
 		Lighting.AddLight(NPC.Center + new Vector2(0, 24), new Vector3(1f, 0.2f, 0f));
 		Lighting.AddLight(NPC.Center + new Vector2(0, -30), new Vector3(0f, 0.7f, 1f));
 	}
-
-	public override void HitEffect(NPC.HitInfo hit) => base.HitEffect(hit);
 
 	public override void OnKill()
 	{

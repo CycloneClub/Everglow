@@ -224,7 +224,6 @@ namespace Everglow.EternalResolve.Projectiles
 					Projectile.damage / 7, Projectile.knockBack * 0.6f, Projectile.owner, target.whoAmI);
 				p0.timeLeft = 240 + k * 5;
 			}
-			base.OnHitNPC(target, hit, damageDone);
 		}
 
 		public override void OnSpawn(IEntitySource source)

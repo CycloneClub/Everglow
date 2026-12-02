@@ -159,7 +159,6 @@ public class DragonChest_DarkDragonRoom : ModTile
 
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
 	{
-		base.PostDraw(i, j, spriteBatch);
 		Tile tile = Main.tile[i, j];
 		int left = i - tile.TileFrameX / 18;
 		int top = j - tile.TileFrameY / 18;

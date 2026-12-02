@@ -1,5 +1,4 @@
 using Everglow.Commons.DataStructures;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs.Fevens;
 
@@ -20,10 +19,6 @@ public class Fevens_AttackTarget : ModProjectile
 	}
 
 	public Vector2 TargetPosition = Vector2.zeroVector;
-
-	public override void OnSpawn(IEntitySource source)
-	{
-	}
 
 	public override void AI()
 	{

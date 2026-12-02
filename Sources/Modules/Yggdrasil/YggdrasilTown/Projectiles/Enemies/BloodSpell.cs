@@ -228,11 +228,6 @@ public class BloodSpell : ModProjectile
 		}
 	}
 
-	public override bool OnTileCollide(Vector2 oldVelocity)
-	{
-		return true;
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Texture2D fbm = Commons.ModAsset.FBM.Value;

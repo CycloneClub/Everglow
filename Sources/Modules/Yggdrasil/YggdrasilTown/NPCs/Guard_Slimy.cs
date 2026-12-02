@@ -167,8 +167,4 @@ public class Guard_Slimy : ModNPC
 		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, spriteEffect, 0);
 		return false;
 	}
-
-	public override void OnKill()
-	{
-	}
 }

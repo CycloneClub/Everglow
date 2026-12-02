@@ -29,7 +29,6 @@ public class HydraBudWall : ModTile
 		r = 0.7f;
 		g = 1f;
 		b = 1.1f;
-		base.ModifyLight(i, j, ref r, ref g, ref b);
 	}
 
 	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)

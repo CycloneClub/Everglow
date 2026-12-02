@@ -13,10 +13,6 @@ public class ScaleWingBlade : ModItem
 	// MothEye mothEye = ModContent.GetInstance<MothEye>();
 	public Player owner;
 
-	public override void SetStaticDefaults()
-	{
-	}
-
 	public override void SetDefaults()
 	{
 		Item.useStyle = ItemUseStyleID.Swing;

@@ -200,11 +200,6 @@ public class IcedSpear : ModProjectile
 		return Collision.SolidCollision(positon, 0, 0);
 	}
 
-	public override bool OnTileCollide(Vector2 oldVelocity)
-	{
-		return true;
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Texture2D texStick = ModAsset.IcedSpear_Stick.Value;

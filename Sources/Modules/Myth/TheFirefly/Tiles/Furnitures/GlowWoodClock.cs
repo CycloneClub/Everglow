@@ -63,6 +63,5 @@ public class GlowWoodClock : ModTile
 			spriteBatch.Draw(hourHand, new Vector2(i * 16, j * 16) - Main.screenPosition + zero + offset, null, Color.White, MythUtils.GetHourHandRotation(), new Vector2(0.5f, 6f), 2, SpriteEffects.None, 0);
 			spriteBatch.Draw(minuteHand, new Vector2(i * 16, j * 16) - Main.screenPosition + zero + offset, null, Color.White, MythUtils.GetMinuteHandRotation(), new Vector2(0.5f, 6f), 1.8f, SpriteEffects.None, 0);
 		}
-		base.PostDraw(i, j, spriteBatch);
 	}
 }

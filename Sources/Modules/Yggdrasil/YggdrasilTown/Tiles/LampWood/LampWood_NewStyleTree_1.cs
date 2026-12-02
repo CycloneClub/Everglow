@@ -19,7 +19,6 @@ public class LampWood_NewStyleTree_1 : ShapeDataTile, ITileFluentlyDrawn
 
 	public override void PostSetDefaults()
 	{
-		base.PostSetDefaults();
 		MultiItem = true;
 		TileID.Sets.IsATreeTrunk[Type] = true;
 		CustomItemType = ModContent.ItemType<LampWood_Wood>();

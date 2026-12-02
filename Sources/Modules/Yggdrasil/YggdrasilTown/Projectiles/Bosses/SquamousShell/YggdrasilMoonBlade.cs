@@ -24,7 +24,6 @@ public class YggdrasilMoonBlade : ModProjectile, IWarpProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		startVelocity = Vector2.Normalize(Projectile.velocity);
-		base.OnSpawn(source);
 	}
 
 	public void GenerateSmog(int Frequency)
@@ -150,17 +149,6 @@ public class YggdrasilMoonBlade : ModProjectile, IWarpProjectile
 		{
 			target.AddBuff(BuffID.BrokenArmor, 240);
 		}
-		base.ModifyHitPlayer(target, ref modifiers);
-	}
-
-	public override bool OnTileCollide(Vector2 oldVelocity)
-	{
-		return true;
-	}
-
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-	{
-		return base.Colliding(projHitbox, targetHitbox);
 	}
 
 	public override void OnKill(int timeLeft)

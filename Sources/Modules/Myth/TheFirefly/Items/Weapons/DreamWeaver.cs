@@ -45,6 +45,5 @@ public class DreamWeaver : SpellTomeItem// TODO:织梦丝雨
 			p0.CritChance = player.GetWeaponCrit(player.HeldItem);
 			p0.scale = 0;
 		}
-		base.HoldItem(player);
 	}
 }

@@ -62,11 +62,6 @@ public abstract class FireworkProjectile : ModProjectile
 	{
 	}
 
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-	{
-		return base.Colliding(projHitbox, targetHitbox);
-	}
-
 	public static Vector3 RodriguesRotate(Vector3 origVec, Vector3 axis, float theta)
 	{
 		if (axis != new Vector3(0, 0, 0))

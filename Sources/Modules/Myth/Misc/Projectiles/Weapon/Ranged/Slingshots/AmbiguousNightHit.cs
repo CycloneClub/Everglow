@@ -57,10 +57,6 @@ public class AmbiguousNightHit : ModProjectile
 		}
 	}
 
-	public override void PostDraw(Color lightColor)
-	{
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Texture2D shadow = ModAsset.CursedHit.Value;

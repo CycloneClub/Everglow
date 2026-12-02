@@ -41,7 +41,6 @@ public class KillLanternMoonMobs : ModProjectile, IWarpProjectile
 			skyEffect.Active = true;
 			skyEffect.SkyPower = (Timer - 60) / 20f;
 		}
-		base.AI();
 	}
 
 	public override void OnSpawn(IEntitySource source)
@@ -178,11 +177,5 @@ public class KillLanternMoonMobs : ModProjectile, IWarpProjectile
 			target.active = false;
 		}
 		Projectile.NewProjectileDirect(Projectile.GetSource_OnHit(target), target.Center, Vector2.zeroVector, ModContent.ProjectileType<SphereLanternProj>(), 20, 1, Projectile.owner);
-		base.OnHitNPC(target, hit, damageDone);
-	}
-
-	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
-	{
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 }

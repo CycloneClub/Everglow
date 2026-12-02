@@ -61,11 +61,6 @@ public class Fevens_TaijutsuSlash_Down : ModProjectile, IWarpProjectile_WarpStyl
 		return base.PreAI();
 	}
 
-	public override bool ShouldUpdatePosition()
-	{
-		return true;
-	}
-
 	public override void AI()
 	{
 		if (FirstDirection == 0)
@@ -166,7 +161,6 @@ public class Fevens_TaijutsuSlash_Down : ModProjectile, IWarpProjectile_WarpStyl
 			HitPlayers.Add(target.whoAmI);
 		}
 		target.AddBuff(ModContent.BuffType<ShortImmune12>(), 15);
-		base.OnHitPlayer(target, info);
 	}
 
 	public List<Vector2> SmoothTrail = new List<Vector2>();

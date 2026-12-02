@@ -57,7 +57,6 @@ namespace Everglow.EternalResolve.Projectiles
 		{
 			Player player = Main.player[Projectile.owner];
 			player.ClearBuff(ModContent.BuffType<BloodSwordStrikeBuff>());
-			base.OnKill(timeLeft);
 		}
 
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

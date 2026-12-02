@@ -35,12 +35,6 @@ public class MeltingButton : ModTile
 		r = 0f;
 		g = 0f;
 		b = 0f;
-		base.ModifyLight(i, j, ref r, ref g, ref b);
-	}
-
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		return base.PreDraw(i, j, spriteBatch);
 	}
 
 	public override void NearbyEffects(int i, int j, bool closer)
@@ -54,7 +48,6 @@ public class MeltingButton : ModTile
 		{
 			tile.TileFrameX = 36;
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public override void MouseOver(int i, int j)
@@ -66,7 +59,6 @@ public class MeltingButton : ModTile
 			string text = "Meltdown";
 			Main.instance.MouseText(text, ItemRarityID.Red);
 		}
-		base.MouseOver(i, j);
 	}
 
 	public override bool RightClick(int i, int j)

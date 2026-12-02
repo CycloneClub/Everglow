@@ -43,8 +43,4 @@ public class LargeCrystalShowTable_Blue : ModTile
 	{
 		num = fail ? 1 : 3;
 	}
-
-	public override bool CreateDust(int i, int j, ref int type) => base.CreateDust(i, j, ref type);
-
-	public override bool RightClick(int i, int j) => base.RightClick(i, j);
 }

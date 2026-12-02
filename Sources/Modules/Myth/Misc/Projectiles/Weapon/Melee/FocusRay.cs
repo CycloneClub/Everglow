@@ -1,5 +1,3 @@
-using Terraria.DataStructures;
-
 namespace Everglow.Myth.Misc.Projectiles.Weapon.Melee;
 
 public class FocusRay : ModProjectile
@@ -26,11 +24,6 @@ public class FocusRay : ModProjectile
 
 	public NPC StickTarget;
 	public Projectile Yoyo;
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		base.OnSpawn(source);
-	}
 
 	public override void AI()
 	{

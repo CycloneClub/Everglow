@@ -4,10 +4,6 @@ public abstract class GemDust : ModDust
 {
 	internal Color dustColor = Color.White;
 
-	public override void SetStaticDefaults()
-	{
-	}
-
 	public override string Texture => ModAsset.GemDust_Mod;
 
 	public override void OnSpawn(Dust dust)

@@ -149,7 +149,6 @@ public class AcytaeaTornado : ModProjectile
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		target.AddBuff(ModContent.BuffType<AcytaeaInferno>(), 450);
-		base.OnHitPlayer(target, info);
 	}
 
 	public void DrawTornado(Texture2D tex, Color color, float width = 80, string pass = "", float dissolveRange = 0.2f, float deltaY = 0, float valueX = 13f, float valueY = 84f)

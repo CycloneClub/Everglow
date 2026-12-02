@@ -12,6 +12,5 @@ public class UnfortuneCurse : ModBuff
 		// -100 luck
 		player.equipmentBasedLuckBonus -= 100f;
 		player.GetCritChance(DamageClass.Generic) -= 1f;
-		base.Update(player, ref buffIndex);
 	}
 }

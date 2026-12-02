@@ -1,6 +1,5 @@
 using Everglow.Myth.TheTusk.VFXs;
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace Everglow.Myth.TheTusk.Projectiles.Weapon;
 
@@ -30,11 +29,6 @@ public class ToothMagic : ModProjectile, IWarpProjectile
 
 	internal int Aimnpc = -1;
 	internal int TimeTokill = -1;
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		// Projectile.position.Y -= 15f;
-	}
 
 	public void GenerateVFX(int Frequency)
 	{

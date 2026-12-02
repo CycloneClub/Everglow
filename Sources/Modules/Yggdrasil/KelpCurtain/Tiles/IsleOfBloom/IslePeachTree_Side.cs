@@ -83,16 +83,6 @@ public class IslePeachTree_Side : ModTile, ITileFluentlyDrawn, ITileOffsetOverSc
 		return false;
 	}
 
-	public override void DrawEffects(int i, int j, SpriteBatch spriteBatch, ref TileDrawInfo drawData)
-	{
-		// Tile tile = TileUtils.SafeGetTile(i, j);
-		// if (tile.TileFrameX is 72 or 90)
-		// {
-		// TileFluentDrawManager.AddFluentPoint(this, i, j);
-		// }
-		base.DrawEffects(i, j, spriteBatch, ref drawData);
-	}
-
 	public void FluentDraw(Vector2 screenPosition, Point pos, SpriteBatch spriteBatch, TileDrawing tileDrawing)
 	{
 		DrawPeachTree(pos, pos.ToWorldCoordinates() - screenPosition, spriteBatch, tileDrawing);

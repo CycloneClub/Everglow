@@ -70,8 +70,6 @@ public class Georg_Fly_Hammer : ModProjectile
 		FireEnchanted = iKeeper.BurningHammer;
 	}
 
-	public override bool ShouldUpdatePosition() => true;
-
 	public override void AI()
 	{
 		if (Owner == null || !Owner.active)

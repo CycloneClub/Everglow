@@ -12,8 +12,6 @@ public class NavyThunderBomb : ModProjectile, IWarpProjectile
 
 	public override string Texture => ModAsset.MothBall_Mod;
 
-	public override bool CloneNewInstances => false;
-
 	public override bool IsCloneable => false;
 
 	public override void SetDefaults()

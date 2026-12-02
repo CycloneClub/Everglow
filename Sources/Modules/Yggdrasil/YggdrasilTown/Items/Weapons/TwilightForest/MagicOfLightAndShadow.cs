@@ -34,10 +34,6 @@ public class MagicOfLightAndShadow : ModItem
 		Item.shootSpeed = 8;
 	}
 
-	public override bool AltFunctionUse(Player player) => base.AltFunctionUse(player);
-
-	public override bool? UseItem(Player player) => base.UseItem(player);
-
 	public override bool CanUseItem(Player player)
 	{
 		if (player.ownedProjectileCounts[Item.shoot] >= 8)

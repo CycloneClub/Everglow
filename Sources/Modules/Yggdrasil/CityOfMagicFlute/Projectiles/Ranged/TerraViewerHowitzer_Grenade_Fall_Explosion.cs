@@ -1,6 +1,5 @@
 using Everglow.Commons.VFX.CommonVFXDusts;
 using Everglow.Yggdrasil.CityOfMagicFlute.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.CityOfMagicFlute.Projectiles.Ranged;
 
@@ -105,10 +104,6 @@ public class TerraViewerHowitzer_Grenade_Fall_Explosion : ModProjectile, IWarpPr
 			};
 			Ins.VFXManager.Add(smog);
 		}
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public override void AI()

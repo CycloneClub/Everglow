@@ -28,6 +28,4 @@ public sealed class Restauranteur_Quest1 : YggdrasilRequestQuestBase
 	private int GiverNpcType => ModContent.NPCType<Restauranteur>();
 
 	public override QuestSourceBase Source => YggdrasilQuestSources.Restauranteur;
-
-	public override bool CanUnlock() => true;
 }

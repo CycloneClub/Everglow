@@ -40,12 +40,6 @@ public class Guard_Attack_Fist : ModProjectile
 			DrawOffset1[i] = offset1;
 			DrawOffset2[i] = offset2;
 		}
-		base.OnSpawn(source);
-	}
-
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-	{
-		return base.Colliding(projHitbox, targetHitbox);
 	}
 
 	public override bool PreAI()

@@ -93,7 +93,6 @@ public class LanternSword_Slash : ModProjectile
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		modifiers.Defense *= 2f;
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

@@ -190,11 +190,6 @@ public class AlgaeCoveredChest : ModTile, ITileFluentlyDrawn
 		return base.PreDraw(i, j, spriteBatch);
 	}
 
-	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		base.PostDraw(i, j, spriteBatch);
-	}
-
 	public void FluentDraw(Vector2 screenPosition, Point pos, SpriteBatch spriteBatch, TileDrawing tileDrawing)
 	{
 		DrawAlgae(pos, pos.ToWorldCoordinates() - screenPosition, spriteBatch, tileDrawing);

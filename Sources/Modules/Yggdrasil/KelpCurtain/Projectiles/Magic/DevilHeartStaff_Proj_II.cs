@@ -47,7 +47,6 @@ public class DevilHeartStaff_Proj_II : TrailingProjectile
 
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
-		base.ModifyHitNPC(target, ref modifiers);
 		modifiers.FinalDamage *= 0;
 		modifiers.HideCombatText();
 	}

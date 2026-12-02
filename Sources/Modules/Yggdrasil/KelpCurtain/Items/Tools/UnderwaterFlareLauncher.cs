@@ -26,10 +26,6 @@ public class UnderwaterFlareLauncher : ModItem
 		Item.shootSpeed = 12f;
 	}
 
-	public override void HoldItem(Player player) => base.HoldItem(player);
-
-	public override bool? UseItem(Player player) => base.UseItem(player);
-
 	public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
 	{
 		type = ModContent.ProjectileType<UnderwaterFlareLauncher_Proj>();

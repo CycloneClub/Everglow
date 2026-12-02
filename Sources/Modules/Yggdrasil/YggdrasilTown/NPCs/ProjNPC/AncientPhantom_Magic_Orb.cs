@@ -9,10 +9,6 @@ public class AncientPhantom_Magic_Orb : ModNPC
 {
 	public int Timer = 0;
 
-	public override void SetStaticDefaults()
-	{
-	}
-
 	public override void SetDefaults()
 	{
 		NPC.width = 18;

@@ -128,12 +128,4 @@ public class CrystalClub_Fly_Explosion : ModProjectile, IWarpProjectile
 
 		DrawTexCircle_VFXBatch(spriteBatch, MathF.Sqrt(value) * 34 * Projectile.ai[0], width * 2, new Color(colorV, colorV * 0.06f, colorV, 0f), Projectile.Center - Main.screenPosition, t, Math.PI * 0.5);
 	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
-
-	public override void OnHitPlayer(Player target, Player.HurtInfo info)
-	{
-	}
 }

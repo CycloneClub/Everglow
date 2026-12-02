@@ -18,17 +18,6 @@ public class GiantFurnace_Construct_Sky : BackgroundSlideBase
 		Shader = Effects.XWrap_YClamp_Shader;
 	}
 
-	public override void Update()
-	{
-		base.Update();
-		// if(Main.mouseLeft && Main.mouseLeftRelease)
-		// {
-		// Distance = 3;
-		// WorldAnchor.Y = 320000;
-		// Main.NewText(WorldAnchor.Y);
-		// }
-	}
-
 	public override void Draw()
 	{
 		var bars = new List<Vertex2D>();

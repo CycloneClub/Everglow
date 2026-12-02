@@ -277,6 +277,5 @@ public class PlanetBefallExplosion : ModProjectile// , IWarpProjectile
 		{
 			modifiers.HitDirectionOverride = 1;
 		}
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 }

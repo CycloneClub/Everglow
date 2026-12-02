@@ -50,10 +50,6 @@ public class ServingCounter_ChineseStyle : ModTile, ITileFluentlyDrawn
 		return base.RightClick(i, j);
 	}
 
-	public override void MouseOver(int i, int j)
-	{
-	}
-
 	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
 	{
 		var tile = Main.tile[i, j];

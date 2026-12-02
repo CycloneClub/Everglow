@@ -34,12 +34,10 @@ public class LanternFlameBullet : ModProjectile
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		target.AddBuff(BuffID.OnFire3, 300);
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public override void OnKill(int timeLeft)
 	{
-		base.OnKill(timeLeft);
 		Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<LanternFlameBullet_Explosion>(), Projectile.damage, 2, Projectile.owner, 3);
 	}
 

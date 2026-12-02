@@ -85,7 +85,6 @@ public class BloodySwamp_Shoot_Area : ModProjectile
 			};
 			Ins.VFXManager.Add(somg);
 		}
-		base.OnKill(timeLeft);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

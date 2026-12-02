@@ -21,11 +21,6 @@ public class GreenRelicCentralWall : BackgroundSlideBase
 		Shader = Effects.XClamp_YWrap_Shader;
 	}
 
-	public override void Update()
-	{
-		base.Update();
-	}
-
 	public override void Draw()
 	{
 		var bars = new List<Vertex2D>();

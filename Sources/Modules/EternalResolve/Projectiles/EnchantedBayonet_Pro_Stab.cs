@@ -5,7 +5,6 @@ using Everglow.Commons.Utilities;
 using Everglow.EternalResolve.Items.Weapons.StabbingSwords.Dusts;
 using Everglow.EternalResolve.VFXs;
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace Everglow.EternalResolve.Projectiles
 {
@@ -61,11 +60,6 @@ namespace Everglow.EternalResolve.Projectiles
 			}
 		}
 
-		public override void DrawEffect(Color lightColor)
-		{
-			base.DrawEffect(lightColor);
-		}
-
 		public override void AI()
 		{
 			if (Main.rand.NextBool(6))
@@ -89,11 +83,6 @@ namespace Everglow.EternalResolve.Projectiles
 					Projectile.damage, Projectile.knockBack * 0.6f, Projectile.owner, -1);
 			}
 			base.AI();
-		}
-
-		public override void OnSpawn(IEntitySource source)
-		{
-			base.OnSpawn(source);
 		}
 	}
 }

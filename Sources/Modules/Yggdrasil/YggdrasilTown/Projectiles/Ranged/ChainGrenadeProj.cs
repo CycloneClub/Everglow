@@ -90,7 +90,6 @@ public class ChainGrenadeProj : ModProjectile
 	{
 		modifiers._combatTextHidden = true;
 		modifiers.FinalDamage *= 0;
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public override void OnKill(int timeLeft)
@@ -105,7 +104,6 @@ public class ChainGrenadeProj : ModProjectile
 			}
 			SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact, Projectile.Center);
 		}
-		base.OnKill(timeLeft);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

@@ -16,15 +16,6 @@ public class OriginalPylon_VFX : TileVFX
 		Texture = ModAsset.StoneBridge_Fence.Value;
 	}
 
-	public override void Update()
-	{
-		// if (!SubworldSystem.IsActive<YggdrasilWorld>())
-		// {
-		// Active = false;
-		// }
-		base.Update();
-	}
-
 	public override void Draw()
 	{
 		if (!Ins.VisualQuality.Low)

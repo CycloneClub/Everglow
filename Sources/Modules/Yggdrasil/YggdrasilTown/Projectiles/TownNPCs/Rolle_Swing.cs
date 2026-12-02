@@ -112,11 +112,6 @@ public class Rolle_Swing : ModProjectile
 		return false;
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-		// target.AddBuff(BuffID.OnFire, 300);
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Texture2D tex = ModAsset.Rolle_Thrust.Value;

@@ -39,7 +39,6 @@ public class FallenDropFruit : ModProjectile
 				}
 			}
 		}
-		base.OnSpawn(source);
 	}
 
 	public override void AI()

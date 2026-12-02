@@ -55,10 +55,6 @@ public class BlueMissil : ModProjectile
 		Main.dust[num90].velocity = Projectile.velocity * 0.8f;
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
-
 	public override void OnKill(int timeLeft)
 	{
 		for (int i = 0; i < 18; i++)

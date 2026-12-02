@@ -11,10 +11,6 @@ namespace Everglow.Myth.TheTusk.WorldGeneration;
 
 public class TuskGen : ModSystem
 {
-	public override void PostUpdateEverything()
-	{
-	}
-
 	public static void QuickBuild(int x, int y, string Path)
 	{
 		var mapIO = new Commons.TileHelper.MapIO(x, y);

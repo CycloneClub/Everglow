@@ -1,7 +1,6 @@
 using System.Net;
 using Everglow.Commons.DataStructures;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
 
@@ -28,10 +27,6 @@ public class RockQuake_Proj : ModProjectile, IWarpProjectile_WarpStyle2
 		ProjectileID.Sets.DrawScreenCheckFluff[Type] = 1800000;
 	}
 
-	public override void OnSpawn(IEntitySource source)
-	{
-	}
-
 	public Vector2 StartHit = default;
 	public Vector2 EndHit = default;
 	public Vector2 EndPos = default;
@@ -39,7 +34,6 @@ public class RockQuake_Proj : ModProjectile, IWarpProjectile_WarpStyle2
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCsAndTiles.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public override void AI()

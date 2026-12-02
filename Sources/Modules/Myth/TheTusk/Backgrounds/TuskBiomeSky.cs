@@ -9,10 +9,6 @@ public class TuskBiomeSky : CustomSky
 {
 	public static bool Open = false;
 
-	public override void OnLoad()
-	{
-	}
-
 	public override void Deactivate(params object[] args)
 	{
 	}

@@ -108,11 +108,6 @@ public class BloodySwamp_Area : ModProjectile, IWarpProjectile_WarpStyle2
 		}
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-		base.OnKill(timeLeft);
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		var drawPos = Projectile.Center - Main.screenPosition;

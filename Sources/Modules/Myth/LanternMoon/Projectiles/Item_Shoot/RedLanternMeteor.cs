@@ -26,11 +26,6 @@ public class RedLanternMeteor : TrailingProjectile
 		base.AI();
 	}
 
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return base.PreDraw(ref lightColor);
-	}
-
 	public override void DrawSelf()
 	{
 		Texture2D star = Commons.ModAsset.StarSlash.Value;

@@ -14,6 +14,4 @@ public class TwilightCastleKey : ModItem
 		Item.rare = ItemRarityID.White;
 		Item.value = 35000;
 	}
-
-	public override bool CanStackInWorld(Item source) => true;
 }

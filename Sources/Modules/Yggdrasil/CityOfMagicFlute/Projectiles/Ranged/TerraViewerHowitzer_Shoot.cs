@@ -59,10 +59,6 @@ public class TerraViewerHowitzer_Shoot : TrailingProjectile
 		SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode, Projectile.Center);
 	}
 
-	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0) => base.GetTrailColor(style, worldPos, index, ref factor, extraValue0, extraValue1);
-
-	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue) => base.ModifyTrailTextureCoordinate(factor, timeValue, phase, widthValue);
-
 	public override void DrawSelf()
 	{
 		Texture2D star = ModAsset.TerraViewerHowitzer_Shoot.Value;

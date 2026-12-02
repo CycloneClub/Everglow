@@ -41,12 +41,10 @@ public class YggdrasilTownElevatorTunnelLamp : ModTile
 			g = 0.8f;
 			b = 0.45f;
 		}
-		base.ModifyLight(i, j, ref r, ref g, ref b);
 	}
 
 	public override void HitWire(int i, int j)
 	{
 		FurnitureUtils.LightHitwire(i, j, Type, 1, 2);
-		base.HitWire(i, j);
 	}
 }

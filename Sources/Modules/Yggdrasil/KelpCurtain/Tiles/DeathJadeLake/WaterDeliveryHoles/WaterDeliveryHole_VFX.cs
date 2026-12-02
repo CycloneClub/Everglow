@@ -9,11 +9,6 @@ public class WaterDeliveryHole_VFX : TileVFX
 
 	public float Rotation;
 
-	public override void Update()
-	{
-		base.Update();
-	}
-
 	public override void Draw()
 	{
 		float timeValue = (float)(Main.timeForVisualEffects * 0.01f);

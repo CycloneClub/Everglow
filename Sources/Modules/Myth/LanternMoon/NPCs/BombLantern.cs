@@ -299,10 +299,6 @@ public class BombLantern : LanternMoonNPC
 	public int DizzyLightUpTime = 0;
 	public int ExplosionTimer = -1;
 
-	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-	{
-	}
-
 	public override void HitEffect(NPC.HitInfo hit)
 	{
 		if (NPC.life <= 0)

@@ -8,7 +8,6 @@ public class GoldShieldScale_Dust : ModDust
 	public override void OnSpawn(Dust dust)
 	{
 		dust.frame = new Rectangle(0, 0, 14, 15);
-		base.OnSpawn(dust);
 	}
 
 	public override bool Update(Dust dust)

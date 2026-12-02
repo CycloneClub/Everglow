@@ -41,7 +41,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Items.Accessories
 			{
 				ValueBarHelper.DrawValueBar(spriteBatch, position + new Vector2(0, 16), 1 - cooldown / (float)p.ProtectionCooldown, new Color(122, 226, 204), new Color(122, 226, 204));
 			}
-			base.PostDrawInInventory(spriteBatch, position, frame, drawColor, itemColor, origin, scale);
 		}
 	}
 
@@ -52,8 +51,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Items.Accessories
 		public override string TypeID => ID;
 
 		public override bool AutomaticTick => false;
-
-		public override bool CanTickDown => true;
 
 		public override bool PersistentCooldown => true;
 
@@ -125,7 +122,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Items.Accessories
 					_resizeHook = null;
 				}
 			});
-			base.OnEnterWorld();
 		}
 
 		public void AllocateRenderTarget()

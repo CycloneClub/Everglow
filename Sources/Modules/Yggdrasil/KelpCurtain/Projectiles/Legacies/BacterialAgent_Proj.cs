@@ -119,11 +119,6 @@ public class BacterialAgent_Proj : TrailingProjectile
 		return true;
 	}
 
-	public override void DrawTrail()
-	{
-		base.DrawTrail();
-	}
-
 	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue)
 	{
 		float x = factor - timeValue * 0.5f;

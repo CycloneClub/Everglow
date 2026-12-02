@@ -1,5 +1,4 @@
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs;
 
@@ -22,11 +21,6 @@ public class Georg_Hook_Thunder_Release : ModProjectile
 		Projectile.tileCollide = false;
 		Projectile.extraUpdates = 3;
 		Timer = 0;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		base.OnSpawn(source);
 	}
 
 	public override void AI()

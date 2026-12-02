@@ -108,7 +108,6 @@ public class CrimsonOrbStonePost : ModTile
 			Main.spriteBatch.End();
 			Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.EffectMatrix);
 		}
-		base.PostDraw(i, j, spriteBatch);
 	}
 
 	public override void NearbyEffects(int i, int j, bool closer)
@@ -143,7 +142,6 @@ public class CrimsonOrbStonePost : ModTile
 				}
 			}
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public override bool CanExplode(int i, int j)

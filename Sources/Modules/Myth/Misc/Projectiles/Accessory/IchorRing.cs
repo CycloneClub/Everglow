@@ -1,5 +1,4 @@
 using Everglow.Commons.VFX.CommonVFXDusts;
-using Terraria.DataStructures;
 
 namespace Everglow.Myth.Misc.Projectiles.Accessory;
 
@@ -14,11 +13,6 @@ public class IchorRing : ModProjectile
 		Projectile.penetrate = -1;
 		Projectile.tileCollide = false;
 		Projectile.ignoreWater = true;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		// Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.One, ModContent.ProjectileType<GoldenShowerBomb>(), 0, 0, Projectile.owner, 10f, Main.rand.NextFloat(6.283f));
 	}
 
 	public override void AI()

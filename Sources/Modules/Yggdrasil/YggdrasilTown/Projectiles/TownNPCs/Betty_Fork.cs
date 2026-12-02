@@ -60,7 +60,6 @@ public class Betty_Fork : ModProjectile
 		gore.velocity *= 0.3f;
 		gore.velocity -= Projectile.velocity.RotatedByRandom(MathHelper.PiOver2) * Main.rand.NextFloat() * 0.1f;
 		SoundEngine.PlaySound(SoundID.NPCHit4, Projectile.Center);
-		base.OnKill(timeLeft);
 	}
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

@@ -47,8 +47,6 @@ public sealed class Herm : ModNPC
 
 	public override bool CheckActive() => false;
 
-	public override bool CanGoToStatue(bool toKingStatue) => false;
-
 	public override void AI()
 	{
 		var progress = Herm_Quest.Instance;

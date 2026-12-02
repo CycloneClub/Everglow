@@ -108,12 +108,6 @@ namespace Everglow.Commons.IIID
 			}
 
 			models = new List<ModelEntity>();
-			base.OnModLoad();
-		}
-
-		public override void OnModUnload()
-		{
-			base.OnModUnload();
 		}
 
 		private void Main_OnResolutionChanged(Vector2 obj)
@@ -476,7 +470,6 @@ namespace Everglow.Commons.IIID
 			{
 				Player player = Main.LocalPlayer;
 			}
-			base.PostUpdateProjectiles();
 		}
 	}
 }

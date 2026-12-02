@@ -23,15 +23,6 @@ public class MidnightBayouBiome : ModBiome
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<Water.YggdrasilTownWaterStyle>();
 
-	public override ModUndergroundBackgroundStyle UndergroundBackgroundStyle => base.UndergroundBackgroundStyle;
-
-	public override Color? BackgroundColor => base.BackgroundColor;
-
-	public override void Load()
-	{
-		base.Load();
-	}
-
 	public override bool IsBiomeActive(Player player)
 	{
 		return InMidnightBayou(Main.screenPosition + new Vector2(Main.screenWidth, Main.screenHeight) * 0.5f);
@@ -140,7 +131,6 @@ public class MidnightBayouBiome : ModBiome
 			pSC1.Texture = ModAsset.PylonSquare_Chain_Flip.Value;
 			bgSystem.AddBackgroundSlide(pSC1);
 		}
-		base.OnInBiome(player);
 	}
 
 

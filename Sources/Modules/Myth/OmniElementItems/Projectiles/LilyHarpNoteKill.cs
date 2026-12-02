@@ -6,10 +6,6 @@ public class LilyHarpNoteKill : ModProjectile// , IWarpProjectile
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MagicProjectiles;
 
-	public override void SetStaticDefaults()
-	{
-	}
-
 	public override void SetDefaults()
 	{
 		Projectile.extraUpdates = 1;

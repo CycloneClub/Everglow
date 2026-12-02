@@ -5,14 +5,7 @@ namespace Everglow.Yggdrasil.KelpCurtain.Tiles.DeathJadeLake.WaterDeliveryHoles;
 [Pipeline(typeof(WCSPipeline))]
 public class WaterDeliveryHole_Foreground : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	public float Rotation;
-
-	public override void Update()
-	{
-		base.Update();
-	}
 
 	public override void Draw()
 	{

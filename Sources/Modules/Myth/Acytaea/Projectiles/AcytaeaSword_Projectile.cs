@@ -33,11 +33,6 @@ public class AcytaeaSword_Projectile : MeleeProj
 		autoEnd = false;
 	}
 
-	public override string TrailShapeTex()
-	{
-		return Commons.ModAsset.Melee_Mod;
-	}
-
 	public override string TrailColorTex()
 	{
 		return ModAsset.Acytaea_Melee_Color_Mod;
@@ -142,10 +137,6 @@ public class AcytaeaSword_Projectile : MeleeProj
 			};
 			Ins.VFXManager.Add(acytaeaFlame);
 		}
-	}
-
-	public override void OnKill(int timeLeft)
-	{
 	}
 
 	public override void DrawSelf(SpriteBatch spriteBatch, Color lightColor, Vector4 diagonal = default, Vector2 drawScale = default, Texture2D glowTexture = null)

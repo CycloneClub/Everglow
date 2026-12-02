@@ -142,11 +142,6 @@ public class LanternFlow : TrailingProjectile
 	{
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-		base.OnKill(timeLeft);
-	}
-
 	public override void DrawTrail()
 	{
 		SpriteBatchState sBS = Main.spriteBatch.GetState().Value;

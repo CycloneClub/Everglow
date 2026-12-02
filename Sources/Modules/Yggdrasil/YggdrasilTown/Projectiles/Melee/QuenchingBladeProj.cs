@@ -20,11 +20,6 @@ public class QuenchingBladeProj : MeleeProj
 		Omega = 0;
 	}
 
-	public override string TrailShapeTex()
-	{
-		return Commons.ModAsset.Melee_Mod;
-	}
-
 	public override string TrailColorTex()
 	{
 		return ModAsset.HeatMap_Quenching_Blade_Proj_Mod;

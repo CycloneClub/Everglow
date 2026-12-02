@@ -138,8 +138,6 @@ public class UnderwaterFlareLauncher_Proj : ModProjectile
 		return false;
 	}
 
-	public override void OnKill(int timeLeft) => base.OnKill(timeLeft);
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		var texMain = (Texture2D)ModContent.Request<Texture2D>(Texture);

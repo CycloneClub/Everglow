@@ -18,21 +18,12 @@ public class LampWoodForest : ModBiome
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<Water.YggdrasilTownWaterStyle>();
 
-	public override ModUndergroundBackgroundStyle UndergroundBackgroundStyle => base.UndergroundBackgroundStyle;
-
-	public override Color? BackgroundColor => base.BackgroundColor;
-
 	/// <summary>
 	/// LampWoodAnchor Y
 	/// </summary>
 	public float LampWoodCenterY = 0;
 
 	public int OldTileCount = 0;
-
-	public override void Load()
-	{
-		base.Load();
-	}
 
 	public override bool IsBiomeActive(Player player)
 	{
@@ -80,7 +71,5 @@ public class LampWoodForest : ModBiome
 			LampWoodClose close = new LampWoodClose { WorldAnchor = lampWoodAnchor + new Vector2(0, 1000) };
 			bgSystem.AddBackgroundSlide(close);
 		}
-
-		base.OnInBiome(player);
 	}
 }

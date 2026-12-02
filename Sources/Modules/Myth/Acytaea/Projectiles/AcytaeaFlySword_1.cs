@@ -158,7 +158,6 @@ public class AcytaeaFlySword_1 : ModProjectile
 	{
 		AmmoHit();
 		target.AddBuff(ModContent.BuffType<AcytaeaInferno>(), 450);
-		base.OnHitPlayer(target, info);
 	}
 
 	public void DrawTrail(Texture2D tex, Color color, float width = 36)

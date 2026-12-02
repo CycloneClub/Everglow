@@ -36,11 +36,6 @@ public class LampWoodSword_Projectile : MeleeProj
 
 	public float power = 0f;
 
-	public override string TrailShapeTex()
-	{
-		return Commons.ModAsset.Melee_Mod;
-	}
-
 	public override string TrailColorTex()
 	{
 		return ModAsset.Lamp_Wood_Melee_Color_Mod;

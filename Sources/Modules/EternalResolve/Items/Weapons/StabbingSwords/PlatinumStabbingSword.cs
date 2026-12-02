@@ -23,7 +23,6 @@ namespace Everglow.EternalResolve.Items.Weapons.StabbingSwords
 				AddIngredient(ItemID.PlatinumBar, 10).
 				AddTile(TileID.Anvils).
 				Register();
-			base.AddRecipes();
 		}
 	}
 }

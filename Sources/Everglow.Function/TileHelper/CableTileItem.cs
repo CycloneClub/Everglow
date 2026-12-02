@@ -20,11 +20,6 @@ public abstract class CableTileItem : ModItem
 		Item.DefaultToPlaceableTile(TileType);
 	}
 
-	public override bool? UseItem(Player player)
-	{
-		return base.UseItem(player);
-	}
-
 	public override bool AltFunctionUse(Player player)
 	{
 		return true;

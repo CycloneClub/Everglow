@@ -15,11 +15,6 @@ public class LichenTentacle_Proj : WhipProjectile
 		VerticalFrameCount = 5;
 	}
 
-	public override void AI()
-	{
-		base.AI();
-	}
-
 	public override void GenerateDusts()
 	{
 		Player player = Main.player[Projectile.owner];

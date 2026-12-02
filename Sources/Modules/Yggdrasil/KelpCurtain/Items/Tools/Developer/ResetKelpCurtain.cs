@@ -20,8 +20,6 @@ public class ResetKelpCurtain : ModItem
 
 	public Point OldMousePos = default;
 
-	public override void HoldItem(Player player) => base.HoldItem(player);
-
 	public override bool CanUseItem(Player player)
 	{
 		KelpCurtainBiome.StratumBoundCurve.Clear();
@@ -53,10 +51,5 @@ public class ResetKelpCurtain : ModItem
 				}
 			}
 		}
-	}
-
-	public override bool? UseItem(Player player)
-	{
-		return base.UseItem(player);
 	}
 }

@@ -303,12 +303,10 @@ public class LampWoodPot : ModTile, ITileFluentlyDrawn
 		Gore.NewGore(WorldGen.GetItemSource_FromTileBreak(i, j), new Vector2(i * 16, j * 16), new Vector2(0, Main.rand.NextFloat(0f, 3f)).RotatedByRandom(MathHelper.TwoPi), ModContent.Find<ModGore>("Everglow/LampWoodPot_Gore0").Type, 1);
 		Gore.NewGore(WorldGen.GetItemSource_FromTileBreak(i, j), new Vector2(i * 16, j * 16), new Vector2(0, Main.rand.NextFloat(0f, 3f)).RotatedByRandom(MathHelper.TwoPi), ModContent.Find<ModGore>("Everglow/LampWoodPot_Gore1").Type, 1);
 		Gore.NewGore(WorldGen.GetItemSource_FromTileBreak(i, j), new Vector2(i * 16, j * 16), new Vector2(0, Main.rand.NextFloat(0f, 3f)).RotatedByRandom(MathHelper.TwoPi), ModContent.Find<ModGore>("Everglow/LampWoodPot_Gore2").Type, 1);
-		base.KillMultiTile(i, j, frameX, frameY);
 	}
 
 	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
 	{
 		noItem = true;
-		base.KillTile(i, j, ref fail, ref effectOnly, ref noItem);
 	}
 }

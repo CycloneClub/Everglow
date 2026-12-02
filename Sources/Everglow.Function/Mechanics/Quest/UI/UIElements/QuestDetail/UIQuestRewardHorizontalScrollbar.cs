@@ -98,11 +98,6 @@ namespace Everglow.Commons.Mechanics.Quest.UI.UIElements.QuestDetail
 			}
 		}
 
-		public override bool ContainsPoint(Point point)
-		{
-			return base.ContainsPoint(point);
-		}
-
 		public override void Calculation()
 		{
 			base.Calculation();
@@ -143,7 +138,5 @@ namespace Everglow.Commons.Mechanics.Quest.UI.UIElements.QuestDetail
 			}
 			sb.Draw(thumbTexture, _scrollbarThumb.Info.TotalHitBox.Center(), thumbFrame, Color.White, 0, thumbFrame.Size() * 0.5f, 2f, SpriteEffects.None, 0);
 		}
-
-		public override void Draw(SpriteBatch sb) => base.Draw(sb);
 	}
 }

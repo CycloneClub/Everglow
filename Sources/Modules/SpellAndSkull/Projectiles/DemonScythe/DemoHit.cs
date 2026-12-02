@@ -9,8 +9,6 @@ public class DemoHit : ModProjectile, IWarpProjectile, IBloomProjectile
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MagicProjectiles;
 
-	public override bool CloneNewInstances => false;
-
 	public override bool IsCloneable => false;
 
 	public override void SetDefaults()
@@ -174,9 +172,5 @@ public class DemoHit : ModProjectile, IWarpProjectile, IBloomProjectile
             {
                 DrawSpark(new Color(255, 255, 255, 0), size, ModAsset.SparkLight.Value);
             }*/
-	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
 	}
 }

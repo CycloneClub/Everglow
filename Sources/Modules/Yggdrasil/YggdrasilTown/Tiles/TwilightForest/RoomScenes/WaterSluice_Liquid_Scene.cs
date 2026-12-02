@@ -7,8 +7,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.TwilightForest.RoomScenes;
 [Pipeline(typeof(WCSPipeline_PointWrap))]
 public class WaterSluice_Liquid_Scene : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	/// <summary>
 	/// Cull by the center of the 640×336 room instead of the top-left anchor tile, so the piers are not killed while still visible.
 	/// </summary>

@@ -6,10 +6,6 @@ public class GenerateSplash : ModDust
 {
 	public override string Texture => Commons.ModAsset.Empty_Mod;
 
-	public override void OnSpawn(Dust dust)
-	{
-	}
-
 	public override bool Update(Dust dust)
 	{
 		if (dust.customData is Visual)

@@ -20,7 +20,6 @@ public abstract class RoomDoorExitTile : ModTile
 		};
 		TileObjectData.addTile(Type);
 		AddMapEntry(new Color(86, 62, 44));
-		base.SetStaticDefaults();
 	}
 
 	public override bool RightClick(int i, int j)

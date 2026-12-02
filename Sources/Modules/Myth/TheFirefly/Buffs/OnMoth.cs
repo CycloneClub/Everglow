@@ -36,7 +36,6 @@ public class MothBuffTarget : GlobalNPC
 				modifiers.FinalDamage = modifiers.FinalDamage * (1 + mothStack[npc.whoAmI] * 0.1f + velocityValue);
 			}
 		}
-		base.ModifyHitByProjectile(npc, projectile, ref modifiers);
 	}
 
 	public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

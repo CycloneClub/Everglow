@@ -24,10 +24,6 @@ public class Glow_Fall_Explosion : ModProjectile, IWarpProjectile_WarpStyle2
 		Projectile.tileCollide = false;
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
-
 	public override void AI()
 	{
 		Projectile.scale += Projectile.ai[1];
@@ -54,7 +50,6 @@ public class Glow_Fall_Explosion : ModProjectile, IWarpProjectile_WarpStyle2
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCsAndTiles.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

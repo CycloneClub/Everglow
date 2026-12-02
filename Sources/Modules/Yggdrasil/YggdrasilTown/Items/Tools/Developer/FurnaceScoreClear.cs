@@ -8,7 +8,6 @@ public class FurnaceScoreClear : ModItem
 
 	public override void HoldItem(Player player)
 	{
-		base.HoldItem(player);
 		if (Main.mouseLeft && Main.mouseLeftRelease)
 		{
 			player.GetModPlayer<FurnacePlayer>().TotalFurnaceScore = 0;

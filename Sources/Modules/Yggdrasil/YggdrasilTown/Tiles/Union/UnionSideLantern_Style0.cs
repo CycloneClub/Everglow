@@ -59,9 +59,4 @@ public class UnionSideLantern_Style0 : ModTile
 	{
 		FurnitureUtils.LightHitwireStyleVertical(i, j, Type, 2, 3);
 	}
-
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		return true;
-	}
 }

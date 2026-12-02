@@ -40,6 +40,5 @@ public class AgedOxygenTank : ModTile
 				dust.velocity.Y -= 2f;
 			}
 		}
-		base.KillMultiTile(i, j, frameX, frameY);
 	}
 }

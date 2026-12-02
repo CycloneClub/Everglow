@@ -43,8 +43,6 @@ public class TraineeEquipmentsShelf : ModTile
 		return false;
 	}
 
-	public override void NearbyEffects(int i, int j, bool closer) => base.NearbyEffects(i, j, closer);
-
 	public override bool RightClick(int i, int j)
 	{
 		Main.LocalPlayer.QuickSpawnItem(WorldGen.GetItemSource_FromTileBreak(i, j), ModContent.ItemType<SafetyHelmets>());
@@ -55,7 +53,6 @@ public class TraineeEquipmentsShelf : ModTile
 
 	public override void MouseOver(int i, int j)
 	{
-		base.MouseOver(i, j);
 		string text = "Claim free [i:" + ModContent.ItemType<SafetyHelmets>() + "]+" + " [i:" + ModContent.ItemType<ConventionalEquipment>() + "]+" + " [i:" + ModContent.ItemType<StandardLeggings>() + "].";
 		Main.instance.MouseText(text, ItemRarityID.White);
 	}

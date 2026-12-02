@@ -219,7 +219,6 @@ public class AncientPhantom_Spear : Fighter
 	public override void HitEffect(NPC.HitInfo hit)
 	{
 		HurtValue = 60f;
-		base.HitEffect(hit);
 	}
 
 	public override void OnKill()
@@ -247,11 +246,6 @@ public class AncientPhantom_Spear : Fighter
 		}
 	}
 
-	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		return true;
-	}
-
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		SpriteEffects flip = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
@@ -264,9 +258,5 @@ public class AncientPhantom_Spear : Fighter
 		hurtColor *= HurtValue / 60f;
 
 		spriteBatch.Draw(body_Shape, NPC.Center + new Vector2(0, NPC.gfxOffY - 7) - screenPos, NPC.frame, hurtColor, 0, NPC.frame.Size() * 0.5f, NPC.scale, flip, 0);
-	}
-
-	public override void ModifyNPCLoot(NPCLoot npcLoot)
-	{
 	}
 }

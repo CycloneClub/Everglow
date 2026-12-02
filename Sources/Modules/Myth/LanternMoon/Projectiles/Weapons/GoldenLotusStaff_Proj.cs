@@ -45,7 +45,6 @@ public class GoldenLotusStaff_Proj : TrailingProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		SplitCooling = Main.rand.Next(120, 180);
-		base.OnSpawn(source);
 	}
 
 	public override void Behaviors()
@@ -390,11 +389,6 @@ public class GoldenLotusStaff_Proj : TrailingProjectile
 				Ins.VFXManager.Add(spark);
 			}
 		}
-	}
-
-	public override void DestroyEntity()
-	{
-		base.DestroyEntity();
 	}
 
 	public override void DrawSelf()

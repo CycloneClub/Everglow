@@ -9,7 +9,6 @@ namespace Everglow.Commons.UI.UIElements
 
 		public override void LoadEvents()
 		{
-			base.LoadEvents();
 			Events.OnLeftDown += element =>
 			{
 				if (CanDrag && !dragging)
@@ -64,7 +63,6 @@ namespace Everglow.Commons.UI.UIElements
 
 		protected override void DrawSelf(SpriteBatch sb)
 		{
-			base.DrawSelf(sb);
 			Texture2D texture = ModAsset.Panel.Value;
 			Point textureSize = new Point(texture.Width, texture.Height);
 			Rectangle rectangle = Info.TotalHitBox;

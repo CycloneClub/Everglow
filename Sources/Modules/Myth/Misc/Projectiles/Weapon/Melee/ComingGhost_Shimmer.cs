@@ -1,6 +1,5 @@
 using Everglow.Myth.Misc.Dusts;
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace Everglow.Myth.Misc.Projectiles.Weapon.Melee;
 
@@ -9,11 +8,6 @@ public class ComingGhost_Shimmer : ModProjectile
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MeleeProjectiles;
 
 	public override string Texture => Commons.ModAsset.StabbingProjectile_Mod;
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		// Projectile.ai[1] = Main.player[Projectile.owner].direction;
-	}
 
 	public override void SetDefaults()
 	{

@@ -17,7 +17,6 @@ public class LichensPycnidium : ModProjectile
 		Projectile.tileCollide = false;
 		Projectile.timeLeft = 200;
 		Projectile.magic = true;
-		base.SetDefaults();
 	}
 
 	public struct SubLichen
@@ -49,8 +48,6 @@ public class LichensPycnidium : ModProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		Lichens = new List<SubLichen>();
-
-		base.OnSpawn(source);
 	}
 
 	public SubLichen UpdateLichen(SubLichen lichen)
@@ -105,7 +102,6 @@ public class LichensPycnidium : ModProjectile
 			Projectile.timeLeft = 60;
 		}
 		Projectile.Center = Main.player[Projectile.owner].Center;
-		base.AI();
 	}
 
 	public void Explode(SubLichen lichen)

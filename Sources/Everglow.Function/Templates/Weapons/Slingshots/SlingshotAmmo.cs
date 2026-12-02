@@ -2,17 +2,12 @@ using Everglow.Commons.DataStructures;
 using Everglow.Commons.Utilities;
 using Everglow.Commons.Vertex;
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace Everglow.Commons.Templates.Weapons.Slingshots;
 
 public abstract class SlingshotAmmo : ModProjectile
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.RangedProjectiles;
-
-	public override void SetStaticDefaults()
-	{
-	}
 
 	public override void SetDefaults()
 	{
@@ -32,10 +27,6 @@ public abstract class SlingshotAmmo : ModProjectile
 	}
 
 	public virtual void SetDef()
-	{
-	}
-
-	public override void OnSpawn(IEntitySource source)
 	{
 	}
 

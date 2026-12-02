@@ -36,8 +36,6 @@ public class BloodySwamp : ModItem
 
 	public override bool AltFunctionUse(Player player) => true;
 
-	public override bool? UseItem(Player player) => base.UseItem(player);
-
 	public override bool CanUseItem(Player player)
 	{
 		if (player.altFunctionUse == 2)

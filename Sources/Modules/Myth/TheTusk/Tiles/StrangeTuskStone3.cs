@@ -38,10 +38,6 @@ public class StrangeTuskStone3 : ModTile
 		num = fail ? 1 : 3;
 	}
 
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
-	}
-
 	public override bool CanExplode(int i, int j)
 	{
 		return false;

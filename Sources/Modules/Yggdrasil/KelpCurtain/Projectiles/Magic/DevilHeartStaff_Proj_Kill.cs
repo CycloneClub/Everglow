@@ -21,10 +21,7 @@ public class DevilHeartStaff_Proj_Kill : ModProjectile
 		Projectile.ignoreWater = true;
 		Projectile.timeLeft = 60;
 		Projectile.extraUpdates = 3;
-		base.SetDefaults();
 	}
-
-	public override void AI() => base.AI();
 
 	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
 	{
@@ -45,6 +42,5 @@ public class DevilHeartStaff_Proj_Kill : ModProjectile
 	{
 		target.AddElementalDebuffBuildUp(Main.player[Projectile.owner], NecrosisDebuff.ID, Projectile.damage * 3);
 		target.AddBuff(BuffID.Confused, 180);
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 }

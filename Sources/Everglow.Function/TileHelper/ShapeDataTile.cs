@@ -71,7 +71,6 @@ public abstract class ShapeDataTile : ModTile
 				}
 			}
 		});
-		base.Load();
 	}
 
 	public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)

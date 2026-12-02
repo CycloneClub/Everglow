@@ -46,7 +46,6 @@ public class SpongeOxygenBubble : ModProjectile
 		modifiers.Cancel();
 		target.breath += Projectile.damage;
 		Projectile.Kill();
-		base.ModifyHitPlayer(target, ref modifiers);
 	}
 
 	public override bool PreDraw(ref Color lightColor)
@@ -55,9 +54,5 @@ public class SpongeOxygenBubble : ModProjectile
 		Rectangle frame = new Rectangle(0, Projectile.frame * 22, 22, 22);
 		Main.spriteBatch.Draw(texMain, Projectile.Center - Main.screenPosition, frame, lightColor, Projectile.rotation, frame.Size() / 2f, Projectile.scale, SpriteEffects.None, 0);
 		return false;
-	}
-
-	public override void OnKill(int timeLeft)
-	{
 	}
 }

@@ -20,8 +20,6 @@ public class AcytaeaInferno : ModBuff
 		npc.SetLifeRegenExpectedLossPerSecond(10);
 
 		GenerateFire(1, npc.Center);
-
-		base.Update(npc, ref buffIndex);
 	}
 
 	public override void Update(Player player, ref int buffIndex)
@@ -29,7 +27,6 @@ public class AcytaeaInferno : ModBuff
 		player.GetModPlayer<StatBonusPlayer>().AcytaeaInferno = true;
 
 		GenerateFire(1, player.Center);
-		base.Update(player, ref buffIndex);
 	}
 
 	public void GenerateFire(int amount, Vector2 position)

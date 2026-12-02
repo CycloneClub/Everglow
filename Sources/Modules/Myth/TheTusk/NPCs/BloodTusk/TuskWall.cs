@@ -91,7 +91,6 @@ public class TuskWall : BoxEntity
 				Kill();
 			}
 		}
-		base.AI();
 	}
 
 	public override Color MapColor => new Color(153, 113, 90);

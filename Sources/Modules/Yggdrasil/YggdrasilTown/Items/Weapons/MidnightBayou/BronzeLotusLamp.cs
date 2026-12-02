@@ -3,7 +3,6 @@ using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Yggdrasil.YggdrasilTown.Liquids;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
 using ModLiquidLib.ModLoader;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Items.Weapons.MidnightBayou;
 
@@ -43,11 +42,6 @@ public class BronzeLotusLamp : ModItem
 		Item.shootSpeed = 8;
 	}
 
-	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
-	{
-		return base.Shoot(player, source, position, velocity, type, damage, knockback);
-	}
-
 	public override void Update(ref float gravity, ref float maxFallSpeed)
 	{
 		var centralTile = TileUtils.SafeGetTile(Item.Center.ToTileCoordinates());
@@ -58,6 +52,5 @@ public class BronzeLotusLamp : ModItem
 				maxFallSpeed *= -0.4f;
 			}
 		}
-		base.Update(ref gravity, ref maxFallSpeed);
 	}
 }

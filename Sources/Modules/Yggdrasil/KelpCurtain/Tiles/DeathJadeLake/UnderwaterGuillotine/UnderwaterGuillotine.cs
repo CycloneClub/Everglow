@@ -60,7 +60,6 @@ public class UnderwaterGuillotine : ShapeDataTile
 		{
 			uGP0.TileTopLeft = topLeft;
 		}
-		base.HitWire(i, j);
 	}
 
 	public override void PlaceOriginAtTopLeft(int x, int y)
@@ -97,6 +96,5 @@ public class UnderwaterGuillotine : ShapeDataTile
 		}
 		Texture2D tex = ModAsset.UnderwaterGuillotine.Value;
 		spriteBatch.Draw(tex, new Point(i, j).ToWorldCoordinates() - Main.screenPosition + zero, new Rectangle(tile.TileFrameX, tile.TileFrameY, 16, 16), Lighting.GetColor(i, j), 0, new Vector2(8), 1f, SpriteEffects.None, 0);
-		base.PostDraw(i, j, spriteBatch);
 	}
 }

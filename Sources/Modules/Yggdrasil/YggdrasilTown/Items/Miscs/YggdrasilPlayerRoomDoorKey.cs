@@ -16,6 +16,4 @@ public class YggdrasilPlayerRoomDoorKey : ModItem
 
 		Item.questItem = true;
 	}
-
-	public override bool CanStackInWorld(Item source) => true;
 }

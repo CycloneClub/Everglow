@@ -85,6 +85,5 @@ public class CreatPineTree : ModItem
 			}
 			WorldGenMisc.PlaceChest(x, y, (ushort)ModContent.TileType<TilesAndWalls.SnowPineChest>(), chestContents);
 		}
-		base.HoldItem(player);
 	}
 }

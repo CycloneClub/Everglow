@@ -12,8 +12,6 @@ internal class TuskWorld : Subworld
 
 	public override bool NormalUpdates => true;
 
-	public override bool ShouldSave => false;
-
 	public override List<GenPass> Tasks => new List<GenPass>()
 	{
 		new TuskGen.SubWorldTuskLandGenPass(),

@@ -48,21 +48,16 @@ public class QuestCounter_Consultant : ModNPC
 				NPC.spriteDirection = 1;
 			}
 		}
-		base.AI();
 	}
-
-	public override bool CanTownNPCSpawn(int numTownNPCs) => false;
 
 	public override void ChatBubblePosition(ref Vector2 position, ref SpriteEffects spriteEffects)
 	{
 		position.Y += 16;
-		base.ChatBubblePosition(ref position, ref spriteEffects);
 	}
 
 	public override void EmoteBubblePosition(ref Vector2 position, ref SpriteEffects spriteEffects)
 	{
 		position.Y += 16;
-		base.EmoteBubblePosition(ref position, ref spriteEffects);
 	}
 
 	public override string GetChat() => this.GetLocalizedValue("Greeting");

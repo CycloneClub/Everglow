@@ -27,7 +27,6 @@ public class LanternMoonInvasionGlobalNPC : GlobalNPC
 				}
 			}
 		}
-		base.EditSpawnPool(pool, spawnInfo);
 	}
 
 	public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
@@ -40,6 +39,5 @@ public class LanternMoonInvasionGlobalNPC : GlobalNPC
 				maxSpawns = 60;
 			}
 		}
-		base.EditSpawnRate(player, ref spawnRate, ref maxSpawns);
 	}
 }

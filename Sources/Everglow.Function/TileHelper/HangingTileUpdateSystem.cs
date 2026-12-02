@@ -43,7 +43,6 @@ public class HangingTileUpdateSystem : ModSystem
 			hangingTile.MouseOverWinchPlayers.Clear();
 		}
 		HangingTile.RopeGraspingPlayer.Clear();
-		base.OnWorldLoad();
 	}
 
 	public override void OnWorldUnload()
@@ -55,6 +54,5 @@ public class HangingTileUpdateSystem : ModSystem
 			hangingTile.MouseOverWinchPlayers.Clear();
 		}
 		HangingTile.RopeGraspingPlayer.Clear();
-		base.OnWorldUnload();
 	}
 }

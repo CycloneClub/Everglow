@@ -8,10 +8,6 @@ public class FryingPanItem : ModItem
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MeleeWeapons;
 
-	public override void SetStaticDefaults()
-	{
-	}
-
 	public override void SetDefaults()
 	{
 		Item.useStyle = ItemUseStyleID.Swing;
@@ -78,9 +74,5 @@ public class FryingPanItem : ModItem
 	public override bool AltFunctionUse(Player player)
 	{
 		return true;
-	}
-
-	public override void AddRecipes()
-	{
 	}
 }

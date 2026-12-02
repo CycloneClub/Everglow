@@ -147,8 +147,6 @@ public class GreenFlameSharpCrystal : TrailingProjectile
 		}
 	}
 
-	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue) => base.ModifyTrailTextureCoordinate(factor, timeValue, phase, widthValue);
-
 	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0)
 	{
 		if (style is 0 or 1)

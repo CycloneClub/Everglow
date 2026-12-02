@@ -144,11 +144,4 @@ public class VineProj2 : ModProjectile
 
 internal class ProjectileHitBoxTexter : GlobalProjectile
 {
-	public override void PostDraw(Projectile projectile, Color lightColor)
-	{
-		// Rectangle DestR = projectile.Hitbox;
-		// DestR.X -= (int)Main.screenPosition.X;
-		// DestR.Y -= (int)Main.screenPosition.Y;
-		// Main.spriteBatch.Draw(TextureAssets.MagicPixel.Value, DestR, new Color(200, 50, 0, 0));
-	}
 }

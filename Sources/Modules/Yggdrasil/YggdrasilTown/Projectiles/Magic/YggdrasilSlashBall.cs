@@ -31,7 +31,6 @@ public class YggdrasilSlashBall : ModProjectile
 	{
 		NormalDistance = new Vector2(45, 0);
 		Projectile.scale = 0;
-		base.OnSpawn(source);
 	}
 
 	public void GenerateSpark()
@@ -127,7 +126,6 @@ public class YggdrasilSlashBall : ModProjectile
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		modifiers.HitDirectionOverride = target.Center.X > Main.player[Projectile.owner].Center.X ? 1 : -1;
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public override bool PreDraw(ref Color lightColor)
@@ -241,11 +239,6 @@ public class YggdrasilSlashBall : ModProjectile
 
 		// if (bars.Count > 3)
 		// 	spriteBatch.Draw(t, bars, PrimitiveType.TriangleStrip);
-	}
-
-	public override bool OnTileCollide(Vector2 oldVelocity)
-	{
-		return true;
 	}
 
 	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)

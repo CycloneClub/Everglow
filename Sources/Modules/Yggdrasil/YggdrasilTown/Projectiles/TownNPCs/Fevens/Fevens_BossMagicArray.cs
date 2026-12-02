@@ -23,7 +23,6 @@ internal class Fevens_MagicArray : ModProjectile
 		Projectile.penetrate = -1;
 		Projectile.timeLeft = 100000;
 		Projectile.tileCollide = false;
-		base.SetDefaults();
 	}
 
 	public override bool? CanCutTiles()

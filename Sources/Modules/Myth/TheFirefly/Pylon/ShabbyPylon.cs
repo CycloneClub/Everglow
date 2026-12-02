@@ -24,8 +24,6 @@ public class ShabbyPylon : EverglowPylonBase<ShabbyPylonTileEntity>
 
 	public override bool ValidTeleportCheck_AnyDanger(TeleportPylonInfo pylonInfo) => true;
 
-	public override bool ValidTeleportCheck_BiomeRequirements(TeleportPylonInfo pylonInfo, SceneMetrics sceneData) => true; // Vector2.Distance(Main.LocalPlayer.Center, ModContent.GetInstance<ShabbyPylonTileEntity>().Position.ToVector2() + new Vector2(24, 32)) <= 80;
-
 	public override void ValidTeleportCheck_DestinationPostCheck(TeleportPylonInfo destinationPylonInfo, ref bool destinationPylonValid, ref string errorKey)
 	{
 		if (destinationPylonInfo.ModPylon is not FireflyPylon)
@@ -33,7 +31,6 @@ public class ShabbyPylon : EverglowPylonBase<ShabbyPylonTileEntity>
 			destinationPylonValid = false;
 			errorKey = "Mods.Everglow.ErrorMessage.FireflyPylon_DestinationOnly";
 		}
-		base.ValidTeleportCheck_DestinationPostCheck(destinationPylonInfo, ref destinationPylonValid, ref errorKey);
 	}
 
 	public override void SpecialDraw(int i, int j, SpriteBatch spriteBatch)

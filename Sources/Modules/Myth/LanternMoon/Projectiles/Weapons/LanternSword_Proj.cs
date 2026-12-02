@@ -294,7 +294,6 @@ public class LanternSword_Proj : MeleeProj_3D
 				Main.spriteBatch.Begin(sBS);
 			}
 		}
-		base.PostDraw(lightColor);
 	}
 
 	public override void AddDust(Vector3 oldAxisTip, Vector3 oldAxisTail, Vector3 rotationAxis, float rotationSpeed, float trailFade)

@@ -128,10 +128,6 @@ public class BlueCore : ModNPC
 		}
 	}
 
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-	}
-
 	private struct CustomVertexInfo : IVertexType
 	{
 		private static VertexDeclaration _vertexDeclaration = new VertexDeclaration(new VertexElement[3]

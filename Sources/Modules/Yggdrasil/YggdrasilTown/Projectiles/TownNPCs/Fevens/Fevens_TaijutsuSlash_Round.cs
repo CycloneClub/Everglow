@@ -53,11 +53,6 @@ public class Fevens_TaijutsuSlash_Round : ModProjectile, IWarpProjectile_WarpSty
 		return base.PreAI();
 	}
 
-	public override bool ShouldUpdatePosition()
-	{
-		return true;
-	}
-
 	public override void AI()
 	{
 		OldPosSpace.Enqueue(SpacePos);
@@ -104,7 +99,6 @@ public class Fevens_TaijutsuSlash_Round : ModProjectile, IWarpProjectile_WarpSty
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		target.AddBuff(ModContent.BuffType<ShortImmune3>(), 10);
-		base.OnHitPlayer(target, info);
 	}
 
 	public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
@@ -115,7 +109,6 @@ public class Fevens_TaijutsuSlash_Round : ModProjectile, IWarpProjectile_WarpSty
 		{
 			target.velocity *= 0.1f;
 		}
-		base.ModifyHitPlayer(target, ref modifiers);
 	}
 
 	public List<Vector2> SmoothTrail = new List<Vector2>();

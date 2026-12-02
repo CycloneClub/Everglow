@@ -5,8 +5,6 @@ namespace Everglow.Yggdrasil.KelpCurtain.Tiles.DeathJadeLake;
 [Pipeline(typeof(WCSPipeline))]
 public class HydraMudTentacles_Fore : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	public override void Update()
 	{
 		if (OriginTilePos.X >= Main.maxTilesX - 1 || OriginTilePos.X <= 1)

@@ -104,10 +104,6 @@ public class PhantomMoth : ModProjectile
 		Main.dust[index2].alpha = (int)(Main.dust[index2].scale * 50) + 300 - Projectile.timeLeft;
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
-
 	public override void OnKill(int timeLeft)
 	{
 		if (timeLeft > 0)

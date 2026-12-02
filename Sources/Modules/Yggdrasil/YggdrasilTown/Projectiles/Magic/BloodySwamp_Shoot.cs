@@ -1,5 +1,4 @@
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
 using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
@@ -25,8 +24,6 @@ public class BloodySwamp_Shoot : ModProjectile
 		Projectile.DamageType = DamageClass.Magic;
 	}
 
-	public override void OnSpawn(IEntitySource source) => base.OnSpawn(source);
-
 	public override void AI()
 	{
 		Player player = Main.player[Projectile.owner];
@@ -48,12 +45,6 @@ public class BloodySwamp_Shoot : ModProjectile
 		};
 		Ins.VFXManager.Add(somg);
 		Lighting.AddLight(Projectile.Center, colorLight);
-		base.AI();
-	}
-
-	public override void OnKill(int timeLeft)
-	{
-		base.OnKill(timeLeft);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

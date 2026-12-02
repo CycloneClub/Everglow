@@ -16,11 +16,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Melee
 			StabEffectWidth = 0.4f;
 		}
 
-		public override void DrawEffect(Color lightColor)
-		{
-			base.DrawEffect(lightColor);
-		}
-
 		public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 		{
 			Player player = Main.player[Projectile.owner];
@@ -57,7 +52,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Melee
 			// rWB.Power = 0;
 			// }
 			// }
-			base.ModifyHitNPC(target, ref modifiers);
 		}
 
 		public override void AI()

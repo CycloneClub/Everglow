@@ -80,19 +80,10 @@ public class SquamousShell : ModNPC
 	public SkeletonRenderer skeletonRenderer = new SkeletonRenderer();
 	public SkeletonDebugRenderer skeletonDebugRenderer = new SkeletonDebugRenderer();
 
-	public override void Load()
-	{
-	}
-
 	public override void SetStaticDefaults()
 	{
 		Main.npcFrameCount[NPC.type] = 1;
 		NPCID.Sets.MPAllowedEnemies[Type] = true;
-	}
-
-	public override float SpawnChance(NPCSpawnInfo spawnInfo)
-	{
-		return 0f;
 	}
 
 	public override void OnSpawn(IEntitySource source)
@@ -1729,7 +1720,6 @@ public class SquamousShell : ModNPC
 		{
 			modifiers.FinalDamage *= 2.1f;
 		}
-		base.ModifyHitPlayer(target, ref modifiers);
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
@@ -1885,10 +1875,6 @@ public class SquamousShell : ModNPC
 				new Rectangle(0, NPC.frame.Y, wing3.Width, 300), drawColor, NPC.rotation * NPC.spriteDirection + addRotation, orig3, 1, spriteEffects, 0);
 		}
 		return false;
-	}
-
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
 	}
 
 	public override void OnKill()
@@ -2075,6 +2061,5 @@ public class SquamousShell : ModNPC
 		rule.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<DragonScaleHammer>(), ModContent.ItemType<EyeOfAnabiosis>(), ModContent.ItemType<FlurryingBlades>(), ModContent.ItemType<RockSpikeBallista>(), ModContent.ItemType<DeadBeetleEgg>(), ModContent.ItemType<BlueyWings>()));
 		rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<GiantBeetleAntennae>(), 1, 12, 18));
 		npcLoot.Add(rule);
-		base.ModifyNPCLoot(npcLoot);
 	}
 }

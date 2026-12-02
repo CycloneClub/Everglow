@@ -14,11 +14,6 @@ public class GreenRelicSpiralStairs : TileVFX
 
 	public int SampleDistance = 40;
 
-	public override void Update()
-	{
-		base.Update();
-	}
-
 	public override void OnSpawn()
 	{
 		Texture = ModAsset.GreenRelicSpiralStairs.Value;

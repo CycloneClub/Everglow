@@ -44,7 +44,6 @@ public class YggdrasilTownAccessGateNFCTrigger : ModTile
 			r = 0.25f;
 			g = 0;
 		}
-		base.ModifyLight(i, j, ref r, ref g, ref b);
 	}
 
 	public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)
@@ -86,7 +85,6 @@ public class YggdrasilTownAccessGateNFCTrigger : ModTile
 		{
 			tile.TileFrameX--;
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
@@ -121,7 +119,6 @@ public class YggdrasilTownAccessGateNFCTrigger : ModTile
 		tile.TileFrameX = 18;
 		string text = "[i:" + ModContent.ItemType<YggdrasilTownAccessCard>() + "]";
 		Main.instance.MouseText(text, ItemRarityID.White);
-		base.MouseOver(i, j);
 	}
 
 	public override bool RightClick(int i, int j)

@@ -43,35 +43,4 @@ public class BronzeLotusLamp_Flame : ModProjectile
 	{
 		return false;
 	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-		// target.GetGlobalNPC<EverglowGlobalNPC>().ElementDebuffs[ElementDebuffType.Necrosis].AddBuildUp(50, 0.2f);
-
-		// Delete explain to enable value buff.
-		// bool hasValueBuff = false;
-		// for (int i = 0; i < ValueBuffSystem.AllBuffs.Count; i++)
-		// {
-		// var buff = ValueBuffSystem.AllBuffs[i];
-		// if (buff.Target == target.whoAmI && buff.Type == 0)
-		// {
-		// hasValueBuff = true;
-		// if(!buff.BreakOut)
-		// {
-		// ValueBuffSystem.AddValue(i, 12);
-		// }
-		// break;
-		// }
-		// }
-		// if (!hasValueBuff)
-		// {
-		// ValueBuffSystem.NPCValueBuff lotusFlame = default(ValueBuffSystem.NPCValueBuff);
-		// lotusFlame.Active = true;
-		// lotusFlame.Type = 0;
-		// lotusFlame.Target = target.whoAmI;
-		// lotusFlame.Value = 12;
-		// lotusFlame.ValueMax = 300;
-		// ValueBuffSystem.AllBuffs.Add(lotusFlame);
-		// }
-	}
 }

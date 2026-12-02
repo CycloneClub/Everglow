@@ -121,9 +121,4 @@ public class ForestCastle_Scene : ModTile, ISceneTile
 		Texture2D texFern0 = Commons.ModAsset.TileBlock3x3.Value; // ;ModAsset.ForestCastle_Scene_Fern0.Value;
 		Texture2D texFern1 = ModAsset.ForestCastle_Scene_Fern1.Value;
 	}
-
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
-		base.NearbyEffects(i, j, closer);
-	}
 }

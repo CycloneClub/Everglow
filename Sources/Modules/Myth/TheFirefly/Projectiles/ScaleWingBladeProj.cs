@@ -18,16 +18,6 @@ public class ScaleWingBladeProj : MeleeProj
 		Projectile.scale *= 1.1f;
 	}
 
-	public override string TrailShapeTex()
-	{
-		return Commons.ModAsset.Melee_Mod;
-	}
-
-	public override string TrailColorTex()
-	{
-		return Commons.ModAsset.MEAC_Color1_Mod;
-	}
-
 	public override float TrailAlpha(float factor)
 	{
 		return base.TrailAlpha(factor) * 1.15f;

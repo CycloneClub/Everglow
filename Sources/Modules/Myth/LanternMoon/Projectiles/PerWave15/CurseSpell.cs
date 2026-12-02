@@ -107,13 +107,11 @@ public class CurseSpell : ModProjectile
 		target.AddBuff(ModContent.BuffType<UnfortuneCurse>(), 360);
 		KillEffect();
 		Projectile.Kill();
-		base.OnHitPlayer(target, info);
 	}
 
 	public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
 	{
 		modifiers.Knockback *= 0;
-		base.ModifyHitPlayer(target, ref modifiers);
 	}
 
 	public override bool OnTileCollide(Vector2 oldVelocity)
@@ -194,7 +192,6 @@ public class CurseSpell : ModProjectile
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCs.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

@@ -63,6 +63,5 @@ public class HyperockSpear : ModItem
 		{
 			Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.zeroVector, ModContent.ProjectileType<HyperockSpearProj>(), Item.damage, Item.knockBack, player.whoAmI);
 		}
-		base.HoldItem(player);
 	}
 }

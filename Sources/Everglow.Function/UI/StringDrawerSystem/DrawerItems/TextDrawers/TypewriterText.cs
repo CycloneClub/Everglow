@@ -54,7 +54,6 @@ namespace Everglow.Commons.UI.StringDrawerSystem.DrawerItems.TextDrawers
 
 		public override void ResetAnimation()
 		{
-			base.ResetAnimation();
 			head = false;
 			EnableAnimation = false;
 			time = 0f;

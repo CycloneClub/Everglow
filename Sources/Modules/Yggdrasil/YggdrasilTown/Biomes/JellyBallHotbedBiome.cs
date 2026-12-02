@@ -18,13 +18,6 @@ public class JellyBallHotbedBiome : ModBiome
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<Water.YggdrasilTownWaterStyle>();
 
-	public override Color? BackgroundColor => base.BackgroundColor;
-
-	public override void Load()
-	{
-		base.Load();
-	}
-
 	public override bool IsBiomeActive(Player player)
 	{
 		return ModContent.GetInstance<YggdrasilBiomeTileCounter>().JellyBallSecretionCount > 150;
@@ -42,6 +35,5 @@ public class JellyBallHotbedBiome : ModBiome
 			d.alpha = 255;
 			d.scale = Main.rand.NextFloat(1.5f, 3f);
 		}
-		base.OnInBiome(player);
 	}
 }

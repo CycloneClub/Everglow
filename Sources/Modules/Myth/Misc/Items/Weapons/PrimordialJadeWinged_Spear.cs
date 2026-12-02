@@ -193,10 +193,6 @@ public class PrimordialJadeWinged_Spear : ModItem
 		}
 	}
 
-	public override void HoldItem(Player player)
-	{
-	}
-
 	public override bool? UseItem(Player player)
 	{
 		if (!Main.dedServ)
@@ -234,10 +230,5 @@ public class PrimordialJadeWinged_SpearOwner : ModPlayer
 		{
 			MouseCooling = 0;
 		}
-		base.PostUpdate();
-	}
-
-	public override void UpdateEquips()
-	{
 	}
 }

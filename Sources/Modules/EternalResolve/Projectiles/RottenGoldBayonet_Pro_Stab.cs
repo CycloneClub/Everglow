@@ -24,12 +24,6 @@ namespace Everglow.EternalResolve.Projectiles
 			}
 
 			spAttCounts--;
-			base.OnHitNPC(target, hit, damageDone);
-		}
-
-		public override void DrawEffect(Color lightColor)
-		{
-			base.DrawEffect(lightColor);
 		}
 
 		public override void AI()

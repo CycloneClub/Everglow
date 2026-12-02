@@ -2,11 +2,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Dusts;
 
 public class SquamousShellWingDust : ModDust
 {
-	public override void SetStaticDefaults()
-	{
-		base.SetStaticDefaults();
-	}
-
 	public override Color? GetAlpha(Dust dust, Color lightColor)
 	{
 		Color c = lightColor;

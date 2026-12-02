@@ -5,7 +5,6 @@ public class TuskBreak_Small : ModDust
 	public override void OnSpawn(Dust dust)
 	{
 		dust.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
-		base.OnSpawn(dust);
 	}
 
 	public override bool Update(Dust dust)

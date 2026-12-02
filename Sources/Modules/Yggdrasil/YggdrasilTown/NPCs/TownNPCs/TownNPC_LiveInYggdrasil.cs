@@ -76,11 +76,6 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 		NPC.knockBackResist = 0;
 	}
 
-	public override float SpawnChance(NPCSpawnInfo spawnInfo)
-	{
-		return 0;
-	}
-
 	public override void OnSpawn(IEntitySource source)
 	{
 		_townNPCGeneralCoroutine.StartCoroutine(new Coroutine(BehaviorControl()));
@@ -89,7 +84,6 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 		{
 			SetDefaultsToArena();
 		}
-		base.OnSpawn(source);
 	}
 
 	public override bool PreAI()
@@ -1209,7 +1203,6 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 				modifiers.Knockback *= 0;
 			}
 		}
-		base.ModifyHitByItem(player, item, ref modifiers);
 	}
 
 	public override void ModifyHitByProjectile(Projectile projectile, ref NPC.HitModifiers modifiers)
@@ -1225,19 +1218,16 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 				modifiers.Knockback *= 0;
 			}
 		}
-		base.ModifyHitByProjectile(projectile, ref modifiers);
 	}
 
 	public override void HitEffect(NPC.HitInfo hit)
 	{
 		HitEffectTimer = 10;
-		base.HitEffect(hit);
 	}
 
 	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
 	{
 		HitPlayerCount++;
-		base.OnHitPlayer(target, hurtInfo);
 	}
 
 	public virtual bool BossToPlayerDistanceLowerThan(float value)
@@ -1260,7 +1250,6 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 		{
 			PopSuccessVFX();
 		}
-		base.OnKill();
 	}
 
 	public void PopSuccessVFX()
@@ -1350,6 +1339,5 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 			spriteBatch.End();
 			spriteBatch.Begin(sBS);
 		}
-		base.PostDraw(spriteBatch, screenPos, drawColor);
 	}
 }

@@ -2,10 +2,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Dusts.TwilightForest;
 
 public class TwilightCrystalDust : ModDust
 {
-	public override void OnSpawn(Dust dust)
-	{
-	}
-
 	public override bool Update(Dust dust)
 	{
 		dust.rotation += (dust.dustIndex - 127.5f) / 6000f * dust.velocity.Length();

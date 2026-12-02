@@ -3,7 +3,6 @@ using Everglow.Commons.Templates.Weapons;
 using Everglow.Yggdrasil.YggdrasilTown.Dusts;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
 using Terraria;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Summon;
 
@@ -33,8 +32,6 @@ public class WiltedForestLamp_Proj_Shoot : TrailingProjectile
 	}
 
 	public Vector2 OldVel = default;
-
-	public override void OnSpawn(IEntitySource source) => base.OnSpawn(source);
 
 	public override void Behaviors()
 	{
@@ -250,13 +247,6 @@ public class WiltedForestLamp_Proj_Shoot : TrailingProjectile
 		Main.spriteBatch.End();
 		Main.spriteBatch.Begin(sBS);
 	}
-
-	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0)
-	{
-		return base.GetTrailColor(style, worldPos, index, ref factor, extraValue0, extraValue1);
-	}
-
-	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue) => base.ModifyTrailTextureCoordinate(factor, timeValue, phase, widthValue);
 
 	public override void DestroyEntityEffect()
 	{

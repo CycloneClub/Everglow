@@ -24,7 +24,6 @@ namespace Everglow.EternalResolve.Items.Weapons.StabbingSwords.Dusts
 		{
 			dust.rotation = Main.rand.NextFloat(6.283f);
 			dust.frame = new Rectangle(0, Main.rand.Next(3) * 10, 10, 10);
-			base.OnSpawn(dust);
 		}
 	}
 }

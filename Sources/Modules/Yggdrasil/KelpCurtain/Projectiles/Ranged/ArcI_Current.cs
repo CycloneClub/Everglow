@@ -56,7 +56,6 @@ public class ArcI_Current : ModProjectile
 				}
 			}
 		}
-		base.OnSpawn(source);
 	}
 
 	public override void AI()

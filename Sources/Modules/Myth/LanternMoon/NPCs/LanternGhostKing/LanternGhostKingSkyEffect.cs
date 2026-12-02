@@ -24,6 +24,5 @@ public class LanternGhostKingSkyEffect : ModSystem
 				Active = false;
 			}
 		}
-		base.ModifySunLightColor(ref tileColor, ref backgroundColor);
 	}
 }

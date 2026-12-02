@@ -29,7 +29,6 @@ public class Acytaea_FlamePost : ModProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		Projectile.height = (int)(300 * Projectile.ai[0]);
-		base.OnSpawn(source);
 	}
 
 	public override void AI()
@@ -72,9 +71,5 @@ public class Acytaea_FlamePost : ModProjectile
 		Main.spriteBatch.Draw(star, Projectile.Bottom - Main.screenPosition, null, flame, 0, star.Size() / 2f, newScale * 0.75f, SpriteEffects.None, 0);
 		Main.spriteBatch.Draw(star, Projectile.Bottom - Main.screenPosition, null, flame, MathHelper.PiOver2, star.Size() / 2f, newScale, SpriteEffects.None, 0);
 		return false;
-	}
-
-	public override void PostDraw(Color lightColor)
-	{
 	}
 }

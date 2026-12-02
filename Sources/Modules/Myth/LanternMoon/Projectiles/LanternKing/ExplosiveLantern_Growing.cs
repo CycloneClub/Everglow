@@ -31,7 +31,6 @@ public class ExplosiveLantern_Growing : ModNPC
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		Explosion();
-		base.OnHitPlayer(target, info);
 	}
 
 	public override void OnSpawn(IEntitySource source)

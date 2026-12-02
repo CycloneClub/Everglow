@@ -21,7 +21,6 @@ public class BlackAwningBoat_WaterDistort : ModProjectile
 		Projectile.tileCollide = false;
 		Projectile.ignoreWater = false;
 		Projectile.timeLeft = 600000;
-		base.SetDefaults();
 	}
 
 	public override void AI()

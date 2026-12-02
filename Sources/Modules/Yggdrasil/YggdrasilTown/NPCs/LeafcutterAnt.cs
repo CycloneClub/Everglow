@@ -144,8 +144,5 @@ public class LeafcutterAnt : ModNPC
 		}
 	}
 
-	public override void ModifyNPCLoot(NPCLoot npcLoot)
-	{
-		// TODO 掉落物
-	}
+	// TODO: 添加切叶蚁的掉落物。
 }

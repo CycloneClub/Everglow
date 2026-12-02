@@ -21,17 +21,6 @@ namespace Everglow.EternalResolve.Projectiles
 				modifiers.CritDamage.Multiplicative *= 2.7f;
 				FirstHit = true;
 			}
-			base.ModifyHitNPC(target, ref modifiers);
-		}
-
-		public override void DrawEffect(Color lightColor)
-		{
-			base.DrawEffect(lightColor);
-		}
-
-		public override void AI()
-		{
-			base.AI();
 		}
 	}
 }

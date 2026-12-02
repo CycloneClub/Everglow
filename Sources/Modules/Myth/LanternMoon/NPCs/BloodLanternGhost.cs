@@ -165,7 +165,6 @@ public class BloodLanternGhost : LanternMoonNPC
 			};
 			Ins.VFXManager.Add(gore);
 		}
-		base.OnKill();
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

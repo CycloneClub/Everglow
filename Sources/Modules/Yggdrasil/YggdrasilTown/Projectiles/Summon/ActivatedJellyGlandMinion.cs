@@ -86,8 +86,6 @@ public class ActivatedJellyGlandMinion : ModProjectile
 
 	public override bool? CanCutTiles() => true;
 
-	public override bool MinionContactDamage() => false;
-
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI) => behindNPCsAndTiles.Add(index);
 
 	public override void AI()
@@ -293,8 +291,6 @@ public class ActivatedJellyGlandMinion : ModProjectile
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		modifiers.FinalDamage *= 0.15f;
-
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

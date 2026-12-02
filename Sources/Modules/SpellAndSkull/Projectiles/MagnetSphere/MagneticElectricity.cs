@@ -143,6 +143,4 @@ internal class MagneticElectricity : ShaderDraw
 		bars[0] = new Vertex2D((bars[1].position + bars[2].position) * 0.5f, Color.White, new Vector3(0.5f, 0, 0));
 		Ins.Batch.Draw(bars, PrimitiveType.TriangleStrip);
 	}
-
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawDusts;
 }

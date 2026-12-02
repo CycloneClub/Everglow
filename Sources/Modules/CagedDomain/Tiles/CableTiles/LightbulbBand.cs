@@ -6,10 +6,6 @@ namespace Everglow.CagedDomain.Tiles.CableTiles;
 
 public class LightbulbBand : CableTile
 {
-	public override void PostSetDefaults()
-	{
-	}
-
 	public override void DrawCable(Rope rope, Point pos, SpriteBatch spriteBatch, TileDrawing tileDrawing, Color color = default)
 	{
 		// 回声涂料

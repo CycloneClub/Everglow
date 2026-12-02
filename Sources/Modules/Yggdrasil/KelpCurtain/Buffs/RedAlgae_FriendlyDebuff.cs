@@ -33,6 +33,5 @@ public class RedAlgae_FriendlyDebuff : ModBuff
 			redAlgaeDust.Active = true;
 			Ins.VFXManager.Add(redAlgaeDust);
 		}
-		base.Update(npc, ref buffIndex);
 	}
 }

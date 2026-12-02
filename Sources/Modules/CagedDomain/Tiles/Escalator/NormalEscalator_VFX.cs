@@ -1,4 +1,3 @@
-using Everglow.Commons.Enums;
 using Everglow.Commons.TileHelper;
 using Everglow.Commons.Utilities;
 using Everglow.Commons.Vertex;
@@ -16,8 +15,6 @@ namespace Everglow.CagedDomain.Tiles.Escalator;
 [Pipeline(typeof(WCSPipeline))]
 public class NormalEscalator_VFX : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	public Rectangle HanddrailStrap_Bottom = new Rectangle(0, 0, 88, 54);
 	public Rectangle HanddrailStrap_Medium = new Rectangle(92, 0, 44, 44);
 	public Rectangle HanddrailStrap_Top = new Rectangle(140, 0, 70, 44);

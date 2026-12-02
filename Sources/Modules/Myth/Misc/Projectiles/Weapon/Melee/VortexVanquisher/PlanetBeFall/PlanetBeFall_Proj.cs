@@ -88,8 +88,6 @@ namespace Everglow.Myth.Misc.Projectiles.Weapon.Melee.VortexVanquisher.PlanetBeF
 			planetBeFallScreenMovePlayer.Proj = Projectile;
 
 			Target = new Vector2(Projectile.ai[0], Projectile.ai[1]);
-
-			base.OnSpawn(source);
 		}
 
 		public override void AI()
@@ -139,25 +137,14 @@ namespace Everglow.Myth.Misc.Projectiles.Weapon.Melee.VortexVanquisher.PlanetBeF
 			SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode, player.Center);
 			ScreenShaker gsPlayer = player.GetModPlayer<ScreenShaker>();
 			gsPlayer.FlyCamPosition = new Vector2(0, 150).RotatedByRandom(6.283);
-			base.OnKill(timeLeft);
 		}
 
 		// public ObjReader.Model model = ObjReader.LoadFile("Everglow/IIID/Projectiles/PlanetBefall/PlanetBefall.obj");
-		public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
-		{
-			// overPlayers.Add(index);
-		}
 
 		private float s = 0;
 
 		public class TestProjModelSystem : ModSystem
 		{
-			public override void OnModLoad()
-			{
-				// PlanetBeFall.model = ObjReader.LoadFile("Everglow/IIID/Projectiles/PlanetBefall/PlanetBefall.obj");
-				// PlanetBeFall.NormalMap = ModContent.Request<Texture2D>("Everglow/IIID/Projectiles/PlanetBefall/PlanetBeFallTexture");
-				base.OnModLoad();
-			}
 		}
 
 		public class PlanetBeFallScreenMovePlayer : ModPlayer

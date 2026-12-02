@@ -57,6 +57,5 @@ public class SpikedParmaPlayer : ModPlayer
 				}
 			}
 		}
-		base.PostHurt(info);
 	}
 }

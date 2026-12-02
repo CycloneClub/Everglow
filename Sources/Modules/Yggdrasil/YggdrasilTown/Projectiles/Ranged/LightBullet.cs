@@ -47,7 +47,6 @@ internal class LightBullet : ModProjectile
 		};
 		Ins.VFXManager.Add(somg);
 		Lighting.AddLight(Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.zeroVector) * 20, new Vector3(0.4f, 0.3f, 0.1f));
-		base.AI();
 	}
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

@@ -94,11 +94,6 @@ public class YggdrasilTown_Construct : BackgroundSlideBase
 		Shader = Effects.XWrap_YWrap_Shader;
 	}
 
-	public override void Update()
-	{
-		base.Update();
-	}
-
 	public override void Draw()
 	{
 		var topLeft = TileAnchor.ToWorldCoordinates() + new Vector2(260, -464) + new Vector2(-210, -89) * 16;

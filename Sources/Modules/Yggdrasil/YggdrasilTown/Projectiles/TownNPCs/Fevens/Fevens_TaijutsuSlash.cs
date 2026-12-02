@@ -100,7 +100,6 @@ public class Fevens_TaijutsuSlash : ModProjectile, IWarpProjectile_WarpStyle2
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		target.AddBuff(ModContent.BuffType<ShortImmune12>(), 15);
-		base.OnHitPlayer(target, info);
 	}
 
 	public List<Vector2> SmoothTrail = new List<Vector2>();

@@ -47,7 +47,6 @@ namespace Everglow.Commons.UI
 
 		public override void Load()
 		{
-			base.Load();
 			Ins.HookManager.AddHook(CodeLayer.PostDrawNPCs, PrepareUIRenderTarget);
 			On_Main.DrawInterface += HigherInterfaceVisualEffectSupport;
 			On_Main.DrawCursor += ModifyUIBlockResizeCursor;
@@ -65,7 +64,6 @@ namespace Everglow.Commons.UI
 			RightResizing = false;
 			TopResizing = false;
 			BottomResizing = false;
-			base.UpdateUI(gameTime);
 
 			if (Main.netMode != NetmodeID.Server)
 			{
@@ -80,7 +78,6 @@ namespace Everglow.Commons.UI
 
 		public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
 		{
-			base.ModifyInterfaceLayers(layers);
 			int mouseTextIndex = layers.FindIndex(layer => layer.Name.Equals("Vanilla: Mouse Text"));
 			if (mouseTextIndex != -1)
 			{

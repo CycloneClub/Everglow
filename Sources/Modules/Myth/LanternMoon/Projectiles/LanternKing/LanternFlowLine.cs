@@ -161,9 +161,4 @@ public class LanternFlowLine : ModProjectile
 		Main.spriteBatch.Begin(sBS);
 		return false;
 	}
-
-	public override void OnKill(int timeLeft)
-	{
-		base.OnKill(timeLeft);
-	}
 }

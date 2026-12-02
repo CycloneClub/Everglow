@@ -216,19 +216,6 @@ public class ExamplePerson : ModNPC
 		};
 	}
 
-	public override void FindFrame(int frameHeight)
-	{
-		/*npc.frame.Width = 40;
-		if (((int)Main.time / 10) % 2 == 0)
-		{
-			npc.frame.X = 40;
-		}
-		else
-		{
-			npc.frame.X = 0;
-		}*/
-	}
-
 	public override string GetChat()
 	{
 		var chat = new WeightedRandom<string>();
@@ -364,11 +351,6 @@ public class ExamplePerson : ModNPC
 
 	// Make this Town NPC teleport to the King and/or Queen statue when triggered. Return toKingStatue for only King Statues. Return !toKingStatue for only Queen Statues. Return true for both.
 	public override bool CanGoToStatue(bool toKingStatue) => true;
-
-	// Make something happen when the npc teleports to a statue. Since this method only runs server side, any visual effects like dusts or gores have to be synced across all clients manually.
-	public override void OnGoToStatue(bool toKingStatue)
-	{
-	}
 
 	// Create a square of pixels around the NPC on teleport.
 	public void StatueTeleport()

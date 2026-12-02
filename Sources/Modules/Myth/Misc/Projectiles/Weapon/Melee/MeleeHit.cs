@@ -21,8 +21,4 @@ public class MeleeHit : ModProjectile
 		Projectile.penetrate = 1;
 		Projectile.scale = 1;
 	}
-
-	public override void AI()
-	{
-	}
 }

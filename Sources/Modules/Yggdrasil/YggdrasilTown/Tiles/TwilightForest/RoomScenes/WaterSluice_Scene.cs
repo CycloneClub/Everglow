@@ -23,7 +23,6 @@ public class WaterSluice_Scene : ModTile, ISceneTile
 	{
 		On_WaterfallManager.DrawWaterfall_int_int_int_float_Vector2_Rectangle_Color_SpriteEffects += OnHook_ModifyWaterfallStyle;
 		Ins.HookManager.AddHook(typeof(LiquidRenderer).GetMethod(nameof(LiquidRenderer.DrawNormalLiquids), BindingFlags.Public | BindingFlags.Instance), ILHook_ModifyWaterStyle);
-		base.Load();
 	}
 
 	public override void Unload()
@@ -32,7 +31,6 @@ public class WaterSluice_Scene : ModTile, ISceneTile
 		flipHCache.Clear();
 		liquidLightPoints.Clear();
 		liquidLightTimers.Clear();
-		base.Unload();
 	}
 
 	private static void OnHook_ModifyWaterfallStyle(On_WaterfallManager.orig_DrawWaterfall_int_int_int_float_Vector2_Rectangle_Color_SpriteEffects orig, WaterfallManager self, int waterfallType, int x, int y, float opacity, Vector2 Position, Rectangle sourceRect, Color color, SpriteEffects effects)
@@ -202,7 +200,6 @@ public class WaterSluice_Scene : ModTile, ISceneTile
 		{
 			Lighting.AddLight(lightPoint.X, lightPoint.Y, 0.1f, 0.5f, 1f);
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public float GetRandomWave(float x)

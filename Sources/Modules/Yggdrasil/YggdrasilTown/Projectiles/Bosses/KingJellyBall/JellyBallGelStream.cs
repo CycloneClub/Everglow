@@ -199,6 +199,5 @@ public class JellyBallGelStream : TrailingProjectile
 	public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
 	{
 		modifiers.HitDirectionOverride = Projectile.velocity.X > 0 ? 1 : -1;
-		base.ModifyHitPlayer(target, ref modifiers);
 	}
 }

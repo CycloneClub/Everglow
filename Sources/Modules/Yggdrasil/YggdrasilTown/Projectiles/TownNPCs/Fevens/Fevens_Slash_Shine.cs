@@ -24,10 +24,6 @@ public class Fevens_Slash_Shine : ModProjectile
 		Projectile.usesLocalNPCImmunity = true;
 	}
 
-	public override void AI()
-	{
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		float timeLeftValue = 1 - Projectile.timeLeft / 120f;

@@ -22,10 +22,6 @@ public class EvilCocoon : ModItem
 	{
 	}
 
-	public override void Update(ref float gravity, ref float maxFallSpeed)
-	{
-	}
-
 	public override bool CanUseItem(Player player)
 	{
 		return !NPC.AnyNPCs(ModContent.NPCType<CorruptMoth>());

@@ -217,11 +217,6 @@ public class Guard_Of_YggdrasilTown : TownNPC_LiveInYggdrasil
 		}
 	}
 
-	public override void CheckWalkBound()
-	{
-		base.CheckWalkBound();
-	}
-
 	/// <summary>
 	/// Spear
 	/// </summary>

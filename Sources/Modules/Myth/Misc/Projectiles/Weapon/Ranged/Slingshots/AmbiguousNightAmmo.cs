@@ -10,10 +10,6 @@ public class AmbiguousNightAmmo : SlingshotAmmo
 {
 	public float SpeedAtShoot = 0f;
 
-	public override void SetDef()
-	{
-	}
-
 	public override void OnSpawn(IEntitySource source)
 	{
 		SpeedAtShoot = Projectile.velocity.Length();
@@ -28,11 +24,6 @@ public class AmbiguousNightAmmo : SlingshotAmmo
 		int index = Dust.NewDust(Projectile.position - new Vector2(4), Projectile.width, Projectile.height, DustID.WaterCandle, 0f, 0f, 0, default, Main.rand.NextFloat(0.4f, 0.8f));
 		Main.dust[index].velocity = Projectile.velocity * Main.rand.NextFloat(0.85f, 1.15f) * 0.55f;
 		base.AI();
-	}
-
-	public override void OnKill(int timeLeft)
-	{
-		base.OnKill(timeLeft);
 	}
 
 	public void GenerateVFX(int Frequency)

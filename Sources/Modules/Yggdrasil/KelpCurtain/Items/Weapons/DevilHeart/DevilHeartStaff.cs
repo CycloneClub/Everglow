@@ -12,7 +12,6 @@ public class DevilHeartStaff : ModItem
 	public override void SetStaticDefaults()
 	{
 		Item.staff[Type] = true;
-		base.SetStaticDefaults();
 	}
 
 	public override void SetDefaults()

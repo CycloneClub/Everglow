@@ -60,12 +60,6 @@ public class HexaCrystalStaff_ProjExplosion : ModProjectile, IWarpProjectile_War
 	{
 		modifiers._combatTextHidden = true;
 		modifiers.FinalDamage.Flat *= 0;
-		base.ModifyHitNPC(target, ref modifiers);
-	}
-
-	public override void OnKill(int timeLeft)
-	{
-		base.OnKill(timeLeft);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

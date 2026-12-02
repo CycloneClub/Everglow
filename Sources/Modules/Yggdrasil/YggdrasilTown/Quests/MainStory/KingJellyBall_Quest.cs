@@ -24,6 +24,4 @@ public sealed class KingJellyBall_Quest : WorldQuestBase
 
 		RewardItems.Add(new Item(ItemID.GoldCoin, 50));
 	}
-
-	public override bool CanUnlock() => true;
 }

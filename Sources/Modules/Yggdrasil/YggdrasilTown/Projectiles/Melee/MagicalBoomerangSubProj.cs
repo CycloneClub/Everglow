@@ -1,6 +1,5 @@
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Melee;
 
@@ -62,10 +61,6 @@ public class MagicalBoomerangSubProj : ModProjectile
 		return false;
 	}
 
-	public override void OnSpawn(IEntitySource source)
-	{
-	}
-
 	public override void AI()
 	{
 		Player player = Main.player[Projectile.owner];
@@ -116,10 +111,7 @@ public class MagicalBoomerangSubProj : ModProjectile
 			};
 			Ins.VFXManager.Add(dustVFX);
 		}
-		base.OnHitNPC(target, hit, damageDone);
 	}
-
-	public override void OnKill(int timeLeft) => base.OnKill(timeLeft);
 
 	public override bool PreDraw(ref Color lightColor)
 	{

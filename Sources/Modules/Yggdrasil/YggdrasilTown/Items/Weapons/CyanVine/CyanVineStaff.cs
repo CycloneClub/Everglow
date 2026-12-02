@@ -45,9 +45,4 @@ public class CyanVineStaff : ModItem
 	{
 		return player.ownedProjectileCounts[ModContent.ProjectileType<CyanVineStaff_Proj>()] == 0;
 	}
-
-	public override bool? UseItem(Player player)
-	{
-		return base.UseItem(player);
-	}
 }

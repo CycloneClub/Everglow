@@ -125,11 +125,6 @@ public class RodSpear : ModProjectile
 		HitTargetScale = npc.scale;
 	}
 
-	public override bool OnTileCollide(Vector2 oldVelocity)
-	{
-		return true;
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		var texStick = (Texture2D)ModContent.Request<Texture2D>(Texture);

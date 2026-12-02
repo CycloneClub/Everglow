@@ -39,7 +39,6 @@ public class FireflyMoss : ModTile, ITileFluentlyDrawn
 				WorldGen.KillTile(i, j);
 			}
 		}
-		base.MouseOver(i, j);
 	}
 
 	public override IEnumerable<Item> GetItemDrops(int i, int j)
@@ -56,10 +55,6 @@ public class FireflyMoss : ModTile, ITileFluentlyDrawn
 		{
 			yield break;
 		}
-	}
-
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
 	}
 
 	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)

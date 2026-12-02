@@ -25,7 +25,6 @@ public class ValueBuffSystem : ModSystem
 
 	public override void PostDrawInterface(SpriteBatch spriteBatch)
 	{
-		base.PostDrawInterface(spriteBatch);
 		SpriteBatchState sBS = GraphicsUtils.GetState(spriteBatch).Value;
 		spriteBatch.End();
 		spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, default, default, null, Main.GameViewMatrix.TransformationMatrix);

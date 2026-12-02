@@ -23,6 +23,4 @@ public sealed class BloodTusk_Quest : WorldQuestBase
 
 		RewardItems.Add(new(ItemID.GoldCoin, 80));
 	}
-
-	public override bool CanUnlock() => true;
 }

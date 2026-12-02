@@ -34,11 +34,6 @@ public class DarkMassacreDagger_Projectile : MeleeProj
 
 	public float power = 0f;
 
-	public override string TrailShapeTex()
-	{
-		return Commons.ModAsset.Melee_Mod;
-	}
-
 	public override string TrailColorTex()
 	{
 		return ModAsset.DarkMassacreDagger_Mod;

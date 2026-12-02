@@ -55,7 +55,6 @@ public class TreasureBag_LanternGhostKing : ModItem
 				break;
 		}
 		player.QuickSpawnItem(null, ItemID.GoldCoin, 25);
-		base.RightClick(player);
 	}
 
 	// Below is code for the visuals

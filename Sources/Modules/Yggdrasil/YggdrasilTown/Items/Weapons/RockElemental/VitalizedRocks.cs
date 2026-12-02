@@ -61,6 +61,5 @@ public class VitalizedRocks : ModItem
 		{
 			Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.zeroVector, ModContent.ProjectileType<VitalizedRocksProj>(), Item.damage, Item.knockBack, player.whoAmI);
 		}
-		base.HoldItem(player);
 	}
 }

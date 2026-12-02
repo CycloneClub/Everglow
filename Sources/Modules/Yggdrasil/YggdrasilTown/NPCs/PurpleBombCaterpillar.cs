@@ -341,10 +341,6 @@ public class PurpleBombCaterpillar : ModNPC
 		}
 	}
 
-	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-	{
-	}
-
 	public override void HitEffect(NPC.HitInfo hit)
 	{
 		Sleep = false;
@@ -454,9 +450,5 @@ public class PurpleBombCaterpillar : ModNPC
 		// 	spriteBatch.Draw(star, foot - Main.screenPosition, null, new Color(1f, 1f, 0f, 0f), NPC.rotation, star.Size() * 0.5f, 0.5f, flip, 0);
 		// }
 		return false;
-	}
-
-	public override void ModifyNPCLoot(NPCLoot npcLoot)
-	{
 	}
 }

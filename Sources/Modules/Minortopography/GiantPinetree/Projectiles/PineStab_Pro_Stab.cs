@@ -21,7 +21,6 @@ namespace Everglow.Minortopography.GiantPinetree.Projectiles
 		public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 		{
 			modifiers.Defense *= 3f;
-			base.ModifyHitNPC(target, ref modifiers);
 		}
 
 		public override void HitTile()

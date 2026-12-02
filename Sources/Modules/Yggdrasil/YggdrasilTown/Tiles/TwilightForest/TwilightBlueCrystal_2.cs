@@ -37,11 +37,6 @@ public class TwilightBlueCrystal_2 : TwilightBlueCrystalTile, ISceneTile
 		r = 0.07f;
 		g = 0.35f;
 		b = 0.45f;
-		base.ModifyLight(i, j, ref r, ref g, ref b);
-	}
-
-	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-	{
 	}
 
 	public void AddScene(int i, int j)

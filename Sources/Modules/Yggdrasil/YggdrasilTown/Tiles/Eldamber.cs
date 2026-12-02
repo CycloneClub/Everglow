@@ -22,11 +22,6 @@ public class Eldamber : ModTile
 		AddMapEntry(new Color(198, 124, 19, 163), ModContent.GetInstance<EldamberItem>().DisplayName);
 	}
 
-	public override bool CanExplode(int i, int j)
-	{
-		return true;
-	}
-
 	public override void ModifyFrameMerge(int i, int j, ref int up, ref int down, ref int left, ref int right, ref int upLeft, ref int upRight, ref int downLeft, ref int downRight)
 	{
 		// Keep the host's transition frames while vanilla handles slopes, half blocks and variants.

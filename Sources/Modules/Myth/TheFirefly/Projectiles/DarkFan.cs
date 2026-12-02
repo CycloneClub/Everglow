@@ -261,10 +261,6 @@ internal class DarkFan : ModProjectile
 		return false;
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-	}
-
 	private Vector2[] vFanP = new Vector2[20];
 	private Color[] aDc = new Color[20];
 

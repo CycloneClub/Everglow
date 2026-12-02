@@ -32,9 +32,4 @@ public class WhiteCallaLily : ModTile
 		AddMapEntry(new Color(24, 61, 58));
 		HitSound = SoundID.DD2_SkeletonHurt;
 	}
-
-	public override void PlaceInWorld(int i, int j, Item item)
-	{
-		base.PlaceInWorld(i, j, item);
-	}
 }

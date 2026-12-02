@@ -200,10 +200,5 @@ namespace Everglow.EternalResolve.Projectiles
 				Ins.VFXManager.Add(blood);
 			}
 		}
-
-		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-		{
-			base.OnHitNPC(target, hit, damageDone);
-		}
 	}
 }

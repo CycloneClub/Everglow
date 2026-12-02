@@ -59,7 +59,6 @@ namespace Everglow.EternalResolve.Items.Weapons.StabbingSwords.Dusts
 		{
 			dust.color.A = 150;
 			dust.frame = new Rectangle(0, Main.rand.Next(3) * 9, 8, 9);
-			base.OnSpawn(dust);
 		}
 	}
 }

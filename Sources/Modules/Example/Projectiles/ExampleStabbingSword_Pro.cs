@@ -30,6 +30,5 @@ public class ExampleStabbingSword_Pro : StabbingProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		GlowColor = Owner.GetModPlayer<ExampleStabbingSword_Config>().GlowColor;
-		base.OnSpawn(source);
 	}
 }

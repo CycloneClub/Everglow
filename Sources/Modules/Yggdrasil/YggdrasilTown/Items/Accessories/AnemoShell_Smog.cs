@@ -13,7 +13,6 @@ public class AnemoShell_Smog : Visual
 
 	public override void Update()
 	{
-		base.Update();
 		Timer++;
 		if (Timer >= TimeMax)
 		{

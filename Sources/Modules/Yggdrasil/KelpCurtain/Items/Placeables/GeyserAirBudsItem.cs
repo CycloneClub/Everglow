@@ -21,8 +21,6 @@ public class GeyserAirBudsItem : ModItem
 		return base.CanUseItem(player);
 	}
 
-	public override bool? UseItem(Player player) => base.UseItem(player);
-
 	public override void HoldItem(Player player)
 	{
 		if (Main.mouseLeft)

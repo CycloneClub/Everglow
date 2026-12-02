@@ -42,7 +42,6 @@ internal class CrystalParticle : Visual
 		p1 = new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), Main.rand.NextFloat(-0.5f, 0.5f));
 		p2 = new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), Main.rand.NextFloat(-0.5f, 0.5f));
 		p3 = new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), Main.rand.NextFloat(-0.5f, 0.5f));
-		base.OnSpawn();
 	}
 
 	public override void Update()
@@ -73,10 +72,6 @@ internal class CrystalParticle : Visual
 		rotation -= omega * 0.66f;
 		velocity *= 0.99f;
 		size *= 0.95f;
-		if (size < 0.05f)
-		{
-			base.Update();
-		}
 	}
 
 	public override void Draw()

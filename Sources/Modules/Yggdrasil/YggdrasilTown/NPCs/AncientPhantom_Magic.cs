@@ -6,7 +6,6 @@ using Everglow.Commons.Templates.Enemies;
 using Everglow.Yggdrasil.YggdrasilTown.Dusts.TwilightForest;
 using Everglow.Yggdrasil.YggdrasilTown.NPCs.ProjNPC;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.NPCs;
 
@@ -51,11 +50,6 @@ public class AncientPhantom_Magic : Fighter
 
 		JumpScale = 1f;
 		MaxSpeedX = 2.1f;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		base.OnSpawn(source);
 	}
 
 	public override void FindFrame(int frameHeight)
@@ -195,7 +189,6 @@ public class AncientPhantom_Magic : Fighter
 	public override void HitEffect(NPC.HitInfo hit)
 	{
 		HurtValue = 60f;
-		base.HitEffect(hit);
 	}
 
 	public override void Fighters_FindTarget()
@@ -283,8 +276,6 @@ public class AncientPhantom_Magic : Fighter
 		}
 	}
 
-	public override void Fighters_Jump(int pushTileX, int pushTileY, bool canJump) => base.Fighters_Jump(pushTileX, pushTileY, canJump);
-
 	public override void OnKill()
 	{
 		for (int h = 0; h < 40; h++)
@@ -338,9 +329,5 @@ public class AncientPhantom_Magic : Fighter
 		hurtColor *= HurtValue / 60f;
 
 		spriteBatch.Draw(body_Shape, NPC.Center + new Vector2(0, NPC.gfxOffY - 7) - screenPos, NPC.frame, hurtColor, 0, NPC.frame.Size() * 0.5f, NPC.scale, flip, 0);
-	}
-
-	public override void ModifyNPCLoot(NPCLoot npcLoot)
-	{
 	}
 }

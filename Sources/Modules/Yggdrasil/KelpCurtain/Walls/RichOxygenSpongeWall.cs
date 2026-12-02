@@ -26,6 +26,5 @@ public class RichOxygenSpongeWall : ModWall
 				}
 			}
 		}
-		base.RandomUpdate(i, j);
 	}
 }

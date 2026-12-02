@@ -26,7 +26,6 @@ public class TrueDeathSickle_MoonBlade : ModProjectile, IWarpProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		startVelocity = Vector2.Normalize(Projectile.velocity);
-		base.OnSpawn(source);
 	}
 
 	public void GenerateSmog(int frequency)
@@ -148,11 +147,6 @@ public class TrueDeathSickle_MoonBlade : ModProjectile, IWarpProjectile
 		{
 			spriteBatch.Draw(t, bars, PrimitiveType.TriangleStrip);
 		}
-	}
-
-	public override bool OnTileCollide(Vector2 oldVelocity)
-	{
-		return true;
 	}
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

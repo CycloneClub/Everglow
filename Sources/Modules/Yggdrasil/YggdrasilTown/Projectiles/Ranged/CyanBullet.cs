@@ -33,7 +33,6 @@ public class CyanBullet : TrailingProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		Projectile.damage += 1;
-		base.OnSpawn(source);
 	}
 
 	public override bool PreAI()
@@ -79,13 +78,6 @@ public class CyanBullet : TrailingProjectile
 			return color;
 		}
 		return base.GetTrailColor(style, worldPos, index, ref factor, extraValue0, extraValue1);
-	}
-
-	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue) => base.ModifyTrailTextureCoordinate(factor, timeValue, phase, widthValue);
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-		base.OnHitNPC(target, hit, damageDone);
 	}
 
 	public override void DestroyEntityEffect()

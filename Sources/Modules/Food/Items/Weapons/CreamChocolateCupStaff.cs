@@ -75,6 +75,5 @@ public class CreamChocolateCupStaff : ModItem
 		{
 			Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.zeroVector, ModContent.ProjectileType<CreamChocolateCupStaff_Proj_Held>(), 0, 0, player.whoAmI, 0, 0);
 		}
-		base.HoldItem(player);
 	}
 }

@@ -74,10 +74,6 @@ public class RockElemental : ModNPC
 		}
 	}
 
-	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-	{
-	}
-
 	public override void FindFrame(int frameHeight)
 	{
 		if (State is (int)BehaviorState.SmashDown_1 or (int)BehaviorState.Defense)
@@ -790,8 +786,6 @@ public class RockElemental : ModNPC
 					}
 			}
 		}
-
-		base.HitEffect(hit);
 	}
 
 	public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)

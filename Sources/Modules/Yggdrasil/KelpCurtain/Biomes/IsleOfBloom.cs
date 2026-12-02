@@ -25,8 +25,6 @@ public class IsleOfBloomBiome : ModBiome
 	/// </summary>
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<KelpCurtainWaterStyle>();
 
-	public override Color? BackgroundColor => base.BackgroundColor;
-
 	public override bool IsBiomeActive(Player player)
 	{
 		bool flag1 = player.InModBiome<KelpCurtainBiome>();
@@ -52,7 +50,6 @@ public class IsleOfBloomBiome : ModBiome
 		{
 			AddBackground(bgSystem);
 		}
-		base.OnInBiome(player);
 	}
 
 	public void AddBackground(BackgroundSystem bgSystem)

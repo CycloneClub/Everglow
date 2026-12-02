@@ -51,7 +51,6 @@ public class DevilHeartStaff_Proj : TrailingProjectile
 
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
-		base.ModifyHitNPC(target, ref modifiers);
 		target.AddBuff(BuffID.ChaosState, 120);
 	}
 

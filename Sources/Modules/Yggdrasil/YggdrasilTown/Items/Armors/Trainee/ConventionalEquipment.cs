@@ -28,8 +28,4 @@ public class ConventionalEquipment : ModItem
 	{
 		player.GetCritChance(DamageClass.Generic) += 2f;
 	}
-
-	public override void AddRecipes()
-	{
-	}
 }

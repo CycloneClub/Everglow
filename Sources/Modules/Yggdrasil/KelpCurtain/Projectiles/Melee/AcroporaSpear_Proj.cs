@@ -16,11 +16,6 @@ public class AcroporaSpear_Proj : MeleeProj
 		canLongLeftClick = true;
 	}
 
-	public override string TrailShapeTex()
-	{
-		return Commons.ModAsset.Melee_Mod;
-	}
-
 	public override string TrailColorTex()
 	{
 		return ModAsset.Acropora_Color_Mod;
@@ -39,11 +34,6 @@ public class AcroporaSpear_Proj : MeleeProj
 	public override BlendState TrailBlendState()
 	{
 		return BlendState.NonPremultiplied;
-	}
-
-	public override void DrawSelf(SpriteBatch spriteBatch, Color lightColor, Vector4 diagonal = default, Vector2 drawScale = default, Texture2D glowTexture = null)
-	{
-		base.DrawSelf(spriteBatch, lightColor, diagonal, drawScale, glowTexture);
 	}
 
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)

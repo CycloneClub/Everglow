@@ -29,6 +29,4 @@ public sealed class TeahouseLady_Quest1 : YggdrasilRequestQuestBase
 	private int GiverNpcType => ModContent.NPCType<TeahouseLady>();
 
 	public override QuestSourceBase Source => YggdrasilQuestSources.TeahouseLady;
-
-	public override bool CanUnlock() => true;
 }

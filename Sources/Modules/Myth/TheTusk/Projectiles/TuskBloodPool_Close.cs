@@ -63,10 +63,6 @@ public class TuskBloodPool_Close : ModProjectile
 		}
 	}
 
-	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
-	{
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		float timeValue = Projectile.timeLeft / 150f;

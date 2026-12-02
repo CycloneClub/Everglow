@@ -9,9 +9,4 @@ public class CommonElevator_AuxiliaryStructure_Top : Elevator_AuxiliaryStructure
 		Size = new Vector2(96, 16);
 		RelativePosition = new Vector2(0, -86);
 	}
-
-	public override bool PreDraw()
-	{
-		return false;
-	}
 }

@@ -2,7 +2,6 @@ using Everglow.Commons.Coroutines;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs.Fevens;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
 using SubworldLibrary;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.NPCs.TownNPCs;
 
@@ -33,8 +32,6 @@ public class Fevens : TownNPC_LiveInYggdrasil
 		NPC.frame = StandFrame;
 		FrameHeight = 70;
 	}
-
-	public override void OnSpawn(IEntitySource source) => base.OnSpawn(source);
 
 	public override void TryAttack()
 	{
@@ -215,13 +212,6 @@ public class Fevens : TownNPC_LiveInYggdrasil
 		}
 	}
 
-	public override void AI()
-	{
-		base.AI();
-	}
-
-	public override IEnumerator<ICoroutineInstruction> BehaviorControl() => base.BehaviorControl();
-
 	public override void BossAI()
 	{
 		base.BossAI();
@@ -301,11 +291,6 @@ public class Fevens : TownNPC_LiveInYggdrasil
 		NPC.width = 40;
 		NPC.height = 56;
 		StartToBeABoss();
-	}
-
-	public override void ApplyBossTags()
-	{
-		base.ApplyBossTags();
 	}
 
 	private CoroutineManager _fevensCoroutine = new CoroutineManager();
@@ -1307,7 +1292,6 @@ public class Fevens : TownNPC_LiveInYggdrasil
 				}
 			}
 		}
-		base.FindFrame(frameHeight);
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

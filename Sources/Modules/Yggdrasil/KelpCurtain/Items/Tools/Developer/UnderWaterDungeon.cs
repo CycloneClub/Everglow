@@ -25,8 +25,6 @@ public class UnderWaterDungeon : ModItem
 
 	public Point OldMousePos = default;
 
-	public override void HoldItem(Player player) => base.HoldItem(player);
-
 	public override bool CanUseItem(Player player)
 	{
 		Point point = Main.MouseWorld.ToTileCoordinates();
@@ -578,10 +576,5 @@ public class UnderWaterDungeon : ModItem
 				}
 			}
 		}
-	}
-
-	public override bool? UseItem(Player player)
-	{
-		return base.UseItem(player);
 	}
 }

@@ -83,7 +83,6 @@ public class SettlementBackground : Visual
 				Timer = 120;
 			}
 		}
-		base.Update();
 	}
 
 	public override void Draw()

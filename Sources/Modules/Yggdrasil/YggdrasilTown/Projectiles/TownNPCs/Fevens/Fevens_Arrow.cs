@@ -1,5 +1,4 @@
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs.Fevens;
 
@@ -27,10 +26,6 @@ public class Fevens_Arrow : ModProjectile
 		ProjectileID.Sets.PlayerHurtDamageIgnoresDifficultyScaling[Projectile.type] = true;
 		ProjectileID.Sets.TrailingMode[Projectile.type] = 0;
 		ProjectileID.Sets.TrailCacheLength[Projectile.type] = 90;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	private void AddLight()

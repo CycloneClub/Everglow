@@ -15,11 +15,6 @@ public class CyanPedal : ModItem
 		Item.rare = ItemRarityID.Orange;
 	}
 
-	public override void UpdateAccessory(Player player, bool hideVisual)
-	{
-		// MythPlayer.CyanPedal = 2;
-	}
-
 	public override void AddRecipes()
 	{
 		CreateRecipe()

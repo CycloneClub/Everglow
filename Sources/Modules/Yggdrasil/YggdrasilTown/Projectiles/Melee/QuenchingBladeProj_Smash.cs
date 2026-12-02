@@ -63,11 +63,6 @@ public class QuenchingBladeProj_Smash : ModProjectile, IWarpProjectile_WarpStyle
 		return base.PreAI();
 	}
 
-	public override bool ShouldUpdatePosition()
-	{
-		return true;
-	}
-
 	public override void AI()
 	{
 		Player player = Main.player[Projectile.owner];
@@ -290,8 +285,6 @@ public class QuenchingBladeProj_Smash : ModProjectile, IWarpProjectile_WarpStyle
 		}
 		return false;
 	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) => base.OnHitNPC(target, hit, damageDone);
 
 	public List<Vector2> SmoothTrail = new List<Vector2>();
 

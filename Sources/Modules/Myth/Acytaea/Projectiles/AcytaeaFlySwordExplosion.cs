@@ -128,6 +128,5 @@ public class AcytaeaFlySwordExplosion : ModProjectile, IWarpProjectile
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		target.AddBuff(ModContent.BuffType<AcytaeaInferno>(), 450);
-		base.OnHitPlayer(target, info);
 	}
 }

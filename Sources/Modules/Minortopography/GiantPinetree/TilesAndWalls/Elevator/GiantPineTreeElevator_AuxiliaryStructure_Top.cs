@@ -9,11 +9,4 @@ public class GiantPineTreeElevator_AuxiliaryStructure_Top : Elevator_AuxiliarySt
 		Size = new Vector2(64, 16);
 		RelativePosition = new Vector2(0, -86);
 	}
-
-	public override bool PreDraw()
-	{
-		return false;
-	}
-
-	public override void PostDraw() => base.PostDraw();
 }

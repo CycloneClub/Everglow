@@ -72,10 +72,6 @@ public class DarkFlower_Proj : ModProjectile
 		return true;
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-	}
-
 	public override bool OnTileCollide(Vector2 oldVelocity)
 	{
 		if (Projectile.velocity.Y != oldVelocity.Y)

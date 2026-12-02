@@ -33,8 +33,6 @@ public class AssetReplaceConfig : ModConfig
 		{
 			UIReplaceModule.ReplaceTextures(TextureReplace);
 		}
-
-		base.OnChanged();
 	}
 }
 

@@ -13,11 +13,6 @@ public class ElectroProbe_HitWireHelper : Visual
 
 	public float Power = 0;
 
-	public override void OnSpawn()
-	{
-		base.OnSpawn();
-	}
-
 	public override void Update()
 	{
 		if (MyOwner == null || !MyOwner.active || MyOwner.dead)

@@ -48,7 +48,6 @@ public class JadeLakeGreenAlgae : ModTile, ITileFluentlyDrawn
 				}
 			}
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public override bool CreateDust(int i, int j, ref int type)

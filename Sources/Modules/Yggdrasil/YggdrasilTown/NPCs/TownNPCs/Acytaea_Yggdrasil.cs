@@ -964,7 +964,6 @@ public class Acytaea_Yggdrasil : ModNPC
 				NPC.frameCounter = 0;
 			}
 		}
-		base.FindFrame(frameHeight);
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

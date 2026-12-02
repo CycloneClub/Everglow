@@ -329,7 +329,6 @@ public class BloodChurch_Scene : ModTile, ISceneTile
 				Ins.VFXManager.Add(dust);
 			}
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public float GetRandomWave(float x)

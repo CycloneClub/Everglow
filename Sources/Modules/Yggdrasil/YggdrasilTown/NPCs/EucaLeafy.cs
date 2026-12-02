@@ -298,7 +298,6 @@ public class EucaLeafy : ModNPC
 		{
 			Flying = true;
 		}
-		base.HitEffect(hit);
 	}
 
 	public override void OnKill()
@@ -354,9 +353,5 @@ public class EucaLeafy : ModNPC
 		}
 
 		return false;
-	}
-
-	public override void ModifyNPCLoot(NPCLoot npcLoot)
-	{
 	}
 }

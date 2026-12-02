@@ -596,14 +596,4 @@ public class CrystalCell_Small : ModNPC
 		}
 		return false;
 	}
-
-	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		return true;
-	}
-
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		base.PostDraw(spriteBatch, screenPos, drawColor);
-	}
 }

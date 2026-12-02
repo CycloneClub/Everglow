@@ -129,11 +129,6 @@ public abstract class Caterpillar : ModNPC
 	/// </summary>
 	public int AnyAliveCoroutineTimer;
 
-	public override float SpawnChance(NPCSpawnInfo spawnInfo)
-	{
-		return 0f;
-	}
-
 	public override void OnSpawn(IEntitySource source)
 	{
 		Segments = new List<Segment>();

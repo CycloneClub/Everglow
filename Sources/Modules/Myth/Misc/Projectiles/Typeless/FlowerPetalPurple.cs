@@ -133,9 +133,6 @@ public class FlowerPetalPurple : ModProjectile
 	{
             Main.PlaySound(2, (int)Projectile.position.X, (int)Projectile.position.Y, 37, 0.5f, 0f);
         }*/
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
 
 	public override bool PreDraw(ref Color lightColor)
 	{

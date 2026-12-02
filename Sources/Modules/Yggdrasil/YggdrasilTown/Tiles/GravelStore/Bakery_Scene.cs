@@ -26,8 +26,6 @@ public class Bakery_Scene : ModTile, ISceneTile
 		return false;
 	}
 
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch) => base.PreDraw(i, j, spriteBatch);
-
 	public void AddScene(int i, int j)
 	{
 		// TODO: A more general scene_VFX for more wide utilities in lieu of TwilightCastle.
@@ -59,10 +57,5 @@ public class Bakery_Scene : ModTile, ISceneTile
 		var bars = new List<Vertex2D>();
 		SceneUtils.DrawMultiSceneTowardBottom(bg.OriginTilePos.X, bg.OriginTilePos.Y, tex0, bars, flipH);
 		Ins.Batch.Draw(tex0, bars, PrimitiveType.TriangleList);
-	}
-
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
-		base.NearbyEffects(i, j, closer);
 	}
 }

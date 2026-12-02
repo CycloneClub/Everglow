@@ -33,6 +33,5 @@ public class LanternSword_Player : ModPlayer
 				LerpValue = 0;
 			}
 		}
-		base.ModifyScreenPosition();
 	}
 }

@@ -283,8 +283,6 @@ public class EvilHalbertBarnacle_Proj_Shuttle : TrailingProjectile
 		return false;
 	}
 
-	public override void OnKill(int timeLeft) => base.OnKill(timeLeft);
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		DrawTrailDark();

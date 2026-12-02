@@ -20,17 +20,12 @@ internal class CreamChocolateCup_CreamFlow : ModProjectile
 		Projectile.timeLeft = 180;
 		Projectile.tileCollide = false;
 		Projectile.DamageType = DamageClass.Magic;
-		base.SetDefaults();
 	}
 
 	public override void OnSpawn(IEntitySource source)
 	{
 		Joints = new List<Vector2>();
 		JointVelocity = new List<Vector2>();
-	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
 	}
 
 	public override void AI()

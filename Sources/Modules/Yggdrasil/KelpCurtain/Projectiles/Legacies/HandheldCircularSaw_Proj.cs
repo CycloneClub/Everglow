@@ -1,6 +1,5 @@
 using Everglow.Commons.VFX.CommonVFXDusts;
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.KelpCurtain.Projectiles.Legacies;
 
@@ -18,10 +17,6 @@ public class HandheldCircularSaw_Proj : ModProjectile
 		Projectile.tileCollide = false;
 		Projectile.friendly = true;
 		Projectile.ignoreWater = true;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public override void AI()
@@ -92,15 +87,9 @@ public class HandheldCircularSaw_Proj : ModProjectile
 		Main.spriteBatch.Draw(texMain, Projectile.Center - Main.screenPosition - projToPlayer * 13, null, drawColor, rot0, texMain.Size() / 2f, 1f, se, 0);
 	}
 
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-	{
-		return base.Colliding(projHitbox, targetHitbox);
-	}
-
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{
 		FlameValue += 1f;
-		base.OnHitNPC(target, hit, damageDone);
 	}
 
 	public void GenerateOrangeSpark(int times)

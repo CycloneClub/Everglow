@@ -33,7 +33,6 @@ public class GoldenShowerBook : MagicBookProjectile, IWarpProjectile
 			Vector2 velocity = new Vector2(0, Main.rand.NextFloat(-16f, -12f)).RotatedBy(Main.rand.NextFloat(-0.6f, 0.6f));
 			Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), Projectile.Center + velocity * -2 + new Vector2(0, -20), velocity, ModContent.ProjectileType<GoldenShowerII>(), player.GetWeaponDamage(player.HeldItem) * 2, player.HeldItem.knockBack, player.whoAmI);
 		}
-		base.OnSpawn(source);
 	}
 
 	public override void SpecialAI()

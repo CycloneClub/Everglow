@@ -67,16 +67,6 @@ public class LanternYoyoProjectile : YoyoProjectile
 		return count;
 	}
 
-	public override void DrawYoyo_String(Vector2 playerHeldPos = default)
-	{
-		base.DrawYoyo_String(playerHeldPos);
-	}
-
-	public override void DrawYoyo_String_Attachments(Vector2 drawPos, float rotation, Color color, float length, float index, float stringUnitCount)
-	{
-		base.DrawYoyo_String_Attachments(drawPos, rotation, color, length, index, stringUnitCount);
-	}
-
 	public override void DrawYoyo_String_Pieces(Player player, float unitLength, float finalLength, float finalRot)
 	{
 		Texture2D tex = TextureAssets.FishingLine.Value;

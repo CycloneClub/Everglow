@@ -11,9 +11,4 @@ public class BloodLanternBody : ModGore
 	{
 		return base.GetAlpha(gore, new Color(0, 0, 0, 0));
 	}
-
-	public override bool Update(Gore gore)
-	{
-		return base.Update(gore);
-	}
 }

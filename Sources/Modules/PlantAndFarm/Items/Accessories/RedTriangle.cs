@@ -15,11 +15,6 @@ public class RedTriangle : ModItem
 		Item.rare = ItemRarityID.Orange;
 	}
 
-	public override void UpdateAccessory(Player player, bool hideVisual)
-	{
-		// MythPlayer.AddCritDamage = 0.18f;
-	}
-
 	public override void AddRecipes()
 	{
 		CreateRecipe()

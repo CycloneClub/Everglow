@@ -175,20 +175,7 @@ public class CactusBallProj : ModProjectile, IWarpProjectile
 		Projectile.rotation = (float)(Math.Atan2(vector2.Y, vector2.X) + Math.PI / 2d);
 	}
 
-	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
-	{
-		// TODO 144
-		// int size = target.width * target.height;
-		// if (Projectile.ai[1] <= 10f)
-		// damage = (int)(damage / 5d * 0.45f * SpinAcc);
-		// else
-		// damage = (int)(Projectile.damage * 0.45f * SpinAcc);
-		// if (size > 1000 && Projectile.ai[1] != 0)
-		// {
-		// Projectile.penetrate = 0;
-		// Projectile.Kill();
-		// }
-	}
+	// TODO 144: Port the NPC-size and spin damage calculation for ModifyHitNPC.
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{

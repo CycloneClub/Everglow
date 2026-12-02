@@ -129,7 +129,6 @@ public class EvilMusicRemnant_Projectile : ModProjectile
 		{
 			overPlayers.Add(index);
 		}
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public void CheckClickCenter()

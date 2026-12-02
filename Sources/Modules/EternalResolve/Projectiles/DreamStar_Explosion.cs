@@ -27,11 +27,6 @@ namespace Everglow.EternalResolve.Projectiles
 			Projectile.localNPCHitCooldown = 10;
 		}
 
-		public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-		{
-			return base.Colliding(projHitbox, targetHitbox);
-		}
-
 		public override void OnSpawn(IEntitySource source)
 		{
 			Projectile.width += (int)(Projectile.ai[0] * 10);

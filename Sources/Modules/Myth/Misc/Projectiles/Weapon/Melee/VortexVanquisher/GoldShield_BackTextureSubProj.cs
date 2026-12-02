@@ -42,7 +42,6 @@ public class GoldShield_BackTextureSubProj : ModProjectile
 				}
 			}
 		}
-		base.OnSpawn(source);
 	}
 
 	public override void AI()

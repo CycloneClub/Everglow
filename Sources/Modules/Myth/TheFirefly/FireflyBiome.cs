@@ -19,13 +19,9 @@ public class FireflyBiome : ModBiome
 
 	public override string BestiaryIcon => ModAsset.FireflyIcon_Mod;
 
-	public override string BackgroundPath => base.BackgroundPath;
-
 	public override string MapBackground => ModAsset.FireflyBiomeInside_Background_Mod;
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<FireflyWaterStyle>();
-
-	public override Color? BackgroundColor => base.BackgroundColor;
 
 	public override ModSurfaceBackgroundStyle SurfaceBackgroundStyle => ModContent.GetInstance<FireflyBiomeBG>();
 
@@ -34,10 +30,5 @@ public class FireflyBiome : ModBiome
 	public override bool IsBiomeActive(Player player)
 	{
 		return MothBackground.BiomeActive();
-	}
-
-	public override void OnInBiome(Player player)
-	{
-		base.OnInBiome(player);
 	}
 }

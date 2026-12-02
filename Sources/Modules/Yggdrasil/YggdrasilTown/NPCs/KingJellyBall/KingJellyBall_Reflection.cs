@@ -15,10 +15,6 @@ public class KingJellyBall_Reflection : Visual
 
 	public float Scale;
 
-	public override void OnSpawn()
-	{
-	}
-
 	public override void Update()
 	{
 		if (MyKingJellyBallOwner == null || !MyKingJellyBallOwner.active || MyKingJellyBallOwner.type != ModContent.NPCType<KingJellyBall>() || MyKingJellyBallOwner.life <= 0 || Ins.VisualQuality.Low)

@@ -34,7 +34,6 @@ namespace Everglow.Commons.Templates.Weapons.CrossBow
 			Player player = Main.player[Projectile.owner];
 			Weapon = player.HeldItem;
 			Projectile.timeLeft = player.itemTime + 1;
-			base.OnSpawn(source);
 		}
 
 		public override void AI()

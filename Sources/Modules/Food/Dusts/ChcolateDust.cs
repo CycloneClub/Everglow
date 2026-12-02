@@ -4,10 +4,6 @@ namespace Everglow.Food.Dusts;
 
 public class ChcolateDust : ModDust
 {
-	public override void OnSpawn(Dust dust)
-	{
-	}
-
 	public override bool Update(Dust dust)
 	{
 		dust.scale *= 0.99f;

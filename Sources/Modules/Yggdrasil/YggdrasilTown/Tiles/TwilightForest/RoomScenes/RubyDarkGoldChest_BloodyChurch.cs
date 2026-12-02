@@ -156,11 +156,6 @@ public class RubyDarkGoldChest_BloodyChurch : ModTile
 		}
 	}
 
-	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		base.PostDraw(i, j, spriteBatch);
-	}
-
 	public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
 	{
 		r = 2.000f;

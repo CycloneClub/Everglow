@@ -1,6 +1,5 @@
 using Everglow.Commons.DataStructures;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs.Fevens;
 
@@ -21,11 +20,6 @@ public class Fevens_ThunderMarkShortTiming : ModProjectile
 		Projectile.timeLeft = 110;
 		Projectile.tileCollide = false;
 		ProjectileID.Sets.PlayerHurtDamageIgnoresDifficultyScaling[Projectile.type] = true;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		base.OnSpawn(source);
 	}
 
 	public override void AI()
@@ -94,6 +88,5 @@ public class Fevens_ThunderMarkShortTiming : ModProjectile
 	public override void OnKill(int timeLeft)
 	{
 		Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<Fevens_LightingBolt>(), Projectile.damage, 2, owner: Projectile.owner);
-		base.OnKill(timeLeft);
 	}
 }

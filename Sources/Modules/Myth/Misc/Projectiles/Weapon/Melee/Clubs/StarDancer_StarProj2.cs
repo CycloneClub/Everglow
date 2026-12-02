@@ -1,4 +1,3 @@
-using Terraria.DataStructures;
 using Terraria.GameContent.Drawing;
 
 namespace Everglow.Myth.Misc.Projectiles.Weapon.Melee.Clubs;
@@ -20,10 +19,6 @@ public class StarDancer_StarProj2 : ModProjectile
 		Projectile.idStaticNPCHitCooldown = 12;
 		Projectile.width = 30;
 		Projectile.height = 30;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public override void AI()

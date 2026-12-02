@@ -46,8 +46,4 @@ public class ArcI : ModItem
 		}
 		return false;
 	}
-
-	public override void HoldItem(Player player)
-	{
-	}
 }

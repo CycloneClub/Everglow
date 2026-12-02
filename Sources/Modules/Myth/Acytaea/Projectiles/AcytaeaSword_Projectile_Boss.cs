@@ -492,6 +492,5 @@ public class AcytaeaSword_Projectile_Boss : ModProjectile, IWarpProjectile, IBlo
 			Ins.VFXManager.Add(acytaeaFlame);
 		}
 		target.AddBuff(ModContent.BuffType<AcytaeaInferno>(), 450);
-		base.OnHitPlayer(target, info);
 	}
 }

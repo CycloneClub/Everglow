@@ -49,7 +49,6 @@ namespace Everglow.Myth.Misc.Projectiles.Weapon.Melee.VortexVanquisher.PlanetBeF
 		public override void OnKill(int timeLeft)
 		{
 			BloomIntensity = 0;
-			base.OnKill(timeLeft);
 		}
 
 		public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)

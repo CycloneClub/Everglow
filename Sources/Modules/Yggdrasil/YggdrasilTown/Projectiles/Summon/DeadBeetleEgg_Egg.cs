@@ -1,7 +1,6 @@
 using Everglow.Yggdrasil.YggdrasilTown.Buffs;
 using Everglow.Yggdrasil.YggdrasilTown.Dusts;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Summon;
 
@@ -24,11 +23,6 @@ public class DeadBeetleEgg_Egg : ModProjectile
 	}
 
 	public int ManaValue = 0;
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		base.OnSpawn(source);
-	}
 
 	public override void AI()
 	{
@@ -95,10 +89,6 @@ public class DeadBeetleEgg_Egg : ModProjectile
 			};
 			Ins.VFXManager.Add(spark);
 		}
-	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
 	}
 
 	public override bool PreDraw(ref Color lightColor)

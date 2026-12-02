@@ -66,7 +66,6 @@ public class DrainOutlet : ModTile
 				}
 			}
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public override bool CanExplode(int i, int j)

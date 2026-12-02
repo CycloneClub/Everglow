@@ -526,11 +526,6 @@ public class AdamantiteClub_Round : ModProjectile, IWarpProjectile
 		return w;
 	}
 
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-	{
-		return base.Colliding(projHitbox, targetHitbox);
-	}
-
 	private void ProduceWaterRipples(Vector2 beamDims)
 	{
 		var shaderData = (WaterShaderData)Terraria.Graphics.Effects.Filters.Scene["WaterDistortion"].GetShader();

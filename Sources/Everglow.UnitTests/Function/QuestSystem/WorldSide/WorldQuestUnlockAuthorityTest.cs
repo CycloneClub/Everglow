@@ -122,7 +122,6 @@ public class WorldQuestUnlockAuthorityTest
 
 	private sealed class TestTownQuest : WorldQuestBase
 	{
-		public override bool CanUnlock() => true;
 	}
 
 	private sealed class TestQuest : WorldQuestBase

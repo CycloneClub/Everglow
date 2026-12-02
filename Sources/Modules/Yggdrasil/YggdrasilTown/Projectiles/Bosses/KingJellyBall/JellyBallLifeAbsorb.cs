@@ -2,7 +2,6 @@ using Everglow.Commons.DataStructures;
 using Everglow.Yggdrasil.YggdrasilTown.NPCs;
 using Everglow.Yggdrasil.YggdrasilTown.NPCs.KingJellyBall;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Bosses.KingJellyBall;
 
@@ -101,10 +100,6 @@ public class JellyBallLifeAbsorb : ModProjectile
 			Absorbee.scale *= 0.9f;
 		}
 		Projectile.Center = OwnerBoss.Center;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public override bool PreDraw(ref Color lightColor)

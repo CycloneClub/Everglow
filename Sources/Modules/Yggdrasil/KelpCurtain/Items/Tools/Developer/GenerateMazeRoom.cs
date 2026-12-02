@@ -28,8 +28,6 @@ public class GenerateMazeRoom : ModItem
 
 	public List<Point> SeedMap = new List<Point>();
 
-	public override void HoldItem(Player player) => base.HoldItem(player);
-
 	public override bool CanUseItem(Player player)
 	{
 		BuildMazeRoom(Main.MouseWorld);

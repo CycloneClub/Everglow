@@ -71,11 +71,6 @@ public class Schorl_Mark : ModProjectile
 
 	public override bool ShouldUpdatePosition() => false;
 
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-	{
-		return base.Colliding(projHitbox, targetHitbox);
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		if (Target == null)

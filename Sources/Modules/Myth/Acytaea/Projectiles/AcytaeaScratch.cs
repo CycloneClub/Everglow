@@ -128,7 +128,6 @@ public class AcytaeaScratch : ModProjectile
 			Ins.VFXManager.Add(acytaeaSpark);
 		}
 		target.AddBuff(ModContent.BuffType<AcytaeaInferno>(), 450);
-		base.OnHitPlayer(target, info);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

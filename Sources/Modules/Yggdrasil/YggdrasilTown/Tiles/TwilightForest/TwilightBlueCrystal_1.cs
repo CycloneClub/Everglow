@@ -9,11 +9,6 @@ public class TwilightBlueCrystal_1 : ShapedTwilightBlueCrystal, ISceneTile
 		r = 0.1f;
 		g = 0.42f;
 		b = 0.42f;
-		base.ModifyLight(i, j, ref r, ref g, ref b);
-	}
-
-	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-	{
 	}
 
 	public void AddScene(int i, int j)

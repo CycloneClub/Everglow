@@ -65,11 +65,6 @@ public class Fevens_AttackProj0 : ModProjectile
 		}
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-		base.OnKill(timeLeft);
-	}
-
 	public void GenerateSmog(int Frequency)
 	{
 	}

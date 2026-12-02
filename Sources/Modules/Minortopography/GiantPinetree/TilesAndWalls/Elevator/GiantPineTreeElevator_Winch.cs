@@ -11,9 +11,4 @@ public class GiantPineTreeElevator_Winch : WinchTileBase<GiantPineTreeElevator>
 		auxStructure.ParentElavator = parentElevator;
 		auxStructure.RelativePosition = new Vector2(0, -86);
 	}
-
-	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		base.PostDraw(i, j, spriteBatch);
-	}
 }

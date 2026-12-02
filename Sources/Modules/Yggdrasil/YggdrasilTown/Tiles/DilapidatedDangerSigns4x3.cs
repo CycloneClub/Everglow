@@ -25,9 +25,4 @@ public class DilapidatedDangerSigns4x3 : ModTile
 		TileObjectData.addTile(Type);
 		AddMapEntry(new Color(68, 48, 33));
 	}
-
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		return base.PreDraw(i, j, spriteBatch);
-	}
 }

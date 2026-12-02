@@ -48,7 +48,6 @@ public class LanternFlow_Lantern : Visual
 			timer += (int)((maxDis - (TargetCenter - position).Length()) / 40f);
 		}
 		Lighting.AddLight(position, new Vector3(1f, 0.3f, 0) * scale * alpha);
-		base.Update();
 	}
 
 	public override void Draw()

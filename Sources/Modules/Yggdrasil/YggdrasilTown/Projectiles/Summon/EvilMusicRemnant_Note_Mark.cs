@@ -277,10 +277,6 @@ public class EvilMusicRemnant_Note_Mark : ModProjectile
 		return false;
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
-
 	public void SummonMinion()
 	{
 	}

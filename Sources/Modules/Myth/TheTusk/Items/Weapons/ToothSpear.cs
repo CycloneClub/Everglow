@@ -1,5 +1,4 @@
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace Everglow.Myth.TheTusk.Items.Weapons;
 
@@ -27,11 +26,6 @@ public class ToothSpear : ModItem
 
 		Item.shootSpeed = 3.7f;
 		Item.shoot = ModContent.ProjectileType<Projectiles.Weapon.ToothSpear_Proj>();
-	}
-
-	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
-	{
-		return base.Shoot(player, source, position, velocity, type, damage, knockback);
 	}
 
 	public override bool? UseItem(Player player)

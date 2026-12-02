@@ -9,10 +9,6 @@ public class GlowWoodSword : ModItem
 
 	private FireflyBiome fireflyBiome = ModContent.GetInstance<FireflyBiome>();
 
-	public override void SetStaticDefaults()
-	{
-	}
-
 	public override void SetDefaults()
 	{
 		Item.damage = 12;
@@ -36,7 +32,6 @@ public class GlowWoodSword : ModItem
 			Vector2 v0 = new Vector2(-3 * player.direction, -7 * player.gravDir).RotatedBy((player.itemAnimationMax - player.itemAnimation) * 0.13 * player.direction * player.gravDir + Math.Sin(Main.timeForVisualEffects / 16) * 0.3);
 			Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center + v0 * 3, v0, ModContent.ProjectileType<Projectiles.GlowWoodSword>(), (int)(Item.damage * 0.2f), Item.knockBack, player.whoAmI);
 		}
-		base.MeleeEffects(player, hitbox);
 	}
 
 	public override void ModifyTooltips(List<TooltipLine> tooltips)

@@ -52,11 +52,6 @@ public class AcytaeaSword_Projectile_TownNPC : MeleeProj
 		Projectile.Center = Owner.Center;
 	}
 
-	public override string TrailShapeTex()
-	{
-		return Commons.ModAsset.Melee_Mod;
-	}
-
 	public override string TrailColorTex()
 	{
 		return ModAsset.Acytaea_Melee_Color_Mod;

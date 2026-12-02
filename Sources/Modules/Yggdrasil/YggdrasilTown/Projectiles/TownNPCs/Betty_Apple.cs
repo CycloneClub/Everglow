@@ -61,8 +61,6 @@ public class Betty_Apple : TrailingProjectile
 		Projectile.ai[0] = Main.rand.NextFloat(-0.15f, 0.15f);
 	}
 
-	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0) => base.GetTrailColor(style, worldPos, index, ref factor, extraValue0, extraValue1);
-
 	public override void DestroyEntityEffect()
 	{
 		for (int x = 0; x < 9; x++)

@@ -202,10 +202,6 @@ public class TwilightTree : ModTile, ITileFluentlyDrawn
 		}
 	}
 
-	public override void KillMultiTile(int i, int j, int frameX, int frameY)
-	{
-	}
-
 	/// <summary>
 	/// fill the left tile coords.
 	/// </summary>
@@ -388,6 +384,5 @@ public class TwilightTree : ModTile, ITileFluentlyDrawn
 			g = 0.124f;
 			b = 0.124f;
 		}
-		base.ModifyLight(i, j, ref r, ref g, ref b);
 	}
 }

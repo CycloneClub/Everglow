@@ -30,11 +30,6 @@ public class IsleOfBloom_CaveRay : ModTile, ISceneTile
 		AddMapEntry(new Color(36, 56, 23));
 	}
 
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
-		base.NearbyEffects(i, j, closer);
-	}
-
 	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
 	{
 		return false;

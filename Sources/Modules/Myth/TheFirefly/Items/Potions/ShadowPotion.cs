@@ -32,10 +32,7 @@ namespace Everglow.Myth.TheFirefly.Items.Potions
 			Item.buffTime = 14400;
 		}
 
-		public override void ModifyTooltips(List<TooltipLine> tooltips)
-		{
-			// TODO: Use actual tooltips
-		}
+		// TODO: Use actual tooltips.
 
 		public override void AddRecipes()
 		{

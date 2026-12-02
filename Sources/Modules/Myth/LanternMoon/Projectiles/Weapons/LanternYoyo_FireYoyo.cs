@@ -128,13 +128,11 @@ public class LanternYoyo_FireYoyo : ModProjectile
 		{
 			Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<Lantern_ExplosionEffect>(), Projectile.damage, 2, Projectile.owner, 3);
 		}
-		base.OnKill(timeLeft);
 	}
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{
 		target.AddBuff(BuffID.OnFire, 150);
-		base.OnHitNPC(target, hit, damageDone);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

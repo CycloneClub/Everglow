@@ -24,8 +24,6 @@ public class UnstablePollen : ModItem
 		float timeValue = (float)(Main.timeForVisualEffects * 0.13f + Item.whoAmI) % 7;
 		Vector3 color = new Vector3(0.4f, 0.3f, 0) * (MathF.Sin(timeValue) * 0.25f + 1.1f);
 		Lighting.AddLight(Item.Center, color);
-
-		base.Update(ref gravity, ref maxFallSpeed);
 	}
 
 	public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)

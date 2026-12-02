@@ -37,8 +37,6 @@ public class ExploreObjective : PlayerObjectiveBase
 
 	public override void Update()
 	{
-		base.Update();
-
 		if (Biome.IsInBiome(Main.LocalPlayer))
 		{
 			distanceMoved += Main.LocalPlayer.velocity.Length() * PlayerQuestManager.UpdateInterval;

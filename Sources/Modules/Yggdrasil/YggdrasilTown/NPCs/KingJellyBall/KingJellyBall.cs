@@ -106,19 +106,6 @@ public class KingJellyBall : ModNPC
 		KillJellyBall,
 	}
 
-	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-	{
-	}
-
-	public override float SpawnChance(NPCSpawnInfo spawnInfo)
-	{
-		return 0f;
-	}
-
-	public override void FindFrame(int frameHeight)
-	{
-	}
-
 	public override void AI()
 	{
 		NoReflectionTime++;
@@ -667,7 +654,6 @@ public class KingJellyBall : ModNPC
 				Ins.VFXManager.Add(dustVFX);
 			}
 		}
-		base.HitEffect(hit);
 	}
 
 	public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
@@ -680,7 +666,6 @@ public class KingJellyBall : ModNPC
 		{
 			modifiers.FinalDamage *= 2.1f;
 		}
-		base.ModifyHitPlayer(target, ref modifiers);
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

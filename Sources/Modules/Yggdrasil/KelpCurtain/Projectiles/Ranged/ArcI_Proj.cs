@@ -46,7 +46,6 @@ public class ArcI_Proj : ModProjectile
 			overridedamage = -1;
 		}
 		Projectile.hide = true;
-		base.OnSpawn(source);
 	}
 
 	public override void AI()

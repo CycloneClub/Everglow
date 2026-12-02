@@ -26,11 +26,6 @@ public class ArenaSettlement : Visual
 	/// </summary>
 	public int State;
 
-	public override void OnSpawn()
-	{
-		base.OnSpawn();
-	}
-
 	public override void Update()
 	{
 		if (NPCType == -1)
@@ -86,7 +81,6 @@ public class ArenaSettlement : Visual
 				Timer = 120;
 			}
 		}
-		base.Update();
 	}
 
 	public override void Draw()

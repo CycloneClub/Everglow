@@ -21,13 +21,9 @@ public class TuskBiome : ModBiome
 
 	public override string BestiaryIcon => ModAsset.TuskIcon_Mod;
 
-	public override string BackgroundPath => base.BackgroundPath;
-
 	public override string MapBackground => ModAsset.TuskBackground_Inside_Mod;
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<TuskWaterStyle>();
-
-	public override Color? BackgroundColor => base.BackgroundColor;
 
 	public override CaptureBiome.TileColorStyle TileColorStyle => CaptureBiome.TileColorStyle.Crimson;
 
@@ -38,10 +34,5 @@ public class TuskBiome : ModBiome
 	{
 		bool b1 = TuskGen.TuskLandActive();
 		return b1;
-	}
-
-	public override void OnInBiome(Player player)
-	{
-		base.OnInBiome(player);
 	}
 }

@@ -24,7 +24,6 @@ public class GeyserAirBuds_Erupt : ModProjectile
 		Projectile.tileCollide = false;
 		Projectile.ignoreWater = true;
 		Projectile.timeLeft = 60;
-		base.SetDefaults();
 	}
 
 	public override void OnSpawn(IEntitySource source)
@@ -71,8 +70,6 @@ public class GeyserAirBuds_Erupt : ModProjectile
 			Ins.VFXManager.Add(somg);
 		}
 	}
-
-	public override void AI() => base.AI();
 
 	public override bool PreDraw(ref Color lightColor)
 	{

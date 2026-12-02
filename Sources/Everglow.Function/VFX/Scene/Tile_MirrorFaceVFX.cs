@@ -15,10 +15,6 @@ public abstract class Tile_MirrorFaceVFX : Visual
 	public int OriginTileType;
 	public float DepthZ = -50;
 
-	public override void OnSpawn()
-	{
-	}
-
 	public override void Update()
 	{
 		if (OriginTilePos.X > 0 && OriginTilePos.X < Main.maxTilesX)

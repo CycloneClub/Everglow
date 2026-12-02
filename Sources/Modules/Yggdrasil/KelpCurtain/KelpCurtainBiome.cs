@@ -19,18 +19,9 @@ public class KelpCurtainBiome : ModBiome
 
 	public override string BestiaryIcon => ModAsset.KelpCurtainIcon_Mod;
 
-	public override string BackgroundPath => base.BackgroundPath;
-
 	public override string MapBackground => ModAsset.KelpCurtain_MapBackground_Mod;
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<Water.KelpCurtainWaterStyle>();
-
-	public override Color? BackgroundColor => base.BackgroundColor;
-
-	public override void Load()
-	{
-		base.Load();
-	}
 
 	public override bool IsBiomeActive(Player player)
 	{
@@ -159,7 +150,5 @@ public class KelpCurtainBiome : ModBiome
 		KelpCurtainClose kelpCurtainClose = new KelpCurtainClose();
 		kelpCurtainClose.WorldAnchor = biomeCenter;
 		bgSystem.AddBackgroundSlide(kelpCurtainClose);
-
-		base.OnInBiome(player);
 	}
 }

@@ -299,8 +299,4 @@ public class UmbrellaTailThief : ModNPC
 
 		return false;
 	}
-
-	public override void ModifyNPCLoot(NPCLoot npcLoot)
-	{
-	}
 }

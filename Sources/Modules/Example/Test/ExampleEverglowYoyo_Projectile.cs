@@ -13,11 +13,6 @@ public class ExampleEverglowYoyo_Projectile : YoyoProjectile
 		ProjectileID.Sets.YoyosTopSpeed[Projectile.type] = 15;
 	}
 
-	public override void YoyoAI()
-	{
-		base.YoyoAI();
-	}
-
 	public override void DrawYoyo_String(Vector2 playerHeldPos = default)
 	{
 		base.DrawYoyo_String();

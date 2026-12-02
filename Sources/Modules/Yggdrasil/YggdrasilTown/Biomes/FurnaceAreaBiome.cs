@@ -16,20 +16,8 @@ public class FurnaceAreaBiome : ModBiome
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<Water.YggdrasilTownWaterStyle>();
 
-	public override Color? BackgroundColor => base.BackgroundColor;
-
-	public override void Load()
-	{
-		base.Load();
-	}
-
 	public override bool IsBiomeActive(Player player)
 	{
 		return YggdrasilTownCentralSystem.InFurnace_YggdrasilTown();
-	}
-
-	public override void OnInBiome(Player player)
-	{
-		base.OnInBiome(player);
 	}
 }

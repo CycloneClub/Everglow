@@ -292,7 +292,6 @@ public abstract class MusicHelper : ModSystem
 	public override void PreUpdateTime()
 	{
 		UpdateMusic();
-		base.PreUpdateTime();
 	}
 
 	public virtual void StartMusicEffect(string path)

@@ -46,7 +46,6 @@ public class Wither_Activated_Dog : ModProjectile
 	public override void SetStaticDefaults()
 	{
 		Main.projFrames[Type] = 13;
-		base.SetStaticDefaults();
 	}
 
 	public override void SetDefaults()

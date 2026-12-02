@@ -20,18 +20,9 @@ public class TwilightForsetAndRelic : ModBiome
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<Water.YggdrasilTownWaterStyle>();
 
-	public override ModUndergroundBackgroundStyle UndergroundBackgroundStyle => base.UndergroundBackgroundStyle;
-
-	public override Color? BackgroundColor => base.BackgroundColor;
-
 	public bool IsTheCenterRelic = false;
 
 	private const float RelicBiomeRadius = 400f;
-
-	public override void Load()
-	{
-		base.Load();
-	}
 
 	public override bool IsBiomeActive(Player player)
 	{
@@ -112,7 +103,5 @@ public class TwilightForsetAndRelic : ModBiome
 			TwilightVeryClose_Glow veryCloseGlow = new TwilightVeryClose_Glow { WorldAnchor = veryCloseAnchor };
 			bgSystem.AddBackgroundSlide(veryCloseGlow);
 		}
-
-		base.OnInBiome(player);
 	}
 }

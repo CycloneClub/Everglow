@@ -90,7 +90,6 @@ public class ChainGrenadeSub_Proj : ModProjectile
 	{
 		modifiers._combatTextHidden = true;
 		modifiers.FinalDamage *= 0;
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public override void OnKill(int timeLeft)
@@ -100,7 +99,6 @@ public class ChainGrenadeSub_Proj : ModProjectile
 			SoundEngine.PlaySound(SoundID.DD2_GoblinBomb.WithVolume(0.5f), Projectile.Center);
 			Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<ChainGrenadeSub_ProjExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
 		}
-		base.OnKill(timeLeft);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

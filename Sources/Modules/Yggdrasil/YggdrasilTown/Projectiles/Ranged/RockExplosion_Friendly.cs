@@ -120,7 +120,6 @@ public class RockExplosion_Friendly : ModProjectile, IWarpProjectile
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		modifiers.HitDirectionOverride = target.Center.X > Main.player[Projectile.owner].Center.X ? 1 : -1;
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public void DrawWarp(VFXBatch spriteBatch)

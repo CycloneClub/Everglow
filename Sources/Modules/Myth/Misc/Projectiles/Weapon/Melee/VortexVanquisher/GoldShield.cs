@@ -3,7 +3,6 @@ using Everglow.Commons.MEAC;
 using Everglow.Commons.Vertex;
 using Everglow.Commons.VFX;
 using ReLogic.Content;
-using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.ResourceSets;
 using Terraria.Localization;
@@ -24,11 +23,6 @@ public class GoldShield : ModProjectile, IWarpProjectile
 		Projectile.tileCollide = false;
 		Projectile.timeLeft = 1200;
 		Projectile.penetrate = -1;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		base.OnSpawn(source);
 	}
 
 	public static Texture2D ShieldTexture;
@@ -249,7 +243,6 @@ public class GoldShield : ModProjectile, IWarpProjectile
 	public override void OnKill(int timeLeft)
 	{
 		ProjectileCount--;
-		base.OnKill(timeLeft);
 	}
 
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)

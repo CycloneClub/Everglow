@@ -55,22 +55,6 @@ public class Glow_Fall : TrailingProjectile
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCsAndTiles.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
-	}
-
-	public override void DrawSelf()
-	{
-		base.DrawSelf();
-	}
-
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return base.PreDraw(ref lightColor);
-	}
-
-	public override void DrawTrail()
-	{
-		base.DrawTrail();
 	}
 
 	public override void DestroyEntityEffect()

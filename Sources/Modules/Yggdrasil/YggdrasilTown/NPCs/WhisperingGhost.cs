@@ -4,7 +4,6 @@ using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
 using Terraria.GameContent.Bestiary;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.YggdrasilTown.Dusts;
-using Terraria.DataStructures;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.WorldBuilding;
 
@@ -143,10 +142,6 @@ public class WhisperingGhost : ModNPC
 	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
 	{
 		target.AddBuff(BuffID.Silenced, 180);
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public override void HitEffect(NPC.HitInfo hit)

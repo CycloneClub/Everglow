@@ -17,18 +17,6 @@ public class TuskSurfaceBiome : ModBiome
 
 	public override CaptureBiome.TileColorStyle TileColorStyle => CaptureBiome.TileColorStyle.Crimson;
 
-	public override string BestiaryIcon => base.BestiaryIcon;
-
-	public override string BackgroundPath => base.BackgroundPath;
-
-	public override Color? BackgroundColor => base.BackgroundColor;
-
-	public override void Load()
-	{
-		// On.Terraria.Main.DrawWaters += Main_DrawWaters;
-		base.Load();
-	}
-
 	// Calculate when the biome is active.
 	public override bool IsBiomeActive(Player player)
 	{
@@ -38,10 +26,5 @@ public class TuskSurfaceBiome : ModBiome
 			MythMod.MiscItems.Projectiles.Weapon.Fragrans.Fragrans.ZoneTusk = 2;
 		}*/
 		return b1;
-	}
-
-	public override void OnInBiome(Player player)
-	{
-		base.OnInBiome(player);
 	}
 }

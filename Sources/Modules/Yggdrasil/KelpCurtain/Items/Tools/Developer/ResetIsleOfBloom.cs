@@ -22,8 +22,6 @@ public class ResetIsleOfBloom : ModItem
 
 	public Point OldMousePos = default;
 
-	public override void HoldItem(Player player) => base.HoldItem(player);
-
 	public override bool CanUseItem(Player player)
 	{
 		IsleOfBloom(Main.MouseWorld);

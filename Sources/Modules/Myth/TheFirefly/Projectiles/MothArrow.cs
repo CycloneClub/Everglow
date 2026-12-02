@@ -34,15 +34,6 @@ internal class MothArrow : ModProjectile
 		}
 	}
 
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return true;
-	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
-
 	public override void OnKill(int timeLeft)
 	{
 		for (int j = 0; j < 16; j++)

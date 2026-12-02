@@ -29,7 +29,6 @@ public class MagicBooksReplace : GlobalItem
 		AddContentsToMagicBookList(ItemID.MagnetSphere);
 		AddContentsToMagicBookList(ItemID.RazorbladeTyphoon);
 		AddContentsToMagicBookList(ItemID.LunarFlareBook);
-		base.SetDefaults(entity);
 	}
 
 	public void AddContentsToMagicBookList(int type)
@@ -342,8 +341,6 @@ public class MagicBookPlayer : ModPlayer
 	{
 		MagicBookLevel = 0;
 		Player.TickCooldown(SkullHandCooldown.ID);
-
-		base.PreUpdate();
 	}
 
 	public override bool PreItemCheck()
@@ -367,8 +364,6 @@ internal sealed class SkullHandCooldown : CooldownBase
 	public override string TypeID => ID;
 
 	public override bool AutomaticTick => false;
-
-	public override bool CanTickDown => true;
 
 	public override bool PersistentCooldown => true;
 

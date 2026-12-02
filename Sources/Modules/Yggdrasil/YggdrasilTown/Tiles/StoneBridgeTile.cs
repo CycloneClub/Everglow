@@ -34,15 +34,6 @@ public class StoneBridgeTile : ModTile, ISceneTile
 		return false;
 	}
 
-	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		base.PostDraw(i, j, spriteBatch);
-	}
-
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
-	}
-
 	public void AddScene(int i, int j)
 	{
 		Tile tile = TileUtils.SafeGetTile(i, j);

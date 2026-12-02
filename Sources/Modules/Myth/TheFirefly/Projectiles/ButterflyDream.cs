@@ -111,10 +111,6 @@ public class ButterflyDream : ModProjectile
 		return true;
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
-
 	public override void OnKill(int timeLeft)
 	{
 		for (int i = 0; i < 18; i++)

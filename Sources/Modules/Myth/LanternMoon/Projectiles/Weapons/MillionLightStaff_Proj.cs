@@ -64,7 +64,6 @@ public class MillionLightStaff_Proj : TrailingProjectile
 			TrailWidth = 15;
 			Projectile.damage = (int)(Projectile.damage * 1.5f);
 		}
-		base.OnSpawn(source);
 	}
 
 	public override void Behaviors()
@@ -221,16 +220,6 @@ public class MillionLightStaff_Proj : TrailingProjectile
 				Ins.VFXManager.Add(spark);
 			}
 		}
-	}
-
-	public override void OnKill(int timeLeft)
-	{
-		base.OnKill(timeLeft);
-	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-		base.OnHitNPC(target, hit, damageDone);
 	}
 
 	public override void DestroyEntity()

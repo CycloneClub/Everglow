@@ -126,10 +126,6 @@ public class DemoSpark : ModProjectile
 		}
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-	}
-
 	public override bool OnTileCollide(Vector2 oldVelocity)
 	{
 		if (Projectile.velocity.X != oldVelocity.X)

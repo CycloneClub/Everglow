@@ -101,7 +101,6 @@ public class TileDataReaderSystem : Visual
 			UpdateContinueTiles(i, j);
 		}
 		OldTilePos = new Point(i, j);
-		base.Update();
 	}
 
 	public override void Draw()

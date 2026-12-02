@@ -109,16 +109,6 @@ public class FrostBall : ModProjectile
 		}
 	}
 
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return true;
-	}
-
-	public override bool OnTileCollide(Vector2 oldVelocity)
-	{
-		return true;
-	}
-
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{
 		target.AddBuff(BuffID.Frostburn, 180);

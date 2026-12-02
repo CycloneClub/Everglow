@@ -5,8 +5,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.Union;
 [Pipeline(typeof(WCSPipeline))]
 public class Union_Y_Stairs_Front : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	public override void Update()
 	{
 		if (OriginTilePos.X > 0 && OriginTilePos.X < Main.maxTilesX)

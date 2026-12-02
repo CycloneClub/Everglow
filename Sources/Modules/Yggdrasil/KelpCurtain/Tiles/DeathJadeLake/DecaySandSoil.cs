@@ -40,7 +40,6 @@ public class DecaySandSoil : ModTile
 				}
 			}
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
@@ -53,7 +52,6 @@ public class DecaySandSoil : ModTile
 				Projectile.NewProjectileDirect(WorldGen.GetProjectileSource_TileBreak(i, j), new Point(i, j + 1).ToWorldCoordinates(), new Vector2(0, 4), ModContent.ProjectileType<FallingSand_DecaySandSoil>(), 20, 0.5f, owner: -1);
 			}
 		}
-		base.KillTile(i, j, ref fail, ref effectOnly, ref noItem);
 	}
 
 	public override void NumDust(int i, int j, bool fail, ref int num)
@@ -62,6 +60,5 @@ public class DecaySandSoil : ModTile
 		{
 			num = 0;
 		}
-		base.NumDust(i, j, fail, ref num);
 	}
 }

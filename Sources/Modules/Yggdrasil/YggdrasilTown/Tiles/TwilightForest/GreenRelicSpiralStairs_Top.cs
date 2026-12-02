@@ -12,11 +12,6 @@ public class GreenRelicSpiralStairs_Top : TileVFX
 
 	public Rectangle Frame;
 
-	public override void Update()
-	{
-		base.Update();
-	}
-
 	public override void OnSpawn()
 	{
 		Texture = ModAsset.GreenRelicSpiralStairs_Top.Value;

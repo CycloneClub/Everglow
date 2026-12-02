@@ -31,20 +31,8 @@ public class DecayingWoodCourtStrongholdBiome : ModBiome
 	/// </summary>
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<Water.YggdrasilTownWaterStyle>();
 
-	public override Color? BackgroundColor => base.BackgroundColor;
-
-	public override void Load()
-	{
-		base.Load();
-	}
-
 	public override bool IsBiomeActive(Player player)
 	{
 		return ModContent.GetInstance<YggdrasilBiomeTileCounter>().JellyBallSecretionCount > 150;
-	}
-
-	public override void OnInBiome(Player player)
-	{
-		base.OnInBiome(player);
 	}
 }

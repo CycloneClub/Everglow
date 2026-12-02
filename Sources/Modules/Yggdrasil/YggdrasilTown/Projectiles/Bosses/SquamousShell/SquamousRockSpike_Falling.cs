@@ -2,7 +2,6 @@ using Everglow.Commons.DataStructures;
 using Everglow.Yggdrasil.YggdrasilTown.Dusts;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Bosses.SquamousShell;
 
@@ -26,10 +25,6 @@ public class SquamousRockSpike_Falling : ModProjectile
 
 	public int Timer;
 	internal int TimeTokill = -1;
-
-	public override void OnSpawn(IEntitySource source)
-	{
-	}
 
 	public override void AI()
 	{

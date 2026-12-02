@@ -23,6 +23,5 @@ public class NormalEscalator_Top : ModTile
 	public override void NumDust(int i, int j, bool fail, ref int num)
 	{
 		num = 0;
-		base.NumDust(i, j, fail, ref num);
 	}
 }

@@ -55,17 +55,7 @@ public class RoomWorld : Subworld
 		new WoodenBoxRoomGenPass(),
 	};
 
-	public override bool ShouldSave => false;
-
 	public static Point OldSpawnPos = default;
 
 	public static Point SpawnPos = default;
-
-	public override void OnEnter()
-	{
-	}
-
-	public override void OnExit()
-	{
-	}
 }

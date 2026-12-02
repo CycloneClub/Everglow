@@ -31,7 +31,6 @@ public class JellyBallStemCells : ModTile
 	public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
 	{
 		b = 0.4f;
-		base.ModifyLight(i, j, ref r, ref g, ref b);
 	}
 
 	public override void ModifyFrameMerge(int i, int j, ref int up, ref int down, ref int left, ref int right, ref int upLeft, ref int upRight, ref int downLeft, ref int downRight)

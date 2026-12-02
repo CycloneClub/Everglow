@@ -44,7 +44,6 @@ public class ElectroProbe : ModItem
 				OwnHelperCooling = 0;
 			}
 		}
-		base.UpdateInventory(player);
 	}
 
 	public override bool CanUseItem(Player player)

@@ -46,7 +46,6 @@ public class FurnaceTrapDoor : ModTile
 		player.noThrow = 2;
 		player.cursorItemIconEnabled = true;
 		player.cursorItemIconID = ModContent.ItemType<Items.Placeables.FurnaceTrapDoor_Item>();
-		base.MouseOver(i, j);
 	}
 
 	public override bool RightClick(int i, int j)

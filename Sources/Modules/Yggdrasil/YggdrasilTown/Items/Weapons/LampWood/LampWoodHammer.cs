@@ -29,7 +29,6 @@ public class LampWoodHammer : ModItem
 		var d = Dust.NewDustDirect(hitbox.TopLeft(), hitbox.Width, hitbox.Height, ModContent.DustType<LampWood_Dust_Fluorescent_Appear>());
 		d.velocity = new Vector2(0, Main.rand.NextFloat(4f)).RotatedByRandom(6.283);
 		d.rotation = Main.rand.NextFloat(0.4f, 1.2f);
-		base.MeleeEffects(player, hitbox);
 	}
 
 	public override void AddRecipes()

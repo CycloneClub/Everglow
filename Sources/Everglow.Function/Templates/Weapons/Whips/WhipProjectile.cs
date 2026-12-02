@@ -84,7 +84,6 @@ public abstract class WhipProjectile : ModProjectile
 			DelegateMethods.tilecut_0 = TileCuttingContext.AttackProjectile;
 			Utils.PlotTileLine(WhipPointsForCollision[i] - value, WhipPointsForCollision[i] + value, Projectile.height * Projectile.scale, new Utils.TileActionAttempt(DelegateMethods.CutTiles));
 		}
-		base.CutTiles();
 	}
 
 	public override bool? CanCutTiles()

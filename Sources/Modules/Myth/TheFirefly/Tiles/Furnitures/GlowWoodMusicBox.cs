@@ -46,6 +46,5 @@ public class GlowWoodMusicBox : ModTile
 				}
 			}
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 }

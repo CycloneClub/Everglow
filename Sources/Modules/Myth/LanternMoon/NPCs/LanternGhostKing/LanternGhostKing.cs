@@ -1471,7 +1471,6 @@ public class LanternGhostKing : LanternMoonNPC
 			LanternMoon.NewWave();
 			LanternMoon.AccumulatedScore = LanternMoon.ScoreRequireOfWave.Take(15).Sum();
 		}
-		base.OnKill();
 	}
 
 	public void SwitchAttackTypeInPhase2()

@@ -105,7 +105,6 @@ public class YggdrasilTownCentralSystem : ModSystem
 				CheckNPC(type);
 			}
 		}
-		base.OnWorldLoad();
 	}
 
 	public override void PostUpdateNPCs()
@@ -139,7 +138,6 @@ public class YggdrasilTownCentralSystem : ModSystem
 			RoadSignPost_ToArenaVFX.BuildArenaGen();
 			ResetedArena = true;
 		}
-		base.PostUpdateNPCs();
 	}
 
 	public static void CheckNPC(int type)
@@ -298,7 +296,6 @@ public class ArenaPlayer : ModPlayer
 		{
 			ResetNPC();
 		}
-		base.OnRespawn();
 	}
 
 	public void ResetNPC()
@@ -408,7 +405,6 @@ public class ArenaPlayer : ModPlayer
 				Player.TickCooldown(ArenaShieldCooldown.ID);
 			}
 		}
-		base.PostUpdateEquips();
 	}
 
 	public override void GetHealLife(Item item, bool quickHeal, ref int healValue)
@@ -432,8 +428,6 @@ public class ArenaPlayer : ModPlayer
 				}
 			}
 		}
-
-		base.GetHealLife(item, quickHeal, ref healValue);
 	}
 
 	public override bool CanUseItem(Item item)
@@ -493,7 +487,6 @@ public class ArenaPlayer : ModPlayer
 				}
 			}
 		}
-		base.Kill(damage, hitDirection, pvp, damageSource);
 	}
 
 	public bool Dodge;
@@ -540,7 +533,6 @@ public class ArenaPlayer : ModPlayer
 			modifiers.DisableDust();
 			modifiers.DisableSound();
 		}
-		base.ModifyHurt(ref modifiers);
 	}
 }
 
@@ -551,8 +543,6 @@ public class ArenaShieldCooldown : CooldownBase
 	public override string TypeID => ID;
 
 	public override bool AutomaticTick => false;
-
-	public override bool CanTickDown => true;
 
 	public override bool PersistentCooldown => true;
 

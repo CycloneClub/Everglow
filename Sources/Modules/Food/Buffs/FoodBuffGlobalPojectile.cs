@@ -79,13 +79,8 @@ public class FoodBuffGlobalPojectile : GlobalProjectile
 							projectile.velocity = Vector2.Normalize(projectile.velocity + homeDirection * 2.5f) * projectile.velocity.Length();
 						}
 					}
-					else
-					{
-						base.AI(projectile);
-					}
 				}
 			}
 		}
-		base.AI(projectile);
 	}
 }

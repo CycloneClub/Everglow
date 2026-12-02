@@ -40,7 +40,6 @@ public class IstafelsSunfireGrasp_Explosion : ModProjectile, IWarpProjectile_War
 			LargeFlame(60);
 			SmallFlame(30);
 		}
-		base.AI();
 	}
 
 	public void LargeFlame(int count)
@@ -174,7 +173,6 @@ public class IstafelsSunfireGrasp_Explosion : ModProjectile, IWarpProjectile_War
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCsAndTiles.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

@@ -7,11 +7,6 @@ public class FixCoinDefense2 : FixCoinProjectile
 		return "HeatMap_Lime";
 	}
 
-	public override int PrefixID()
-	{
-		return 0;
-	}
-
 	public override int Level()
 	{
 		return 2;

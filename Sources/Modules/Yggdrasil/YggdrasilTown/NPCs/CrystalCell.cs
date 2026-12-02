@@ -644,15 +644,9 @@ public class CrystalCell : ModNPC
 		}
 	}
 
-	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		return true;
-	}
-
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D glow = ModAsset.CrystalCell_Glow.Value;
 		spriteBatch.Draw(glow, NPC.Center + new Vector2(0, NPC.gfxOffY) - screenPos, NPC.frame, new Color(1f, 1f, 1f, 0) * (hitTimer / 30f), NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
-		base.PostDraw(spriteBatch, screenPos, drawColor);
 	}
 }

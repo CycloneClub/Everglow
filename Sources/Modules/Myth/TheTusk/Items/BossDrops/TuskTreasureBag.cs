@@ -58,7 +58,6 @@ public class TuskTreasureBag : ModItem
 			player.QuickSpawnItem(null, ModContent.ItemType<TuskMirror>(), 1);
 		}
 		player.QuickSpawnItem(null, ItemID.GoldCoin, 15);
-		base.RightClick(player);
 	}
 
 	private int myLightTimer = 0;

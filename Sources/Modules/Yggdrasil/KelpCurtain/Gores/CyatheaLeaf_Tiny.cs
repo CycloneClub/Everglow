@@ -50,6 +50,5 @@ public class CyatheaLeaf_Tiny : ModGore
 		gore.frameCounter = (byte)Main.rand.Next(4);
 		gore.numFrames = 9;
 		gore.frame = (byte)Main.rand.Next(gore.frameCounter);
-		base.OnSpawn(gore, source);
 	}
 }

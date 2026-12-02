@@ -74,7 +74,6 @@ public class CorruptMothTreasureBag : ModItem
 				break;
 		}
 		player.QuickSpawnItem(null, ItemID.GoldCoin, 7);
-		base.RightClick(player);
 	}
 
 	public override void ModifyItemLoot(ItemLoot itemLoot)

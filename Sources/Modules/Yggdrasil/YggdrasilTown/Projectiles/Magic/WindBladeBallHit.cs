@@ -1,6 +1,5 @@
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
 
@@ -22,10 +21,6 @@ public class WindBladeBallHit : ModProjectile
 		Projectile.tileCollide = false;
 		Projectile.extraUpdates = 6;
 		Projectile.DamageType = DamageClass.Magic;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public void GenerateSpark(int Frequency)

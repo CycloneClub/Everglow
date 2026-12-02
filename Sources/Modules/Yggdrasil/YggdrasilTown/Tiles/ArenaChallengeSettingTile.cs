@@ -40,8 +40,6 @@ public class ArenaChallengeSettingTile : ModTile, ISceneTile
 
 	public override bool CanExplode(int i, int j) => false;
 
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch) => base.PreDraw(i, j, spriteBatch);
-
 	public void AddScene(int i, int j)
 	{
 		Tile tile = TileUtils.SafeGetTile(i, j);

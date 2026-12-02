@@ -28,12 +28,6 @@ internal class PineNut : ModItem
 		Item.useStyle = ItemUseStyleID.EatFood;
 	}
 
-	public override bool CanUseItem(Player player)
-	{
-		// This check prevents this item from being used before vanilla health upgrades are maxed out.
-		return true;
-	}
-
 	public override bool? UseItem(Player player)
 	{
 		// Moving the PineNutCount check from CanUseItem to here allows this example fruit to still "be used" like Life Fruit can be
@@ -63,10 +57,6 @@ public class PineNutPlayer : ModPlayer
 		health = StatModifier.Default;
 		health.Base = PineNutCount * PineNut.LifePerFruit;
 		mana = StatModifier.Default;
-	}
-
-	public override void SyncPlayer(int toWho, int fromWho, bool newPlayer)
-	{
 	}
 
 	// Called in ExampleMod.Networking.cs

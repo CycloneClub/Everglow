@@ -155,10 +155,6 @@ internal class EvilChrysalis : ModProjectile
 		return false;
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-	}
-
 	private Vector3[] circlePoint = new Vector3[120];
 	private float rad = 0;
 	private Vector2[] circle2D = new Vector2[120];

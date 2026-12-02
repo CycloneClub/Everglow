@@ -29,7 +29,6 @@ public class TelescopicPlatformVFX : Visual
 
 	public override void Update()
 	{
-		base.Update();
 		TimeLeft--;
 		if (TimeLeft <= 0)
 		{

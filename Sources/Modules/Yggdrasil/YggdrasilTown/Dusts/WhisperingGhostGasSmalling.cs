@@ -2,19 +2,9 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Dusts;
 
 public class WhisperingGhostGasSmalling : ModDust
 {
-	public override void SetStaticDefaults()
-	{
-		base.SetStaticDefaults();
-	}
-
 	public override Color? GetAlpha(Dust dust, Color lightColor)
 	{
 		return lightColor;
-	}
-
-	public override void OnSpawn(Dust dust)
-	{
-		base.OnSpawn(dust);
 	}
 
 	public override bool Update(Dust dust)

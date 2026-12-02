@@ -45,10 +45,7 @@ public class ShieldTile : ModTile
 				tile.TileFrameY = 0;
 			}
 		}
-		base.NearbyEffects(i, j, closer);
 	}
-
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch) => base.PreDraw(i, j, spriteBatch);
 
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
 	{
@@ -69,6 +66,5 @@ public class ShieldTile : ModTile
 				spriteBatch.Draw(tex, drawPos, new Rectangle(tile.TileFrameX, tile.TileFrameY + 54, 16, 16), new Color(1f, 1f, 1f, 0), 0, new Vector2(8), 1f, SpriteEffects.None, 0);
 			}
 		}
-		base.PostDraw(i, j, spriteBatch);
 	}
 }

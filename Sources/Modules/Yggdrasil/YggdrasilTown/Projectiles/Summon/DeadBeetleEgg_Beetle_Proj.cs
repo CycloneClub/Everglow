@@ -90,11 +90,6 @@ public class DeadBeetleEgg_Beetle_Proj : ModProjectile
 		}
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-		base.OnKill(timeLeft);
-	}
-
 	public void GenerateSmog(int Frequency)
 	{
 		for (int g = 0; g < Frequency / 2 + 1; g++)

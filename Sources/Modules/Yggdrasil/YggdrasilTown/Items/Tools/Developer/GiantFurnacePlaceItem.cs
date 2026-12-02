@@ -12,17 +12,6 @@ public class GiantFurnacePlaceItem : ModItem
 		Item.DefaultToPlaceableTile(ModContent.TileType<PylonSquare_SceneTile>());
 	}
 
-	public override void HoldItem(Player player)
-	{
-		// Main.placementPreview = true;
-	}
-
-	public override bool CanUseItem(Player player)
-	{
-		//TileUtils.PlaceFrameImportantTilesAtTileObjectDataOrigin(Main.MouseWorld.ToTileCoordinates(), ModContent.TileType<TraineeEquipmentsShelf>());
-		return true;
-	}
-
 	public override bool? UseItem(Player player)
 	{
 		return true;

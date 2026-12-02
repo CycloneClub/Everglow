@@ -37,6 +37,5 @@ public class BurningFrozenHeart : ModItem
 	public override void Update(ref float gravity, ref float maxFallSpeed)
 	{
 		Lighting.AddLight(Item.Center, 0, 0.6f, 1.2f);
-		base.Update(ref gravity, ref maxFallSpeed);
 	}
 }

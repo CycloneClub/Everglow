@@ -257,14 +257,6 @@ public class DreamWeaverBall : ModProjectile
 		}
 	}
 
-	public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
-	{
-	}
-
-	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
-	{
-	}
-
 	public override bool OnTileCollide(Vector2 oldVelocity)
 	{
 		if (Projectile.velocity.X != oldVelocity.X)

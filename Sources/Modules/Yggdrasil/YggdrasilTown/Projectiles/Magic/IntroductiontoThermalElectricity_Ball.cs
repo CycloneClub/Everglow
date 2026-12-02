@@ -1,7 +1,6 @@
 using Everglow.Commons.DataStructures;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
 
@@ -16,8 +15,6 @@ public class IntroductiontoThermalElectricity_Ball : ModProjectile
 	public int TimeToKillMax = 36;
 
 	public override string LocalizationCategory => LocalizationUtils.Categories.MagicProjectiles;
-
-	public override void OnSpawn(IEntitySource source) => base.OnSpawn(source);
 
 	public override void SetDefaults()
 	{
@@ -157,7 +154,6 @@ public class IntroductiontoThermalElectricity_Ball : ModProjectile
 		{
 			HitTarget();
 		}
-		base.OnHitNPC(target, hit, damageDone);
 	}
 
 	public override bool OnTileCollide(Vector2 oldVelocity)
@@ -254,9 +250,5 @@ public class IntroductiontoThermalElectricity_Ball : ModProjectile
 		Main.spriteBatch.End();
 		Main.spriteBatch.Begin(sBS);
 		return false;
-	}
-
-	public override void OnKill(int timeLeft)
-	{
 	}
 }

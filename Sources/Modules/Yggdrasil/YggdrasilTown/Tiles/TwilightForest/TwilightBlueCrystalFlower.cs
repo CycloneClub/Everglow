@@ -36,7 +36,6 @@ public class TwilightBlueCrystalFlower : TwilightBlueCrystalTile
 		r = 0.05f;
 		g = 0.25f;
 		b = 0.45f;
-		base.ModifyLight(i, j, ref r, ref g, ref b);
 	}
 
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)

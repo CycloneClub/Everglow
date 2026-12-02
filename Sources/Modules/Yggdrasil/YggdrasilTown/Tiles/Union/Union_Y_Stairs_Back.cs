@@ -7,11 +7,6 @@ public class Union_Y_Stairs_Back : TileVFX
 {
 	public override CodeLayer DrawLayer => CodeLayer.PostDrawTiles;
 
-	public override void Update()
-	{
-		base.Update();
-	}
-
 	public override void OnSpawn()
 	{
 		Texture = ModAsset.Union_Y_Stairs_Back.Value;

@@ -1,5 +1,3 @@
-using Terraria.DataStructures;
-
 namespace Everglow.Yggdrasil.CorruptWormHive.Projectiles.Melee.TrueDeathSickle;
 
 public class TrueDeathSickleManager : ModProjectile
@@ -22,10 +20,6 @@ public class TrueDeathSickleManager : ModProjectile
 	}
 
 	public bool[] AttackState = new bool[8];
-
-	public override void OnSpawn(IEntitySource source)
-	{
-	}
 
 	public override void AI()
 	{

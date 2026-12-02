@@ -7,7 +7,6 @@ public class SpongeOxygenBubble_Small : ModDust
 	public override void OnSpawn(Dust dust)
 	{
 		dust.frame = new Rectangle(0, 8 * Main.rand.Next(4), 8, 8);
-		base.OnSpawn(dust);
 	}
 
 	public override bool Update(Dust dust)

@@ -172,7 +172,6 @@ public class RoomPlayer : ModPlayer
 		{
 			RoomWorld.LayerDepth = 0;
 		}
-		base.OnEnterWorld();
 	}
 }
 

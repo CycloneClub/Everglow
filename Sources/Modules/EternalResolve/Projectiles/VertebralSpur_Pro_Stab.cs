@@ -91,11 +91,6 @@ namespace Everglow.EternalResolve.Projectiles
 			}
 		}
 
-		public override void AI()
-		{
-			base.AI();
-		}
-
 		public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 		{
 			Player player = Main.player[Projectile.owner];

@@ -251,10 +251,6 @@ public class Georg_Hook : ModProjectile
 		return Rectangle.Intersect(new Rectangle((int)hitPos.X - 24, (int)hitPos.Y - 24, 48, 48), targetHitbox) != Rectangle.emptyRectangle;
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
-
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		var vecToCenter = Projectile.Center - target.Center;
@@ -268,7 +264,6 @@ public class Georg_Hook : ModProjectile
 		{
 			modifiers.FinalDamage *= mulValue * 1.3f + 0.4f;
 		}
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public float VelocityRot()

@@ -93,7 +93,6 @@ public abstract class CableTile : ModTile, ITileFluentlyDrawn
 			tile.TileFrameX = 0;
 			tile.TileFrameY = 0;
 		}
-		base.HitWire(i, j);
 	}
 
 	/// <summary>
@@ -150,10 +149,6 @@ public abstract class CableTile : ModTile, ITileFluentlyDrawn
 	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
 	{
 		RemoveAllRope(i, j);
-
-		// ModTileEntity.Kill() handles checking if the tile entity exists and destroying it if it does exist in the world for you
-		// The tile coordinate parameters already refer to the top-left corner of the multitile
-		base.KillTile(i, j, ref fail, ref effectOnly, ref noItem);
 	}
 
 	/// <summary>
@@ -218,7 +213,6 @@ public abstract class CableTile : ModTile, ITileFluentlyDrawn
 			// Only use for Cable Car
 			// FindAndConnectRopeNearBy(i, j, 3);
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public void FindAndConnectRopeNearBy(int i, int j, int maxStep = 100)
@@ -348,11 +342,6 @@ public abstract class CableTile : ModTile, ITileFluentlyDrawn
 		return null;
 	}
 
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		return base.PreDraw(i, j, spriteBatch);
-	}
-
 	public override void DrawEffects(int i, int j, SpriteBatch spriteBatch, ref TileDrawInfo drawData)
 	{
 		TileFluentDrawManager.AddFluentPoint(this, i, j);
@@ -363,7 +352,6 @@ public abstract class CableTile : ModTile, ITileFluentlyDrawn
 				TileFluentDrawManager.AddFluentPoint(this, point.X, point.Y);
 			}
 		}
-		base.DrawEffects(i, j, spriteBatch, ref drawData);
 	}
 
 	public void FluentDraw(Vector2 screenPosition, Point pos, SpriteBatch spriteBatch, TileDrawing tileDrawing)
@@ -563,12 +551,10 @@ public class CableEneity : ModTileEntity
 	{
 		tag.Add("CableToTailX", ToTail.X);
 		tag.Add("CableToTailY", ToTail.Y);
-		base.SaveData(tag);
 	}
 
 	public override void LoadData(TagCompound tag)
 	{
-		base.LoadData(tag);
 		tag.TryGet<int>("CableToTailX", out ToTail.X);
 		tag.TryGet<int>("CableToTailY", out ToTail.Y);
 	}
@@ -637,7 +623,6 @@ public class CableTilePlaceHelpingSystem : Visual
 				return;
 			}
 		}
-		base.Update();
 	}
 
 	public override void Draw()
@@ -857,7 +842,6 @@ public class CableTileUpdate : ModSystem
 			cableTile.RopesOfAllThisTileInTheWorld.Clear();
 			cableTile.RopeHeadAndTail.Clear();
 		}
-		base.OnWorldLoad();
 	}
 
 	public override void OnWorldUnload()
@@ -867,6 +851,5 @@ public class CableTileUpdate : ModSystem
 			cableTile.RopesOfAllThisTileInTheWorld.Clear();
 			cableTile.RopeHeadAndTail.Clear();
 		}
-		base.OnWorldUnload();
 	}
 }

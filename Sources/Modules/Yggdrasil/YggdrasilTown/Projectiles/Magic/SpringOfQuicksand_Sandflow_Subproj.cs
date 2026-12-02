@@ -1,6 +1,5 @@
 using Everglow.Commons.Templates.Weapons;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
 
@@ -24,8 +23,6 @@ public class SpringOfQuicksand_Sandflow_Subproj : TrailingProjectile
 		TrailWidth = 14;
 		TrailLength = 12;
 	}
-
-	public override void OnSpawn(IEntitySource source) => base.OnSpawn(source);
 
 	public override void Behaviors()
 	{
@@ -66,11 +63,6 @@ public class SpringOfQuicksand_Sandflow_Subproj : TrailingProjectile
 		return base.Colliding(projHitbox, targetHitbox);
 	}
 
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return base.PreDraw(ref lightColor);
-	}
-
 	public override void DrawSelf()
 	{
 		var texMain = (Texture2D)ModContent.Request<Texture2D>(Texture);
@@ -81,10 +73,6 @@ public class SpringOfQuicksand_Sandflow_Subproj : TrailingProjectile
 		}
 		Main.spriteBatch.Draw(texMain, Projectile.Center - Main.screenPosition, null, color, Projectile.rotation, texMain.Size() / 2f, Projectile.scale, SpriteEffects.None, 0);
 	}
-
-	public override void DrawTrail() => base.DrawTrail();
-
-	public override float TrailWidthFunction(float factor) => base.TrailWidthFunction(factor);
 
 	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0)
 	{

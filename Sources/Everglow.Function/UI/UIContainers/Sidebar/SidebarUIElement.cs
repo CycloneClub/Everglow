@@ -53,7 +53,6 @@ namespace Everglow.Commons.UI.UIContainers.Sidebar
 
 		public override void LoadEvents()
 		{
-			base.LoadEvents();
 			Events.OnLeftDown += Events_OnLeftDown;
 			Events.OnLeftUp += Events_OnLeftUp;
 			Events.OnMouseHover += Events_OnMouseHover;

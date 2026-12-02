@@ -25,7 +25,6 @@ namespace Everglow.EternalResolve.Items.Weapons.StabbingSwords
 				AddIngredient(ModContent.ItemType<BloodGoldBayonet>()).
 				AddTile(TileID.MythrilAnvil).
 				Register();
-			base.AddRecipes();
 		}
 	}
 }

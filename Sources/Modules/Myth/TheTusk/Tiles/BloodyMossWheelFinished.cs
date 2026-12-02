@@ -87,12 +87,6 @@ public class BloodyMossWheelFinished : ModTile
 			TpTime = 0;
 		}
 		PlayerTpTime[player.whoAmI] = TpTime;
-		base.NearbyEffects(i, j, closer);
-	}
-
-	public override bool RightClick(int i, int j)
-	{
-		return base.RightClick(i, j);
 	}
 
 	public void DrawAll(SpriteBatch sb)

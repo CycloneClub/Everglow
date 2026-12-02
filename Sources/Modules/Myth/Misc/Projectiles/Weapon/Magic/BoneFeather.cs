@@ -159,11 +159,6 @@ public class BoneFeather : StickNPCProjectile
 		}
 		Projectile.Kill();
 	}
-
-	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
-	{
-		base.ModifyHitNPC(target, ref modifiers);
-	}
 }
 
 public class BoneNPCModifier : GlobalNPC
@@ -188,7 +183,6 @@ public class BoneNPCModifier : GlobalNPC
 				}
 			}
 		}
-		base.ModifyHitByProjectile(npc, projectile, ref modifiers);
 	}
 
 	public override void ModifyHitByItem(NPC npc, Player player, Item item, ref NPC.HitModifiers modifiers)
@@ -208,6 +202,5 @@ public class BoneNPCModifier : GlobalNPC
 				}
 			}
 		}
-		base.ModifyHitByItem(npc, player, item, ref modifiers);
 	}
 }

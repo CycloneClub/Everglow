@@ -36,7 +36,6 @@ public class LanternFlow_Lantern2 : Visual
 		}
 		rotation = velocity.X / scale * 0.1f;
 		Lighting.AddLight(position, new Vector3(1f, 0.3f, 0) * scale * alpha);
-		base.Update();
 	}
 
 	public override void Draw()

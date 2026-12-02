@@ -569,11 +569,5 @@ public class InnKeeper : TownNPC_LiveInYggdrasil
 		{
 			NPC.frame = new Rectangle(0, 180, 68, 60);
 		}
-		base.KnockOutFrame();
-	}
-
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		base.PostDraw(spriteBatch, screenPos, drawColor);
 	}
 }

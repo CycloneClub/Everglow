@@ -50,10 +50,6 @@ public class KingJellyBall_Heal : Visual
 
 	public float[] ai;
 
-	public override void OnSpawn()
-	{
-	}
-
 	public override void Update()
 	{
 		if (MyKingJellyBallOwner == null || !MyKingJellyBallOwner.active || MyKingJellyBallOwner.type != ModContent.NPCType<KingJellyBall>() || MyKingJellyBallOwner.life <= 0)

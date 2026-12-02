@@ -64,7 +64,6 @@ public class UnderwaterLightningMechanism : ModTile
 			ModTileEntity.PlaceEntityNet(i, j + 4, ModContent.TileEntityType<UnderwaterLightningMechanismEntity>());
 			TileEntity.ByPosition.TryGetValue(new Point16(i, j), out _);
 		}
-		base.PlaceInWorld(i, j, item);
 	}
 
 	public override void HitWire(int i, int j)
@@ -233,11 +232,6 @@ public class UnderwaterLightningMechanism : ModTile
 		}
 	}
 
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		return true;
-	}
-
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
 	{
 		Tile tile = Main.tile[i, j];
@@ -259,7 +253,6 @@ public class UnderwaterLightningMechanism : ModTile
 			frameYOffset = mechanismEntity.GetFrame() * AnimationFrameHeight; // 获取状态帧
 		}
 		spriteBatch.Draw(glowTex, new Point(i, j).ToWorldCoordinates() - Main.screenPosition + zero, new Rectangle(tile.TileFrameX, tile.TileFrameY + frameYOffset, 16, 16), new Color(1f, 1f, 1f, 0), 0, new Vector2(8), 1f, SpriteEffects.None, 0);
-		base.PostDraw(i, j, spriteBatch);
 	}
 
 	public override void KillMultiTile(int i, int j, int frameX, int frameY)

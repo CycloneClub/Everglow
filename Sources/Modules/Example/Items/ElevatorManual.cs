@@ -33,7 +33,6 @@ public class ElevatorManual : ModItem
 			EnableManual = false;
 		}
 		PlayerPos = player.MountedCenter;
-		base.UpdateInventory(player);
 	}
 
 	public override void PostDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
@@ -43,6 +42,5 @@ public class ElevatorManual : ModItem
 			Texture2D tex = ModAsset.ElevatorManual_Large.Value;
 			spriteBatch.Draw(tex, new Vector2(Main.screenWidth, Main.screenHeight) * 0.5f, null, Lighting.GetColor(PlayerPos.ToTileCoordinates()), 0, tex.Size() * 0.5f, 1f, SpriteEffects.None, 0);
 		}
-		base.PostDrawInInventory(spriteBatch, position, frame, drawColor, itemColor, origin, scale);
 	}
 }

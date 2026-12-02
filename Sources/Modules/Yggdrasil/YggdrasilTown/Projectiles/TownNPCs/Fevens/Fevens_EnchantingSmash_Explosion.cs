@@ -107,8 +107,6 @@ public class Fevens_EnchantingSmash_Explosion : ModProjectile
 		return false;
 	}
 
-	public override void OnHitPlayer(Player target, Player.HurtInfo info) => base.OnHitPlayer(target, info);
-
 	public override void AI()
 	{
 		Lighting.AddLight(Projectile.Center, new Vector3(1f, 0.3f, 2f) * Projectile.timeLeft);

@@ -1,6 +1,5 @@
 using Everglow.Myth.Common;
 using Everglow.Myth.OmniElementItems;
-using Terraria.DataStructures;
 
 namespace Everglow.Myth.OmniElementItems.Projectiles;
 
@@ -372,8 +371,4 @@ internal class LilyHarpProj : ModProjectile// , IWarpProjectile
 
 internal class LilyHarpOwner : ModPlayer
 {
-	public override void ModifyDrawInfo(ref PlayerDrawSet drawInfo)
-	{
-		base.ModifyDrawInfo(ref drawInfo);
-	}
 }

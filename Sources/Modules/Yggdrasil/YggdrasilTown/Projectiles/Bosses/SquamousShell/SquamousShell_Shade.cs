@@ -1,5 +1,3 @@
-using Terraria.DataStructures;
-
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Bosses.SquamousShell;
 
 public class SquamousShell_Shade : ModProjectile
@@ -17,8 +15,6 @@ public class SquamousShell_Shade : ModProjectile
 		Projectile.ignoreWater = true;
 		Timer = 0;
 	}
-
-	public override void OnSpawn(IEntitySource source) => base.OnSpawn(source);
 
 	public override void AI()
 	{

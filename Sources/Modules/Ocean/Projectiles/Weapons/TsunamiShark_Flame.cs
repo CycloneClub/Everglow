@@ -23,10 +23,6 @@ public class TsunamiShark_Flame : ModProjectile, IWarpProjectile, IBloomProjecti
 		Projectile.extraUpdates = 24;
 	}
 
-	public override void AI()
-	{
-	}
-
 	private static void DrawWarpTexCircle_VFXBatch(VFXBatch spriteBatch, float radious, float width, Color color, Vector2 center, Texture2D tex, double addRot = 0)
 	{
 		var circle = new List<Vertex2D>();

@@ -56,7 +56,6 @@ public class CreateRoom : ModItem
 			RoomManager.ExitToOriginalWorld();
 		}
 		Holding = true;
-		base.HoldItem(player);
 	}
 
 	public override void PostDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
@@ -98,6 +97,5 @@ public class CreateRoom : ModItem
 			spriteBatch.Begin(sBS);
 		}
 		Holding = false;
-		base.PostDrawInInventory(spriteBatch, position, frame, drawColor, itemColor, origin, scale);
 	}
 }

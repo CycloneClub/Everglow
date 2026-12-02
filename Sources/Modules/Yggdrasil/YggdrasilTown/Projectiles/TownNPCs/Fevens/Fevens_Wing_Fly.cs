@@ -242,13 +242,6 @@ public class Fevens_Wing_Fly : ModProjectile
 		}
 	}
 
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) => base.Colliding(projHitbox, targetHitbox);
-
-	public override void OnHitPlayer(Player target, Player.HurtInfo info)
-	{
-		base.OnHitPlayer(target, info);
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		if (Projectile.hide)

@@ -84,7 +84,6 @@ namespace Everglow.Commons.UI.UIElements
 
 		public override void LoadEvents()
 		{
-			base.LoadEvents();
 			Events.OnLeftClick += Events_OnLeftClick;
 		}
 

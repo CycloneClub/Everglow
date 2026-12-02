@@ -51,7 +51,6 @@ public class AcytaeaSwordArray_1 : ModProjectile
 			subProjActive.Add(true);
 		}
 		Projectile.frame = 0;
-		base.OnSpawn(source);
 	}
 
 	public override void AI()
@@ -191,10 +190,6 @@ public class AcytaeaSwordArray_1 : ModProjectile
 			}
 		}
 		return false;
-	}
-
-	public override void OnKill(int timeLeft)
-	{
 	}
 
 	public void AmmoHit(int whoAmI)

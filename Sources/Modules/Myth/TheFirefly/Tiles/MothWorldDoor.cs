@@ -54,7 +54,6 @@ public class MothWorldDoor : ModTile
 		{
 			DrawMagicArraySystem.ArrayPosition = new Vector2(i, j);
 		}
-		base.PostDraw(i, j, spriteBatch);
 	}
 
 	public override bool CanExplode(int i, int j)
@@ -88,7 +87,6 @@ public class MothWorldDoor : ModTile
 				DrawMagicArraySystem.ArrayPosition = Vector2.zeroVector;
 			}
 		}
-		base.RandomUpdate(i, j);
 	}
 
 	public override void NearbyEffects(int i, int j, bool closer)
@@ -97,7 +95,6 @@ public class MothWorldDoor : ModTile
 		if ((player.Center - new Vector2(i * 16, j * 16)).Length() < 12)
 		{
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public override void MouseOver(int i, int j)

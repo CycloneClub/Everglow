@@ -88,6 +88,5 @@ internal class StaffOfCorruptDust : ModProjectile
 	public override void OnKill(int timeLeft)
 	{
 		SoundEngine.PlaySound(new SoundStyle(ModAsset.CorruptDust_End_Mod), Projectile.Center);
-		base.OnKill(timeLeft);
 	}
 }

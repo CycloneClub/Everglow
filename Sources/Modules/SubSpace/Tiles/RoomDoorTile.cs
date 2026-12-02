@@ -21,7 +21,6 @@ public abstract class RoomDoorTile : ModTile
 		};
 		TileObjectData.addTile(Type);
 		AddMapEntry(new Color(86, 62, 44));
-		base.SetStaticDefaults();
 	}
 
 	public void WoodenRoomGen()
@@ -42,10 +41,5 @@ public abstract class RoomDoorTile : ModTile
 		Point point = new Point(i - tile.TileFrameX / 18, j - tile.TileFrameY / 18);
 		RoomManager.EnterNextLevelRoom(point, default, WoodenRoomGen);
 		return base.RightClick(i, j);
-	}
-
-	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
-	{
-		base.KillTile(i, j, ref fail, ref effectOnly, ref noItem);
 	}
 }

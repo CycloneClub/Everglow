@@ -32,11 +32,6 @@ public class EvilHalbertBarnacle_Proj : MeleeProj
 		Omega = 0;
 	}
 
-	public override string TrailShapeTex()
-	{
-		return Commons.ModAsset.Melee_Mod;
-	}
-
 	public override string TrailColorTex()
 	{
 		return ModAsset.Barnacle_Color_Mod;

@@ -204,6 +204,5 @@ public class WaterTeleport : ModProjectile, IWarpProjectile
 			Main.dust[dust1].alpha = (int)(Main.dust[dust1].scale * 50 / k0);
 			Main.dust[dust1].rotation = Main.rand.NextFloat(0, 6.283f);
 		}
-		base.OnKill(timeLeft);
 	}
 }

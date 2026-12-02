@@ -13,11 +13,6 @@ public class XmasWhip : WhipProjectile
 		DustType = ModContent.DustType<PinePin>();
 	}
 
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return base.PreDraw(ref lightColor);
-	}
-
 	public override void DrawWhip(float foreStep = 0)
 	{
 		var list = new List<Vector2>();

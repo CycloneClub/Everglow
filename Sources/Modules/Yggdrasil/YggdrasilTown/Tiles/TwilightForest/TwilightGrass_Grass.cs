@@ -5,8 +5,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.TwilightForest;
 [Pipeline(typeof(WCSPipeline))]
 public class TwilightGrass_Grass_Fore : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	public override void OnSpawn()
 	{
 		Texture = ModAsset.TwilightGrass_Grass.Value;

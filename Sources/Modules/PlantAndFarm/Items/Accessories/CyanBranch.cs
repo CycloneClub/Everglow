@@ -13,11 +13,6 @@ public class CyanBranch : ModItem
 		Item.rare = ItemRarityID.Orange;
 	}
 
-	public override void UpdateAccessory(Player player, bool hideVisual)
-	{
-		// MythPlayer.CyanBranch = 2;
-	}
-
 	public override void AddRecipes()
 	{
 		CreateRecipe()

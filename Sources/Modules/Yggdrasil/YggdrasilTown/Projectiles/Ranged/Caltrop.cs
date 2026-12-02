@@ -44,7 +44,6 @@ public class Caltrop : ModProjectile
 		{
 			Projectile.Kill();
 		}
-		base.OnHitNPC(target, hit, damageDone);
 	}
 
 	public override bool OnTileCollide(Vector2 oldVelocity)

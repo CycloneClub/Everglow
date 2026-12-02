@@ -29,11 +29,6 @@ public class LampWood_Stone_5x4 : ModTile
 		AddMapEntry(new Color(39, 50, 52));
 	}
 
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		return base.PreDraw(i, j, spriteBatch);
-	}
-
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
 	{
 		Color lightColor = Lighting.GetColor(i, j);

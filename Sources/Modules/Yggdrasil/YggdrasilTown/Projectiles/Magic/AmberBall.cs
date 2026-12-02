@@ -155,7 +155,6 @@ public class AmberBall : ModProjectile
 			d.scale *= 3f;
 		}
 		SoundEngine.PlaySound(SoundID.NPCDeath1.WithPitchOffset(1), Projectile.Center);
-		base.OnKill(timeLeft);
 	}
 
 	public void AddVertex(List<Vertex2D> bars, Vector2 position, Vector3 texCoord)

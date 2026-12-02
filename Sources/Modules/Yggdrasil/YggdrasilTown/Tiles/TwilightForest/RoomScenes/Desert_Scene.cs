@@ -154,6 +154,5 @@ public class Desert_Scene : ModTile, ISceneTile
 				}
 			}
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 }

@@ -379,10 +379,6 @@ internal class FeatheredStaff : ModProjectile
 
 	private static string BrokenTexture() => ModAsset.FeatheredStaff_Broken_Mod;
 
-	public override void OnKill(int timeLeft)
-	{
-	}
-
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{
 		GenerateParticlesExposion(20);

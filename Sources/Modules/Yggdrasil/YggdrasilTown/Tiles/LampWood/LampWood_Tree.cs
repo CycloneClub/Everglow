@@ -87,7 +87,6 @@ public class LampWood_Tree : ModTile
 				dust.velocity = v0 * 0.03f + new Vector2(wind * 4, 0);
 			}
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)

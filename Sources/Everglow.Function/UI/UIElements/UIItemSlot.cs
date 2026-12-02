@@ -91,7 +91,6 @@ namespace Everglow.Commons.UI.UIElements
 
 		public override void LoadEvents()
 		{
-			base.LoadEvents();
 			Events.OnLeftClick += element =>
 			{
 				// 开启背包
@@ -210,8 +209,6 @@ namespace Everglow.Commons.UI.UIElements
 
 		protected override void DrawSelf(SpriteBatch sb)
 		{
-			base.DrawSelf(sb);
-
 			float scale = Info.Size.X / 50f;
 			DynamicSpriteFont font = FontAssets.MouseText.Value;
 

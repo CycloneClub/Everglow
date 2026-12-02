@@ -1,5 +1,4 @@
 using Everglow.Commons.DataStructures;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
 
@@ -31,10 +30,6 @@ public class MagicOfLightAndShadow_Proj : ModProjectile
 		ProjectileID.Sets.DrawScreenCheckFluff[Type] = 1800000;
 	}
 
-	public override void OnSpawn(IEntitySource source)
-	{
-	}
-
 	public Vector2 MiddlePoint0;
 	public Vector2 MiddlePoint1;
 	public Vector2 EndPos = default;
@@ -42,7 +37,6 @@ public class MagicOfLightAndShadow_Proj : ModProjectile
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCsAndTiles.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public override void AI()

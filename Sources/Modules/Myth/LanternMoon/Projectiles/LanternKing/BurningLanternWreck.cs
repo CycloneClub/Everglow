@@ -1,5 +1,4 @@
 using Everglow.Myth.LanternMoon.VFX;
-using Terraria.DataStructures;
 
 namespace Everglow.Myth.LanternMoon.Projectiles.LanternKing;
 
@@ -21,10 +20,6 @@ public class BurningLanternWreck : ModProjectile
 		Projectile.timeLeft = 360;
 		Projectile.penetrate = -1;
 		ProjectileID.Sets.PlayerHurtDamageIgnoresDifficultyScaling[Projectile.type] = true;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public override void AI()

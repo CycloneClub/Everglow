@@ -15,11 +15,6 @@ public class HotPinkCrown : ModItem
 		Item.rare = ItemRarityID.Orange;
 	}
 
-	public override void UpdateAccessory(Player player, bool hideVisual)
-	{
-		// MythPlayer.AddCritDamage += player.statLifeMax2 * 0.05f / 100f;
-	}
-
 	public override void AddRecipes()
 	{
 		CreateRecipe()

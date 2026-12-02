@@ -112,10 +112,5 @@ public class GlowWoodSword : ModProjectile
 		// rt.X -= (int)Main.screenPosition.X;
 		// rt.Y -= (int)Main.screenPosition.Y;
 		// Main.spriteBatch.Draw(TextureAssets.MagicPixel.Value,rt,new Color(55,0,0,0));
-		base.PostDraw(lightColor);
-	}
-
-	public override void OnKill(int timeLeft)
-	{
 	}
 }

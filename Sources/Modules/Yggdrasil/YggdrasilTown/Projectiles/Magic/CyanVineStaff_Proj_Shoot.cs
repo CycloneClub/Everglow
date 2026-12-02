@@ -1,5 +1,4 @@
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
 
@@ -26,10 +25,6 @@ public class CyanVineStaff_Proj_Shoot : ModProjectile, IWarpProjectile
 		Projectile.localNPCHitCooldown = 30;
 		ProjectileID.Sets.TrailingMode[Projectile.type] = 0;
 		ProjectileID.Sets.TrailCacheLength[Projectile.type] = 90;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	private void AddLight()

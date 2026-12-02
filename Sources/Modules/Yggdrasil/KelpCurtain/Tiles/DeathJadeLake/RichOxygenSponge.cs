@@ -30,6 +30,5 @@ public class RichOxygenSponge : ModTile
 			dust.velocity *= 0.3f;
 			dust.velocity.Y -= 2f;
 		}
-		base.KillTile(i, j, ref fail, ref effectOnly, ref noItem);
 	}
 }

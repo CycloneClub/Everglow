@@ -149,10 +149,6 @@ public class CorruptMoth : ModNPC
 		return canDespawn;
 	}
 
-	public override void BossHeadSlot(ref int index)
-	{
-	}
-
 	/// <summary>
 	/// 发射弹幕，调用前检测服务端
 	/// </summary>
@@ -1411,10 +1407,6 @@ public class CorruptMoth : ModNPC
 		}
 	}
 
-	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-	{
-	}
-
 	public override void ModifyNPCLoot(NPCLoot npcLoot)
 	{
 		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<CorruptMothTrophy>(), 10));
@@ -1725,11 +1717,6 @@ public class CorruptMoth : ModNPC
 		}
 
 		return false;
-	}
-
-	public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
-	{
-		return base.DrawHealthBar(hbPosition, ref scale, ref position);
 	}
 }
 

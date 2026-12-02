@@ -39,7 +39,6 @@ public class AcytaeaSwordArray_0 : ModProjectile
 		{
 			Projectile.Kill();
 		}
-		base.OnSpawn(source);
 	}
 
 	public override void AI()

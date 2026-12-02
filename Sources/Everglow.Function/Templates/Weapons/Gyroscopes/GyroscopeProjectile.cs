@@ -78,7 +78,6 @@ public abstract class GyroscopeProjectile : ModProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		EnemyTarget = -1;
-		base.OnSpawn(source);
 	}
 
 	public override void AI()
@@ -491,7 +490,6 @@ public abstract class GyroscopeProjectile : ModProjectile
 		{
 			modifiers.FinalDamage.Additive += 0.6f;
 		}
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	/// <summary>
@@ -588,11 +586,6 @@ public abstract class GyroscopeProjectile : ModProjectile
 	/// <param name="count"></param>
 	public virtual void KillingSpark(int count = 20)
 	{
-	}
-
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return base.PreDraw(ref lightColor);
 	}
 
 	public virtual void DrawPowerBar()

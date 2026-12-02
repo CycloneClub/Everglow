@@ -28,7 +28,6 @@ namespace Everglow.EternalResolve.Items.Weapons.StabbingSwords
 				AddRecipeGroup(RecipeGroupID.Wood, 14).
 				AddTile(TileID.Anvils).
 				Register();
-			base.AddRecipes();
 		}
 
 		public override void UpdateInventory(Player player)

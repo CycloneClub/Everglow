@@ -4,10 +4,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Dusts;
 
 public class KissOfCthulhu_Trail : ModDust
 {
-	public override void OnSpawn(Dust dust)
-	{
-	}
-
 	public override bool Update(Dust dust)
 	{
 		if (dust.customData is not Vector4)

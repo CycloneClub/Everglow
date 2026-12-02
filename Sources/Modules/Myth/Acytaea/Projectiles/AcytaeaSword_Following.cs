@@ -68,14 +68,4 @@ public class AcytaeaSword_Following : ModProjectile
 			Projectile.Kill();
 		}
 	}
-
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return true;
-	}
-
-	public override bool ShouldUpdatePosition()
-	{
-		return true;
-	}
 }

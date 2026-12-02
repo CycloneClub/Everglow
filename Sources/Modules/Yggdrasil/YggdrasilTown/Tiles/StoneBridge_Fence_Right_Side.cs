@@ -21,9 +21,4 @@ public class StoneBridge_Fence_Right_Side : TileVFX
 		}
 		base.Update();
 	}
-
-	public override void Draw()
-	{
-		base.Draw();
-	}
 }

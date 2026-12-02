@@ -106,15 +106,9 @@ public class Acytaea : VisualNPC
 		});
 	}
 
-	public override float SpawnChance(NPCSpawnInfo spawnInfo)
-	{
-		return 0;
-	}
-
 	public override void OnSpawn(IEntitySource source)
 	{
 		_townNPCGeneralCoroutine.StartCoroutine(new Coroutine(AI_Main()));
-		base.OnSpawn(source);
 	}
 
 	public override bool PreAI()
@@ -725,11 +719,6 @@ public class Acytaea : VisualNPC
 				NPC.frame.Y = 0;
 			}
 		}
-		base.FindFrame(frameHeight);
-	}
-
-	public override void Draw()
-	{
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
@@ -752,11 +741,6 @@ public class Acytaea : VisualNPC
 	public override bool CheckActive()
 	{
 		return canDespawn;
-	}
-
-	public override bool PreKill()
-	{
-		return base.PreKill();
 	}
 
 	public override void OnKill()

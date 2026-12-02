@@ -13,9 +13,4 @@ public class WoodenRoomDoor_Exit_Item : ModItem
 		Item.width = 50;
 		Item.height = 46;
 	}
-
-	public override bool CanUseItem(Player player)
-	{
-		return true;
-	}
 }
