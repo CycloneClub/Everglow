@@ -11,6 +11,7 @@ sampler_state
 	AddressV = WRAP;
 };
 float2 uNoiseScale;
+float2 uNoiseOrigin;
 float uProgress;
 float uEdgeWidth;
 
@@ -25,7 +26,7 @@ float4 PixelShaderFunction(PSInput input) : COLOR0
 {
 	float2 uv = input.Texcoord;
 	float4 marble = tex2D(uImage0, uv);
-	float noise = tex2D(uNoiseSampler, uv * uNoiseScale).r;
+	float noise = tex2D(uNoiseSampler, uv * uNoiseScale + uNoiseOrigin).r;
 	float4 color = marble * input.Color;
 	if (noise < uProgress)
 	{

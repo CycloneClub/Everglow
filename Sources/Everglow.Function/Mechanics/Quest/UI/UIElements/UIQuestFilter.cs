@@ -216,17 +216,18 @@ public class UIQuestFilter : BaseElement
 		QuestViewState? questState = RotationToQuestStateCheckGemMisalignment(_innerRotation);
 		bool filterChanged = QuestTypeValue != questType || QuestStateValue != questState;
 		//Main.NewText(_outerClickTargetRotation.Value - _outerRotation);
-		bool _outerRotating = _outerClickTargetRotation != null && Math.Abs(Vector3.Cross(new Vector3(_outerClickTargetRotation.Value.ToRotationVector2(), 0), new Vector3(_outerRotation.ToRotationVector2(), 0)).Z) >= 0.05f && Vector2.Dot(_outerClickTargetRotation.Value.ToRotationVector2(), _outerRotation.ToRotationVector2()) <= 0.95f;
-		bool _innerRotating = _innerClickTargetRotation != null && Math.Abs(Vector3.Cross(new Vector3(_innerClickTargetRotation.Value.ToRotationVector2(), 0), new Vector3(_innerRotation.ToRotationVector2(), 0)).Z) >= 0.05f && Vector2.Dot(_innerClickTargetRotation.Value.ToRotationVector2(), _innerRotation.ToRotationVector2()) <= 0.95f;
 
-		if (filterChanged && !_outerRotating && !_innerRotating)
+		if (filterChanged)
+		{
+			QuestContainer.Instance.RefreshList(animateFilterChange: true);
+		}
+		if (filterChanged && IsFilterStable())
 		{
 			_previousTypeText = GetTypeFilterText(QuestTypeValue);
 			_previousStateText = GetStateFilterText(QuestStateValue);
 			QuestTypeValue = questType;
 			QuestStateValue = questState;
 			_filterTextFadeTimer = 0;
-			QuestContainer.Instance.RefreshList(animateFilterChange: true);
 		}
 		else if (_filterTextFadeTimer < FilterTextFadeDuration)
 		{
@@ -260,6 +261,13 @@ public class UIQuestFilter : BaseElement
 		{
 			_innerHoverTargetRotation = null;
 		}
+	}
+
+	public bool IsFilterStable()
+	{
+		bool _outerRotating = _outerClickTargetRotation != null && Math.Abs(Vector3.Cross(new Vector3(_outerClickTargetRotation.Value.ToRotationVector2(), 0), new Vector3(_outerRotation.ToRotationVector2(), 0)).Z) >= 0.05f && Vector2.Dot(_outerClickTargetRotation.Value.ToRotationVector2(), _outerRotation.ToRotationVector2()) <= 0.95f;
+		bool _innerRotating = _innerClickTargetRotation != null && Math.Abs(Vector3.Cross(new Vector3(_innerClickTargetRotation.Value.ToRotationVector2(), 0), new Vector3(_innerRotation.ToRotationVector2(), 0)).Z) >= 0.05f && Vector2.Dot(_innerClickTargetRotation.Value.ToRotationVector2(), _innerRotation.ToRotationVector2()) <= 0.95f;
+		return !_outerRotating && !_innerRotating && _outerRotationMisaligment <= 0.05f && _innerRotationMisaligment <= 0.05f;
 	}
 
 	/// <summary>

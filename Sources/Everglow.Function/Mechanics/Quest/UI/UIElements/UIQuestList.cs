@@ -15,6 +15,7 @@ public class UIQuestList : UIBlock
 	private UIBlock _transitionInputBlock;
 	private Action _pendingRefresh;
 	private float _dissolveProgress = 1f;
+	private Vector2 _dissolveNoiseOrigin = Vector2.zeroVector;
 	private int _transitionDirection;
 
 	public List<UIQuestItem> QuestItems => _questList.Elements.ConvertAll(x => x as UIQuestItem);
@@ -71,7 +72,7 @@ public class UIQuestList : UIBlock
 		UpdateFilterTransition();
 		base.Update(gt);
 
-		if (_questList is not null)
+		if (_questList is not null && QuestContainer.Filter.IsFilterStable())
 		{
 			var hideList = QuestContainer.Filter.SpectrumBlockedAtInner || QuestContainer.Filter.SpectrumBlockedAtOuter;
 			_questList.Info.IsHidden = hideList;
@@ -117,11 +118,13 @@ public class UIQuestList : UIBlock
 		_pendingRefresh = refreshAction;
 		if (_transitionDirection == 0)
 		{
+			_dissolveNoiseOrigin = new Vector2(Main.rand.NextFloat(), Main.rand.NextFloat());
 			_dissolveProgress = 1f;
 			_transitionDirection = -1;
 		}
 		else if (_transitionDirection > 0)
 		{
+			_dissolveNoiseOrigin = new Vector2(Main.rand.NextFloat(), Main.rand.NextFloat());
 			_transitionDirection = -1;
 		}
 		Info.InteractiveMask = true;
@@ -143,7 +146,6 @@ public class UIQuestList : UIBlock
 
 	private void UpdateFilterTransition()
 	{
-		//Main.NewText(_dissolveProgress);
 		if (_transitionDirection < 0)
 		{
 			_dissolveProgress = Math.Max(0f, _dissolveProgress - 1f / TransitionHalfDuration);
@@ -179,16 +181,18 @@ public class UIQuestList : UIBlock
 		effect.Parameters["uProgress"].SetValue(_dissolveProgress);
 		effect.Parameters["uEdgeWidth"].SetValue(0.06f);
 		effect.Parameters["uNoiseScale"].SetValue(new Vector2(0.5f));
+		effect.Parameters["uNoiseOrigin"].SetValue(_dissolveNoiseOrigin);
 		effect.Parameters["uNoise"].SetValue(ModAsset.Noise_Turtle_Crack.Value);
 
 		sb.End();
 		sb.Begin(SpriteSortMode.Immediate, previousState.BlendState, SamplerState.PointWrap,
 			previousState.DepthStencilState, previousState.RasterizerState, effect, previousState.TransformMatrix);
 		effect.CurrentTechnique.Passes[0].Apply();
+		maskBounds.Width += 33;
 		Rectangle coords = Info.HitBox;
 		coords.X -= ParentElement.Info.HitBox.X;
 		coords.Y -= ParentElement.Info.HitBox.Y;
-		Rectangle source = new Rectangle(coords.X, coords.Y, maskBounds.Width, maskBounds.Height);
+		Rectangle source = new Rectangle(coords.X + 24, coords.Y + 4, maskBounds.Width, maskBounds.Height);
 		sb.Draw(marble, maskBounds, source, Color.White);
 		sb.End();
 		sb.Begin(previousState);
