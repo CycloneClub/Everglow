@@ -4,7 +4,7 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.TwilightForest;
 
 public class TwilightTree_Leaf : ModGore
 {
-	public override string Texture => "Everglow/YggdrasilTown/TwilightForest/Tiles/TwilightTree_Leaf";
+	public override string Texture => ModAsset.TwilightTree_Leaf_Mod;
 
 	public override bool Update(Gore gore)
 	{
