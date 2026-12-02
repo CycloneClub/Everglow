@@ -1,120 +1,119 @@
 using Terraria.GameContent;
 
-namespace Everglow.Commons.UI.UIElements
+namespace Everglow.Commons.UI.UIElements;
+
+public class UIHorizontalScrollbar : BaseElement, IScrollbar
 {
-	public class UIHorizontalScrollbar : BaseElement, IScrollbar
+	private const int LEFT_HEIGHT = 1;
+	private const int RIGHT_HEIGHT = 1;
+
+	public Texture2D UIScrollbarTexture { get; protected set; }
+
+	public Texture2D UIScrollbarInnerTexture { get; protected set; }
+
+	protected Color _innerColor = Color.White;
+	protected Vector2 _innerScale = new Vector2(0.75f);
+	protected float _wheelValue;
+	protected float _waitToWheelValue;
+	private float alpha = 0f;
+	public bool AlwaysOnLight = false;
+
+	public virtual float Scale => Info.TotalHitBox.Width / (float)UIScrollbarTexture.Width;
+
+	public virtual float LeftMin => 10f * Scale;
+
+	public virtual float LeftMax => 10f * Scale;
+
+	public virtual Vector2 InnerScale => _innerScale;
+
+	public BaseElement BindElement;
+
+	protected bool _isMouseDown = false;
+
+	public float WheelValue
 	{
-		private const int LEFT_HEIGHT = 1;
-		private const int RIGHT_HEIGHT = 1;
-
-		public Texture2D UIScrollbarTexture { get; protected set; }
-
-		public Texture2D UIScrollbarInnerTexture { get; protected set; }
-
-		protected Color _innerColor = Color.White;
-		protected Vector2 _innerScale = new Vector2(0.75f);
-		protected float _wheelValue;
-		protected float _waitToWheelValue;
-		private float alpha = 0f;
-		public bool AlwaysOnLight = false;
-
-		public virtual float Scale => Info.TotalHitBox.Width / (float)UIScrollbarTexture.Width;
-
-		public virtual float LeftMin => 10f * Scale;
-
-		public virtual float LeftMax => 10f * Scale;
-
-		public virtual Vector2 InnerScale => _innerScale;
-
-		public BaseElement BindElement;
-
-		protected bool _isMouseDown = false;
-
-		public float WheelValue
+		get
 		{
-			get
+			return _wheelValue;
+		}
+
+		set
+		{
+			_waitToWheelValue = value;
+			if (_waitToWheelValue > 1f)
 			{
-				return _wheelValue;
+				_waitToWheelValue = 1f;
 			}
 
-			set
+			if (_waitToWheelValue < 0f)
 			{
-				_waitToWheelValue = value;
-				if (_waitToWheelValue > 1f)
-				{
-					_waitToWheelValue = 1f;
-				}
+				_waitToWheelValue = 0f;
+			}
+		}
+	}
 
-				if (_waitToWheelValue < 0f)
-				{
-					_waitToWheelValue = 0f;
-				}
+	public float WheelValueMult
+	{
+		get => _wheelValueMult;
+		set => _wheelValueMult = value;
+	}
+
+	private float _wheelValueMult = 1f;
+
+	public UIHorizontalScrollbar(float wheelValue = 0f)
+	{
+		Info.Height = new PositionStyle(20f, 0f);
+		Info.Top = new PositionStyle(-20f, 1f);
+		Info.Width = new PositionStyle(-20f, 1f);
+		Info.Left = new PositionStyle(10f, 0f);
+		UIScrollbarTexture = TextureAssets.MagicPixel.Value;
+		UIScrollbarInnerTexture = TextureAssets.MagicPixel.Value;
+		WheelValue = wheelValue;
+	}
+
+	public override void LoadEvents()
+	{
+		Events.OnLeftDown += e => _isMouseDown = true;
+		Events.OnLeftUp += e => _isMouseDown = false;
+	}
+
+	public override void Update(GameTime gt)
+	{
+		base.Update(gt);
+
+		bool isMouseHover = ContainsPoint(Main.MouseScreen);
+
+		if (AlwaysOnLight)
+		{
+			alpha = 1f;
+		}
+		else
+		{
+			if ((isMouseHover || _isMouseDown) && alpha < 1f)
+			{
+				alpha += 0.01f;
+			}
+
+			if (!(isMouseHover || _isMouseDown) && alpha > 0f)
+			{
+				alpha -= 0.01f;
 			}
 		}
 
-		public float WheelValueMult
+		_innerColor = Color.White * alpha;
+
+		var innerHeight = UIScrollbarInnerTexture.Height * _innerScale.Y;
+		float height = Info.TotalSize.Y - LeftMax - LeftMin - innerHeight;
+		if (_isMouseDown)
 		{
-			get => _wheelValueMult;
-			set => _wheelValueMult = value;
+			WheelValue = (Main.mouseY -
+				Info.TotalLocation.Y - LeftMin - innerHeight / 2f) / height;
 		}
 
-		private float _wheelValueMult = 1f;
-
-		public UIHorizontalScrollbar(float wheelValue = 0f)
+		if (_wheelValue != _waitToWheelValue)
 		{
-			Info.Height = new PositionStyle(20f, 0f);
-			Info.Top = new PositionStyle(-20f, 1f);
-			Info.Width = new PositionStyle(-20f, 1f);
-			Info.Left = new PositionStyle(10f, 0f);
-			UIScrollbarTexture = TextureAssets.MagicPixel.Value;
-			UIScrollbarInnerTexture = TextureAssets.MagicPixel.Value;
-			WheelValue = wheelValue;
-		}
-
-		public override void LoadEvents()
-		{
-			Events.OnLeftDown += e => _isMouseDown = true;
-			Events.OnLeftUp += e => _isMouseDown = false;
-		}
-
-		public override void Update(GameTime gt)
-		{
-			base.Update(gt);
-
-			bool isMouseHover = ContainsPoint(Main.MouseScreen);
-
-			if (AlwaysOnLight)
-			{
-				alpha = 1f;
-			}
-			else
-			{
-				if ((isMouseHover || _isMouseDown) && alpha < 1f)
-				{
-					alpha += 0.01f;
-				}
-
-				if (!(isMouseHover || _isMouseDown) && alpha > 0f)
-				{
-					alpha -= 0.01f;
-				}
-			}
-
-			_innerColor = Color.White * alpha;
-
-			var innerHeight = UIScrollbarInnerTexture.Height * _innerScale.Y;
-			float height = Info.TotalSize.Y - LeftMax - LeftMin - innerHeight;
-			if (_isMouseDown)
-			{
-				WheelValue = (Main.mouseY -
-					Info.TotalLocation.Y - LeftMin - innerHeight / 2f) / height;
-			}
-
-			if (_wheelValue != _waitToWheelValue)
-			{
-				_wheelValue += (_waitToWheelValue - _wheelValue) / 4f;
-				Calculation();
-			}
+			_wheelValue += (_waitToWheelValue - _wheelValue) / 4f;
+			Calculation();
 		}
 	}
 }

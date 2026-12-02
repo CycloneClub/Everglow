@@ -1,46 +1,45 @@
 using Everglow.Commons.Templates.Weapons.StabbingSwords;
 using Everglow.EternalResolve.Projectiles;
 
-namespace Everglow.EternalResolve.Items.Weapons.StabbingSwords
+namespace Everglow.EternalResolve.Items.Weapons.StabbingSwords;
+
+public class VegetationBayonet : StabbingSwordItem
 {
-	public class VegetationBayonet : StabbingSwordItem
+	internal int specialDelay = 0;
+
+	public override void SetDefaults()
 	{
-		internal int specialDelay = 0;
+		Item.damage = 18;
+		Item.knockBack = 1.08f;
+		Item.rare = ItemRarityID.Orange;
+		Item.value = Item.buyPrice(0, 2, 70, 0);
+		Item.shoot = ModContent.ProjectileType<VegetationBayonet_Pro>();
+		PowerfulStabDamageFlat = 4f;
+		PowerfulStabProj = ModContent.ProjectileType<VegetationBayonet_Pro_Stab>();
+		base.SetDefaults();
+	}
 
-		public override void SetDefaults()
+	public override void AddRecipes()
+	{
+		CreateRecipe().
+			AddIngredient(ItemID.Stinger, 2).
+			AddIngredient(ItemID.Vine, 8).
+			AddIngredient(ItemID.JungleSpores, 2).
+			AddRecipeGroup(RecipeGroupID.Wood, 14).
+			AddTile(TileID.Anvils).
+			Register();
+	}
+
+	public override void UpdateInventory(Player player)
+	{
+		base.UpdateInventory(player);
+		if (specialDelay > 360)
 		{
-			Item.damage = 18;
-			Item.knockBack = 1.08f;
-			Item.rare = ItemRarityID.Orange;
-			Item.value = Item.buyPrice(0, 2, 70, 0);
-			Item.shoot = ModContent.ProjectileType<VegetationBayonet_Pro>();
-			PowerfulStabDamageFlat = 4f;
-			PowerfulStabProj = ModContent.ProjectileType<VegetationBayonet_Pro_Stab>();
-			base.SetDefaults();
+			player.AddBuff(BuffID.Rabies, 2);
 		}
-
-		public override void AddRecipes()
+		if (player.ownedProjectileCounts[Item.shoot] <= 0)
 		{
-			CreateRecipe().
-				AddIngredient(ItemID.Stinger, 2).
-				AddIngredient(ItemID.Vine, 8).
-				AddIngredient(ItemID.JungleSpores, 2).
-				AddRecipeGroup(RecipeGroupID.Wood, 14).
-				AddTile(TileID.Anvils).
-				Register();
-		}
-
-		public override void UpdateInventory(Player player)
-		{
-			base.UpdateInventory(player);
-			if (specialDelay > 360)
-			{
-				player.AddBuff(BuffID.Rabies, 2);
-			}
-			if (player.ownedProjectileCounts[Item.shoot] <= 0)
-			{
-				specialDelay = 0;
-			}
+			specialDelay = 0;
 		}
 	}
 }

@@ -1,13 +1,12 @@
-namespace Everglow.Minortopography.Common
+namespace Everglow.Minortopography.Common;
+
+public class GlobalItemRecipe : GlobalItem
 {
-	public class GlobalItemRecipe : GlobalItem
+	public override void AddRecipes()
 	{
-		public override void AddRecipes()
-		{
-			Recipe recipe = Recipe.Create(ItemID.PineTreeBlock);
-			recipe.AddIngredient(ItemID.BorealWood);
-			recipe.AddTile(TileID.LivingLoom);
-			recipe.Register();
-		}
+		Recipe recipe = Recipe.Create(ItemID.PineTreeBlock);
+		recipe.AddIngredient(ItemID.BorealWood);
+		recipe.AddTile(TileID.LivingLoom);
+		recipe.Register();
 	}
 }

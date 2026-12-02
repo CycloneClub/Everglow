@@ -6,70 +6,69 @@ using Everglow.EternalResolve.Items.Weapons.StabbingSwords.Dusts;
 using Terraria.Audio;
 using Terraria.DataStructures;
 
-namespace Everglow.EternalResolve.Projectiles
+namespace Everglow.EternalResolve.Projectiles;
+
+public class SwordfishBeak_Pro_Stab : StabbingProjectile_Stab
 {
-	public class SwordfishBeak_Pro_Stab : StabbingProjectile_Stab
+	public override void SetCustomDefaults()
 	{
-		public override void SetCustomDefaults()
+		StabColor = new Color(47, 72, 80);
+		StabShade = 0.2f;
+		StabDistance = 0.75f;
+		StabEffectWidth = 0.4f;
+		HitTileSparkColor = new Color(117, 134, 243, 100);
+	}
+
+	public override void OnSpawn(IEntitySource source)
+	{
+		Player player = Main.player[Projectile.owner];
+		if (player.wet)
 		{
-			StabColor = new Color(47, 72, 80);
-			StabShade = 0.2f;
+			StabDistance = 1.125f;
+		}
+		else
+		{
 			StabDistance = 0.75f;
-			StabEffectWidth = 0.4f;
-			HitTileSparkColor = new Color(117, 134, 243, 100);
 		}
+		base.OnSpawn(source);
+	}
 
-		public override void OnSpawn(IEntitySource source)
+	public override void AI()
+	{
+		if (Main.rand.NextBool(7))
 		{
-			Player player = Main.player[Projectile.owner];
-			if (player.wet)
+			Vector2 pos = Projectile.position + Projectile.velocity.RotatedBy(Main.rand.NextFloat(-0.4f, 0.4f)) * Main.rand.NextFloat(0.4f, 8f);
+			Vector2 vel = Projectile.velocity.RotatedBy(Main.rand.NextFloat(-0.4f, 0.4f)) * Main.rand.NextFloat(0.04f, 0.24f);
+			if (Collision.CanHit(Projectile.Center - Projectile.velocity, 0, 0, pos + vel, 0, 0))
 			{
-				StabDistance = 1.125f;
+				var dust = Dust.NewDustDirect(pos, Projectile.width, Projectile.height, ModContent.DustType<SeaWater>(), 0, 0, 0, default, Main.rand.NextFloat(0.95f, 1.7f));
+				dust.velocity = vel;
 			}
-			else
-			{
-				StabDistance = 0.75f;
-			}
-			base.OnSpawn(source);
 		}
+		base.AI();
+	}
 
-		public override void AI()
+	public override void HitTile()
+	{
+		SoundEngine.PlaySound(SoundID.Dig.WithPitchOffset(Main.rand.NextFloat(0.6f, 1f)), Projectile.Center);
+		var hitSparkFixed = new StabbingProjectile_HitEffect()
 		{
-			if (Main.rand.NextBool(7))
-			{
-				Vector2 pos = Projectile.position + Projectile.velocity.RotatedBy(Main.rand.NextFloat(-0.4f, 0.4f)) * Main.rand.NextFloat(0.4f, 8f);
-				Vector2 vel = Projectile.velocity.RotatedBy(Main.rand.NextFloat(-0.4f, 0.4f)) * Main.rand.NextFloat(0.04f, 0.24f);
-				if (Collision.CanHit(Projectile.Center - Projectile.velocity, 0, 0, pos + vel, 0, 0))
-				{
-					var dust = Dust.NewDustDirect(pos, Projectile.width, Projectile.height, ModContent.DustType<SeaWater>(), 0, 0, 0, default, Main.rand.NextFloat(0.95f, 1.7f));
-					dust.velocity = vel;
-				}
-			}
-			base.AI();
-		}
+			Active = true,
+			Visible = true,
+			Position = StabEndPoint_WorldPos,
+			MaxTime = 16,
+			Scale = 0.24f,
+			Rotation = Projectile.velocity.ToRotation(),
+			Color = HitTileSparkColor,
+		};
+		Ins.VFXManager.Add(hitSparkFixed);
 
-		public override void HitTile()
+		Vector2 tilePos = StabEndPoint_WorldPos + new Vector2(1, 0).RotatedBy(Projectile.velocity.ToRotation());
+		Point tileCoord = tilePos.ToTileCoordinates();
+		Tile tile = WorldGenMisc.SafeGetTile(tileCoord);
+		if (TileUtils.Sets.TileFragile[tile.TileType])
 		{
-			SoundEngine.PlaySound(SoundID.Dig.WithPitchOffset(Main.rand.NextFloat(0.6f, 1f)), Projectile.Center);
-			var hitSparkFixed = new StabbingProjectile_HitEffect()
-			{
-				Active = true,
-				Visible = true,
-				Position = StabEndPoint_WorldPos,
-				MaxTime = 16,
-				Scale = 0.24f,
-				Rotation = Projectile.velocity.ToRotation(),
-				Color = HitTileSparkColor,
-			};
-			Ins.VFXManager.Add(hitSparkFixed);
-
-			Vector2 tilePos = StabEndPoint_WorldPos + new Vector2(1, 0).RotatedBy(Projectile.velocity.ToRotation());
-			Point tileCoord = tilePos.ToTileCoordinates();
-			Tile tile = WorldGenMisc.SafeGetTile(tileCoord);
-			if (TileUtils.Sets.TileFragile[tile.TileType])
-			{
-				WorldGenMisc.DamageTile(tileCoord, 100);
-			}
+			WorldGenMisc.DamageTile(tileCoord, 100);
 		}
 	}
 }
