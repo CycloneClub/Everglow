@@ -111,12 +111,12 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		_icon.Info.Width.SetValue(480 * Scale);
 		_icon.Info.Height.SetValue(256 * Scale);
 		_icon.Info.Left.SetValue(detailPanelDistance + detailPanelWidth / 2f - 240);
-		_icon.Info.Top.SetValue(93 * Scale);
+		_icon.Info.Top.SetValue(60 * Scale);
 
 		_description.Info.Width.SetValue(detailPanelWidth * Scale);
-		_description.Info.Height.SetValue((ParentElement.Info.Height.Pixel - 560) * Scale);
+		_description.Info.Height.SetValue((ParentElement.Info.Height.Pixel - 710) * Scale);
 		_description.Info.Left.SetValue(detailPanelDistance * Scale);
-		_description.Info.Top.SetValue(400);
+		_description.Info.Top.SetValue(370);
 
 		_descriptionContainer.Info.Width.SetValue(PositionStyle.Full.Pixel - 54f);
 		_descriptionContainer.Info.Height.SetValue(_descriptionTextScrollbar.Info.Height);
@@ -128,7 +128,7 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		_descriptionTextScrollbar.Info.Left.SetValue(-20f, 1f);
 
 		_objective.Info.Width.SetValue(detailPanelWidth * Scale);
-		_objective.Info.Height.SetValue((ParentElement.Info.Height.Pixel - 400) * Scale);
+		_objective.Info.Height.SetValue((ParentElement.Info.Height.Pixel - 232) * Scale);
 		_objective.Info.Left.SetValue((detailPanelDistance + detailPanelWidth + detailPanelDistance) * Scale);
 		_objective.Info.Top.SetValue(60);
 
@@ -157,7 +157,7 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 
 		_rewardsPanel.Info.Width.SetValue(detailPanelWidth);
 		_rewardsPanel.Info.Height.SetValue(256 * Scale);
-		_rewardsPanel.Info.Left.SetValue((detailPanelDistance + detailPanelWidth + detailPanelDistance) * Scale);
+		_rewardsPanel.Info.Left.SetValue(detailPanelDistance * Scale);
 		_rewardsPanel.Info.Top.SetValue(-240 * Scale, 1f);
 
 		if (oldWidth != Info.Width.Pixel || oldHeight != Info.Height.Pixel)

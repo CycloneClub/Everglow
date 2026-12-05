@@ -16,7 +16,13 @@ public class UIQuestItem : UIBlock, IDrawable_InRt2D
 	private UIBlock nameContainer;
 	private UITextPlus name;
 
+	private const float NameScrollSpeed = 50f;
+	private const float NameScrollPauseDuration = 0.75f;
+
 	private float oldScale;
+	private float nameScrollOffset;
+	private float nameScrollPause;
+	private int nameScrollDirection = 1;
 
 	private bool mouseOver = false;
 	private bool selected = false;
@@ -78,14 +84,22 @@ public class UIQuestItem : UIBlock, IDrawable_InRt2D
 	{
 		base.Calculation();
 		float questListWidth = ParentElement.ParentElement.ParentElement.Info.Width.Pixel;
-		Info.Width.SetValue(questListWidth - 120, 0f);
+		Info.Width.SetValue(questListWidth - 27, 0f);
 		Info.Height.SetValue(93f * Scale, 0f);
 		Info.Left.SetValue(20 * Scale);
 
-		nameContainer.Info.Width.SetValue(questListWidth - 240);
+		nameContainer.Info.Width.SetValue(questListWidth - 188);
 		nameContainer.Info.Height.SetFull();
 		nameContainer.Info.SetToCenter();
 		nameContainer.Info.Left.SetValue(90, 0);
+		if (Instance.QuestListHasOverflow())
+		{
+			Info.Width.SetValue(questListWidth - 60, 0f);
+		}
+		else
+		{
+			nameContainer.Info.Width.SetValue(questListWidth - 155);
+		}
 
 		if (oldScale != Scale)
 		{
@@ -98,9 +112,59 @@ public class UIQuestItem : UIBlock, IDrawable_InRt2D
 			nameContainer.Register(name);
 
 			name.Info.SetToCenter();
-			name.Info.Left.SetEmpty();
-			name.Calculation();
+			ResetNameScroll();
 		}
+	}
+
+	public override void Update(GameTime gt)
+	{
+		UpdateNameScroll(gt);
+		base.Update(gt);
+	}
+
+	private void UpdateNameScroll(GameTime gt)
+	{
+		float maxScroll = Math.Max(0f, name.StringDrawer.Size.X + 16 - nameContainer.Info.Width.Pixel);
+		if (!mouseOver || maxScroll <= 0f)
+		{
+			if (nameScrollOffset != 0f || nameScrollPause != 0f || nameScrollDirection != 1)
+			{
+				ResetNameScroll();
+			}
+			return;
+		}
+
+		if (nameScrollPause > 0f)
+		{
+			nameScrollPause = Math.Max(0f, nameScrollPause - (float)gt.ElapsedGameTime.TotalSeconds);
+			return;
+		}
+
+		nameScrollOffset += nameScrollDirection * NameScrollSpeed * (float)gt.ElapsedGameTime.TotalSeconds;
+		if (nameScrollOffset >= maxScroll)
+		{
+			nameScrollOffset = maxScroll;
+			nameScrollDirection = -1;
+			nameScrollPause = NameScrollPauseDuration;
+		}
+		else if (nameScrollOffset <= 0f)
+		{
+			nameScrollOffset = 0f;
+			nameScrollDirection = 1;
+			nameScrollPause = NameScrollPauseDuration;
+		}
+
+		name.Info.Left.SetValue(-nameScrollOffset);
+		name.Calculation();
+	}
+
+	private void ResetNameScroll()
+	{
+		nameScrollOffset = 0f;
+		nameScrollPause = 0f;
+		nameScrollDirection = 1;
+		name.Info.Left.SetEmpty();
+		name.Calculation();
 	}
 
 	/// <summary>
@@ -302,7 +366,7 @@ public class UIQuestItem : UIBlock, IDrawable_InRt2D
 		if (name.Text != displayName)
 		{
 			name.Text = displayName;
-			name.Calculation();
+			ResetNameScroll();
 		}
 	}
 

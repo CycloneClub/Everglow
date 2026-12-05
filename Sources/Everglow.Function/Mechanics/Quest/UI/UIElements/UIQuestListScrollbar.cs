@@ -86,21 +86,21 @@ internal class UIQuestListScrollbar : UIVerticalScrollbar
 		if (_mouseOver)
 		{
 			Texture2D highlight = ModAsset.QuestListThumb.Value;
-			frame = new Rectangle(37, 0, 37, 69);
-			sb.Draw(highlight, _inner.Info.HitBox.Center(), frame, Color.White, 0, frame.Size() * 0.5f, 1f, SpriteEffects.None, 0);
+			frame = new Rectangle(38, 0, 36, 69);
+			sb.Draw(highlight, _inner.Info.HitBox.Center() + new Vector2(1f, 0), frame, Color.White, 0, frame.Size() * 0.5f, 1f, SpriteEffects.None, 0);
 		}
 		else if (ContainsPoint(Main.MouseScreen.ToPoint()))
 		{
 			Texture2D highlight = ModAsset.QuestListThumb.Value;
 			if (Main.MouseScreen.Y >= _inner.HitBox.Center().Y)
 			{
-				frame = new Rectangle(37, 65, 37, 4);
-				sb.Draw(highlight, _inner.Info.HitBox.Bottom(), frame, Color.White, 0, frame.Size() * 0.5f, 1f, SpriteEffects.None, 0);
+				frame = new Rectangle(38, 61, 36, 4);
+				sb.Draw(highlight, _inner.Info.HitBox.Bottom() + new Vector2(1f, 0), frame, Color.White, 0, frame.Size() * 0.5f, 1f, SpriteEffects.None, 0);
 			}
 			else
 			{
-				frame = new Rectangle(37, 0, 37, 4);
-				sb.Draw(highlight, _inner.Info.HitBox.Top(), frame, Color.White, 0, frame.Size() * 0.5f, 1f, SpriteEffects.None, 0);
+				frame = new Rectangle(38, 4, 36, 4);
+				sb.Draw(highlight, _inner.Info.HitBox.Top() + new Vector2(1f, 0), frame, Color.White, 0, frame.Size() * 0.5f, 1f, SpriteEffects.None, 0);
 			}
 		}
 	}

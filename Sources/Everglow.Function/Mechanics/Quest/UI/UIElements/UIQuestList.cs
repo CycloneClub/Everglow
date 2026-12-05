@@ -52,19 +52,24 @@ public class UIQuestList : UIBlock
 
 	public override void Calculation()
 	{
-		_questScrollbar.Info.Top.SetValue(4, 0);
+		_questScrollbar.Info.Top.SetValue(3, 0);
 		_questScrollbar.Info.Width.SetValue(33);
-		_questScrollbar.Info.Height.SetValue(PositionStyle.Full - (4, 0));
-		_questScrollbar.Info.Left.SetValue(PositionStyle.Full - _questScrollbar.Info.Width - (64f, 0f));
+		_questScrollbar.Info.Height.SetValue(PositionStyle.Full - (7, 0));
+		_questScrollbar.Info.Left.SetValue(PositionStyle.Full - _questScrollbar.Info.Width);
+		_questScrollbar.Info.IsVisible = QuestContainer.Instance.QuestListHasOverflow();
 		base.Calculation();
 
-		bool hasOverflow = _questList.Elements.Any(element =>
-			element.Info.Top.GetPixelBaseParent(_questList.Info.Size.Y)
-				+ element.Info.Height.GetPixelBaseParent(_questList.Info.Size.Y) > _questList.Info.Size.Y);
-		_questScrollbar.Info.IsVisible = hasOverflow;
 		_questList.Info.Width.SetValue(PositionStyle.Full);
 		_questList.Calculation();
 		_questScrollbar.Calculation();
+	}
+
+	public bool HasOverflow()
+	{
+		bool hasOverflow = _questList.Elements.Any(element =>
+		element.Info.Top.GetPixelBaseParent(_questList.Info.Size.Y)
+		+ element.Info.Height.GetPixelBaseParent(_questList.Info.Size.Y) > _questList.Info.Size.Y);		
+		return hasOverflow;
 	}
 
 	public override void Update(GameTime gt)
@@ -93,19 +98,23 @@ public class UIQuestList : UIBlock
 		Texture2D background = Commons.ModAsset.Drop.Value;
 		var newHitBox = HitBox;
 		newHitBox.Y += 4;
-		newHitBox.Height -= 4;
+		newHitBox.Height -= 8;
 		newHitBox.X += 24;
-		newHitBox.Width -= 120;
-		//newHitBox.Width += 33;
+		newHitBox.Width -= 60;
+		_questScrollbar.Info.IsVisible = QuestContainer.Instance.QuestListHasOverflow();
+		if (!_questScrollbar.Info.IsVisible)
+		{
+			newHitBox.Width += 33;
+		}
 
 		sb.Draw(background, newHitBox, new Rectangle(0, 0, 1, 1), Color.White * 0.5f);
-
 		base.Draw(sb);
 		// 上沿黑边标出列表区域，避免和上方筛选环混在一起。
 		if (newHitBox.Width > 0 && newHitBox.Height > 0)
 		{
 			var topBorder = newHitBox;
-			topBorder.Height = Math.Min(2, newHitBox.Height);
+			topBorder.Height = Math.Min(1, newHitBox.Height);
+			topBorder.Y -= 1;
 			sb.Draw(background, topBorder, new Rectangle(0, 0, 1, 1), Color.Black);
 		}
 
@@ -182,13 +191,15 @@ public class UIQuestList : UIBlock
 		effect.Parameters["uEdgeWidth"].SetValue(0.06f);
 		effect.Parameters["uNoiseScale"].SetValue(new Vector2(0.5f));
 		effect.Parameters["uNoiseOrigin"].SetValue(_dissolveNoiseOrigin);
-		effect.Parameters["uNoise"].SetValue(ModAsset.Noise_Turtle_Crack.Value);
+		effect.Parameters["uNoise"].SetValue(ModAsset.Noise_Crack_Dense.Value);
 
 		sb.End();
 		sb.Begin(SpriteSortMode.Immediate, previousState.BlendState, SamplerState.PointWrap,
 			previousState.DepthStencilState, previousState.RasterizerState, effect, previousState.TransformMatrix);
 		effect.CurrentTechnique.Passes[0].Apply();
-		maskBounds.Width += 33;
+		maskBounds.Width += 40;
+		maskBounds.Y -= 2;
+		maskBounds.Height += 8;
 		Rectangle coords = Info.HitBox;
 		coords.X -= ParentElement.Info.HitBox.X;
 		coords.Y -= ParentElement.Info.HitBox.Y;
@@ -211,14 +222,9 @@ public class UIQuestList : UIBlock
 		}
 
 		// 筛选来源NPC
-		if (questSource is not null) // NPC模式，去掉非对应NPC的任务
-		{
-			quests = quests.Where(entry => entry.View.Source == questSource || entry.View.SubSource == questSource);
-		}
-		else // 全局模式，去掉有来源NPC的未接取任务
-		{
-			quests = quests.Where(entry => !(entry.View.State is QuestViewState.Available && entry.View.Source is not null && entry.View.Source != QuestSourceBase.Default));
-		}
+		quests = questSource is not null
+			? quests.Where(entry => entry.View.Source == questSource || entry.View.SubSource == questSource)
+			: quests.Where(entry => !(entry.View.State is QuestViewState.Available && entry.View.Source is not null && entry.View.Source != QuestSourceBase.Default));
 
 		// 筛选任务类型
 		if (questType.HasValue)
