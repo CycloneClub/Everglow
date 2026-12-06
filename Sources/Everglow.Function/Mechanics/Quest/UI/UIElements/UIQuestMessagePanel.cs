@@ -1,3 +1,4 @@
+using Everglow.Commons.Mechanics.Quest.UI.UIElements.QuestDetail;
 using Everglow.Commons.UI.UIElements;
 
 namespace Everglow.Commons.Mechanics.Quest.UI.UIElements;
@@ -97,9 +98,18 @@ public class UIQuestBlock : UIBlock
 		{
 			tex_icon = ModAsset.QuestObjective_Icon.Value;
 			Texture2D divider = ModAsset.QuestDetailPanelDivider.Value;
-			int halfWidth = Info.HitBox.Width / 2 - 20;
-			sb.Draw(divider, new Rectangle(x + 10, y + h - 180, halfWidth, 15), new Rectangle(0, 0, halfWidth, 15), Color.White);
-			sb.Draw(divider, new Rectangle(x + w - 35, y + h - 180, -halfWidth, 15), new Rectangle(0, 0, halfWidth, 15), Color.White);
+			if (HasOverflow())
+			{
+				int halfWidth = Info.HitBox.Width / 2 - 20;
+				sb.Draw(divider, new Rectangle(x + 10, y + h - 180, halfWidth, 15), new Rectangle(0, 0, halfWidth, 15), Color.White);
+				sb.Draw(divider, new Rectangle(x + w - 35, y + h - 180, -halfWidth, 15), new Rectangle(0, 0, halfWidth, 15), Color.White);
+			}
+			else
+			{
+				int halfWidth = Info.HitBox.Width / 2 - 8;
+				sb.Draw(divider, new Rectangle(x + 10, y + h - 180, halfWidth, 15), new Rectangle(0, 0, halfWidth, 15), Color.White);
+				sb.Draw(divider, new Rectangle(x + w - 10, y + h - 180, -halfWidth, 15), new Rectangle(0, 0, halfWidth, 15), Color.White);
+			}
 		}
 		if (QuestBlockStyle == 2)
 		{
@@ -110,6 +120,24 @@ public class UIQuestBlock : UIBlock
 			tex_icon = ModAsset.QuestReward_Icon.Value;
 		}
 		sb.Draw(tex_icon, new Rectangle(x + 5, y + 6, 35, 35), null, Color.White);
+	}
+
+	private bool HasOverflow()
+	{
+		foreach (var item in ChildrenElements)
+		{
+			if (item is UIContainerPanel container)
+			{
+				float contentBottom = container.Elements
+	    		.Select(element => element.Info.Top.GetPixelBaseParent(container.Info.Size.Y)
+		 	    	+ element.Info.Height.GetPixelBaseParent(container.Info.Size.Y))
+		    	.DefaultIfEmpty(0f)
+		    	.Max();
+				bool hasOverflow = contentBottom > container.Info.Size.Y;
+				return hasOverflow;
+			}
+		}
+		return false;
 	}
 
 	public static void DrawQuestPanel(SpriteBatch sb, Rectangle hitbox, Color panelColor)

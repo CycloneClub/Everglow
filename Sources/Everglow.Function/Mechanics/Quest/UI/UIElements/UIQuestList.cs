@@ -54,7 +54,7 @@ public class UIQuestList : UIBlock
 	{
 		_questScrollbar.Info.Top.SetValue(3, 0);
 		_questScrollbar.Info.Width.SetValue(33);
-		_questScrollbar.Info.Height.SetValue(PositionStyle.Full - (7, 0));
+		_questScrollbar.Info.Height.SetValue(PositionStyle.Full - (6, 0));
 		_questScrollbar.Info.Left.SetValue(PositionStyle.Full - _questScrollbar.Info.Width);
 		_questScrollbar.Info.IsVisible = QuestContainer.Instance.QuestListHasOverflow();
 		base.Calculation();
@@ -98,7 +98,7 @@ public class UIQuestList : UIBlock
 		Texture2D background = Commons.ModAsset.Drop.Value;
 		var newHitBox = HitBox;
 		newHitBox.Y += 4;
-		newHitBox.Height -= 8;
+		newHitBox.Height -= 7;
 		newHitBox.X += 24;
 		newHitBox.Width -= 60;
 		_questScrollbar.Info.IsVisible = QuestContainer.Instance.QuestListHasOverflow();
