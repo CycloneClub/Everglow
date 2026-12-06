@@ -375,7 +375,7 @@ public class QuestContainer : UIContainerElement
 		_questDetail.Info.Width.SetValue(detailWidth);
 		_questDetail.Info.Height.SetValue(height - 120);
 
-		_questHint.Info.Left.SetValue(leftPartWidth, 0);
+		_questHint.Info.Left.SetValue(leftPartWidth - 40, 0);
 		_questHint.Info.Top.SetValue(60);
 		_questHint.Info.Width.SetValue(detailWidth);
 		_questHint.Info.Height.SetValue(height - 120);

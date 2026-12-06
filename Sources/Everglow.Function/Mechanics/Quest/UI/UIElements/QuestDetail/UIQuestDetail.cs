@@ -121,6 +121,10 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		_description.Info.Top.SetValue(iconHeight + 112);
 
 		_descriptionContainer.Info.Width.SetValue(PositionStyle.Full.Pixel - 54f);
+		if (!ContainerHasOverFlow(_descriptionContainer))
+		{
+			_descriptionContainer.Info.Width.SetValue(PositionStyle.Full.Pixel - 34f);
+		}
 		_descriptionContainer.Info.Height.SetValue(_descriptionTextScrollbar.Info.Height);
 		_descriptionContainer.Info.Left.SetValue(PositionStyle.Full - _descriptionTextScrollbar.Info.Left - _descriptionTextScrollbar.Info.Width);
 		_descriptionContainer.Info.Top.SetValue(_descriptionTextScrollbar.Info.Top);
@@ -135,6 +139,10 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		_objective.Info.Top.SetValue(60);
 
 		_objectiveContainer.Info.Width.SetValue(PositionStyle.Full.Pixel - 54f);
+		if (!ContainerHasOverFlow(_objectiveContainer))
+		{
+			_objectiveContainer.Info.Width.SetValue(PositionStyle.Full.Pixel - 34f);
+		}
 		_objectiveContainer.Info.Height.SetValue(-200, 1f);
 		_objectiveContainer.Info.Left.SetValue(30);
 		_objectiveContainer.Info.Top.SetValue(_objectiveTextScrollbar.Info.Top);
@@ -293,17 +301,23 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 
 	private static void UpdateScrollbarVisibility(UIContainerPanel container, UIQuestTextVerticalScrollbar scrollbar)
 	{
-		float contentBottom = container.Elements
-			.Select(element => element.Info.Top.GetPixelBaseParent(container.Info.Size.Y)
-				+ element.Info.Height.GetPixelBaseParent(container.Info.Size.Y))
-			.DefaultIfEmpty(0f)
-			.Max();
-		bool hasOverflow = contentBottom > container.Info.Size.Y;
+		bool hasOverflow = ContainerHasOverFlow(container);
 		scrollbar.Info.IsVisible = hasOverflow;
 		if (!hasOverflow)
 		{
 			scrollbar.WheelValue = 0f;
 		}
+	}
+
+	private static bool ContainerHasOverFlow(UIContainerPanel container)
+	{
+		float contentBottom = container.Elements
+	    .Select(element => element.Info.Top.GetPixelBaseParent(container.Info.Size.Y)
+	    	+ element.Info.Height.GetPixelBaseParent(container.Info.Size.Y))
+    	.DefaultIfEmpty(0f)
+    	.Max();
+		bool hasOverflow = contentBottom > container.Info.Size.Y;
+		return hasOverflow;
 	}
 
 	private void LayoutObjectiveItems()

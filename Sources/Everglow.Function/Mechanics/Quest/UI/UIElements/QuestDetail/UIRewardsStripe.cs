@@ -31,12 +31,9 @@ public class UIRewardsStripe : UIBlock
 			{
 				Register(rewardElement);
 			}
-			if (rewardUIElements.Count * Padding > Info.HitBox.Width)
-			{
-				_scrollBar = new UIQuestRewardHorizontalScrollbar();
-				Register(_scrollBar);
-				_scrollBar.WheelValue = 0f;
-			}
+			_scrollBar = new UIQuestRewardHorizontalScrollbar();
+			Register(_scrollBar);
+			_scrollBar.WheelValue = 0f;
 		}
 	}
 
@@ -66,7 +63,17 @@ public class UIRewardsStripe : UIBlock
 			_scrollBar.Info.Height.SetValue(20);
 			_scrollBar.Info.Top.SetValue(-60);
 			_scrollBar.Info.Left.SetValue(14f);
+			if (rewardUIElements.Count * Padding > Info.HitBox.Width)
+			{
+				_scrollBar.Info.IsVisible = true;
+			}
+			else
+			{
+				_scrollBar.Info.IsVisible = false;
+				_scrollBar.WheelValue = 0;
+			}
 		}
+
 		base.Calculation();
 	}
 
@@ -81,6 +88,10 @@ public class UIRewardsStripe : UIBlock
 
 		// Update global offset moving to current icon
 		float wheelValue = _scrollBar?.WheelValue ?? 0f;
+		if (!_scrollBar.Info.IsVisible)
+		{
+			wheelValue = 0;
+		}
 		float targetOffset = -Padding * wheelValue * rewardUIElements.Count + (Info.HitBox.Width + Padding - 128) * wheelValue;
 
 		globalMotionOffset = targetOffset;
