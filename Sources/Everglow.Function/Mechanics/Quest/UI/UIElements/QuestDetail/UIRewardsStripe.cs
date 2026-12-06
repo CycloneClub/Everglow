@@ -63,7 +63,7 @@ public class UIRewardsStripe : UIBlock
 			_scrollBar.Info.Height.SetValue(20);
 			_scrollBar.Info.Top.SetValue(-60);
 			_scrollBar.Info.Left.SetValue(14f);
-			if (rewardUIElements.Count * Padding > Info.HitBox.Width)
+			if (rewardUIElements != null && rewardUIElements.Count * Padding > Info.HitBox.Width)
 			{
 				_scrollBar.Info.IsVisible = true;
 			}
