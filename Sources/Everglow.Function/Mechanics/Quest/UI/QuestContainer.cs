@@ -431,8 +431,9 @@ public class QuestContainer : UIContainerElement
 		_containerMiddle.Info.Width.SetValue(50);
 		if (_isDraggingMiddle)
 		{
-			LeftPartOffsetWidth = Math.Clamp((int)(Main.MouseScreen.X - _middleDragStartX) + _oldLeftPartOffsetWidth, -originalLeftPartWidth + 420, (int)_panel.Info.Width.Pixel - 450 - originalLeftPartWidth);
+			LeftPartOffsetWidth = (int)(Main.MouseScreen.X - _middleDragStartX) + _oldLeftPartOffsetWidth;
 		}
+		LeftPartOffsetWidth = Math.Clamp(LeftPartOffsetWidth, -originalLeftPartWidth + 420, (int)_panel.Info.Width.Pixel - 450 - originalLeftPartWidth);
 	}
 
 	public bool QuestListHasOverflow()

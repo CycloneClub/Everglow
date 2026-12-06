@@ -18,8 +18,8 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 
 	private static float FontSize => 30f * Instance.ResolutionFactor;
 
-	private UIQuestIcon _icon;
-	private UIQuestSource _source;
+	private UIQuestSource _questSourceCarousel;
+	private UIWidgetGroup _sourceWidgetGroup;
 
 	private UIQuestBlock _description;
 	private UIContainerPanel _descriptionContainer;
@@ -56,8 +56,8 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		base.OnInitialization();
 
 		// Headshot
-		_icon = new UIQuestIcon(null);
-		Register(_icon);
+		_questSourceCarousel = new UIQuestSource(null);
+		Register(_questSourceCarousel);
 
 		// Description
 		_description = new UIQuestBlock();
@@ -81,8 +81,8 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		_objective.QuestBlockStyle = 1;
 		Register(_objective);
 
-		_source = new UIQuestSource();
-		_objective.Register(_source);
+		_sourceWidgetGroup = new UIWidgetGroup();
+		_objective.Register(_sourceWidgetGroup);
 
 		_objectiveTextScrollbar = new UIQuestTextVerticalScrollbar();
 		_objectiveTextScrollbar.Info.IsVisible = false;
@@ -108,15 +108,17 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		float detailPanelWidth = (Info.Width.Pixel - 120) / 2f;
 		float detailPanelDistance = 40;
 
-		_icon.Info.Width.SetValue(480 * Scale);
-		_icon.Info.Height.SetValue(256 * Scale);
-		_icon.Info.Left.SetValue(detailPanelDistance + detailPanelWidth / 2f - 240);
-		_icon.Info.Top.SetValue(60 * Scale);
+		float iconWidth = Math.Clamp(detailPanelWidth * Scale, 300f * Scale, 480f * Scale);
+		float iconHeight = iconWidth * (256f / 480f);
+		_questSourceCarousel.Info.Width.SetValue(iconWidth);
+		_questSourceCarousel.Info.Height.SetValue(iconHeight);
+		_questSourceCarousel.Info.Left.SetValue(detailPanelDistance * Scale + (detailPanelWidth * Scale - iconWidth) * 0.5f);
+		_questSourceCarousel.Info.Top.SetValue(60 * Scale);
 
 		_description.Info.Width.SetValue(detailPanelWidth * Scale);
-		_description.Info.Height.SetValue((ParentElement.Info.Height.Pixel - 710) * Scale);
+		_description.Info.Height.SetValue((ParentElement.Info.Height.Pixel - 710 - iconHeight + 256) * Scale);
 		_description.Info.Left.SetValue(detailPanelDistance * Scale);
-		_description.Info.Top.SetValue(370);
+		_description.Info.Top.SetValue(iconHeight + 112);
 
 		_descriptionContainer.Info.Width.SetValue(PositionStyle.Full.Pixel - 54f);
 		_descriptionContainer.Info.Height.SetValue(_descriptionTextScrollbar.Info.Height);
@@ -144,15 +146,25 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		// UIQuestBlock draws the divider at bottom - 180 (15 high) and the bottom trim 13 high.
 		float footerCenterOffset = (180 - 15 + 13) * 0.5f;
 		float sourceSize = 64 * Scale;
-		_source.Info.Width.SetValue(sourceSize);
-		_source.Info.Height.SetValue(sourceSize);
-		_source.Info.Left.SetValue(48 * Scale);
-		_source.Info.Top.SetValue(-footerCenterOffset - sourceSize * 0.5f, 1f);
+		_sourceWidgetGroup.Info.Width.SetValue(sourceSize);
+		_sourceWidgetGroup.Info.Height.SetValue(sourceSize);
+		_sourceWidgetGroup.Info.Left.SetValue(24 * Scale);
+		_sourceWidgetGroup.Info.Top.SetValue(-footerCenterOffset - sourceSize * 0.5f, 1f);
 
-		float changeButtonWidth = (_objective.Info.HitBox.Width - 200) * Scale;
+		float objectiveWidth = _objective.Info.Width.Pixel;
+		bool isNarrowObjective = objectiveWidth < 240;
+		_sourceWidgetGroup.Info.IsVisible = !isNarrowObjective && _sourceWidgetGroup.WidgetCount > 0;
+
+		float changeButtonWidth = Math.Max(_objective.Info.HitBox.Width - 120, 64) * Scale;
+		if (isNarrowObjective)
+		{
+			changeButtonWidth = Math.Min(objectiveWidth, Math.Max(objectiveWidth - 32 * Scale, 64 * Scale));
+		}
 		_objectiveChangeQuest.Info.Width.SetValue(changeButtonWidth);
 		_objectiveChangeQuest.Info.Height.SetValue(40 * Scale);
-		_objectiveChangeQuest.Info.Left.SetValue((-changeButtonWidth - 50) * Scale, 1);
+		_objectiveChangeQuest.Info.Left.SetValue(isNarrowObjective
+			? (-changeButtonWidth * 0.5f, 0.5f)
+			: ((-changeButtonWidth - 24) * Scale, 1f));
 		_objectiveChangeQuest.Info.Top.SetValue(-footerCenterOffset - _objectiveChangeQuest.Info.Height.Pixel * 0.5f, 1f);
 
 		_rewardsPanel.Info.Width.SetValue(detailPanelWidth);
@@ -185,9 +197,9 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		HideQuestSubContent();
 		HideQuestTip();
 
-		_source.SetSource(null);
-		_icon.SetIconGroup(null);
-		_icon.Info.IsVisible = false;
+		_sourceWidgetGroup.SetSources([]);
+		_questSourceCarousel.SetIconGroup(null);
+		_questSourceCarousel.Info.IsVisible = false;
 		_iconObjectiveIds = [];
 		_rewardsPanel.SetRewards([]);
 		ResetTexts();
@@ -202,9 +214,9 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 			HideQuestSubContent();
 
 			QuestView quest = questItem.View;
-			_source.SetSource(quest.Source, quest.SubSource);
-			_icon.SetIconGroup(new QuestIconGroup(quest.Icons));
-			_icon.Info.IsVisible = quest.Icons.Count > 0;
+			_sourceWidgetGroup.SetSources(quest.Source, quest.SubSource);
+			_questSourceCarousel.SetIconGroup(new QuestIconGroup(quest.Icons));
+			_questSourceCarousel.Info.IsVisible = quest.Icons.Count > 0;
 			_rewardsPanel.SetRewards(quest.Rewards);
 			_descriptionTextScrollbar.WheelValue = 0f;
 
@@ -233,8 +245,8 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		int[] objectiveIds = lines.Select(line => line.Objective.Id).ToArray();
 		if (!_iconObjectiveIds.SequenceEqual(objectiveIds))
 		{
-			_icon.SetIconGroup(new QuestIconGroup(quest.Icons));
-			_icon.Info.IsVisible = quest.Icons.Count > 0;
+			_questSourceCarousel.SetIconGroup(new QuestIconGroup(quest.Icons));
+			_questSourceCarousel.Info.IsVisible = quest.Icons.Count > 0;
 			_iconObjectiveIds = objectiveIds;
 		}
 

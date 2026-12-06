@@ -1,27 +1,30 @@
 using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Everglow.Commons.UI.UIElements;
-using Spine;
 using static Everglow.Commons.Mechanics.Quest.UI.QuestContainer;
 
 namespace Everglow.Commons.Mechanics.Quest.UI.UIElements.QuestDetail;
 
-public class UIQuestIcon : UIBlock
+public class UIQuestSource : UIBlock
 {
 	private UIQuestCarousel carousel;
 	private UIBlock prevBtn;
 	private UIBlock nextBtn;
-	private QuestIconGroup iconGroup;
+	private UIImage prevArrowIcon;
+	private UIImage nextArrowIcon;
+	private float layoutScale = 1f;
 
-	public QuestIconGroup IconGroup => iconGroup;
+	private float ArrowIconWidth => 70f * Scale * layoutScale;
 
-	public UIQuestIcon(QuestIconGroup iconGroup)
+	public QuestIconGroup IconGroup { get; private set; }
+
+	public UIQuestSource(QuestIconGroup iconGroup)
 	{
-		this.iconGroup = iconGroup;
+		IconGroup = iconGroup;
 	}
 
 	public void SetIconGroup(QuestIconGroup iconGroup)
 	{
-		this.iconGroup = iconGroup;
+		IconGroup = iconGroup;
 		carousel.IconGroup = iconGroup;
 
 		if (iconGroup != null && IconGroup.IconCount > 1)
@@ -73,11 +76,11 @@ public class UIQuestIcon : UIBlock
 			}
 		};
 		Register(prevBtn);
-		var prevIcon = new UIImage(ModAsset.QuestIconArrow.Value, Color.White);
-		prevBtn.Register(prevIcon);
-		prevIcon.SourceRectangle = new Rectangle(0, 0, 35, 25);
-		prevIcon.Color = Color.Gray;
-		prevIcon.Info.SetToCenter();
+		prevArrowIcon = new UIImage(ModAsset.QuestIconArrow.Value, Color.White);
+		prevBtn.Register(prevArrowIcon);
+		prevArrowIcon.SourceRectangle = new Rectangle(0, 0, 35, 25);
+		prevArrowIcon.Color = Color.Gray;
+		prevArrowIcon.Info.SetToCenter();
 
 		nextBtn = new UIBlock();
 		nextBtn.Info.CanBeInteract = true;
@@ -94,26 +97,26 @@ public class UIQuestIcon : UIBlock
 			}
 		};
 		Register(nextBtn);
-		var nextIcon = new UIImage(ModAsset.QuestIconArrow.Value, Color.White);
-		nextBtn.Register(nextIcon);
-		nextIcon.SourceRectangle = new Rectangle(105, 0, 35, 25);
-		nextIcon.Info.SetToCenter();
-		prevIcon.Info.Width.SetValue(70);
-		prevIcon.Info.SetToCenter();
-		nextIcon.Info.Width.SetValue(70);
-		nextIcon.Info.SetToCenter();
+		nextArrowIcon = new UIImage(ModAsset.QuestIconArrow.Value, Color.White);
+		nextBtn.Register(nextArrowIcon);
+		nextArrowIcon.SourceRectangle = new Rectangle(105, 0, 35, 25);
+		nextArrowIcon.Info.SetToCenter();
+		prevArrowIcon.Info.Width.SetValue(ArrowIconWidth);
+		prevArrowIcon.Info.SetToCenter();
+		nextArrowIcon.Info.Width.SetValue(ArrowIconWidth);
+		nextArrowIcon.Info.SetToCenter();
 
-		prevBtn.Events.OnMouseHover += e => PrevBtnMouseHover(prevIcon, nextIcon);
-		prevBtn.Events.OnMouseOut += e => PrevBtnMouseOut(prevIcon, nextIcon);
-		nextBtn.Events.OnMouseHover += e => NextBtnMouseHover(prevIcon, nextIcon);
-		nextBtn.Events.OnMouseOut += e => NextBtnMouseOut(prevIcon, nextIcon);
+		prevBtn.Events.OnMouseHover += e => PrevBtnMouseHover(prevArrowIcon, nextArrowIcon);
+		prevBtn.Events.OnMouseOut += e => PrevBtnMouseOut(prevArrowIcon, nextArrowIcon);
+		nextBtn.Events.OnMouseHover += e => NextBtnMouseHover(prevArrowIcon, nextArrowIcon);
+		nextBtn.Events.OnMouseOut += e => NextBtnMouseOut(prevArrowIcon, nextArrowIcon);
 	}
 
 	public void PrevBtnMouseHover(UIImage prevIcon, UIImage nextIcon)
 	{
 		prevIcon.SourceRectangle = new Rectangle(0, 25, 35, 25);
 		prevIcon.Color = Color.White;
-		prevIcon.Info.Width.SetValue(70);
+		prevIcon.Info.Width.SetValue(ArrowIconWidth);
 		prevIcon.Info.SetToCenter();
 		if (IconGroup.IsFirstIcon)
 		{
@@ -139,7 +142,7 @@ public class UIQuestIcon : UIBlock
 		{
 			prevIcon.Color = Color.Gray;
 		}
-		prevIcon.Info.Width.SetValue(70);
+		prevIcon.Info.Width.SetValue(ArrowIconWidth);
 		prevIcon.Info.SetToCenter();
 	}
 
@@ -147,7 +150,7 @@ public class UIQuestIcon : UIBlock
 	{
 		nextIcon.SourceRectangle = new Rectangle(105, 25, 35, 25);
 		nextIcon.Color = Color.White;
-		nextIcon.Info.Width.SetValue(70);
+		nextIcon.Info.Width.SetValue(ArrowIconWidth);
 		nextIcon.Info.SetToCenter();
 		if (IconGroup.IsLastIcon)
 		{
@@ -173,7 +176,7 @@ public class UIQuestIcon : UIBlock
 		{
 			nextIcon.Color = Color.Gray;
 		}
-		nextIcon.Info.Width.SetValue(70);
+		nextIcon.Info.Width.SetValue(ArrowIconWidth);
 		nextIcon.Info.SetToCenter();
 	}
 
@@ -185,17 +188,23 @@ public class UIQuestIcon : UIBlock
 		carousel.Info.Height.SetFull();
 		carousel.Info.SetToCenter();
 
-		int arrow_offset_H = 180;
+		layoutScale = Math.Min(1f, Info.Width.Pixel / (480f * Scale));
+		carousel.LayoutScale = layoutScale;
+		float arrowOffset = Math.Max(0f, Info.Width.Pixel / (2f * Scale) - 70f * layoutScale);
 
-		prevBtn.Info.Width.SetValue(70 * Scale);
-		prevBtn.Info.Height.SetValue(50 * Scale);
-		prevBtn.Info.Left.SetValue((-70 - arrow_offset_H) * Scale, 0.5f);
-		prevBtn.Info.Top.SetValue(103 * Scale);
+		prevBtn.Info.Width.SetValue(70 * Scale * layoutScale);
+		prevBtn.Info.Height.SetValue(50 * Scale * layoutScale);
+		prevBtn.Info.Left.SetValue((-70 - arrowOffset) * Scale * layoutScale, 0.5f);
+		prevBtn.Info.Top.SetValue(103 * Scale * layoutScale);
 
-		nextBtn.Info.Width.SetValue(70 * Scale);
-		nextBtn.Info.Height.SetValue(50 * Scale);
-		nextBtn.Info.Left.SetValue(arrow_offset_H * Scale, 0.5f);
-		nextBtn.Info.Top.SetValue(103 * Scale);
+		nextBtn.Info.Width.SetValue(70 * Scale * layoutScale);
+		nextBtn.Info.Height.SetValue(50 * Scale * layoutScale);
+		nextBtn.Info.Left.SetValue(arrowOffset * Scale * layoutScale, 0.5f);
+		nextBtn.Info.Top.SetValue(103 * Scale * layoutScale);
+		prevArrowIcon.Info.Width.SetValue(ArrowIconWidth);
+		prevArrowIcon.Info.SetToCenter();
+		nextArrowIcon.Info.Width.SetValue(ArrowIconWidth);
+		nextArrowIcon.Info.SetToCenter();
 	}
 
 	public class UIQuestCarousel : BaseElement
@@ -206,8 +215,10 @@ public class UIQuestIcon : UIBlock
 
 		private float globalMotionOffset = 0;
 
-		private List<UIQuestIconCarouselItem> iconUIElements;
+		private List<UIQuestSourceCarouselItem> iconUIElements;
 		private QuestIconGroup iconGroup;
+
+		public float LayoutScale { get; set; } = 1f;
 
 		public QuestIconGroup IconGroup
 		{
@@ -219,7 +230,7 @@ public class UIQuestIcon : UIBlock
 				ChildrenElements.Clear();
 				if (iconGroup != null)
 				{
-					iconUIElements = iconGroup.Icons.Select(icon => new UIQuestIconCarouselItem(icon)).ToList();
+					iconUIElements = iconGroup.Icons.Select(icon => new UIQuestSourceCarouselItem(icon)).ToList();
 					foreach (var iE in iconUIElements)
 					{
 						Register(iE);
@@ -251,8 +262,8 @@ public class UIQuestIcon : UIBlock
 
 			for (int i = 0; i < iconUIElements.Count; i++)
 			{
-				var scale = QuestContainer.Scale;
-				var offsetX = (int)((Padding * i + globalMotionOffset) * QuestContainer.Scale);
+				var scale = QuestContainer.Scale * LayoutScale;
+				var offsetX = (int)((Padding * i + globalMotionOffset) * scale);
 				var offsetY = 0;
 
 				var lerpValue = Math.Clamp(Math.Abs(offsetX) / (Padding * scale), 0, 1);
@@ -326,7 +337,7 @@ public class UIQuestIcon : UIBlock
 		}
 	}
 
-	public class UIQuestIconCarouselItem : UIBlock
+	public class UIQuestSourceCarouselItem : UIBlock
 	{
 		private readonly QuestIconBase _icon;
 
@@ -334,7 +345,7 @@ public class UIQuestIcon : UIBlock
 
 		public float Scale { get; set; } = 1f;
 
-		public UIQuestIconCarouselItem(QuestIconBase icon)
+		public UIQuestSourceCarouselItem(QuestIconBase icon)
 		{
 			_icon = icon;
 			Events.OnMouseHover += Events_OnMouseHover;
