@@ -102,10 +102,23 @@ CorruptMoth_Quest: {
 	Description: "寻找流萤之茧的入口，探索其中的挑战。"
 	Hint: "击败世界吞噬怪或克苏鲁之脑"
 	Objectives: [
-		{ Description: "出生点附近有一座散发着腐朽气息的晶塔传送晶塔，去看看吧。" }
-		{ Description: "借助晶塔前往流萤区域。" }
-		{ Description: "通道的最深处传来了生命搏动的声音，那里似乎有一颗奇异的茧。" }
-		{ Description: "击败腐檀巨蛾。" }
+		{
+			Description: "那座古旧的晶塔自行修复了，去看看吧。"
+			ObjectiveText: "找到出生点附近的破旧晶塔。"
+		}
+		{
+			Description: "晶塔散发出丛林的气息，其中夹杂着腐朽的味道。"
+			ObjectiveText: "打开地图，从破旧晶塔传送到流萤晶塔。"
+		}
+		{
+			Description: "前往流萤区域。"
+			ObjectiveText: "右键点击入口，进入流萤之茧。"
+		}
+		{
+			Description: "通道的最深处传来了生命搏动的声音，那里似乎有一颗奇异的茧。"
+			ObjectiveText: "沿通道深入，靠近尽头的茧。"
+		}
+		{ Description: "攻击茧，召唤腐檀巨蛾。" }
 	]
 }
 

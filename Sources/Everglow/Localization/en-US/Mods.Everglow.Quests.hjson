@@ -102,10 +102,23 @@ CorruptMoth_Quest: {
 	Description: "Find the entrance to the Firefly Cocoon and explore its challenges."
 	Hint: "Defeat the Eater of Worlds or the Brain of Cthulhu"
 	Objectives: [
-		{ Description: "There is a teleportation pylon near the spawn point with an air of decay about it. Go take a look." }
-		{ Description: "Use the pylon to travel to the firefly area." }
-		{ Description: "The pulse of life can be heard from the deepest part of the passage. There seems to be a strange cocoon there." }
-		{ Description: "Defeat Corrupt Moth." }
+		{
+			Description: "The broken pylon has repaired itself. Go take a look."
+			ObjectiveText: "Approach the Shabby Pylon near spawn."
+		}
+		{
+			Description: "The pylon smells of jungle growth and decay."
+			ObjectiveText: "Open the map and teleport from the Shabby Pylon to the Firefly Pylon."
+		}
+		{
+			Description: "Travel to the firefly area."
+			ObjectiveText: "Right-click the doorway to enter the Firefly Cocoon."
+		}
+		{
+			Description: "The pulse of life can be heard from the deepest part of the passage. There seems to be a strange cocoon there."
+			ObjectiveText: "Follow the passage and approach the cocoon at its end."
+		}
+		{ Description: "Strike the cocoon to summon the Corrupt Moth." }
 	]
 }
 

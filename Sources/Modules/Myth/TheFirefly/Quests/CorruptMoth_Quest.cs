@@ -18,6 +18,8 @@ public sealed class CorruptMoth_Quest : WorldQuestBase
 		Objectives
 			.Add(new WorldReachObjective(player => SubworldSystem.Current is null
 				&& TileUtils.ToNearestTypeOfTile(player.Center, ModContent.TileType<ShabbyPylon>(), 25).Length() < 25 * 16))
+			.Add(new WorldReachObjective(player => SubworldSystem.Current is null
+				&& TileUtils.ToNearestTypeOfTile(player.Center, ModContent.TileType<FireflyPylon>(), 25).Length() < 5 * 16))
 			.Add(new WorldReachObjective(_ => SubworldSystem.IsActive<MothWorld>()))
 			.Add(new WorldReachObjective(player => SubworldSystem.IsActive<MothWorld>()
 				&& TileUtils.ToNearestTypeOfTile(player.Center, ModContent.TileType<DarkCocoonSpecial>(), 25).Length() < 25 * 16))
