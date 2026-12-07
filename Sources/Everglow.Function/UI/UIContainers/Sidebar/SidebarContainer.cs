@@ -9,6 +9,7 @@ public class SidebarContainer : UIContainerElement
 {
 	public const float SidebarContainerWidth = 50f;
 
+	private readonly SidebarList quickBar = new();
 	private UIPanel mainPanel;
 	private bool open = true;
 	private string mouseText = string.Empty;
@@ -16,7 +17,7 @@ public class SidebarContainer : UIContainerElement
 
 	public static SidebarContainer Instance => (SidebarContainer)UISystem.EverglowUISystem.Elements[typeof(SidebarContainer).FullName];
 
-	public override bool IsVisible => !Main.playerInventory;
+	public override bool IsVisible => !Main.playerInventory && quickBar.HasVisibleElements;
 
 	public override void OnInitialization()
 	{
@@ -32,7 +33,6 @@ public class SidebarContainer : UIContainerElement
 		mainPanel.Info.SetMargin(0f);
 		Register(mainPanel);
 
-		SidebarList quickBar = new SidebarList();
 		quickBar.Info.Width.SetValue(0f, 0.7f);
 		quickBar.Info.Left.SetValue(0f, 0.15f);
 		quickBar.Events.OnCalculation += element =>
@@ -44,22 +44,28 @@ public class SidebarContainer : UIContainerElement
 		};
 		mainPanel.Register(quickBar);
 
-		LoadSidebarElement(quickBar);
+		foreach (var sidebarElement in Ins.ModuleManager.CreateInstances<ISidebarElement>())
+		{
+			var quickElement = new TriggeredTypeSidebarUIElement(sidebarElement.Icon, Color.Gray);
+			quickElement.SetInfo(sidebarElement);
+			quickElement.Events.OnMouseHover += _ => mouseText = quickElement.Tooltip;
+			quickBar.Register(quickElement);
+		}
 
 		// 展开侧边栏/收回侧边栏按钮
-		UIImage image = new UIImage(ModAsset.Array.Value, Color.White);
+		var image = new SidebarToggleButton(ModAsset.Array.Value);
 		image.Info.Left.SetValue(2f, 1f);
 		image.Info.Top.SetValue(-image.Info.Height.Pixel / 2f, 0.5f);
 		image.Events.OnUpdate += (element, gt) =>
 		{
 			if (mainPanel.Info.TotalLocation.X - mainPanel.Info.TotalSize.X < 4f)
 			{
-				((UIImage)element).SpriteEffects = SpriteEffects.None;
+				image.SpriteEffects = SpriteEffects.None;
 			}
 
 			if (mainPanel.Info.TotalLocation.X < 2f && mainPanel.Info.TotalLocation.X > -2f)
 			{
-				((UIImage)element).SpriteEffects = SpriteEffects.FlipHorizontally;
+				image.SpriteEffects = SpriteEffects.FlipHorizontally;
 			}
 		};
 		image.Events.OnLeftClick += element =>
@@ -67,24 +73,6 @@ public class SidebarContainer : UIContainerElement
 			open = !open;
 		};
 		mainPanel.Register(image);
-	}
-
-	private void LoadSidebarElement(SidebarList quickBar)
-	{
-		var sidebarElements = Ins.ModuleManager.CreateInstances<ISidebarElement>();
-
-		foreach (var sidebarElement in sidebarElements)
-		{
-			var quickElement = new TriggeredTypeSidebarUIElement(sidebarElement.Icon, Color.Gray);
-
-			quickElement.SetInfo(sidebarElement);
-			quickElement.Events.OnMouseHover += element =>
-			{
-				mouseText = (element as TriggeredTypeSidebarUIElement).Tooltip;
-			};
-
-			quickBar.Register(quickElement);
-		}
 	}
 
 	public override void Update(GameTime gt)
@@ -151,6 +139,63 @@ public class SidebarContainer : UIContainerElement
 			sb.DrawString(FontAssets.MouseText.Value, mouseText, pos + new Vector2(0f, 5f), Color.Cyan);
 
 			mouseText = string.Empty;
+		}
+	}
+
+	private sealed class SidebarToggleButton : UIImage
+	{
+		private List<Point> outlinePixels;
+		private bool hovered;
+
+		public SidebarToggleButton(Texture2D texture)
+			: base(texture, Color.White)
+		{
+			Events.OnMouseHover += _ => hovered = true;
+			Events.OnMouseOut += _ => hovered = false;
+		}
+
+		protected override void DrawSelf(SpriteBatch sb)
+		{
+			if (!Main.dedServ && hovered)
+			{
+				if (outlinePixels == null)
+				{
+					var pixels = new Color[Texture.Width * Texture.Height];
+					Texture.GetData(pixels);
+					outlinePixels = CreateOutline(pixels, Texture.Width, Texture.Height);
+				}
+
+				var bounds = Info.TotalHitBox;
+				bool flipped = (SpriteEffects & SpriteEffects.FlipHorizontally) != 0;
+				Color outlineColor = Colors.GetSelectionGlowColor(isTileSelected: true, averageTileLighting: 255);
+				Texture2D pixelTexture = TextureAssets.MagicPixel.Value;
+				foreach (var pixel in outlinePixels)
+				{
+					int x = flipped ? bounds.Right - 1 - pixel.X : bounds.X + pixel.X;
+					sb.Draw(pixelTexture, new Rectangle(x, bounds.Y + pixel.Y, 1, 1), outlineColor);
+				}
+			}
+
+			base.DrawSelf(sb);
+		}
+
+		private static List<Point> CreateOutline(Color[] pixels, int width, int height)
+		{
+			bool IsFilled(int x, int y) => x >= 0 && x < width && y >= 0 && y < height && pixels[y * width + x].A != 0;
+
+			List<Point> outline = [];
+			for (int y = -1; y <= height; y++)
+			{
+				for (int x = -1; x <= width; x++)
+				{
+					if (!IsFilled(x, y) && (IsFilled(x - 1, y) || IsFilled(x + 1, y) || IsFilled(x, y - 1) || IsFilled(x, y + 1)))
+					{
+						outline.Add(new Point(x, y));
+					}
+				}
+			}
+
+			return outline;
 		}
 	}
 }

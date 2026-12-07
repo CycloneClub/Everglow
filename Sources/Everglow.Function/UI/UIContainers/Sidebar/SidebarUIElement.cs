@@ -24,6 +24,8 @@ public abstract class SidebarUIElement : BaseElement
 
 	public string Tooltip => BaseInfo.Tooltip;
 
+	public override bool IsVisible => BaseInfo.IsVisible();
+
 	public SidebarUIElement(Texture2D texture, Color color)
 	{
 		float size = 0.64f * SidebarContainer.SidebarContainerWidth;
@@ -147,13 +149,5 @@ public abstract class SidebarUIElement : BaseElement
 		{
 			sidebarElement.Invoke();
 		};
-	}
-
-	public void UpdateInfo()
-	{
-		if (Info.IsVisible != BaseInfo.IsVisible())
-		{
-			Info.IsVisible = BaseInfo.IsVisible();
-		}
 	}
 }
