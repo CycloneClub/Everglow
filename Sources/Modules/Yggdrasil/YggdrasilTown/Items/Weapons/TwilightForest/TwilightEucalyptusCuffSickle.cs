@@ -21,6 +21,7 @@ public class TwilightEucalyptusCuffSickle : ModItem
 
 		Item.useTime = Item.useAnimation = 12;
 		Item.useStyle = ItemUseStyleID.Swing;
+		Item.useTurn = true;
 		Item.UseSound = SoundID.Item1;
 		Item.autoReuse = true;
 	}

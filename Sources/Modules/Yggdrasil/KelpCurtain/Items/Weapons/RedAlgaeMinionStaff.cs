@@ -23,6 +23,7 @@ public class RedAlgaeMinionStaff : ModItem
 		Item.mana = 27;
 
 		Item.useStyle = ItemUseStyleID.Swing;
+		Item.useTurn = true;
 		Item.useTime = Item.useAnimation = 27;
 		Item.noMelee = true;
 

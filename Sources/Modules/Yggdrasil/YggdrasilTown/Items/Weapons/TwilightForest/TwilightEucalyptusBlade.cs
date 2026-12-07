@@ -21,6 +21,7 @@ public class TwilightEucalyptusBlade : ModItem
 
 		Item.useTime = Item.useAnimation = 24;
 		Item.useStyle = ItemUseStyleID.Swing;
+		Item.useTurn = true;
 		Item.UseSound = SoundID.Item1;
 		Item.autoReuse = true;
 	}

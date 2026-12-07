@@ -15,6 +15,7 @@ public class Caltrop : ModItem
 		Item.crit = 14;
 
 		Item.useStyle = ItemUseStyleID.Swing;
+		Item.useTurn = true;
 		Item.useTime = Item.useAnimation = 18;
 		Item.UseSound = SoundID.Item1;
 		Item.autoReuse = false;
