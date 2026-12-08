@@ -73,8 +73,8 @@ AuburnBell: {
 }
 
 AuburnSelfReinforcing: {
-	DisplayName: 金棕之力
-	Description: 生命缓慢枯萎以换取+1召唤栏位
+	DisplayName: 金棕自蛊
+	Description: 生命缓慢减少以换取+1召唤栏位
 }
 
 B_52Buff: {
