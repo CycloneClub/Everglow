@@ -80,7 +80,7 @@ public class JellyBallDashBubble : ModItem
 				vel *= 12;
 				Projectile p = Projectile.NewProjectileDirect(Player.GetSource_FromThis(), Player.Center, vel, ModContent.ProjectileType<JellyBallDashBubble_Proj>(), 0, 0, Player.whoAmI);
 				p.rotation = vel.ToRotation() + MathHelper.PiOver2;
-				Player.AddCooldown(JellyBallDashBubble_Dash_Cooldown.ID, SkillCooldown);
+				Player.AddCooldown(JellyBallDashBubbleCooldown.ID, SkillCooldown);
 			}
 			if (JellyBallDashTimer > 0)
 			{

@@ -360,7 +360,7 @@ public class YggdrasilPlayer : ModPlayer
 		}
 		if (EverglowKeyBinds.AccessoryDashKey.JustPressed)
 		{
-			if (JellyBallDashBubble_Equipped && !Player.HasCooldown<JellyBallDashBubble_Dash_Cooldown>())
+			if (JellyBallDashBubble_Equipped && !Player.HasCooldown<JellyBallDashBubbleCooldown>())
 			{
 				Player.GetModPlayer<JellyBallDashBubblePlayer>().JellyBallDashBubbleEnable = true;
 			}

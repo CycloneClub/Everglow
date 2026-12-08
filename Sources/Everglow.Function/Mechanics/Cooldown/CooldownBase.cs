@@ -65,7 +65,7 @@ public abstract class CooldownBase
 
 	public abstract Texture2D Texture { get; }
 
-	public virtual bool EnableCutShader => false;
+	public virtual bool EnableCutShader => true;
 
 	public virtual Vector2 TextureScale => Vector2.One;
 
