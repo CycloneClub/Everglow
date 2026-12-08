@@ -16,10 +16,12 @@ using Everglow.Yggdrasil.YggdrasilTown.Items.PermanentBoosters;
 using Everglow.Yggdrasil.YggdrasilTown.Liquids;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
 using SubworldLibrary;
+using Terraria.DataStructures;
 using Terraria.GameInput;
 using Terraria.ModLoader.IO;
 using static Everglow.Yggdrasil.KelpCurtain.Items.Armors.Ruin.RuinMask;
 using static Everglow.Yggdrasil.YggdrasilTown.Items.Accessories.IstafelsSunfireGrasp;
+using static Everglow.Yggdrasil.YggdrasilTown.Items.Accessories.JellyBallDashBubble;
 
 namespace Everglow.Yggdrasil.Common;
 
@@ -225,7 +227,8 @@ public class YggdrasilPlayer : ModPlayer
 
 	#region Accessories
 
-	public bool istafelsSunfireGrasp = false;
+	public bool IstafelsSunfireGrasp_Equipped = false;
+	public bool JellyBallDashBubble_Equipped = false;
 
 	#endregion
 
@@ -310,7 +313,8 @@ public class YggdrasilPlayer : ModPlayer
 		auburnSet = false;
 		ruinSet = false;
 
-		istafelsSunfireGrasp = false;
+		IstafelsSunfireGrasp_Equipped = false;
+		JellyBallDashBubble_Equipped = false;
 
 		InJellyBallNutrition = false;
 	}
@@ -349,9 +353,16 @@ public class YggdrasilPlayer : ModPlayer
 
 		if (EverglowKeyBinds.AccessorySkillKey.JustPressed)
 		{
-			if (istafelsSunfireGrasp && !Player.HasCooldown<IstafelsSunfireGraspSkillCooldown>())
+			if (IstafelsSunfireGrasp_Equipped && !Player.HasCooldown<IstafelsSunfireGraspSkillCooldown>())
 			{
 				Player.GetModPlayer<IstafelsSunfireGraspPlayer>().SkillEnable = true;
+			}
+		}
+		if (EverglowKeyBinds.AccessoryDashKey.JustPressed)
+		{
+			if (JellyBallDashBubble_Equipped && !Player.HasCooldown<JellyBallDashBubble_Dash_Cooldown>())
+			{
+				Player.GetModPlayer<JellyBallDashBubblePlayer>().JellyBallDashBubbleEnable = true;
 			}
 		}
 	}

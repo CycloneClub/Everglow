@@ -189,11 +189,22 @@ public class YggdrasilAmberLaser_Proj : HandheldProjectile
 			}
 			if (player.itemTime > 6)
 			{
-				for (int i = 0; i < 2; i++)
+				for (int i = 0; i < 5; i++)
 				{
-					var d = Dust.NewDustDirect(EndPoint - new Vector2(4), 0, 0, ModContent.DustType<YggdrasilAmber_Crack>());
-					d.velocity = new Vector2(0, Main.rand.NextFloat(0.20f, 8.35f)).RotatedByRandom(MathHelper.TwoPi);
-					d.scale *= 4f;
+					Vector2 newVelocity = new Vector2(0, Main.rand.NextFloat(0f, 3f)).RotatedByRandom(MathHelper.TwoPi);
+					var stickDust = new EldamberStickyDust
+					{
+						Velocity = newVelocity,
+						Active = true,
+						Visible = true,
+						Position = EndPoint,
+						MaxTime = Main.rand.Next(80, 120),
+						Scale = Main.rand.NextFloat(0.85f, 1.5f),
+						Rotation = Main.rand.NextFloat(6.283f),
+						Style = Main.rand.Next(3),
+						ai = new float[] { Main.rand.NextFloat(0.0f, 0.93f), 0 },
+					};
+					Ins.VFXManager.Add(stickDust);
 				}
 			}
 		}

@@ -51,7 +51,7 @@ public class IstafelsSunfireGrasp : ModItem
 		player.GetDamage<MagicDamageClass>() += MagicDamageBonus;
 		player.GetCritChance<MagicDamageClass>() += MagicCritBonus;
 		player.GetModPlayer<IstafelsSunfireGraspPlayer>().IstafelsSunfireGraspEnable = true;
-		player.GetModPlayer<YggdrasilPlayer>().istafelsSunfireGrasp = true;
+		player.GetModPlayer<YggdrasilPlayer>().IstafelsSunfireGrasp_Equipped = true;
 	}
 
 	public class IstafelsSunfireGraspPlayer : ModPlayer

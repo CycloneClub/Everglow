@@ -1,4 +1,6 @@
+using Everglow.Commons.Graphics;
 using Everglow.Commons.Templates.Weapons;
+using Spine;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
 
@@ -26,9 +28,12 @@ public class AmberMagicOrb : HandheldProjectile
 	public override void HeldProjectileAI()
 	{
 		Player player = Main.player[Projectile.owner];
-		if (player.HeldItem.type != ModContent.ItemType<Items.Weapons.AmberMagicOrb>())
+		if (player.HeldItem.type != ModContent.ItemType<Items.Weapons.AmberMagicOrb>() || player.ItemTimeIsZero)
 		{
-			Projectile.Kill();
+			if (Projectile.timeLeft > 10)
+			{
+				Projectile.timeLeft = 10;
+			}
 			return;
 		}
 		player.heldProj = Projectile.whoAmI;
@@ -39,8 +44,11 @@ public class AmberMagicOrb : HandheldProjectile
 		Projectile.rotation = mouseToPlayer.ToRotation() + MathHelper.PiOver4;
 
 		player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, (Projectile.rotation - MathF.PI * 0.25f) * player.gravDir - MathF.PI * 0.5f);
-		DepartLength = Power * player.itemAnimation / player.itemAnimationMax;
-
+		DepartLength = 45;
+		if (Projectile.timeLeft < 9)
+		{
+			DepartLength *= Projectile.timeLeft / 9f;
+		}
 		Projectile.Center = ArmRootPos + new Vector2(0, 1).RotatedBy(Projectile.rotation - Math.PI * 0.75) * DepartLength;
 		if (player.controlUseItem)
 		{
@@ -51,14 +59,7 @@ public class AmberMagicOrb : HandheldProjectile
 		{
 			Power = (float)Utils.Lerp(Power, 0, 0.5f);
 		}
-		if (Projectile.Center.X < ArmRootPos.X)
-		{
-			player.direction = -1;
-		}
-		else
-		{
-			player.direction = 1;
-		}
+		player.direction = Projectile.Center.X < ArmRootPos.X ? -1 : 1;
 	}
 
 	public void ShootProj(Vector2 velocity)
@@ -73,74 +74,62 @@ public class AmberMagicOrb : HandheldProjectile
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Player player = Main.player[Projectile.owner];
-		var texMain = (Texture2D)ModContent.Request<Texture2D>(Texture);
-
-		SpriteEffects se = SpriteEffects.None;
-		if (player.direction * player.gravDir == -1)
+		Texture2D tex = ModContent.Request<Texture2D>(Texture).Value;
+		Rectangle frame_subProj = new Rectangle(0, 6, 8, 8);
+		Rectangle frame_Core = new Rectangle(8, 8, 14, 14);
+		float timeValue = (float)(Main.time * 0.09f) % MathHelper.PiOver4;
+		for (int i = 0; i < 8; i++)
 		{
-			se = SpriteEffects.FlipVertically;
-		}
-
-		float rot = Projectile.rotation - (float)(Math.PI * 0.25) + TextureRotation * player.direction * player.gravDir;
-		Main.spriteBatch.Draw(texMain, Projectile.Center - Main.screenPosition + GravityDrawOffset, null, lightColor, rot + (float)Main.timeForVisualEffects * 0.25f, texMain.Size() / 2f, 1f, se, 0);
-
-		var bars = new List<Vertex2D>();
-		for (int t = 0; t < 3; t++)
-		{
-			Vector2 v0 = Projectile.Center + new Vector2(0, -5 * player.direction).RotatedBy((float)Main.timeForVisualEffects * 0.25f + 1.5f);
-			Vector2 v1 = new Vector2(0, -2).RotatedBy(t / 3d * MathHelper.TwoPi + Projectile.rotation);
-			var drawC = new Color(1f, 0.5f, 0f, 0);
-			for (int i = 0; i < 150; i++)
+			float rotation = i / 8f * MathHelper.TwoPi + timeValue;
+			Vector2 pos = new Vector2(-16, 0).RotatedBy(rotation);
+			if (i == 4)
 			{
-				float factor = i / 85f;
-				float timeValue = (float)Main.timeForVisualEffects * 0.006f;
-
-				Vector2 drawPos = v0;
-				Vector2 toPlayer = ArmRootPos - v0 - v1;
-				float mulColor = 1f;
-				if (toPlayer.Length() < 30)
+				Main.EntitySpriteDraw(tex, Projectile.Center - Main.screenPosition, frame_Core, Color.White, 0, frame_Core.Size() / 2f, Projectile.scale, SpriteEffects.None, 0);
+				GradientColor colorG = new GradientColor();
+				colorG.colorList.Add((new Color(1f, 1f, 1f, 1), 0f));
+				colorG.colorList.Add((new Color(0.8f, 0.6f, 0.15f, 0.3f), 0.07f));
+				colorG.colorList.Add((new Color(0.5f, 0.3f, 0f, 0.2f), 0.4f));
+				colorG.colorList.Add((new Color(0.2f, 0.1f, 0f, 0.1f), 0.7f));
+				colorG.colorList.Add((new Color(0f, 0f, 0f, 0f), 1f));
+				if (player.itemTime < 16)
 				{
-					mulColor = (toPlayer.Length() - 8f) / 30f;
-					mulColor = MathF.Max(0, mulColor);
+					Texture2D swirl = Commons.ModAsset.RadioRing_sharp.Value;
+					Texture2D swirlBlack = Commons.ModAsset.RadioRing_sharp_black.Value;
+					float value = player.itemTime / 16f;
+					Main.EntitySpriteDraw(swirlBlack, Projectile.Center - Main.screenPosition, null, Color.White * (1 - value), 0, swirlBlack.Size() / 2f, value * 0.5f, SpriteEffects.None, 0);
+					Main.EntitySpriteDraw(swirl, Projectile.Center - Main.screenPosition, null, new Color(0.9f, 0.4f, 0, 0) * (1 - value), 0, swirl.Size() / 2f, value * 0.5f, SpriteEffects.None, 0);
 				}
-				float width = MathF.Sin(Math.Min(i / 25f, 0.5f) * MathHelper.Pi);
-				Vector2 v2 = Vector2.Normalize(v1) * 6;
-				if (i == 0)
+				if (player.itemTime < 4 && (!player.ItemTimeIsZero || Projectile.timeLeft >= 10))
 				{
-					bars.Add(new Vertex2D(drawPos + v2.RotatedBy(MathHelper.PiOver2) * 1.3f, drawC * 0, new Vector3(-factor * 2 + timeValue + t / 3f, 0.8f, width)));
-					bars.Add(new Vertex2D(drawPos - v2.RotatedBy(MathHelper.PiOver2) * 1.3f, drawC * 0, new Vector3(-factor * 2 + timeValue + t / 3f, 0.2f, width)));
+					Texture2D white = ModAsset.AmberMagicOrb_White.Value;
+					float value = 1 - player.itemTime / 4f;
+					Main.EntitySpriteDraw(white, Projectile.Center - Main.screenPosition, frame_Core, colorG.GetColor(1 - value), 0, frame_Core.Size() / 2f, Projectile.scale, SpriteEffects.None, 0);
 				}
-				bars.Add(new Vertex2D(drawPos + v2.RotatedBy(MathHelper.PiOver2) * 1.3f, drawC * mulColor, new Vector3(-factor * 2 + timeValue + t / 3f, 0.8f, width)));
-				bars.Add(new Vertex2D(drawPos - v2.RotatedBy(MathHelper.PiOver2) * 1.3f, drawC * mulColor, new Vector3(-factor * 2 + timeValue + t / 3f, 0.2f, width)));
-				v0 += v1;
-				if (toPlayer.Length() < 8)
+				if (player.itemTime >= player.itemTimeMax - 8)
 				{
-					bars.Add(new Vertex2D(drawPos + v2.RotatedBy(MathHelper.PiOver2) * 1.3f, drawC * 0, new Vector3(-factor * 2 + timeValue + t / 3f, 0.8f, width)));
-					bars.Add(new Vertex2D(drawPos - v2.RotatedBy(MathHelper.PiOver2) * 1.3f, drawC * 0, new Vector3(-factor * 2 + timeValue + t / 3f, 0.2f, width)));
-					break;
-				}
-				else
-				{
-					v1 *= 0.95f;
-					v1 += Vector2.Normalize(toPlayer) * 0.5f;
-					v1 = Vector2.Normalize(v1) * 2;
+					Texture2D white = ModAsset.AmberMagicOrb_White.Value;
+					float value = 1 - (player.itemTimeMax - player.itemTime) / 8f;
+					Main.EntitySpriteDraw(white, Projectile.Center - Main.screenPosition, frame_Core, colorG.GetColor(1 - value), 0, frame_Core.Size() / 2f, Projectile.scale, SpriteEffects.None, 0);
 				}
 			}
+			pos.Y *= 0.5f;
+			pos = pos.RotatedBy(Projectile.rotation + MathHelper.PiOver4);
+			pos *= 1 + 0.25f * MathF.Sin((float)Main.time * 0.03f);
+			if (Projectile.timeLeft < 9)
+			{
+				pos *= Projectile.timeLeft / 9f;
+			}
+			Main.EntitySpriteDraw(tex, Projectile.Center - Main.screenPosition + pos, frame_subProj, lightColor, rotation, frame_subProj.Size() / 2f, Projectile.scale, SpriteEffects.None, 0);
 		}
 
-		Effect effect = Commons.ModAsset.Trailing.Value;
-		var projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, 0, 1);
-		var model = Matrix.CreateTranslation(new Vector3(-Main.screenPosition, 0)) * Main.GameViewMatrix.TransformationMatrix;
-		effect.Parameters["uTransform"].SetValue(model * projection);
-		effect.CurrentTechnique.Passes[0].Apply();
-		Main.graphics.GraphicsDevice.RasterizerState = RasterizerState.CullNone;
-		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_Thick.Value;
-		Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
-		if (bars.Count > 3)
+
+		if (Projectile.timeLeft < 5)
 		{
-			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars.ToArray(), 0, bars.Count - 2);
+			Texture2D star = Commons.ModAsset.StarSlash.Value;
+			float value = 1 - Projectile.timeLeft / 5f;
+			Main.EntitySpriteDraw(star, Projectile.Center - Main.screenPosition, null, new Color(0.9f, 0.4f, 0, 0) * value, 0, star.Size() / 2f, value * 0.75f, SpriteEffects.None, 0);
+			Main.EntitySpriteDraw(star, Projectile.Center - Main.screenPosition, null, new Color(0.9f, 0.4f, 0, 0) * value, MathHelper.PiOver2, star.Size() / 2f, value * 0.75f, SpriteEffects.None, 0);
 		}
-
 		return false;
 	}
 }
