@@ -839,6 +839,7 @@ public class KingJellyBall : ModNPC
 		npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<KingJellyBallTreasureBag>()));
 		npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<KingJellyBallRelic>()));
 		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<KingJellyBallTrophy>(), 10));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<JellyBallDashBubble>()));
 
 		var normal = new LeadingConditionRule(new Conditions.NotExpert());
 		normal.OnSuccess(ItemDropRule.Common(ModContent.ItemType<CrystalNucleusOfJellyKing>(), 1, 4, 6));

@@ -318,6 +318,16 @@ IstafelsSunfireGrasp: {
 		'''
 }
 
+JellyBallDashBubble: {
+	DisplayName: 球冻泡
+	Tooltip:
+		'''
+		按 {0} 朝所选方向冲刺
+		冲刺时短暂无敌
+		冷却 {1} 秒
+		'''
+}
+
 JellyBallInhibitor: {
 	DisplayName: 球冻抑制剂
 	Tooltip:

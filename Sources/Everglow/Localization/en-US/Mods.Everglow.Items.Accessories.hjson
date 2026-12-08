@@ -315,6 +315,16 @@ IstafelsSunfireGrasp: {
 		'''
 }
 
+JellyBallDashBubble: {
+	DisplayName: Jelly Ball Dash Bubble
+	Tooltip:
+		'''
+		Press {0} to dash in the chosen direction
+		Grants brief immunity to damage
+		{1}-second cooldown
+		'''
+}
+
 JellyBallInhibitor: {
 	DisplayName: Jelly Ball Inhibitor
 	Tooltip:

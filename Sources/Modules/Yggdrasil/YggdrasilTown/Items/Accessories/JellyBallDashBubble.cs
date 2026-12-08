@@ -1,7 +1,10 @@
+using Everglow.Commons.Mechanics;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.YggdrasilTown.Cooldowns;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.Miscs;
 using Terraria.DataStructures;
+using Terraria.GameInput;
+using Terraria.Localization;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Items.Accessories;
 
@@ -9,7 +12,25 @@ public class JellyBallDashBubble : ModItem
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.Accessories;
 
-	// public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(DetectRange / 16f, FinalManaRegenBonus, BuffDuration / 60f, BuffCooldownMax / 60f);
+	public override LocalizedText Tooltip
+	{
+		get
+		{
+			var dashKey = EverglowKeyBinds.AccessoryDashKey;
+			string keyHint = dashKey?.DisplayName.Value ?? string.Empty;
+			if (!Main.dedServ && dashKey != null && PlayerInput.CurrentProfile != null)
+			{
+				var inputMode = PlayerInput.UsingGamepad ? InputMode.XBoxGamepad : InputMode.Keyboard;
+				var assignedKeys = dashKey.GetAssignedKeys(inputMode);
+				if (assignedKeys.Count > 0)
+				{
+					keyHint = string.Join(" / ", assignedKeys);
+				}
+			}
+
+			return base.Tooltip.WithFormatArgs(keyHint, JellyBallDashBubblePlayer.SkillCooldown / 60f);
+		}
+	}
 
 	public const int ItemFrames = 3;
 
