@@ -14,7 +14,7 @@ public class EverglowKeyBinds : ModSystem
 	{
 		ArmorSetBonusHotKey = KeybindLoader.RegisterKeybind(Mod, nameof(ArmorSetBonusHotKey), Keys.Z);
 		AccessorySkillKey = KeybindLoader.RegisterKeybind(Mod, nameof(AccessorySkillKey), Keys.C);
-		AccessoryDashKey = KeybindLoader.RegisterKeybind(Mod, nameof(AccessoryDashKey), Keys.LeftShift);
+		AccessoryDashKey = KeybindLoader.RegisterKeybind(Mod, nameof(AccessoryDashKey), Keys.V);
 	}
 
 	public override void Unload()
