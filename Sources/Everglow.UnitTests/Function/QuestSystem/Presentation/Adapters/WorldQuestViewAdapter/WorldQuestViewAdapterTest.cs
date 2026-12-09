@@ -45,6 +45,15 @@ public partial class WorldQuestViewAdapterTest
 
 		public override string Hint => HintValue;
 
+		public override void Initialize()
+		{
+			HintClues =
+			[
+				new QuestClue(static () => throw new InvalidOperationException("Snapshot accessed a texture")),
+				new QuestClue(1),
+			];
+		}
+
 		public override QuestSourceBase Source => SourceValue;
 
 		public override QuestIconBase? QuestIcon => QuestIconValue;
@@ -167,6 +176,19 @@ public partial class WorldQuestViewAdapterTest
 		public override void Draw(SpriteBatch spriteBatch, Rectangle destinationRectangle, Color color, float baseScale)
 		{
 		}
+	}
+
+	[TestMethod]
+	public void Create_PreservesHintCluesInOrderWithoutLoadingTextures()
+	{
+		var quest = new StubQuest();
+		Assert.HasCount(0, quest.HintClues);
+		quest.Initialize();
+
+		QuestView view = WorldQuestViewAdapter.Create(quest);
+
+		Assert.HasCount(2, view.HintClues);
+		CollectionAssert.AreEqual(quest.HintClues.ToArray(), view.HintClues.ToArray());
 	}
 
 	[TestMethod]

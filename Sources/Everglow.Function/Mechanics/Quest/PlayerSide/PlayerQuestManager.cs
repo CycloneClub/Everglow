@@ -240,6 +240,7 @@ public class PlayerQuestManager
 
 		if (!_quests.Any(m => m.Name == quest.Name))
 		{
+			quest.Initialize();
 			_quests.Add(quest);
 			quest.State = state;
 
@@ -371,6 +372,7 @@ public class PlayerQuestManager
 					if (type != null
 						&& Activator.CreateInstance(type) is PlayerQuestBase m)
 					{
+						m.Initialize();
 						m.LoadData(data);
 						quests.Add(m);
 					}

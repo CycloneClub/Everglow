@@ -8,6 +8,10 @@ namespace Everglow.Commons.Mechanics.Quest.UI;
 /// </summary>
 public static class QuestHintDisplay
 {
+	public const int MaxClues = 6;
+
+	public static int GetVisibleClueCount(QuestView quest) => IsVisible(quest) ? Math.Min(quest.HintClues.Count, MaxClues) : 0;
+
 	public static bool IsVisible(QuestView quest) => quest is not null
 		&& (quest.Identity.Side, quest.State) is
 			(QuestSide.Player, QuestViewState.Available) or (QuestSide.World, QuestViewState.Locked);

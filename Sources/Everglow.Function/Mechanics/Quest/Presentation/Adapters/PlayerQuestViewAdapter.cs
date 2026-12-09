@@ -32,6 +32,7 @@ public static class PlayerQuestViewAdapter
 			DisplayName = quest.DisplayName ?? string.Empty,
 			Description = quest.Description ?? string.Empty,
 			Hint = hint,
+			HintClues = quest.HintClues,
 			HideMode = quest.HideMode,
 			Icons = icons,
 			State = MapState(quest.State),

@@ -16,6 +16,8 @@ public abstract partial class WorldQuestBase
 
 	public virtual string Hint => Text("Hint");
 
+	public IReadOnlyList<QuestClue> HintClues { get; protected set; } = [];
+
 	public virtual QuestHideMode HideMode => QuestHideMode.None;
 
 	public virtual QuestType Type => QuestType.None;

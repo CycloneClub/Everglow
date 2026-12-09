@@ -34,6 +34,11 @@ public abstract partial class PlayerQuestBase : ITagCompoundEntity
 	public virtual string Hint => Text("Hint");
 
 	/// <summary>
+	/// 在 Initialize 中设置，提示页按顺序展示前六条。
+	/// </summary>
+	public IReadOnlyList<QuestClue> HintClues { get; init; }
+
+	/// <summary>
 	/// 任务可接取时的提示遮蔽方式
 	/// </summary>
 	public virtual QuestHideMode HideMode => QuestHideMode.None;

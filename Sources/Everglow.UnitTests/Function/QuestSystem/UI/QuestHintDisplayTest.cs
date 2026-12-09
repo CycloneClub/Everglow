@@ -8,6 +8,23 @@ namespace Everglow.UnitTests.Function.QuestSystem;
 public class QuestHintDisplayTest
 {
 	[TestMethod]
+	[DataRow(0, 0)]
+	[DataRow(1, 1)]
+	[DataRow(6, 6)]
+	[DataRow(7, 6)]
+	public void HintShowsAtMostSixDeclaredClues(int declared, int expected)
+	{
+		var view = new QuestView
+		{
+			Identity = new QuestIdentity(QuestSide.World, "definition", "instance"),
+			State = QuestViewState.Locked,
+			HintClues = Enumerable.Range(0, declared).Select(i => new QuestClue(i)).ToArray(),
+		};
+
+		Assert.AreEqual(expected, QuestHintDisplay.GetVisibleClueCount(view));
+	}
+
+	[TestMethod]
 	[DataRow(QuestSide.Player, QuestViewState.Available)]
 	[DataRow(QuestSide.World, QuestViewState.Locked)]
 	public void AwaitingAcceptanceOrUnlock_ShowsMaskEvenWithEmptyHint(QuestSide side, QuestViewState state)

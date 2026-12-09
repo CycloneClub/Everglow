@@ -110,6 +110,24 @@ public partial class PlayerQuestViewAdapterTest
 	}
 
 	[TestMethod]
+	public void Create_PreservesHintCluesInOrderWithoutLoadingTextures()
+	{
+		var quest = new StubQuest
+		{
+			HintClues =
+			[
+				new QuestClue(static () => throw new InvalidOperationException("Snapshot accessed a texture")),
+				new QuestClue(1),
+			],
+		};
+
+		QuestView view = PlayerQuestViewAdapter.Create(quest);
+
+		Assert.HasCount(2, view.HintClues);
+		CollectionAssert.AreEqual(quest.HintClues.ToArray(), view.HintClues.ToArray());
+	}
+
+	[TestMethod]
 	public void Create_MapsIdentityMetadataSourcesAndHideMode()
 	{
 		const string description = "[TextDrawer,Text='quest body',Color='1,2,3,255']";
