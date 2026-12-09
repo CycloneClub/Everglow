@@ -12,27 +12,11 @@ public class JellyBallDashBubble : ModItem
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.Accessories;
 
-	public override LocalizedText Tooltip
-	{
-		get
-		{
-			var dashKey = EverglowKeyBinds.AccessoryDashKey;
-			string keyHint = dashKey?.DisplayName.Value ?? string.Empty;
-			if (!Main.dedServ && dashKey != null && PlayerInput.CurrentProfile != null)
-			{
-				var inputMode = PlayerInput.UsingGamepad ? InputMode.XBoxGamepad : InputMode.Keyboard;
-				var assignedKeys = dashKey.GetAssignedKeys(inputMode);
-				if (assignedKeys.Count > 0)
-				{
-					keyHint = string.Join(" / ", assignedKeys);
-				}
-			}
-
-			return base.Tooltip.WithFormatArgs(keyHint, JellyBallDashBubblePlayer.SkillCooldown / 60f);
-		}
-	}
-
 	public const int ItemFrames = 3;
+
+	private const string DashKeyPlaceholder = "<DASH_KEY>";
+
+	public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(DashKeyPlaceholder, JellyBallDashBubblePlayer.SkillCooldown / 60f);
 
 	public override void SetStaticDefaults()
 	{
@@ -47,6 +31,28 @@ public class JellyBallDashBubble : ModItem
 
 		Item.rare = ItemRarityID.Orange;
 		Item.value = Item.buyPrice(platinum: 0, gold: 2);
+	}
+
+	public override void ModifyTooltips(List<TooltipLine> tooltips)
+	{
+		var dashKey = EverglowKeyBinds.AccessoryDashKey;
+		string keyHint = dashKey?.DisplayName.Value ?? string.Empty;
+		if (!Main.dedServ && dashKey != null && PlayerInput.CurrentProfile != null)
+		{
+			var assignedKeys = dashKey.GetAssignedKeys(PlayerInput.UsingGamepad ? InputMode.XBoxGamepad : InputMode.Keyboard);
+			if (assignedKeys.Count > 0)
+			{
+				keyHint = string.Join(" / ", assignedKeys);
+			}
+		}
+
+		foreach (var line in tooltips)
+		{
+			if (line.Mod == "Terraria" && line.Name.StartsWith("Tooltip", StringComparison.Ordinal))
+			{
+				line.Text = line.Text.Replace(DashKeyPlaceholder, keyHint);
+			}
+		}
 	}
 
 	public override void UpdateAccessory(Player player, bool hideVisual)
