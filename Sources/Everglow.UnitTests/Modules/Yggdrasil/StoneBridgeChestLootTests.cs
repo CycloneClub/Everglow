@@ -42,7 +42,7 @@ public class StoneBridgeChestLootTests
 		SetItem<RayPotion>(ItemID.NightOwlPotion);
 		SetItem<JumpPotion>(ItemID.SwiftnessPotion);
 		SetItem<ScalePotion>(ItemID.IronskinPotion);
-		SetItem<NylonRope>(Rope);
+		SetItem<NylonRope_Item>(Rope);
 	}
 
 	[TestCleanup]

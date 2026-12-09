@@ -1,4 +1,4 @@
-using Everglow.Yggdrasil.YggdrasilTown.Items.Materials;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Items.Tools;
 
@@ -66,7 +66,7 @@ public class HangGlider : ModItem
 	{
 		Recipe recipe = CreateRecipe();
 		recipe.AddIngredient<FlappedHangGlider>(1);
-		recipe.AddIngredient<NylonRope>(30);
+		recipe.AddIngredient<NylonRope_Item>(30);
 		recipe.AddTile(TileID.WorkBenches);
 		recipe.Register();
 	}

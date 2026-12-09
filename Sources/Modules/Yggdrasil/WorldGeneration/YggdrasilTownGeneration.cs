@@ -2773,14 +2773,14 @@ public partial class YggdrasilTownGeneration
 		{
 			chestContents.Add(new Item(ItemID.HerbBag, random.Next(1, 4)));
 		}
-		chestContents.Add(new Item(ModContent.ItemType<NylonRope>(), random.Next(70, 151)));
+		chestContents.Add(new Item(ModContent.ItemType<NylonRope_Item>(), random.Next(70, 151)));
 		return chestContents;
 	}
 
 	public static List<Item> NormalChestContents(bool includeMaterials = true)
 	{
 		var random = WorldGen.genRand;
-		List<Item> contents = [new Item(ModContent.ItemType<NylonRope>(), random.Next(70, 151))];
+		List<Item> contents = [new Item(ModContent.ItemType<NylonRope_Item>(), random.Next(70, 151))];
 		if (random.NextBool(5))
 		{
 			contents.Add(new Item(ItemID.GoldCoin, random.Next(1, 3)));

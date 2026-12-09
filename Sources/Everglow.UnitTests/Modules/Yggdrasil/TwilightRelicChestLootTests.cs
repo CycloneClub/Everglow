@@ -61,7 +61,7 @@ public class TwilightRelicChestLootTests
 		SetItem<ScalePotion>(ItemID.IronskinPotion);
 		SetItem<RuinTorch_Item>(ItemID.Torch);
 		SetItem<StoneJavelin>(ItemID.Javelin);
-		SetItem<NylonRope>(ItemID.Rope);
+		SetItem<NylonRope_Item>(ItemID.Rope);
 		SetItem<Eldamber>(ItemID.Amber);
 		SetItem<CyanVineOre>(ItemID.CopperOre);
 		for (int i = 0; i < 6; i++)

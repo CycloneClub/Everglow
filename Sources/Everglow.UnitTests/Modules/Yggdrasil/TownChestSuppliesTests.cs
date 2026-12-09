@@ -41,7 +41,7 @@ public class TownChestSuppliesTests
 		SetItem<SkullCollection>(612);
 		SetItem<FragmentsOfWreckage>(613);
 		SetItem<FuneraryGoods>(614);
-		SetItem<NylonRope>(ItemID.Rope);
+		SetItem<NylonRope_Item>(ItemID.Rope);
 		SetItem<RuinTorch_Item>(ItemID.Torch);
 		SetItem<LightArrow>(Ammo[0]);
 		SetItem<LightBullet>(Ammo[1]);
