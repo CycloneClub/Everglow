@@ -1,55 +1,55 @@
-AmberFlowerHookProjectile.DisplayName: Amber Flower Hook Projectile
-BeadShakeWave.DisplayName: Bead Shake Wave
+AmberFlowerHookProjectile.DisplayName: 琥珀花钩
+BeadShakeWave.DisplayName: 弹珠冲击波
 BlackAwningBoat_WaterDistort.DisplayName: 乌篷船·水波
-BloodLampProj.DisplayName: Blood Lamp Proj
-ClimbingPickaxeProjectile.DisplayName: Climbing Pickaxe Projectile
-DemoSpark.DisplayName: Demo Spark
-FallenDropFruit.DisplayName: Fallen Drop Fruit
-FixCoinCrit1.DisplayName: Fix Coin Crit1
-FixCoinCrit2.DisplayName: Fix Coin Crit2
-FixCoinCrit3.DisplayName: Fix Coin Crit3
-FixCoinCrit4.DisplayName: Fix Coin Crit4
-FixCoinCrit5.DisplayName: Fix Coin Crit5
-FixCoinDamage1.DisplayName: Fix Coin Damage1
-FixCoinDamage2.DisplayName: Fix Coin Damage2
-FixCoinDamage3.DisplayName: Fix Coin Damage3
-FixCoinDamage4.DisplayName: Fix Coin Damage4
-FixCoinDamage5.DisplayName: Fix Coin Damage5
-FixCoinDefense1.DisplayName: Fix Coin Defense1
-FixCoinDefense2.DisplayName: Fix Coin Defense2
-FixCoinDefense3.DisplayName: Fix Coin Defense3
-FixCoinDefense4.DisplayName: Fix Coin Defense4
-FixCoinDefense5.DisplayName: Fix Coin Defense5
-FixCoinMelee1.DisplayName: Fix Coin Melee1
-FixCoinMelee2.DisplayName: Fix Coin Melee2
-FixCoinMelee3.DisplayName: Fix Coin Melee3
-FixCoinSpeed1.DisplayName: Fix Coin Speed1
-FixCoinSpeed2.DisplayName: Fix Coin Speed2
-FixCoinSpeed3.DisplayName: Fix Coin Speed3
-FlameCylinder.DisplayName: Flame Cylinder
-FruitBomb.DisplayName: Fruit Bomb
+BloodLampProj.DisplayName: 血灯
+ClimbingPickaxeProjectile.DisplayName: 攀爬镐
+DemoSpark.DisplayName: 恶魔锄刀·火花
+FallenDropFruit.DisplayName: 坠落的萤灯果
+FixCoinCrit1.DisplayName: 附魔币 暴击Ⅰ
+FixCoinCrit2.DisplayName: 附魔币 暴击Ⅱ
+FixCoinCrit3.DisplayName: 附魔币 暴击Ⅲ
+FixCoinCrit4.DisplayName: 附魔币 暴击Ⅳ
+FixCoinCrit5.DisplayName: 附魔币 暴击Ⅴ
+FixCoinDamage1.DisplayName: 附魔币 伤害Ⅰ
+FixCoinDamage2.DisplayName: 附魔币 伤害Ⅱ
+FixCoinDamage3.DisplayName: 附魔币 伤害Ⅲ
+FixCoinDamage4.DisplayName: 附魔币 伤害Ⅳ
+FixCoinDamage5.DisplayName: 附魔币 伤害Ⅴ
+FixCoinDefense1.DisplayName: 附魔币 防御Ⅰ
+FixCoinDefense2.DisplayName: 附魔币 防御Ⅱ
+FixCoinDefense3.DisplayName: 附魔币 防御Ⅲ
+FixCoinDefense4.DisplayName: 附魔币 防御Ⅳ
+FixCoinDefense5.DisplayName: 附魔币 防御Ⅴ
+FixCoinMelee1.DisplayName: 附魔币 近战速度Ⅰ
+FixCoinMelee2.DisplayName: 附魔币 近战速度Ⅱ
+FixCoinMelee3.DisplayName: 附魔币 近战速度Ⅲ
+FixCoinSpeed1.DisplayName: 附魔币 移速Ⅰ
+FixCoinSpeed2.DisplayName: 附魔币 移速Ⅱ
+FixCoinSpeed3.DisplayName: 附魔币 移速Ⅲ
+FlameCylinder.DisplayName: 火柱
+FruitBomb.DisplayName: 萤灯果炸弹
 GeyserAirBuds_Erupt.DisplayName: 间歇泉气苞·喷发
-KillLanternMoonMobs.DisplayName: Kill Lantern Moon Mobs
-LBloodEffect.DisplayName: L Blood Effect
-PlayerDefence.DisplayName: Player Defence
-PurpleBallEffect.DisplayName: Purple Ball Effect
+KillLanternMoonMobs.DisplayName: 灯笼月清场
+LBloodEffect.DisplayName: 血灯·血光
+PlayerDefence.DisplayName: 竞技场护盾
+PurpleBallEffect.DisplayName: 紫色光球
 PylonStonePostProj_Corrupt_Explosion.DisplayName: 晶塔石柱·腐化爆炸
 PylonStonePostProj_Corrupt.DisplayName: 晶塔石柱·腐化
 PylonStonePostProj_Crimson_Explosion.DisplayName: 晶塔石柱·猩红爆炸
 PylonStonePostProj_Crimson.DisplayName: 晶塔石柱·猩红
-RedLanternMeteor.DisplayName: Red Lantern Meteor
-RisingFirework.DisplayName: Rising Firework
-ShadowDragonAttack.DisplayName: Shadow Dragon Attack
-SightOfTileProj.DisplayName: Sight Of Tile Proj
-SightOfTileProjRead.DisplayName: Sight Of Tile Proj Read
-TeleportToYggdrasil.DisplayName: Teleport To Yggdrasil
-ThermostatBobber.DisplayName: Thermostat Bobber
-TwilightRodBobber.DisplayName: Twilight Rod Bobber
+RedLanternMeteor.DisplayName: 红灯流星
+RisingFirework.DisplayName: 升空烟花
+ShadowDragonAttack.DisplayName: 影龙·攻击
+SightOfTileProj.DisplayName: 物块记录器
+SightOfTileProjRead.DisplayName: 物块记录器·读取
+TeleportToYggdrasil.DisplayName: 天穹树传送
+ThermostatBobber.DisplayName: 热能纪念鱼竿·浮标
+TwilightRodBobber.DisplayName: 暮光钓竿·浮标
 UnderwaterGuillotine_Projectile.DisplayName: 水下断头台
-VineEnergyBeam.DisplayName: Vine Energy Beam
-VineEnergyOrb.DisplayName: Vine Energy Orb
-VineProj.DisplayName: Vine Proj
-VineProj2.DisplayName: Vine Proj2
+VineEnergyBeam.DisplayName: 藤蔓能量束
+VineEnergyOrb.DisplayName: 藤蔓能量球
+VineProj.DisplayName: 藤蔓
+VineProj2.DisplayName: 藤蔓Ⅱ
 FallingSand_DecaySandSoil.DisplayName: 下落的腐朽沙土
-SpongeOxygenBubble.DisplayName: Sponge Oxygen Bubble
+SpongeOxygenBubble.DisplayName: 海绵气泡
 UnderwaterLightningMechanism_Lightning.DisplayName: 水下闪电机关·闪电

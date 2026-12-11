@@ -647,7 +647,7 @@ World: {
 }
 
 YoenLeZed: {
-	DisplayName: 陨雷之劫刺剑
+	DisplayName: 陨雷之劫
 	Tooltip:
 		'''
 		攻击附带雷电，水中雷电伤害翻三倍且更容易传导

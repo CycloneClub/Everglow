@@ -11,6 +11,27 @@ TownAccessCard_Quest: {
 	}
 }
 
+FurnaceGuide_Quest: {
+	DisplayName: "Furnace Area Operating Guide"
+	Description: "Use the floor scale and a Furnace Melting Chest to earn furnace points. Spend these points at the furnace shop."
+	Hint: "Enter the Furnace Area in Yggdrasil Town."
+	Objectives: [
+		{
+			ObjectiveText: "Stand on the floor scale."
+			Description: "Check your total on the contribution board and collect one piece of wood for practice."
+		}
+		{
+			ObjectiveText: "Stay on the scale, open a melting chest, place the wood inside, and check the estimated points."
+			Description: "Any item worth at least one point can be used. The estimate covers only the open chest."
+		}
+		{
+			ObjectiveText: "Earn at least 1 furnace point in total. Previously earned points count."
+			Description: "If you need points, remove any items you want to keep, then confirm the meltdown. It clears all melting chests within 15 tiles of the activation point."
+		}
+	]
+	Credited: "Total furnace contribution: {0} points."
+}
+
 KingJellyBall_Quest: {
 	DisplayName: "King Jelly Ball"
 	Description: "Explore the Jelly Ball Hotbed, craft a Jelly Ball Daifuku, and challenge King Jelly Ball."

@@ -4,13 +4,13 @@ AmbiguousNightAmmo.DisplayName: Ambiguous Night Ammo
 AmbiguousNightHit.DisplayName: Ambiguous Night Hit
 AmethystBead.DisplayName: Amethyst Bead
 AmethystSlingshot.DisplayName: Amethyst Slingshot
-ArcI_Current.DisplayName: "{$Mods.Everglow.Items.Weapons.Ranged.ArcI.DisplayName}"
-ArcI_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Ranged.ArcI.DisplayName}"
+ArcI_Current.DisplayName: Arc I
+ArcI_Proj.DisplayName: Arc I
 ArmorPiercingBlasterProj.DisplayName: Armor Piercing Blaster Proj
 ArmorPiercingBlasterProjExplosion.DisplayName: Armor Piercing Blaster Proj Explosion
 BorealWoodSlingshot.DisplayName: Boreal Wood Slingshot
-BoulderCatapult_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Ranged.BoulderCatapult.DisplayName}"
-BoulderCatapult_SubProj.DisplayName: "{$Mods.Everglow.Items.Weapons.Ranged.BoulderCatapult.DisplayName}"
+BoulderCatapult_Proj.DisplayName: Boulder Catapult
+BoulderCatapult_SubProj.DisplayName: Boulder Catapult
 BrittleRockSlingshotProj.DisplayName: Brittle Rock Slingshot Proj
 BrittleRockSlingshotStone_Explosion.DisplayName: Brittle Rock Slingshot Explosion
 BrittleRockSlingshotStone.DisplayName: Brittle Rock Slingshot Stone
@@ -25,8 +25,8 @@ CloudBall.DisplayName: CloudBall
 CyanBullet.DisplayName: Cyan Bullet
 CyanVineCrossBow_Proj.DisplayName: Cyan Vine Crossbow
 CyanVineThrowingSpear_Proj.DisplayName: Cyan Vine Throwing Spear
-CyatheaArrow_Proj.DisplayName: "{$Mods.Everglow.Items.Ammo.CyatheaArrow.DisplayName}"
-CyatheaArrow_Spike.DisplayName: "{$Mods.Everglow.Items.Ammo.CyatheaArrow.DisplayName}"
+CyatheaArrow_Proj.DisplayName: Cyathea Arrow
+CyatheaArrow_Spike.DisplayName: Cyathea Arrow
 DiamondBead.DisplayName: Diamond Bead
 DiamondSlingshot.DisplayName: Diamond Slingshot
 EbonwoodSlingshot.DisplayName: Ebonwood Slingshot
@@ -36,12 +36,12 @@ GelBall.DisplayName: Gel Ball
 GelSlingshot.DisplayName: Gel Slingshot
 GildingRevolver_Hold.DisplayName: Gilding Revolver (Held)
 GlowSporeBead.DisplayName: Glow Spore Bead
-GreenThornLauncher_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Ranged.GreenThornBallLauncher.DisplayName}"
-GreenThornLauncher_SubProj.DisplayName: "{$Mods.Everglow.Items.Weapons.Ranged.GreenThornBallLauncher.DisplayName}"
+GreenThornLauncher_Proj.DisplayName: Green Thorn Launcher
+GreenThornLauncher_SubProj.DisplayName: Green Thorn Launcher
 GunOfAvariceAutoReload.DisplayName: Gun Of Avarice Auto Reload
 GunOfAvariceManualReload.DisplayName: Gun Of Avarice Manual Reload
-HuskburstBullet_Proj.DisplayName: "{$Mods.Everglow.Items.Ammo.HuskburstBullet.DisplayName}"
-HuskburstBullet_SubProj.DisplayName: "{$Mods.Everglow.Items.Ammo.HuskburstBullet.DisplayName}"
+HuskburstBullet_Proj.DisplayName: Huskburst Bullet
+HuskburstBullet_SubProj.DisplayName: Huskburst Bullet
 IcedSpear.DisplayName: Iced Spear
 JungleSlingshot.DisplayName: Jungle Slingshot
 JungleSlingshotHit.DisplayName: Jungle Slingshot Hit

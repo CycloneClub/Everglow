@@ -1,66 +1,66 @@
-AmberBall.DisplayName: Amber Ball
+AmberBall.DisplayName: 天琥珀法球
 AmberLiquidProj_Explosion.DisplayName: 琥珀液·爆炸
-AmberLiquidProj.DisplayName: Amber Liquid Proj
-AmberMagicOrb.DisplayName: Amber Magic Orb
-AncientSyringe_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.AncientSyringe.DisplayName}"
-BacterialAgent_Explosion.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.BacterialAgent.DisplayName}"
-BacterialAgent_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.BacterialAgent.DisplayName}"
-BlackHole.DisplayName: Black Hole
+AmberLiquidProj.DisplayName: 琥珀液
+AmberMagicOrb.DisplayName: 天琥珀法球
+AncientSyringe_Proj.DisplayName: 古旧的注射器
+BacterialAgent_Explosion.DisplayName: 细菌溶液瓶
+BacterialAgent_Proj.DisplayName: 细菌溶液瓶
+BlackHole.DisplayName: 黑洞
 BloodySwamp_Area.DisplayName: 浸血泥沼·影响范围
 BloodySwamp_Shoot_Area.DisplayName: 浸血泥沼·射击范围
 BloodySwamp_Shoot.DisplayName: 浸血泥沼·射击
-BlueMissilFriendly.DisplayName: Blue Missil Friendly
-BombShakeWave.DisplayName: Bomb Shake Wave
+BlueMissilFriendly.DisplayName: 蓝鳞粉·友方
+BombShakeWave.DisplayName: 爆炸冲击波
 BoneFeather_Spine.DisplayName: 骨羽·尖骨
-BoneFeather.DisplayName: Bone Feather
-BoneFeatherMagicArray.DisplayName: Bone Feather Magic Array
-BoneFeatherMagicBook.DisplayName: Bone Feather Magic Book
-BoneShoot.DisplayName: Bone Shoot
-BoneSpike.DisplayName: Bone Spike
-BookofSkullsArray.DisplayName: Bookof Skulls Array
-BookofSkullsBook.DisplayName: Bookof Skulls Book
+BoneFeather.DisplayName: 骨羽
+BoneFeatherMagicArray.DisplayName: 骨羽法阵
+BoneFeatherMagicBook.DisplayName: 骨羽魔法书
+BoneShoot.DisplayName: 骨羽飞射
+BoneSpike.DisplayName: 骨刺
+BookofSkullsArray.DisplayName: 骷髅头法书·法阵
+BookofSkullsBook.DisplayName: 骷髅头法书
 BronzeLotusLamp_Blossom.DisplayName: 青铜莲花灯·莲花
 BronzeLotusLamp_Flame.DisplayName: 青铜莲花灯·火焰
 BronzeLotusLamp_SubBlossom.DisplayName: 青铜莲花灯·副花
 BronzeLotusLamp_Weapon.DisplayName: 青铜莲花灯
-CorruptDust.DisplayName: Corrupt Dust
+CorruptDust.DisplayName: 腐化粉尘
 CreamChocolateCup_ChocolateBars.DisplayName: 奶油巧克力杯·巧克力棒
 CreamChocolateCup_CreamFlow.DisplayName: 奶油巧克力杯·奶油流
 CreamChocolateCupStaff_Proj_Held.DisplayName: 奶油巧克力杯法杖·手持
 CreamChocolateCupStaff_Proj_RightClick.DisplayName: 奶油巧克力杯法杖·副攻击
 CreamChocolateCupStaff_Proj.DisplayName: 奶油巧克力杯法杖
-CrystalExplosion.DisplayName: Crystal Explosion
-CrystalStormArray.DisplayName: Crystal Storm Array
-CrystalStormBook.DisplayName: Crystal Storm Book
-CrystalStormII.DisplayName: Crystal Storm I I
-CrystalWind.DisplayName: Crystal Wind
-CursedFlameBall.DisplayName: Cursed Flame Ball
-CursedFlameBrust.DisplayName: Cursed Flame Brust
-CursedFlameHit.DisplayName: Cursed Flame Hit
-CursedFlamesArray.DisplayName: Cursed Flames Array
-CursedFlamesBook.DisplayName: Cursed Flames Book
-CursedFlamesII.DisplayName: Cursed Flames I I
+CrystalExplosion.DisplayName: 水晶爆炸
+CrystalStormArray.DisplayName: 水晶风暴·法阵
+CrystalStormBook.DisplayName: 水晶风暴·法书
+CrystalStormII.DisplayName: 水晶风暴Ⅱ
+CrystalWind.DisplayName: 水晶旋风
+CursedFlameBall.DisplayName: 诅咒焰球
+CursedFlameBrust.DisplayName: 诅咒焰爆
+CursedFlameHit.DisplayName: 诅咒焰·命中
+CursedFlamesArray.DisplayName: 诅咒焰·法阵
+CursedFlamesBook.DisplayName: 诅咒焰·法书
+CursedFlamesII.DisplayName: 诅咒焰Ⅱ
 CyanVineStaff_Proj_Explosion.DisplayName: 青缎杖·爆炸
 CyanVineStaff_Proj_Shoot.DisplayName: 青缎杖·射击
 CyanVineStaff_Proj.DisplayName: 青缎杖
 DarkFlower_Proj.DisplayName: 暗之花
-DemoHit.DisplayName: Demo Hit
-DemonScytheArray.DisplayName: Demon Scythe Array
-DemonScytheBook.DisplayName: Demon Scythe Book
-DemonScythePlus.DisplayName: Demon Scythe Plus
-DemonScythePlusCrack.DisplayName: Demon Scythe Plus Crack
-DevilHeartStaff_Proj_II.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.DevilHeartStaff.DisplayName}"
-DevilHeartStaff_Proj_Kill.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.DevilHeartStaff.DisplayName}"
-DevilHeartStaff_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.DevilHeartStaff.DisplayName}"
+DemoHit.DisplayName: 恶魔锄刀·命中
+DemonScytheArray.DisplayName: 恶魔锄刀·法阵
+DemonScytheBook.DisplayName: 恶魔锄刀·法书
+DemonScythePlus.DisplayName: 强化恶魔锄刀
+DemonScythePlusCrack.DisplayName: 强化恶魔锄刀·裂隙
+DevilHeartStaff_Proj_II.DisplayName: 魔心法杖
+DevilHeartStaff_Proj_Kill.DisplayName: 魔心法杖
+DevilHeartStaff_Proj.DisplayName: 魔心法杖
 DreamWeaver_Hit.DisplayName: 织梦丝雨·命中
 DreamWeaver_Proj.DisplayName: 织梦丝雨
 DreamWeaver_Rain.DisplayName: 织梦丝雨·骤雨
-DreamWeaverArray.DisplayName: Dream Weaver Array
-DreamWeaverBall.DisplayName: Dream Weaver Ball
-DreamWeaverBook.DisplayName: Dream Weaver Book
-DreamWeaverII.DisplayName: Dream Weaver I I
-EmptyWaterStaff_Proj_Bubble.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.EmptyWaterStaff.DisplayName}"
-EmptyWaterStaff_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.EmptyWaterStaff.DisplayName}"
+DreamWeaverArray.DisplayName: 织梦丝雨·法阵
+DreamWeaverBall.DisplayName: 织梦丝雨·法球
+DreamWeaverBook.DisplayName: 织梦丝雨·法书
+DreamWeaverII.DisplayName: 织梦丝雨Ⅱ
+EmptyWaterStaff_Proj_Bubble.DisplayName: 空水杖
+EmptyWaterStaff_Proj.DisplayName: 空水杖
 EyeOfAnabiosis_MagicCircleBack.DisplayName: 隐生之眼·后方法阵
 EyeOfAnabiosis_MagicCircleFront.DisplayName: 隐生之眼·前方法阵
 EyeOfAnabiosis_Matrix.DisplayName: 隐生之眼·法阵
@@ -68,111 +68,111 @@ EyeOfAnabiosis_Projectile.DisplayName: 隐生之眼
 EyeOfAnabiosis_Weapon.DisplayName: 隐生之眼
 FeatheredStaff_Break.DisplayName: 羽鳍杖·碎片
 FeatheredStaff_Staff.DisplayName: 羽鳍杖·杖身
-FeatheredStaff.DisplayName: Feathered Staff
-FireFeather.DisplayName: Fire Feather
-FireFeatherMagicArray.DisplayName: Fire Feather Magic Array
-FireFeatherMagicBook.DisplayName: Fire Feather Magic Book
-FlameShoot.DisplayName: Flame Shoot
-FlowLightMissile.DisplayName: Flow Light Missile
-FreezeFeather.DisplayName: Freeze Feather
-FreezeFeatherMagicArray.DisplayName: Freeze Feather Magic Array
-FreezeFeatherMagicBook.DisplayName: Freeze Feather Magic Book
-FreezeShoot.DisplayName: Freeze Shoot
-FrostBall.DisplayName: Frost Ball
-FrostBomb.DisplayName: Frost Bomb
-FrostSpice.DisplayName: Frost Spice
-GiantBoneFeather.DisplayName: Giant Bone Feather
-GiantBoneFeatherExplosion.DisplayName: Giant Bone Feather Explosion
-GiantFireFeather.DisplayName: Giant Fire Feather
-GiantFireFeatherExplosion.DisplayName: Giant Fire Feather Explosion
-GiantFreezeFeather.DisplayName: Giant Freeze Feather
-GiantFreezeFeatherExplosion.DisplayName: Giant Freeze Feather Explosion
-GlowBeadGun.DisplayName: Glow Bead Gun
-GlowBeadGunShootFlame.DisplayName: Glow Bead Gun Shoot Flame
-GlowStar.DisplayName: Glow Star
-GlowStarExplosion.DisplayName: Glow Star Explosion
-GoldenShowerArray.DisplayName: Golden Shower Array
-GoldenShowerBomb.DisplayName: Golden Shower Bomb
-GoldenShowerBook.DisplayName: Golden Shower Book
-GoldenShowerII.DisplayName: Golden Shower I I
-GreenSungloShield_A.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.GreenSungloStaff.DisplayName}"
-GreenSungloShield_B.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.GreenSungloStaff.DisplayName}"
-GreenSungloSpore.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.GreenSungloStaff.DisplayName}"
-GreenSungloThorns.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.GreenSungloStaff.DisplayName}"
+FeatheredStaff.DisplayName: 羽鳍杖
+FireFeather.DisplayName: 火羽
+FireFeatherMagicArray.DisplayName: 火羽法阵
+FireFeatherMagicBook.DisplayName: 火羽魔法书
+FlameShoot.DisplayName: 火羽飞射
+FlowLightMissile.DisplayName: 流光导弹
+FreezeFeather.DisplayName: 冰羽
+FreezeFeatherMagicArray.DisplayName: 冰羽法阵
+FreezeFeatherMagicBook.DisplayName: 冰羽魔法书
+FreezeShoot.DisplayName: 冰羽飞射
+FrostBall.DisplayName: 寒霜球
+FrostBomb.DisplayName: 寒霜炸弹
+FrostSpice.DisplayName: 冰刺
+GiantBoneFeather.DisplayName: 巨型骨羽
+GiantBoneFeatherExplosion.DisplayName: 巨型骨羽·爆炸
+GiantFireFeather.DisplayName: 巨型火羽
+GiantFireFeatherExplosion.DisplayName: 巨型火羽·爆炸
+GiantFreezeFeather.DisplayName: 巨型冰羽
+GiantFreezeFeatherExplosion.DisplayName: 巨型冰羽·爆炸
+GlowBeadGun.DisplayName: 荧光连珠炮
+GlowBeadGunShootFlame.DisplayName: 荧光连珠炮·炮口焰
+GlowStar.DisplayName: 荧光星弹
+GlowStarExplosion.DisplayName: 荧光星弹·爆炸
+GoldenShowerArray.DisplayName: 黄金雨·法阵
+GoldenShowerBomb.DisplayName: 灵液炸弹
+GoldenShowerBook.DisplayName: 黄金雨·法书
+GoldenShowerII.DisplayName: 黄金雨Ⅱ
+GreenSungloShield_A.DisplayName: 青须手杖
+GreenSungloShield_B.DisplayName: 青须手杖
+GreenSungloSpore.DisplayName: 青须手杖
+GreenSungloThorns.DisplayName: 青须手杖
 HexaCrystalStaff_Proj.DisplayName: 六棱石花杖
 HexaCrystalStaff_ProjExplosion.DisplayName: 六棱石花杖·爆炸
 HexaCrystalStaff_SubProj.DisplayName: 六棱石花杖·子弹体
-HurricaneMask.DisplayName: Hurricane Mask
-IchorCurrent.DisplayName: Ichor Current
+HurricaneMask.DisplayName: 利刃台风·黑洞前兆
+IchorCurrent.DisplayName: 灵液流
 IntroductiontoThermalElectricity_Ball.DisplayName: 热电法术绪论·法球
 IstafelsSunfireGrasp_Explosion.DisplayName: 伊斯塔裴尔的炎阳之握·爆炸
 IstafelsSunfireGrasp_FireBall.DisplayName: 伊斯塔裴尔的炎阳之握·火球
 IstafelsSunfireGrasp_Scoria.DisplayName: 伊斯塔裴尔的炎阳之握·熔渣
 IstafelsSunfireGrasp_SkillVFX.DisplayName: 伊斯塔裴尔的炎阳之握·炎阳光效
 IstafelsSunfireGrasp_Sub_FireBall.DisplayName: 伊斯塔裴尔的炎阳之握·小火球
-LargeCrystal.DisplayName: Large Crystal
-LichensPycnidium.DisplayName: Lichens Pycnidium
-LightBeam.DisplayName: Light Beam
+LargeCrystal.DisplayName: 大型水晶
+LichensPycnidium.DisplayName: 分生孢子器
+LightBeam.DisplayName: 灯束
 LightBeamStaff_Proj.DisplayName: 灯束法杖
 LightStartEffect_Beam.DisplayName: 光芒·光束
-LilyHarpNote.DisplayName: Lily Harp Note
-LilyHarpNoteKill.DisplayName: Lily Harp Note Kill
-LilyHarpProj.DisplayName: Lily Harp Proj
-LilyHarpWave.DisplayName: Lily Harp Wave
-LunarFlareArray.DisplayName: Lunar Flare Array
-LunarFlareBook.DisplayName: Lunar Flare Book
-LunarFlareHit.DisplayName: Lunar Flare Hit
-LunarFlareII.DisplayName: Lunar Flare I I
-MagicHit.DisplayName: Magic Hit
+LilyHarpNote.DisplayName: 铃兰竖琴·音符
+LilyHarpNoteKill.DisplayName: 铃兰竖琴·音符消散
+LilyHarpProj.DisplayName: 铃兰竖琴
+LilyHarpWave.DisplayName: 铃兰竖琴·音波
+LunarFlareArray.DisplayName: 月耀·法阵
+LunarFlareBook.DisplayName: 月耀·法书
+LunarFlareHit.DisplayName: 月耀·命中
+LunarFlareII.DisplayName: 月耀Ⅱ
+MagicHit.DisplayName: 魔法冲击
 MagicOfLightAndShadow_Proj.DisplayName: 灯影戏法
-MagnetSphereArray.DisplayName: Magnet Sphere Array
-MagnetSphereBook.DisplayName: Magnet Sphere Book
-MagnetSphereHit.DisplayName: Magnet Sphere Hit
-MagnetSphereII.DisplayName: Magnet Sphere I I
-MagnetSphereLighting.DisplayName: Magnet Sphere Lighting
-MeltingFireExplode.DisplayName: Melting Fire Explode
-MeltingFireRing.DisplayName: Melting Fire Ring
+MagnetSphereArray.DisplayName: 磁球·法阵
+MagnetSphereBook.DisplayName: 磁球·法书
+MagnetSphereHit.DisplayName: 磁球·命中
+MagnetSphereII.DisplayName: 磁球Ⅱ
+MagnetSphereLighting.DisplayName: 磁球·闪电
+MeltingFireExplode.DisplayName: 熔火爆炸
+MeltingFireRing.DisplayName: 熔火环
 MillionLightStaff_Proj.DisplayName: 万光法杖
-MissileExplosion.DisplayName: Missile Explosion
-MissileProj.DisplayName: Missile Proj
-MossySpell_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.MossySpell.DisplayName}"
-MossySpellArray.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.MossySpell.DisplayName}"
-MossySpellBook.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.MossySpell.DisplayName}"
-NavyThunder.DisplayName: Navy Thunder
-NavyThunderBomb.DisplayName: Navy Thunder Bomb
-NewWaterBolt.DisplayName: New Water Bolt
+MissileExplosion.DisplayName: 流光导弹·爆炸
+MissileProj.DisplayName: 流光导弹
+MossySpell_Proj.DisplayName: 附苔
+MossySpellArray.DisplayName: 附苔
+MossySpellBook.DisplayName: 附苔
+NavyThunder.DisplayName: 蓝焰炸雷
+NavyThunderBomb.DisplayName: 蓝焰炸雷
+NewWaterBolt.DisplayName: 水矢
 NightfireStaff_Projectile.DisplayName: 夜火法杖
 Pycnidium_Explosion.DisplayName: 分生孢子器·爆炸
-RazorbladeTyphoonArray.DisplayName: Razorblade Typhoon Array
-RazorbladeTyphoonBook.DisplayName: Razorblade Typhoon Book
-RedAlgaeMagicSpellBook_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.RedAlgaeMagicSpellBook.DisplayName}"
-RedAlgaeMagicStaff_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.RedAlgaeMagicStaff.DisplayName}"
-RipplingWave.DisplayName: Rippling Wave
+RazorbladeTyphoonArray.DisplayName: 利刃台风·法阵
+RazorbladeTyphoonBook.DisplayName: 利刃台风·法书
+RedAlgaeMagicSpellBook_Proj.DisplayName: 红月水藻魔典
+RedAlgaeMagicStaff_Proj.DisplayName: 红月水藻法杖
+RipplingWave.DisplayName: 水波涟漪
 RockQuake_Proj.DisplayName: 重岩爆裂
-SkullHand.DisplayName: Skull Hand
-SkullII.DisplayName: Skull I I
+SkullHand.DisplayName: 骷髅之手
+SkullII.DisplayName: 骷髅头Ⅱ
 SpringOfQuicksand_Sandflow_Subproj.DisplayName: 流沙之泉·流沙碎屑
 SpringOfQuicksand_Sandflow.DisplayName: 流沙之泉·流沙
-StaffOfCorruptDust.DisplayName: Staff Of Corrupt Dust
-StarProj.DisplayName: Star Proj
-Storm.DisplayName: Storm
-ThunderBall.DisplayName: Thunder Ball
-ThunderBall2.DisplayName: Thunder Ball2
-ThunderBallToNPC.DisplayName: Thunder Ball To N P C
-ToothMagic.DisplayName: Tooth Magic
-ToothMagicBall.DisplayName: Tooth Magic Ball
-ToothMagicSplit.DisplayName: Tooth Magic Split
-ToothMagicSplit2.DisplayName: Tooth Magic Split2
-TyphoonII.DisplayName: Typhoon I I
+StaffOfCorruptDust.DisplayName: 腐化粉尘
+StarProj.DisplayName: 月耀星弹
+Storm.DisplayName: 水晶风暴
+ThunderBall.DisplayName: 雷球
+ThunderBall2.DisplayName: 雷球Ⅱ
+ThunderBallToNPC.DisplayName: 附身雷球
+ToothMagic.DisplayName: 獠牙法术
+ToothMagicBall.DisplayName: 獠牙法球
+ToothMagicSplit.DisplayName: 獠牙法球·分裂
+ToothMagicSplit2.DisplayName: 獠牙法球·分裂Ⅱ
+TyphoonII.DisplayName: 利刃台风Ⅱ
 VitalizedRocksProj_Explosion.DisplayName: 活化岩石·爆炸
-VitalizedRocksProj.DisplayName: Vitalized Rocks Proj
+VitalizedRocksProj.DisplayName: 显生岩核
 VitalizedRocksStone_Small.DisplayName: 活化岩石·小型
-VitalizedRocksStone.DisplayName: Vitalized Rocks Stone
-WaterBoltArray.DisplayName: Water Bolt Array
-WaterBoltBook.DisplayName: Water Bolt Book
-WaterTeleport.DisplayName: Water Teleport
-WindBladeBallHit.DisplayName: Wind Blade Ball Hit
+VitalizedRocksStone.DisplayName: 活化岩石
+WaterBoltArray.DisplayName: 水矢·法阵
+WaterBoltBook.DisplayName: 水矢·法书
+WaterTeleport.DisplayName: 水流传送
+WindBladeBallHit.DisplayName: 风刃球·命中
 YggdrasilAmberLaser_Crystal.DisplayName: 天琥珀光束·晶体
 YggdrasilAmberLaser_Proj.DisplayName: 天琥珀光束
 YggdrasilMoonBlade_Friendly.DisplayName: 天穹月刃·友方
-YggdrasilSlashBall.DisplayName: Yggdrasil Slash Ball
+YggdrasilSlashBall.DisplayName: 天穹风刃球

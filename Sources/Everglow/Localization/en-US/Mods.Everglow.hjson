@@ -2,6 +2,16 @@
 Common.Message.HasAwoken: has awoken!
 Common.BannerNameFormat: "{0} Banner"
 
+Common.Duration: "{0} duration"
+Common.FoodSystem.CannotDrink: You don't feel like drinking
+Common.FoodSystem.CannotEat: You are full
+Common.FoodSystem.Khan: Khan, take me on one more charge
+Common.FoodSystem.Satiety: " satiety"
+Common.NotActivated: Not activated
+Common.PylonSystem.ShabbyPylonRepairedTip: Pylon reconnected
+Common.WorldSystem.BuildMothCave: Generating the Firefly Cocoon
+PylonSystem.FireflyPylonLimit: A Firefly Pylon can only teleport you to another Firefly Pylon
+
 InfoDisplays: {
 	FoodSatietyInfoDisplay: {
 		DisplayName: Food Satiety Info Display

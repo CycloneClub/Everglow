@@ -4,16 +4,16 @@ ActivatedJellyGlandMinion.DisplayName: Activated Jelly Gland Minion
 AuburnBellMinion.DisplayName: Auburn Bell Minion
 BlackCorruptRain3Friendly.DisplayName: Black Corrupt Ball
 BlackCorruptRainFriendly.DisplayName: Black Corrupt Rain
-CrimsonMoonAlgaeSummonStaff_Minion_Explosion.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.RedAlgaeMinionStaff.DisplayName}"
-CrimsonMoonAlgaeSummonStaff_Minion_Spore.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.RedAlgaeMinionStaff.DisplayName}"
-CrimsonMoonAlgaeSummonStaff_Minion.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.RedAlgaeMinionStaff.DisplayName}"
+CrimsonMoonAlgaeSummonStaff_Minion_Explosion.DisplayName: Crimson Moon Algae Summon Staff
+CrimsonMoonAlgaeSummonStaff_Minion_Spore.DisplayName: Crimson Moon Algae Summon Staff
+CrimsonMoonAlgaeSummonStaff_Minion.DisplayName: Crimson Moon Algae Summon Staff
 DarkFan.DisplayName: Dark Fan
 DarkFanFly.DisplayName: Dark Fan Fly
 DeadBeetleEgg_Beetle_Proj.DisplayName: Dead Beetle Egg Beetle
 DeadBeetleEgg_Beetle.DisplayName: Dead Beetle Egg Beetle
 DeadBeetleEgg_Egg.DisplayName: Dead Beetle Egg Egg
-DevilHeartGyroscope_Proj_Hit.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.DevilHeartGyroscope.DisplayName}"
-DevilHeartGyroscope_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.DevilHeartGyroscope.DisplayName}"
+DevilHeartGyroscope_Proj_Hit.DisplayName: Devil Heart Gyroscope
+DevilHeartGyroscope_Proj.DisplayName: Devil Heart Gyroscope
 EvilChrysalis.DisplayName: Evil Chrysalis
 EvilChrysalisRightClick.DisplayName: Evil Chrysalis Right Click
 EvilMusicRemnant_Explosion.DisplayName: Evil Music Remnant Explosion
@@ -30,17 +30,17 @@ GlowingButterfly.DisplayName: Glowing Butterfly
 GlowMoth.DisplayName: Glow Moth
 GoldenLotusStaff_Proj.DisplayName: Golden Lotus Staff
 GoldenLotusStaff_Subproj.DisplayName: Golden Lotus Staff Secondary Shot
-GreenVineWhip_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.GreenVineWhip.DisplayName}"
+GreenVineWhip_Proj.DisplayName: Green Vine Whip
 GrilledSquidTentacle_Proj.DisplayName: Grilled Squid Tentacle
-Legume_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.LegumeGyroscope.DisplayName}"
-LegumeGyroscope_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.LegumeGyroscope.DisplayName}"
+Legume_Proj.DisplayName: Legume Gyroscope
+LegumeGyroscope_Proj.DisplayName: Legume Gyroscope
 LichenTentacle_Proj.DisplayName: Lichen Tentacle
 MeltingSideGyroscope_Proj.DisplayName: Melting Side Gyroscope
 MothMagicArray.DisplayName: Moth Magic Array
 PhantomMoth.DisplayName: Phantom Moth
 PineSprite.DisplayName: Pine Sprite
-RedAlgaeMagicWhip_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.RedAlgaeMagicWhip.DisplayName}"
-RedAlgaeMinionGyroscope_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.RedAlgaeMinionGyroscope.DisplayName}"
+RedAlgaeMagicWhip_Proj.DisplayName: Crimson Moon Algae Whip
+RedAlgaeMinionGyroscope_Proj.DisplayName: Crimson Moon Algae Gyroscope
 RestrictionDroneRE01.DisplayName: Restriction DroneRE01
 RestrictionDroneRE01Laser.DisplayName: Restriction DroneRE01 Laser
 Thermoprobe_Fireball.DisplayName: Thermoprobe Fireball
@@ -48,9 +48,9 @@ Thermoprobe.DisplayName: Thermoprobe
 TuskSummon.DisplayName: Tusk Summon
 WiltedForestLamp_Proj_Shoot.DisplayName: Wilted Forest Lamp Shot
 WiltedForestLamp_Proj.DisplayName: Wilted Forest Lamp
-Wither_Activated_Dog_Summon_Background.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.ActivatedDogStaff.DisplayName}"
-Wither_Activated_Dog_Summon.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.ActivatedDogStaff.DisplayName}"
-Wither_Activated_Dog.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.ActivatedDogStaff.DisplayName}"
+Wither_Activated_Dog_Summon_Background.DisplayName: Activated Dog Staff
+Wither_Activated_Dog_Summon.DisplayName: Activated Dog Staff
+Wither_Activated_Dog.DisplayName: Activated Dog Staff
 WitherbarkMinion_Leaf.DisplayName: Witherbark Minion Leaf
 WitherbarkMinion.DisplayName: Witherbark Minion
 WoodlandWraithStaff_BloodStream.DisplayName: Woodland Wraith Bloodstream

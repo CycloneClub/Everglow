@@ -9,107 +9,107 @@ FireCracker: {
 }
 
 FixCoinCrit1: {
-	DisplayName: Fix Coin Crit1
+	DisplayName: 附魔币 暴击Ⅰ
 	Tooltip: ""
 }
 
 FixCoinCrit2: {
-	DisplayName: Fix Coin Crit2
+	DisplayName: 附魔币 暴击Ⅱ
 	Tooltip: ""
 }
 
 FixCoinCrit3: {
-	DisplayName: Fix Coin Crit3
+	DisplayName: 附魔币 暴击Ⅲ
 	Tooltip: ""
 }
 
 FixCoinCrit4: {
-	DisplayName: Fix Coin Crit4
+	DisplayName: 附魔币 暴击Ⅳ
 	Tooltip: ""
 }
 
 FixCoinCrit5: {
-	DisplayName: Fix Coin Crit5
+	DisplayName: 附魔币 暴击Ⅴ
 	Tooltip: ""
 }
 
 FixCoinDamage1: {
-	DisplayName: Fix Coin Damage1
+	DisplayName: 附魔币 伤害Ⅰ
 	Tooltip: ""
 }
 
 FixCoinDamage2: {
-	DisplayName: Fix Coin Damage2
+	DisplayName: 附魔币 伤害Ⅱ
 	Tooltip: ""
 }
 
 FixCoinDamage3: {
-	DisplayName: Fix Coin Damage3
+	DisplayName: 附魔币 伤害Ⅲ
 	Tooltip: ""
 }
 
 FixCoinDamage4: {
-	DisplayName: Fix Coin Damage4
+	DisplayName: 附魔币 伤害Ⅳ
 	Tooltip: ""
 }
 
 FixCoinDamage5: {
-	DisplayName: Fix Coin Damage5
+	DisplayName: 附魔币 伤害Ⅴ
 	Tooltip: ""
 }
 
 FixCoinDefense1: {
-	DisplayName: Fix Coin Defense1
+	DisplayName: 附魔币 防御Ⅰ
 	Tooltip: ""
 }
 
 FixCoinDefense2: {
-	DisplayName: Fix Coin Defense2
+	DisplayName: 附魔币 防御Ⅱ
 	Tooltip: ""
 }
 
 FixCoinDefense3: {
-	DisplayName: Fix Coin Defense3
+	DisplayName: 附魔币 防御Ⅲ
 	Tooltip: ""
 }
 
 FixCoinDefense4: {
-	DisplayName: Fix Coin Defense4
+	DisplayName: 附魔币 防御Ⅳ
 	Tooltip: ""
 }
 
 FixCoinDefense5: {
-	DisplayName: Fix Coin Defense5
+	DisplayName: 附魔币 防御Ⅴ
 	Tooltip: ""
 }
 
 FixCoinMelee1: {
-	DisplayName: Fix Coin Melee1
+	DisplayName: 附魔币 近战速度Ⅰ
 	Tooltip: ""
 }
 
 FixCoinMelee2: {
-	DisplayName: Fix Coin Melee2
+	DisplayName: 附魔币 近战速度Ⅱ
 	Tooltip: ""
 }
 
 FixCoinMelee3: {
-	DisplayName: Fix Coin Melee3
+	DisplayName: 附魔币 近战速度Ⅲ
 	Tooltip: ""
 }
 
 FixCoinSpeed1: {
-	DisplayName: Fix Coin Speed1
+	DisplayName: 附魔币 移速Ⅰ
 	Tooltip: ""
 }
 
 FixCoinSpeed2: {
-	DisplayName: Fix Coin Speed2
+	DisplayName: 附魔币 移速Ⅱ
 	Tooltip: ""
 }
 
 FixCoinSpeed3: {
-	DisplayName: Fix Coin Speed3
+	DisplayName: 附魔币 移速Ⅲ
 	Tooltip: ""
 }
 
@@ -144,7 +144,7 @@ YggdrasilPlayerRoomDoorKey: {
 }
 
 YggdrasilTownAccessCard: {
-	DisplayName: Yggdrasil Town Access Card
+	DisplayName: 天穹镇通行卡
 	Tooltip: ""
 }
 

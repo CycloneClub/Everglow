@@ -2,6 +2,16 @@
 Common.Message.HasAwoken: 已苏醒！
 Common.BannerNameFormat: "{0}旗帜"
 
+Common.Duration: 持续时间：{0}
+Common.FoodSystem.CannotDrink: 你不想再喝了
+Common.FoodSystem.CannotEat: 你吃饱了
+Common.FoodSystem.Khan: 可汗，再带我冲一次吧
+Common.FoodSystem.Satiety: 饱食度
+Common.NotActivated: 未激活
+Common.PylonSystem.ShabbyPylonRepairedTip: 晶塔已重新链接
+Common.WorldSystem.BuildMothCave: 正在生成流萤之茧
+PylonSystem.FireflyPylonLimit: 流萤晶塔只能将你传送到另一个流萤晶塔
+
 InfoDisplays: {
 	FoodSatietyInfoDisplay: {
 		DisplayName: 饱食度

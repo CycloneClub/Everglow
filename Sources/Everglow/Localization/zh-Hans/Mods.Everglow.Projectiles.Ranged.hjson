@@ -1,95 +1,95 @@
-AmbiguousLine.DisplayName: Ambiguous Line
-AmbiguousNight.DisplayName: Ambiguous Night
-AmbiguousNightAmmo.DisplayName: Ambiguous Night Ammo
-AmbiguousNightHit.DisplayName: Ambiguous Night Hit
-AmethystBead.DisplayName: Amethyst Bead
-AmethystSlingshot.DisplayName: Amethyst Slingshot
-ArcI_Current.DisplayName: "{$Mods.Everglow.Items.Weapons.Ranged.ArcI.DisplayName}"
-ArcI_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Ranged.ArcI.DisplayName}"
-ArmorPiercingBlasterProj.DisplayName: Armor Piercing Blaster Proj
-ArmorPiercingBlasterProjExplosion.DisplayName: Armor Piercing Blaster Proj Explosion
-BorealWoodSlingshot.DisplayName: Boreal Wood Slingshot
-BoulderCatapult_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Ranged.BoulderCatapult.DisplayName}"
-BoulderCatapult_SubProj.DisplayName: "{$Mods.Everglow.Items.Weapons.Ranged.BoulderCatapult.DisplayName}"
-BrittleRockSlingshotProj.DisplayName: Brittle Rock Slingshot Proj
+AmbiguousLine.DisplayName: 幻夜·暗线
+AmbiguousNight.DisplayName: 幻夜
+AmbiguousNightAmmo.DisplayName: 幻夜·弹丸
+AmbiguousNightHit.DisplayName: 幻夜·命中
+AmethystBead.DisplayName: 紫晶弹珠
+AmethystSlingshot.DisplayName: 紫晶弹弓
+ArcI_Current.DisplayName: 电弧一号
+ArcI_Proj.DisplayName: 电弧一号
+ArmorPiercingBlasterProj.DisplayName: 穿甲爆破子
+ArmorPiercingBlasterProjExplosion.DisplayName: 穿甲爆破子·爆炸
+BorealWoodSlingshot.DisplayName: 针叶木弹弓
+BoulderCatapult_Proj.DisplayName: 巨石弹射装置
+BoulderCatapult_SubProj.DisplayName: 巨石弹射装置
+BrittleRockSlingshotProj.DisplayName: 碎石弹弓
 BrittleRockSlingshotStone_Explosion.DisplayName: 碎石弹弓石弹·爆炸
-BrittleRockSlingshotStone.DisplayName: Brittle Rock Slingshot Stone
-CactusSlingShot.DisplayName: Cactus Sling Shot
-Caltrop.DisplayName: Caltrop
-CaterpillarJuiceArrow.DisplayName: Caterpillar Juice Arrow
-ChainGrenadeProj.DisplayName: Chain Grenade Proj
-ChainGrenadeProjExplosion.DisplayName: Chain Grenade Proj Explosion
+BrittleRockSlingshotStone.DisplayName: 碎石弹弓石弹
+CactusSlingShot.DisplayName: 仙人掌弹弓
+Caltrop.DisplayName: 铁蒺藜
+CaterpillarJuiceArrow.DisplayName: 虫汁箭
+ChainGrenadeProj.DisplayName: 连锁手雷
+ChainGrenadeProjExplosion.DisplayName: 连锁手雷·爆炸
 ChainGrenadeSub_Proj.DisplayName: 连锁手雷子弹
 ChainGrenadeSub_ProjExplosion.DisplayName: 连锁手雷子弹·爆炸
-CloudBall.DisplayName: Cloud Ball
-CyanBullet.DisplayName: Cyan Bullet
+CloudBall.DisplayName: 云团
+CyanBullet.DisplayName: 青缎子弹
 CyanVineCrossBow_Proj.DisplayName: 青缎连弩
 CyanVineThrowingSpear_Proj.DisplayName: 青缎投矛
-CyatheaArrow_Proj.DisplayName: "{$Mods.Everglow.Items.Ammo.CyatheaArrow.DisplayName}"
-CyatheaArrow_Spike.DisplayName: "{$Mods.Everglow.Items.Ammo.CyatheaArrow.DisplayName}"
-DiamondBead.DisplayName: Diamond Bead
-DiamondSlingshot.DisplayName: Diamond Slingshot
-EbonwoodSlingshot.DisplayName: Ebonwood Slingshot
-EmeraldBead.DisplayName: Emerald Bead
-EmeraldSlingshot.DisplayName: Emerald Slingshot
-GelBall.DisplayName: Gel Ball
-GelSlingshot.DisplayName: Gel Slingshot
+CyatheaArrow_Proj.DisplayName: 桫椤箭
+CyatheaArrow_Spike.DisplayName: 桫椤箭
+DiamondBead.DisplayName: 钻石弹珠
+DiamondSlingshot.DisplayName: 钻石弹弓
+EbonwoodSlingshot.DisplayName: 乌木弹弓
+EmeraldBead.DisplayName: 祖母绿弹珠
+EmeraldSlingshot.DisplayName: 祖母绿弹弓
+GelBall.DisplayName: 凝胶弹丸
+GelSlingshot.DisplayName: 凝胶弹弓
 GildingRevolver_Hold.DisplayName: 鎏金左轮·手持
-GlowSporeBead.DisplayName: Glow Spore Bead
-GreenThornLauncher_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Ranged.GreenThornBallLauncher.DisplayName}"
-GreenThornLauncher_SubProj.DisplayName: "{$Mods.Everglow.Items.Weapons.Ranged.GreenThornBallLauncher.DisplayName}"
-GunOfAvariceAutoReload.DisplayName: Gun Of Avarice Auto Reload
-GunOfAvariceManualReload.DisplayName: Gun Of Avarice Manual Reload
-HuskburstBullet_Proj.DisplayName: "{$Mods.Everglow.Items.Ammo.HuskburstBullet.DisplayName}"
-HuskburstBullet_SubProj.DisplayName: "{$Mods.Everglow.Items.Ammo.HuskburstBullet.DisplayName}"
-IcedSpear.DisplayName: Iced Spear
-JungleSlingshot.DisplayName: Jungle Slingshot
-JungleSlingshotHit.DisplayName: Jungle Slingshot Hit
+GlowSporeBead.DisplayName: 荧光孢子弹
+GreenThornLauncher_Proj.DisplayName: 青刺球发射器
+GreenThornLauncher_SubProj.DisplayName: 青刺球发射器
+GunOfAvariceAutoReload.DisplayName: 贪婪之铳·自动装填
+GunOfAvariceManualReload.DisplayName: 贪婪之铳·手动装填
+HuskburstBullet_Proj.DisplayName: 碎壳弹
+HuskburstBullet_SubProj.DisplayName: 碎壳弹
+IcedSpear.DisplayName: 冰尖投矛
+JungleSlingshot.DisplayName: 丛林弹弓
+JungleSlingshotHit.DisplayName: 丛林弹弓·命中
 KeroseneLanternFlameThrower_Hold.DisplayName: 煤油灯喷火器·手持
 KeroseneLanternFlameThrower_Shoot.DisplayName: 煤油灯喷火器·射击
 KissOfCthulhu_Projectile.DisplayName: 克苏鲁之吻
-KSSlingshotHit.DisplayName: K S Slingshot Hit
-KSSlingshotHitPink.DisplayName: K S Slingshot Hit Pink
-LampFruitCurrent.DisplayName: Lamp Fruit Current
-LanternFlameBullet.DisplayName: Lantern Flame Bullet
-LanternPhantomBullet.DisplayName: Lantern Phantom Bullet
-LanternZone.DisplayName: Lantern Zone
-LanternZoneBullet.DisplayName: Lantern Zone Bullet
-LightArrow.DisplayName: Light Arrow
-LightBullet.DisplayName: Light Bullet
+KSSlingshotHit.DisplayName: KS弹弓·命中
+KSSlingshotHitPink.DisplayName: KS弹弓·粉色冲击
+LampFruitCurrent.DisplayName: 灯果电流
+LanternFlameBullet.DisplayName: 灯火子弹
+LanternPhantomBullet.DisplayName: 幻灯子弹
+LanternZone.DisplayName: 灯笼结界
+LanternZoneBullet.DisplayName: 灯笼结界·子弹
+LightArrow.DisplayName: 灯油箭
+LightBullet.DisplayName: 灯火弹
 LightStartEffect_Arrow.DisplayName: 光芒·箭
 LightStartEffect_Bullet.DisplayName: 光芒·子弹
-MothArrow.DisplayName: Moth Arrow
-NehemothBullet.DisplayName: Nehemoth Bullet
-NormalAmmo.DisplayName: Normal Ammo
-NormalHit.DisplayName: Normal Hit
-PalmWoodSlingshot.DisplayName: Palm Wood Slingshot
-PearlwoodSlingshot.DisplayName: Pearlwood Slingshot
+MothArrow.DisplayName: 蛾翼箭
+NehemothBullet.DisplayName: 低语者·子弹
+NormalAmmo.DisplayName: 弹弓弹丸
+NormalHit.DisplayName: 弹丸冲击
+PalmWoodSlingshot.DisplayName: 棕榈木弹弓
+PearlwoodSlingshot.DisplayName: 珍珠木弹弓
 PearShapedNeedle_HeldProj.DisplayName: 梨形针·手持
 PearShapedNeedle_Needle.DisplayName: 梨形针·飞针
-PhosphorescenceBullet.DisplayName: Phosphorescence Bullet
-PhosphorescenceGun.DisplayName: Phosphorescence Gun
-RampageShark.DisplayName: Rampage Shark
-RampageSharkHit.DisplayName: Rampage Shark Hit
-RichMahoganySlingshot.DisplayName: Rich Mahogany Slingshot
-RockArrow.DisplayName: Rock Arrow
+PhosphorescenceBullet.DisplayName: 磷光弹
+PhosphorescenceGun.DisplayName: 磷光枪
+RampageShark.DisplayName: 复仇鲨
+RampageSharkHit.DisplayName: 复仇鲨·命中
+RichMahoganySlingshot.DisplayName: 红木弹弓
+RockArrow.DisplayName: 岩甲箭
 RockExplosion_Friendly.DisplayName: 岩爆·友方
 RockSpikeBallista_Proj.DisplayName: 破岩弩炮
-RubyBead.DisplayName: Ruby Bead
-RubySlingshot.DisplayName: Ruby Slingshot
+RubyBead.DisplayName: 红宝石弹珠
+RubySlingshot.DisplayName: 红宝石弹弓
 RustSlingshot_Projectile.DisplayName: 锈弹弓
 RustSlingshot_Weapon.DisplayName: 锈弹弓
-SapphireBead.DisplayName: Sapphire Bead
-SapphireSlingshot.DisplayName: Sapphire Slingshot
-ShadewoodSlingShot.DisplayName: Shadewood Sling Shot
-ShadowWingBow.DisplayName: Shadow Wing Bow
-SpineGun.DisplayName: Spine Gun
-SplieSpineBullet.DisplayName: Splie Spine Bullet
-StarAmmo.DisplayName: Star Ammo
-StarSlingshot.DisplayName: Star Slingshot
-StoneJavelinProjectile.DisplayName: Stone Javelin Projectile
+SapphireBead.DisplayName: 蓝宝石弹珠
+SapphireSlingshot.DisplayName: 蓝宝石弹弓
+ShadewoodSlingShot.DisplayName: 暗影木弹弓
+ShadowWingBow.DisplayName: 影翼巨弓
+SpineGun.DisplayName: 脊骨手枪
+SplieSpineBullet.DisplayName: 脊骨弹
+StarAmmo.DisplayName: 星星弹丸
+StarSlingshot.DisplayName: 星星弹弓
+StoneJavelinProjectile.DisplayName: 石矛
 TendonGreatbow_Arrow.DisplayName: 肌腱大弓·箭
-TendonGreatbowHeld.DisplayName: Tendon Greatbow Held
+TendonGreatbowHeld.DisplayName: 肌腱大弓·手持
 TerraViewerHowitzer_Grenade_Fall_Explosion.DisplayName: 泰拉观察者·榴弹爆炸
 TerraViewerHowitzer_Grenade_Fall.DisplayName: 泰拉观察者·坠落榴弹
 TerraViewerHowitzer_Proj_Flame_Blue.DisplayName: 泰拉观察者·蓝焰
@@ -98,14 +98,14 @@ TerraViewerHowitzer_Proj.DisplayName: 泰拉观察者
 TerraViewerHowitzer_Shoot_Explosion.DisplayName: 泰拉观察者·射击爆炸
 TerraViewerHowitzer_Shoot.DisplayName: 泰拉观察者·射击
 ToothBow_BloodArrow.DisplayName: 獠牙巨弓·血箭
-ToothBow.DisplayName: Tooth Bow
-TopazBead.DisplayName: Topaz Bead
-TopazSlingshot.DisplayName: Topaz Slingshot
+ToothBow.DisplayName: 獠牙巨弓
+TopazBead.DisplayName: 黄玉弹珠
+TopazSlingshot.DisplayName: 黄玉弹弓
 TsunamiShark_Bullet_Hit.DisplayName: 海啸鲨·子弹命中
 TsunamiShark_Bullet.DisplayName: 海啸鲨·子弹
 TsunamiShark_Flame.DisplayName: 海啸鲨·火焰
 TsunamiShark_Marking.DisplayName: 海啸鲨·标记
 TsunamiShark_Missile_Hit.DisplayName: 海啸鲨·导弹命中
 TsunamiShark_Missile.DisplayName: 海啸鲨·导弹
-TsunamiShark.DisplayName: Tsunami Shark
-WoodSlingshot.DisplayName: Wood Slingshot
+TsunamiShark.DisplayName: 海啸鲨
+WoodSlingshot.DisplayName: 木弹弓

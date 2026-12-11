@@ -226,20 +226,20 @@ ExampleStabbingSword: {
 
 ExamplePerson.DisplayName: Example Person
 
-ExampleClubProj.DisplayName: Example Club Proj
+ExampleClubProj.DisplayName: 示例棍棒
 
-ExampleClubSmash.DisplayName: Example Club Smash
+ExampleClubSmash.DisplayName: 示例棍棒·重击
 
 ExampleEverglowYoyo_Projectile.DisplayName: 示例悠悠球
 
-ExampleMeleeProjectile.DisplayName: Example Melee Projectile
+ExampleMeleeProjectile.DisplayName: 示例近战弹幕
 
 ExampleStabbingSword_Pro.DisplayName: 示例刺剑
 
 ExampleStabbingSword_Pro_Stab.DisplayName: 示例刺剑·突刺
 
-ExampleTrailingProjectile.DisplayName: Example Trailing Projectile
+ExampleTrailingProjectile.DisplayName: 示例拖尾弹幕
 
-HandholdProj.DisplayName: Handhold Proj
+HandholdProj.DisplayName: 手持弹幕Ⅰ
 
-HandholdProj2.DisplayName: Handhold Proj2
+HandholdProj2.DisplayName: 手持弹幕Ⅱ

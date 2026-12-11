@@ -1,5 +1,4 @@
 using Newtonsoft.Json;
-using System.Text;
 using Terraria.Localization;
 
 namespace Everglow.Food.FoodUtilities;
@@ -94,26 +93,33 @@ public class FoodDuration
 
 	public string ToBuffTimeString()
 	{
-		var sb = new StringBuilder();
+		double remainingSeconds = Math.Round(seconds + frames / (double)FramesPerSecond, 2);
+		if (hours == 0 && minutes == 0)
+		{
+			return Language.GetTextValue("CommonItemTooltip.SecondDuration", remainingSeconds);
+		}
+
+		if (hours == 0 && remainingSeconds == 0)
+		{
+			return Language.GetTextValue("CommonItemTooltip.MinuteDuration", minutes);
+		}
+
+		var parts = new List<string>(3);
 		if (hours != 0)
 		{
-			sb.Append($"{hours} " + Language.GetTextValue("Mods.Everglow.Common.Hour"));
+			parts.Add(hours + Language.GetTextValue("Misc.ShortHours"));
 		}
 
 		if (minutes != 0)
 		{
-			sb.Append($"{minutes} " + Language.GetTextValue("Mods.Everglow.Common.Minute"));
+			parts.Add(minutes + Language.GetTextValue("Misc.ShortMinutes"));
 		}
 
-		if (seconds != 0 && frames == 0)
+		if (remainingSeconds != 0)
 		{
-			sb.Append($"{seconds} " + Language.GetTextValue("Mods.Everglow.Common.Second"));
+			parts.Add(remainingSeconds + Language.GetTextValue("Misc.ShortSeconds"));
 		}
-		else if (seconds != 0 && frames != 0)
-		{
-			sb.Append($"{(seconds + frames / 60.0).ToString("0.##")} " + Language.GetTextValue("Mods.Everglow.Common.Second"));
-		}
-		sb.Append(" " + Language.GetTextValue("Mods.Everglow.Common.Duration"));
-		return sb.ToString();
+
+		return Language.GetTextValue("Mods.Everglow.Common.Duration", string.Join(" ", parts));
 	}
 }

@@ -8,8 +8,8 @@ AdamantiteClub_Smash.DisplayName: Adamantite Club Smash
 AdamantiteClub.DisplayName: Adamantite Club
 AmberHeadedSpear.DisplayName: Amber Headed Spear
 AmethystHeadedSpear.DisplayName: Amethyst Headed Spear
-ArmOfGiantTreeHeld.DisplayName: "{$Mods.Everglow.Items.Weapons.Melee.ArmOfGiantTree.DisplayName}"
-BladeOfGreenMoss_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Melee.BladeOfGreenMoss.DisplayName}"
+ArmOfGiantTreeHeld.DisplayName: Arm of the Giant Tree
+BladeOfGreenMoss_Proj.DisplayName: Blade of Green Moss
 BloodGoldBayonet_Pro_Stab.DisplayName: Blood Gold Bayonet Thrust
 BloodGoldBayonet_Pro.DisplayName: Blood Gold Bayonet
 BloodyBoneYoyo.DisplayName: Bloody Bone Yoyo
@@ -66,8 +66,8 @@ CyanVineSword_Projectile.DisplayName: Cyan Vine Sword
 DarkMassacreDagger_Projectile_Thrust.DisplayName: Dark Massacre Dagger Thrust
 DarkMassacreDagger_Projectile.DisplayName: Dark Massacre Dagger
 DashingLightEff.DisplayName: Dashing Light Eff
-DevilHeartBayonet_Proj_Stab.DisplayName: "{$Mods.Everglow.Items.Weapons.Melee.DevilHeartBayonet.DisplayName}"
-DevilHeartBayonet_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Melee.DevilHeartBayonet.DisplayName}"
+DevilHeartBayonet_Proj_Stab.DisplayName: Devil Heart Bayonet
+DevilHeartBayonet_Proj.DisplayName: Devil Heart Bayonet
 DivineAscendProj.DisplayName: Divine Ascend Proj
 DragonScaleHammerProj.DisplayName: Dragon Scale Hammer Proj
 DreamStar_Explosion.DisplayName: Dream Star Explosion
@@ -82,10 +82,10 @@ EnchantedBayonet_Pro.DisplayName: Enchanted Bayonet
 EternalNight_Pro_Stab.DisplayName: Eternal Night Thrust
 EternalNight_Pro.DisplayName: Eternal Night
 EternalNight_Shadow.DisplayName: Eternal Night Shadow
-EvilHalbertBarnacle_Proj_Shuttle.DisplayName: "{$Mods.Everglow.Items.Weapons.Melee.EvilHalbertBarnacle.DisplayName}"
-EvilHalbertBarnacle_Proj_Thrust.DisplayName: "{$Mods.Everglow.Items.Weapons.Melee.EvilHalbertBarnacle.DisplayName}"
-EvilHalbertBarnacle_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Melee.EvilHalbertBarnacle.DisplayName}"
-EvilHalbertBarnacle_ShootShuttle.DisplayName: "{$Mods.Everglow.Items.Weapons.Melee.EvilHalbertBarnacle.DisplayName}"
+EvilHalbertBarnacle_Proj_Shuttle.DisplayName: Evil Halberd Barnacle
+EvilHalbertBarnacle_Proj_Thrust.DisplayName: Evil Halberd Barnacle
+EvilHalbertBarnacle_Proj.DisplayName: Evil Halberd Barnacle
+EvilHalbertBarnacle_ShootShuttle.DisplayName: Evil Halberd Barnacle
 FocusRay.DisplayName: Focus Ray
 FryingPan.DisplayName: Frying Pan
 GhostHit.DisplayName: Ghost Hit
@@ -104,7 +104,7 @@ GoldRound.DisplayName: Gold Round
 GoldRoundYoyo.DisplayName: Gold Round Yoyo
 GoldShield_BackTextureSubProj.DisplayName: Gold Shield
 GoldShield.DisplayName: Gold Shield
-HandheldCircularSaw_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Melee.HandheldCircularSaw.DisplayName}"
+HandheldCircularSaw_Proj.DisplayName: Handheld Circular Saw
 HolyBayonet_Pro_Stab.DisplayName: Holy Bayonet Thrust
 HolyBayonet_Pro.DisplayName: Holy Bayonet
 HolyBayonet_Slash.DisplayName: Holy Bayonet Slash
@@ -131,7 +131,7 @@ LeadStabbingSword_Pro_Stab.DisplayName: Lead Stabbing Sword Thrust
 LeadStabbingSword_Pro.DisplayName: Lead Stabbing Sword
 MagicalBoomerangProj.DisplayName: Magical Boomerang Proj
 MagicalBoomerangSubProj.DisplayName: Magical Boomerang Sub Proj
-MeatLantern_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Melee.MeatLantern.DisplayName}"
+MeatLantern_Proj.DisplayName: Meat Lantern
 MechanicMosquito_Mosquito.DisplayName: Mechanic Mosquito Mosquito
 MechanicMosquito_Pro_Stab.DisplayName: Mechanic Mosquito Thrust
 MechanicMosquito_Pro.DisplayName: Mechanic Mosquito

@@ -807,7 +807,7 @@ MangosteenBuff: {
 
 MapoTofuBuff: {
 	DisplayName: 麻婆豆腐
-	Description: TODO
+	Description: 提高生命再生速度
 }
 
 MarshmallowBuff: {

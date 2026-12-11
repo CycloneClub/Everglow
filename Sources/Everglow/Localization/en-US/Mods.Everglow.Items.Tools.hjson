@@ -258,7 +258,12 @@ MetroHelper: {
 
 SightOfTile: {
 	DisplayName: Sight Of Tile
-	Tooltip: ""
+	Tooltip:
+		'''
+		A tool for developers and builders to edit tile maps
+		Includes an editor with built-in guidance
+		Warning: Do not use it to cut out chests
+		'''
 }
 
 VineRepairWand: {

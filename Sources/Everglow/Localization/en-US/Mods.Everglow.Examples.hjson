@@ -131,7 +131,7 @@ TestCooldown4: {
 
 PlayerPenetrationTest: {
 	DisplayName: Player Penetration Test
-	Tooltip: ""
+	Tooltip: Developer item
 }
 
 ElementalResistanceReductionDebuffTest: {

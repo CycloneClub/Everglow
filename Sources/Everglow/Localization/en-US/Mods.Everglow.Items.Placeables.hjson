@@ -10,12 +10,12 @@ AgedGreenCourtWall_Item: {
 
 AirTileItem: {
 	DisplayName: Air Tile Item
-	Tooltip: ""
+	Tooltip: Developer item
 }
 
 AirWallItem: {
 	DisplayName: Air Wall Item
-	Tooltip: ""
+	Tooltip: Developer item
 }
 
 AlgaeCoveredChest_Item: {
@@ -215,7 +215,14 @@ BlueDungeonElevator_Item: {
 
 BlueGlassbulbBand_Item: {
 	DisplayName: Blue Glassbulb Band
-	Tooltip: ""
+	Tooltip:
+		'''
+		Places an anchor for a string of lights
+		Hold this item and right-click the starting anchor, then right-click the destination anchor
+		To remove a string, hold another item and right-click an anchor it connects to
+		Each anchor can start any number of strings but can receive only one
+		Wire the starting anchor to control the lights
+		'''
 }
 
 BoneElevator_Indicator_Lamp_Item: {
@@ -290,7 +297,11 @@ ChainCable_Item: {
 
 ChineseKitchenDoor_Item: {
 	DisplayName: Chinese Kitchen Door
-	Tooltip: ""
+	Tooltip:
+		'''
+		Right-click the door to enter a Chinese kitchen and follow the prompts to run the restaurant
+		Running the restaurant unlocks new recipes
+		'''
 }
 
 ChinesePartitionLamp: {
@@ -360,7 +371,7 @@ CrackedForestThrone_Item: {
 
 CreatPineTree: {
 	DisplayName: Creat Pine Tree
-	Tooltip: ""
+	Tooltip: Developer item
 }
 
 CrimsonOrbStonePost: {
@@ -580,7 +591,7 @@ FleshElevator_Item: {
 
 FloorScaleForPlayers_Item: {
 	DisplayName: Floor Scale For Players
-	Tooltip: ""
+	Tooltip: Stand on the scale to identify yourself to the Furnace Area's contribution system
 }
 
 FluorescentLeafStaff: {
@@ -700,7 +711,7 @@ GiantCampFire: {
 
 GiantFurnacePlaceItem: {
 	DisplayName: Giant Furnace Place Item
-	Tooltip: ""
+	Tooltip: It really is that big
 }
 
 GiantGhostClawBarnacle_Item: {
@@ -945,7 +956,14 @@ GreenDungeonElevator_Item: {
 
 GreenGlassbulbBand_Item: {
 	DisplayName: Green Glassbulb Band
-	Tooltip: ""
+	Tooltip:
+		'''
+		Places an anchor for a string of lights
+		Hold this item and right-click the starting anchor, then right-click the destination anchor
+		To remove a string, hold another item and right-click an anchor it connects to
+		Each anchor can start any number of strings but can receive only one
+		Wire the starting anchor to control the lights
+		'''
 }
 
 GreenRelicBrick_Item: {
@@ -1165,7 +1183,7 @@ JellyBallSecretionWall_Item: {
 
 KelpMoss_LargeCreate: {
 	DisplayName: Large Kelp Moss Placer
-	Tooltip: ""
+	Tooltip: Developer item
 }
 
 KingJellyBallRelic: {
@@ -1350,7 +1368,14 @@ LesionElevator_Item: {
 
 LightbulbBand_Item: {
 	DisplayName: Lightbulb Band
-	Tooltip: ""
+	Tooltip:
+		'''
+		Places an anchor for a string of lights
+		Hold this item and right-click the starting anchor, then right-click the destination anchor
+		To remove a string, hold another item and right-click an anchor it connects to
+		Each anchor can start any number of strings but can receive only one
+		Wire the starting anchor to control the lights
+		'''
 }
 
 LihzahrdElevator_Indicator_Lamp_Item: {
@@ -1410,7 +1435,7 @@ MartianElevator_Item: {
 
 MeltingButton_Item: {
 	DisplayName: Melting Button
-	Tooltip: ""
+	Tooltip: Press to melt the contents of the Furnace Melting Chests into heat and earn furnace points
 }
 
 MeteoriteElevator_Indicator_Lamp_Item: {
@@ -1590,7 +1615,14 @@ QuestCounter_Item: {
 
 RedGlassbulbBand_Item: {
 	DisplayName: Red Glassbulb Band
-	Tooltip: ""
+	Tooltip:
+		'''
+		Places an anchor for a string of lights
+		Hold this item and right-click the starting anchor, then right-click the destination anchor
+		To remove a string, hold another item and right-click an anchor it connects to
+		Each anchor can start any number of strings but can receive only one
+		Wire the starting anchor to control the lights
+		'''
 }
 
 ReefElevator_Indicator_Lamp_Item: {
@@ -1645,7 +1677,7 @@ RoadSignPost_ToArena_Item: {
 
 RoomBlackBox_Item: {
 	DisplayName: Room Black Box
-	Tooltip: ""
+	Tooltip: Developer item
 }
 
 RubyDarkGoldChest_BloodyChurch_Item: {
@@ -1680,7 +1712,7 @@ SandstoneElevator_Item: {
 
 ServingCounter_ChineseStyle_Item: {
 	DisplayName: Chinese-Style Serving Counter
-	Tooltip: ""
+	Tooltip: Place the requested dish on the counter or toss it over the top to complete an order
 }
 
 ShabbyPylonItem: {
@@ -2325,12 +2357,12 @@ WoodenElevator_Item: {
 
 WoodenRoomDoor_Exit_Item: {
 	DisplayName: Wooden Room Door Exit
-	Tooltip: ""
+	Tooltip: Right-click to leave the room
 }
 
 WoodenRoomDoor_Item: {
 	DisplayName: Wooden Room Door
-	Tooltip: ""
+	Tooltip: Right-click to enter a wooden room
 }
 
 WornForestChest_Item: {

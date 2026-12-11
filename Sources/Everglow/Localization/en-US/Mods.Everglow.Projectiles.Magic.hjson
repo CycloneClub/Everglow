@@ -2,9 +2,9 @@ AmberBall.DisplayName: Amber Ball
 AmberLiquidProj_Explosion.DisplayName: Amber Liquid Explosion
 AmberLiquidProj.DisplayName: Amber Liquid Proj
 AmberMagicOrb.DisplayName: Amber Magic Orb
-AncientSyringe_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.AncientSyringe.DisplayName}"
-BacterialAgent_Explosion.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.BacterialAgent.DisplayName}"
-BacterialAgent_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.BacterialAgent.DisplayName}"
+AncientSyringe_Proj.DisplayName: Ancient Syringe
+BacterialAgent_Explosion.DisplayName: Bacterial Agent
+BacterialAgent_Proj.DisplayName: Bacterial Agent
 BlackHole.DisplayName: Black Hole
 BloodySwamp_Area.DisplayName: Bloody Swamp Area
 BloodySwamp_Shoot_Area.DisplayName: Bloody Swamp Shot Area
@@ -49,9 +49,9 @@ DemonScytheArray.DisplayName: Demon Scythe Array
 DemonScytheBook.DisplayName: Demon Scythe Book
 DemonScythePlus.DisplayName: Demon Scythe Plus
 DemonScythePlusCrack.DisplayName: Demon Scythe Plus Crack
-DevilHeartStaff_Proj_II.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.DevilHeartStaff.DisplayName}"
-DevilHeartStaff_Proj_Kill.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.DevilHeartStaff.DisplayName}"
-DevilHeartStaff_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.DevilHeartStaff.DisplayName}"
+DevilHeartStaff_Proj_II.DisplayName: Devil Heart Staff
+DevilHeartStaff_Proj_Kill.DisplayName: Devil Heart Staff
+DevilHeartStaff_Proj.DisplayName: Devil Heart Staff
 DreamWeaver_Hit.DisplayName: Dream Weaver Hit
 DreamWeaver_Proj.DisplayName: Dream Weaver
 DreamWeaver_Rain.DisplayName: Dream Weaver Rain
@@ -59,8 +59,8 @@ DreamWeaverArray.DisplayName: Dream Weaver Array
 DreamWeaverBall.DisplayName: Dream Weaver Ball
 DreamWeaverBook.DisplayName: Dream Weaver Book
 DreamWeaverII.DisplayName: Dream Weaver I I
-EmptyWaterStaff_Proj_Bubble.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.EmptyWaterStaff.DisplayName}"
-EmptyWaterStaff_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.EmptyWaterStaff.DisplayName}"
+EmptyWaterStaff_Proj_Bubble.DisplayName: Empty Water Staff
+EmptyWaterStaff_Proj.DisplayName: Empty Water Staff
 EyeOfAnabiosis_MagicCircleBack.DisplayName: Eye of Anabiosis Magic Circle Back
 EyeOfAnabiosis_MagicCircleFront.DisplayName: Eye of Anabiosis Magic Circle Front
 EyeOfAnabiosis_Matrix.DisplayName: Eye of Anabiosis Matrix
@@ -95,10 +95,10 @@ GoldenShowerArray.DisplayName: Golden Shower Array
 GoldenShowerBomb.DisplayName: Golden Shower Bomb
 GoldenShowerBook.DisplayName: Golden Shower Book
 GoldenShowerII.DisplayName: Golden Shower I I
-GreenSungloShield_A.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.GreenSungloStaff.DisplayName}"
-GreenSungloShield_B.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.GreenSungloStaff.DisplayName}"
-GreenSungloSpore.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.GreenSungloStaff.DisplayName}"
-GreenSungloThorns.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.GreenSungloStaff.DisplayName}"
+GreenSungloShield_A.DisplayName: Green Sunglo Staff
+GreenSungloShield_B.DisplayName: Green Sunglo Staff
+GreenSungloSpore.DisplayName: Green Sunglo Staff
+GreenSungloThorns.DisplayName: Green Sunglo Staff
 HexaCrystalStaff_Proj.DisplayName: Hexa Crystal Staff
 HexaCrystalStaff_ProjExplosion.DisplayName: Hexa Crystal Staff Explosion
 HexaCrystalStaff_SubProj.DisplayName: Hexa Crystal Shard
@@ -135,9 +135,9 @@ MeltingFireRing.DisplayName: Melting Fire Ring
 MillionLightStaff_Proj.DisplayName: Million Light Staff
 MissileExplosion.DisplayName: Missile Explosion
 MissileProj.DisplayName: Missile Proj
-MossySpell_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.MossySpell.DisplayName}"
-MossySpellArray.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.MossySpell.DisplayName}"
-MossySpellBook.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.MossySpell.DisplayName}"
+MossySpell_Proj.DisplayName: Mossy Spell
+MossySpellArray.DisplayName: Mossy Spell
+MossySpellBook.DisplayName: Mossy Spell
 NavyThunder.DisplayName: Navy Thunder
 NavyThunderBomb.DisplayName: Navy Thunder Bomb
 NewWaterBolt.DisplayName: New Water Bolt
@@ -145,8 +145,8 @@ NightfireStaff_Projectile.DisplayName: Nightfire Staff
 Pycnidium_Explosion.DisplayName: Pycnidium Explosion
 RazorbladeTyphoonArray.DisplayName: Razorblade Typhoon Array
 RazorbladeTyphoonBook.DisplayName: Razorblade Typhoon Book
-RedAlgaeMagicSpellBook_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.RedAlgaeMagicSpellBook.DisplayName}"
-RedAlgaeMagicStaff_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Magic.RedAlgaeMagicStaff.DisplayName}"
+RedAlgaeMagicSpellBook_Proj.DisplayName: Crimson Moon Algae Spell Book
+RedAlgaeMagicStaff_Proj.DisplayName: Crimson Moon Algae Magic Staff
 RipplingWave.DisplayName: Rippling Wave
 RockQuake_Proj.DisplayName: Rock Quake
 SkullHand.DisplayName: Skull Hand

@@ -27,16 +27,16 @@ Guard_Of_YggdrasilTown: {
 	DisplayName: 天穹引路人
 
 	TownNPCMood: {
-		Content: I am content.
-		DislikeBiome: I dislike {BiomeName}.
-		DislikeCrowded: I dislike how crowded I am.
-		FarFromHome: I am too far from home.
-		HateCrowded: I hate how crowded I am.
-		LikeBiome: I like {BiomeName}.
-		LikeNPC_Princess: I like {NPCName}.
-		LoveSpace: I love having so much space.
-		NoHome: I hate not having a home.
-		Princess_LovesNPC: I like {NPCName}.
+		Content: 我对现在的生活挺满意。
+		DislikeBiome: 我不喜欢{BiomeName}。
+		DislikeCrowded: 这里太挤了。
+		FarFromHome: 我离家太远了。
+		HateCrowded: 这么多人挤在一起，真让人受不了！
+		LikeBiome: 我喜欢{BiomeName}。
+		LikeNPC_Princess: 我喜欢{NPCName}。
+		LoveSpace: 这里真宽敞，我太喜欢了！
+		NoHome: 我讨厌无家可归的感觉。
+		Princess_LovesNPC: 我喜欢{NPCName}。
 	}
 }
 
@@ -56,16 +56,16 @@ Acytaea: {
 	DisplayName: 雅斯塔亚
 
 	TownNPCMood: {
-		Content: I am content.
-		DislikeBiome: I dislike {BiomeName}.
-		DislikeCrowded: I dislike how crowded I am.
-		FarFromHome: I am too far from home.
-		HateCrowded: I hate how crowded I am.
-		LikeBiome: I like {BiomeName}.
-		LikeNPC_Princess: I like {NPCName}.
-		LoveSpace: I love having so much space.
-		NoHome: I hate not having a home.
-		Princess_LovesNPC: I like {NPCName}.
+		Content: 我对现在的生活挺满意。
+		DislikeBiome: 我不喜欢{BiomeName}。
+		DislikeCrowded: 这里太挤了。
+		FarFromHome: 我离家太远了。
+		HateCrowded: 这么多人挤在一起，真让人受不了！
+		LikeBiome: 我喜欢{BiomeName}。
+		LikeNPC_Princess: 我喜欢{NPCName}。
+		LoveSpace: 这里真宽敞，我太喜欢了！
+		NoHome: 我讨厌无家可归的感觉。
+		Princess_LovesNPC: 我喜欢{NPCName}。
 	}
 }
 

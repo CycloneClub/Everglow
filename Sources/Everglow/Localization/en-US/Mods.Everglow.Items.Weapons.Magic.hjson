@@ -5,12 +5,12 @@ AmberMagicOrb: {
 
 AncientSyringe: {
 	DisplayName: Ancient Syringe
-	Tooltip: ""
+	Tooltip: Injects enemies with infectious spores
 }
 
 BacterialAgent: {
 	DisplayName: Bacterial Agent
-	Tooltip: ""
+	Tooltip: Releases infectious spores when thrown
 }
 
 BloodySwamp: {
@@ -24,7 +24,7 @@ BloodySwamp: {
 
 BoneFeatherMagic: {
 	DisplayName: Bone Feather Magic
-	Tooltip: ""
+	Tooltip: Teaches a spell that fires bone feathers like darts
 }
 
 BronzeLotusLamp: {
@@ -38,7 +38,11 @@ BronzeLotusLamp: {
 
 CreamChocolateCupStaff: {
 	DisplayName: Cream Chocolate Cup Staff
-	Tooltip: ""
+	Tooltip:
+		'''
+		Fires chunks of chocolate in different shapes
+		Right-click to squeeze out a stream of cream with extra force
+		'''
 }
 
 CyanAmberStaff: {
@@ -100,12 +104,12 @@ FeatheredStaff: {
 
 FeatherMagic: {
 	DisplayName: Feather Magic
-	Tooltip: ""
+	Tooltip: Teaches a spell that fires feathers like darts
 }
 
 FireFeatherMagic: {
 	DisplayName: Fire Feather Magic
-	Tooltip: ""
+	Tooltip: Teaches a spell that fires fiery feathers like darts
 }
 
 FlowLightMissile: {
@@ -120,12 +124,17 @@ FlurryingBlades: {
 
 FreezeFeatherMagic: {
 	DisplayName: Freeze Feather Magic
-	Tooltip: ""
+	Tooltip: Teaches a spell that fires icy feathers like darts
 }
 
 FrostBomb: {
 	DisplayName: Frost Bomb
-	Tooltip: ""
+	Tooltip:
+		'''
+		Left-click to fire a small bomb that explodes on landing
+		Right-click to fire a large bomb that detonates on contact with an enemy or a small bomb
+		The explosion inflicts Frostburn on nearby enemies
+		'''
 }
 
 GlowBeadGun: {
@@ -154,7 +163,7 @@ IntroductiontoThermalElectricity: {
 
 LanternBombRemoteControl: {
 	DisplayName: Lantern Bomb Remote Control
-	Tooltip: ""
+	Tooltip: Developer item containing high explosives. Misuse can destroy your world.
 }
 
 LightBeamStaff: {
@@ -168,7 +177,7 @@ LightBeamStaff: {
 
 LilyHarp: {
 	DisplayName: Lily Harp
-	Tooltip: ""
+	Tooltip: Plays notes that home in on enemies
 }
 
 MagicOfLightAndShadow: {
@@ -243,7 +252,7 @@ SpringOfQuicksand: {
 
 ThunderFlower: {
 	DisplayName: Thunder Flower
-	Tooltip: ""
+	Tooltip: Fires a ball of lightning
 }
 
 ToothMagicBall: {

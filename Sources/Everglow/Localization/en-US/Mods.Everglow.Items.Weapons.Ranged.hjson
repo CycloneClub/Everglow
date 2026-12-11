@@ -1,11 +1,11 @@
 AmbiguousNight: {
 	DisplayName: Ambiguous Night
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 AmethystSlingshot: {
 	DisplayName: Amethyst Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 ArcI: {
@@ -24,7 +24,7 @@ ArmorPiercingBlaster: {
 
 BorealWoodSlingshot: {
 	DisplayName: Boreal Wood Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 BoulderCatapult: {
@@ -52,7 +52,7 @@ BrittleRockSlingshot: {
 
 CactusSlingShot: {
 	DisplayName: Cactus Sling Shot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 Caltrop: {
@@ -77,7 +77,7 @@ CloudBall: {
 
 CloudGun: {
 	DisplayName: Cloud Gun
-	Tooltip: ""
+	Tooltip: Launches cloud clusters
 }
 
 CyanVineBow: {
@@ -117,22 +117,22 @@ DevilHeartGun: {
 
 DiamondSlingshot: {
 	DisplayName: Diamond Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 EbonwoodSlingshot: {
 	DisplayName: Ebonwood Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 EmeraldSlingshot: {
 	DisplayName: Emerald Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 GelSlingshot: {
 	DisplayName: Gel Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 GildingRevolver: {
@@ -177,7 +177,7 @@ IcedSpear: {
 
 JungleSlingshot: {
 	DisplayName: Jungle Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 KeroseneLanternFlameThrower: {
@@ -220,12 +220,12 @@ Nehemoth: {
 
 PalmWoodSlingshot: {
 	DisplayName: Palm Wood Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 PearlwoodSlingshot: {
 	DisplayName: Pearlwood Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 PearShapedNeedle: {
@@ -247,7 +247,7 @@ PhosphorescenceGun: {
 
 RampageShark: {
 	DisplayName: Rampage Shark
-	Tooltip: ""
+	Tooltip: Overheats after sustained use, increasing fire rate at the cost of accuracy
 }
 
 RazorbeakBow: {
@@ -262,7 +262,7 @@ RazorbeakBow: {
 
 RichMahoganySlingshot: {
 	DisplayName: Rich Mahogany Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 RockSpikeBallista: {
@@ -272,7 +272,7 @@ RockSpikeBallista: {
 
 RubySlingshot: {
 	DisplayName: Ruby Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 RustSlingshot: {
@@ -282,7 +282,7 @@ RustSlingshot: {
 
 SapphireSlingshot: {
 	DisplayName: Sapphire Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 SevenShotGun: {
@@ -292,7 +292,7 @@ SevenShotGun: {
 
 ShadewoodSlingShot: {
 	DisplayName: Shadewood Sling Shot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 ShadowWingBow: {
@@ -318,7 +318,7 @@ SpineGun: {
 
 StarSlingshot: {
 	DisplayName: Star Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 StoneJavelin: {
@@ -343,17 +343,21 @@ ToothBow: {
 
 TopazSlingshot: {
 	DisplayName: Topaz Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 TsunamiShark: {
 	DisplayName: Tsunami Shark
-	Tooltip: ""
+	Tooltip:
+		'''
+		Right-click to mark an enemy
+		Hits release shark missiles that home in on the marked target
+		'''
 }
 
 WoodSlingshot: {
 	DisplayName: Wood Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 EldamberBow: {

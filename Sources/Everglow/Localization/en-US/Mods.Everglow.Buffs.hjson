@@ -48,17 +48,17 @@ ArcticshellfishWarshipBuff: {
 
 Armor15Cracked: {
 	DisplayName: Armor15 Cracked
-	Description: ""
+	Description: Defense reduced by 15
 }
 
 AuburnBell: {
 	DisplayName: Auburn Bell
-	Description: ""
+	Description: An auburn rod fights for you
 }
 
 AuburnSelfReinforcing: {
 	DisplayName: Auburn Self Reinforcing
-	Description: ""
+	Description: Gain one minion slot while your life slowly drains
 }
 
 B_52Buff: {
@@ -73,7 +73,7 @@ BaconBuff: {
 
 BadrBuff: {
 	DisplayName: Badr Buff
-	Description: ""
+	Description: Lights the way ahead
 }
 
 BakedMusselBuff: {
@@ -121,7 +121,7 @@ BlackCurrantBuff: {
 
 BloodCultistBuff: {
 	DisplayName: Blood Cultist Buff
-	Description: ""
+	Description: Slowly regenerates life
 }
 
 BloodDrinking: {
@@ -207,7 +207,7 @@ CaramelPuddingBuff: {
 
 Charred: {
 	DisplayName: Charred
-	Description: ""
+	Description: Greatly reduces defense and rapidly drains life
 }
 
 CherryBuff: {
@@ -290,17 +290,17 @@ CrossHair: {
 
 CyanVineRingCrit: {
 	DisplayName: Cyan Vine Ring Crit
-	Description: ""
+	Description: Increases critical strike chance by 5%
 }
 
 DeadBeetleEggBuff: {
 	DisplayName: Dead Beetle Egg Buff
-	Description: ""
+	Description: A reanimated beetle skeleton fights for you
 }
 
 DeathFlame: {
 	DisplayName: Death Flame
-	Description: ""
+	Description: The closer you come to death, the more you fear it
 }
 
 DevilHeartGyroscopeBuff: {
@@ -372,7 +372,7 @@ EscargotBuff: {
 
 EvilMusicRemnant: {
 	DisplayName: Evil Music Remnant
-	Description: ""
+	Description: You play a score lost to the ages
 }
 
 FireflyInferno: {
@@ -507,7 +507,7 @@ HasHitByResistenceWireBayonet: {
 
 HexaCrystalWeak: {
 	DisplayName: Hexa Crystal Weak
-	Description: ""
+	Description: Take more damage from attacks imbued with twilight crystals
 }
 
 HotdogBuff: {
@@ -522,7 +522,7 @@ IceCreamBuff: {
 
 IstafelsSunfireGraspFireBallBuff: {
 	DisplayName: Istafels Sunfire Grasp Fire Ball Buff
-	Description: ""
+	Description: Deal magic damage to charge the fireball
 }
 
 IstafelsSunfireGraspSkillBuff: {
@@ -532,12 +532,12 @@ IstafelsSunfireGraspSkillBuff: {
 
 JellyBallStick: {
 	DisplayName: Jelly Ball Stick
-	Description: ""
+	Description: Greatly reduces movement speed
 }
 
 JellyBubbleMount: {
 	DisplayName: Jelly Bubble Mount
-	Description: ""
+	Description: Keeps you unsteadily afloat
 }
 
 KiwiFruitBuff: {
@@ -565,7 +565,7 @@ KiwiJuiceBuff: {
 
 LampWoodSeedBuff: {
 	DisplayName: Lamp Wood Seed Buff
-	Description: ""
+	Description: A light yet to sprout
 }
 
 LaserWormBuff: {
@@ -590,7 +590,7 @@ LemonBuff: {
 
 LichenInfected: {
 	DisplayName: Lichen Infected
-	Description: ""
+	Description: It spreads through living hosts
 }
 
 LifeRotten: {
@@ -633,7 +633,7 @@ MangosteenBuff: {
 
 MapoTofuBuff: {
 	DisplayName: Mapo Tofu Buff
-	Description: ""
+	Description: Increases life regeneration
 }
 
 MarshmallowBuff: {
@@ -643,7 +643,7 @@ MarshmallowBuff: {
 
 MeltingSideGyroscopeBuff: {
 	DisplayName: Melting Side Gyroscope Buff
-	Description: ""
+	Description: Strike the gyroscope with a whip to charge it
 }
 
 MilkCartonBuff: {
@@ -755,7 +755,7 @@ PhoBuff: {
 
 Photolysis: {
 	DisplayName: Photolysis
-	Description: ""
+	Description: Your blood burns when exposed to light
 }
 
 Photophore_LightPetBuff: {
@@ -1018,7 +1018,7 @@ SpritialDamage: {
 
 StaminaEnergyBuff: {
 	DisplayName: Stamina Energy Buff
-	Description: ""
+	Description: Grants extra stamina when using stabbing swords
 }
 
 StarCrack: {
@@ -1122,7 +1122,7 @@ TuskCursed: {
 
 TuskStaff: {
 	DisplayName: Tusk Staff
-	Description: ""
+	Description: A flying tusk fights for you
 }
 
 UnfortuneCurse: {
@@ -1195,7 +1195,7 @@ YellowImmune: {
 
 YggdrasilStoneGyroscopeBuff: {
 	DisplayName: Yggdrasil Stone Gyroscope Buff
-	Description: ""
+	Description: Strike the gyroscope with a whip to charge it
 }
 
 JumpPotionBuff: {

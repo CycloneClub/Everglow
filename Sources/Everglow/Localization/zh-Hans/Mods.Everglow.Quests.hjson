@@ -11,6 +11,27 @@ TownAccessCard_Quest: {
 	}
 }
 
+FurnaceGuide_Quest: {
+	DisplayName: "炉心区操作指南"
+	Description: "使用炉心区地磅和熔炉熔炼箱完成一次熔炼。获得的点数可在炉心商店使用。"
+	Hint: "进入天穹镇的炉心区。"
+	Objectives: [
+		{
+			ObjectiveText: "站上炉心区地磅。"
+			Description: "查看炉心热值贡献板上的累计点数，领取 1 块练习用木材。"
+		}
+		{
+			ObjectiveText: "留在地磅上，打开熔炼箱，放入木材并查看预估点数。"
+			Description: "也可使用其他预估点数大于 0 的物品。预览值仅对应当前熔炼箱。"
+		}
+		{
+			ObjectiveText: "累计获得至少 1 点炉心贡献。已有贡献计入此目标。"
+			Description: "需要点数时，取出要保留的物品，再确认熔炼。熔炼会清空触发位置 15 格半径内的所有熔炼箱。"
+		}
+	]
+	Credited: "累计炉心贡献为 {0} 点。"
+}
+
 KingJellyBall_Quest: {
 	DisplayName: "球冻王"
 	Description: "探索球冻温床，制作球冻大福并挑战球冻王。"

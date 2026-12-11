@@ -34,7 +34,7 @@ BluePedal: {
 }
 
 Broccoli: {
-	DisplayName: Broccoli
+	DisplayName: 西兰花
 	Tooltip: ""
 }
 
@@ -44,7 +44,7 @@ BrokenMiningLamp: {
 }
 
 Carrot: {
-	DisplayName: Carrot
+	DisplayName: 胡萝卜
 	Tooltip: ""
 }
 
@@ -59,12 +59,12 @@ CelticKeyStone: {
 }
 
 ChoppedPoultry: {
-	DisplayName: Chopped Poultry
+	DisplayName: 切碎的禽肉
 	Tooltip: ""
 }
 
 ChoppedScallion: {
-	DisplayName: Chopped Scallion
+	DisplayName: 葱花
 	Tooltip: ""
 }
 
@@ -79,12 +79,12 @@ CrystalNucleusOfJellyKing: {
 }
 
 Cucumber: {
-	DisplayName: Cucumber
+	DisplayName: 黄瓜
 	Tooltip: ""
 }
 
 CucumberPieces: {
-	DisplayName: Cucumber Pieces
+	DisplayName: 黄瓜块
 	Tooltip: ""
 }
 
@@ -109,17 +109,17 @@ DevilHeartIronBar_Item: {
 }
 
 Doubanjiang: {
-	DisplayName: Doubanjiang
+	DisplayName: 豆瓣酱
 	Tooltip: ""
 }
 
 Eggplant: {
-	DisplayName: Eggplant
+	DisplayName: 茄子
 	Tooltip: ""
 }
 
 EggplantCubes: {
-	DisplayName: Eggplant Cubes
+	DisplayName: 茄丁
 	Tooltip: ""
 }
 
@@ -139,7 +139,7 @@ FleshOfVampireMat: {
 }
 
 Flour: {
-	DisplayName: Flour
+	DisplayName: 面粉
 	Tooltip: ""
 }
 
@@ -149,12 +149,12 @@ FlowerBrochure: {
 }
 
 FrogMeat: {
-	DisplayName: Frog Meat
+	DisplayName: 蛙肉
 	Tooltip: ""
 }
 
 Garlic: {
-	DisplayName: Garlic
+	DisplayName: 大蒜
 	Tooltip: ""
 }
 
@@ -179,17 +179,17 @@ GoldWhip: {
 }
 
 GreenCrab: {
-	DisplayName: Green Crab
+	DisplayName: 青蟹
 	Tooltip: ""
 }
 
 GroundMeat: {
-	DisplayName: Ground Meat
+	DisplayName: 肉末
 	Tooltip: ""
 }
 
 GroundPotato: {
-	DisplayName: Ground Potato
+	DisplayName: 土豆泥
 	Tooltip: ""
 }
 
@@ -229,7 +229,7 @@ MagicosCrystal: {
 }
 
 MincedGarlic: {
-	DisplayName: Minced Garlic
+	DisplayName: 蒜末
 	Tooltip: ""
 }
 
@@ -259,12 +259,12 @@ PinkSun: {
 }
 
 Potato: {
-	DisplayName: Potato
+	DisplayName: 土豆
 	Tooltip: ""
 }
 
 Poultry: {
-	DisplayName: Poultry
+	DisplayName: 禽肉
 	Tooltip: ""
 }
 
@@ -279,22 +279,22 @@ PurpleTail: {
 }
 
 Radish: {
-	DisplayName: Radish
+	DisplayName: 萝卜
 	Tooltip: ""
 }
 
 RawEgg: {
-	DisplayName: Raw Egg
+	DisplayName: 生鸡蛋
 	Tooltip: ""
 }
 
 RawSteak: {
-	DisplayName: Raw Steak
+	DisplayName: 生牛排
 	Tooltip: ""
 }
 
 RawXiaoLongBao: {
-	DisplayName: Raw Xiao Long Bao
+	DisplayName: 生小笼包
 	Tooltip: ""
 }
 
@@ -304,7 +304,7 @@ RedFlame: {
 }
 
 Rice: {
-	DisplayName: Rice
+	DisplayName: 大米
 	Tooltip: ""
 }
 
@@ -314,7 +314,7 @@ RodWing: {
 }
 
 Scallion: {
-	DisplayName: Scallion
+	DisplayName: 葱
 	Tooltip: ""
 }
 
@@ -324,7 +324,7 @@ ShallowNight: {
 }
 
 SichuanPepper: {
-	DisplayName: Sichuan Pepper
+	DisplayName: 花椒
 	Tooltip: ""
 }
 
@@ -334,12 +334,12 @@ SilverClock: {
 }
 
 SpicyPepperRing: {
-	DisplayName: Spicy Pepper Ring
+	DisplayName: 辣椒圈
 	Tooltip: ""
 }
 
 Spinach: {
-	DisplayName: Spinach
+	DisplayName: 菠菜
 	Tooltip: ""
 }
 
@@ -349,22 +349,22 @@ StoneTusk: {
 }
 
 Tofu: {
-	DisplayName: Tofu
+	DisplayName: 豆腐
 	Tooltip: ""
 }
 
 TofuCubes: {
-	DisplayName: Tofu Cubes
+	DisplayName: 豆腐块
 	Tooltip: ""
 }
 
 Tomato: {
-	DisplayName: Tomato
+	DisplayName: 番茄
 	Tooltip: ""
 }
 
 TomatoPieces: {
-	DisplayName: Tomato Pieces
+	DisplayName: 番茄块
 	Tooltip: ""
 }
 

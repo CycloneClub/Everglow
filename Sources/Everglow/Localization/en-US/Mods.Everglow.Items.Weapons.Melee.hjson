@@ -10,7 +10,7 @@ Acytaea_Sword_Item: {
 
 AdamantiteClub_Item: {
 	DisplayName: Adamantite Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 AmberHeadedSpear: {
@@ -76,7 +76,7 @@ BlueRibbonBayonet: {
 
 BorealWoodClub_Item: {
 	DisplayName: Boreal Wood Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 CactusBall: {
@@ -90,7 +90,7 @@ CactusBall: {
 
 CactusClub_Item: {
 	DisplayName: Cactus Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 CeremonialBlade: {
@@ -110,17 +110,17 @@ CheeseYoyo: {
 
 ChlorophyteClub_Item: {
 	DisplayName: Chlorophyte Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 CobaltClub_Item: {
 	DisplayName: Cobalt Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 ComingGhost: {
 	DisplayName: Coming Ghost
-	Tooltip: ""
+	Tooltip: Attacks have a chance to summon a ghostly claw that strikes a random enemy at any distance
 }
 
 CopperBayonet: {
@@ -130,17 +130,17 @@ CopperBayonet: {
 
 CopperClub_Item: {
 	DisplayName: Copper Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 CorruptClub_Item: {
 	DisplayName: Corrupt Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 CrimsonClub_Item: {
 	DisplayName: Crimson Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 CrutchBayonet: {
@@ -150,7 +150,7 @@ CrutchBayonet: {
 
 CrystalClub_Item: {
 	DisplayName: Crystal Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 CurseClub_Item: {
@@ -160,12 +160,12 @@ CurseClub_Item: {
 
 CurseFlameStabbingSword: {
 	DisplayName: Curse Flame Stabbing Sword
-	Tooltip: ""
+	Tooltip: Sets enemies ablaze with cursed flames!
 }
 
 CyanFrost: {
 	DisplayName: Cyan Frost
-	Tooltip: ""
+	Tooltip: Inflicts Frostburn
 }
 
 CyanVineShortsword: {
@@ -200,17 +200,17 @@ DreamStar: {
 
 EbonwoodClub_Item: {
 	DisplayName: Ebonwood Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 EnchantedBayonet: {
 	DisplayName: Enchanted Bayonet
-	Tooltip: ""
+	Tooltip: Right-click for a heavy thrust that releases a blade of energy unaffected by gravity
 }
 
 EternalNight: {
 	DisplayName: Eternal Night
-	Tooltip: ""
+	Tooltip: Hits can unleash a spectral blade that pursues enemies
 }
 
 EvilHalbertBarnacle: {
@@ -225,12 +225,12 @@ EvilHalbertBarnacle: {
 
 FryingPanItem: {
 	DisplayName: Frying Pan Item
-	Tooltip: ""
+	Tooltip: Right-click for a heavy strike
 }
 
 Glow: {
 	DisplayName: Glow
-	Tooltip: ""
+	Tooltip: Slashes with golden light and calls down blue starlight
 }
 
 GlowWoodSword: {
@@ -242,7 +242,7 @@ GlowWoodSword: {
 
 GoldClub_Item: {
 	DisplayName: Gold Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 GoldenStabbingSword: {
@@ -282,7 +282,7 @@ IchorClub_Item: {
 
 IronClub_Item: {
 	DisplayName: Iron Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 IronStabbingSword: {
@@ -312,7 +312,7 @@ LanternYoyo: {
 
 LeadClub_Item: {
 	DisplayName: Lead Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 LeadStabbingSword: {
@@ -351,7 +351,7 @@ MechanismHalberd: {
 
 MeteorClub_Item: {
 	DisplayName: Meteor Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 MothYoyo: {
@@ -362,12 +362,12 @@ MothYoyo: {
 
 MythrilClub_Item: {
 	DisplayName: Mythril Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 OrichalcumClub_Item: {
 	DisplayName: Orichalcum Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 PalladiumClub_Item: {
@@ -377,12 +377,12 @@ PalladiumClub_Item: {
 
 PalmWoodClub_Item: {
 	DisplayName: Palm Wood Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 PearlwoodClub_Item: {
 	DisplayName: Pearlwood Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 PineStab: {
@@ -392,7 +392,7 @@ PineStab: {
 
 PlatinumClub_Item: {
 	DisplayName: Platinum Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 PlatinumStabbingSword: {
@@ -402,12 +402,21 @@ PlatinumStabbingSword: {
 
 PrimordialJadeWinged_Spear: {
 	DisplayName: Primordial Jade Winged-Spear
-	Tooltip: ""
+	Tooltip:
+		'''
+		Attacking from sufficient height turns the attack into a downward slam
+		Right-click to thrust in any direction
+		'''
 }
 
 PrisonFireBayonet: {
 	DisplayName: Prison Fire Bayonet
-	Tooltip: ""
+	Tooltip:
+		'''
+		Sets enemies on fire!
+		Cannot ignite enemies in water, but deals double damage in lava
+		'Don’t burn yourself trying to burn your foe.'
+		'''
 }
 
 QuenchingBlade: {
@@ -442,7 +451,7 @@ ResistanceWireBayonet: {
 
 RichMahoganyClub_Item: {
 	DisplayName: Rich Mahogany Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 RodSpear: {
@@ -477,7 +486,7 @@ ScarpasScissors: {
 
 ShadewoodClub_Item: {
 	DisplayName: Shadewood Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 ShadowEulogist: {
@@ -487,7 +496,7 @@ ShadowEulogist: {
 
 SilverClub_Item: {
 	DisplayName: Silver Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 SilverStabbingSword: {
@@ -497,12 +506,12 @@ SilverStabbingSword: {
 
 SpikeClub_Item: {
 	DisplayName: Spike Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 StarDancer_Item: {
 	DisplayName: Star Dancer
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 Sunflower: {
@@ -517,7 +526,7 @@ SwordfishBeak: {
 
 TinClub_Item: {
 	DisplayName: Tin Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 TinStabbingSword: {
@@ -551,12 +560,12 @@ TopaztHeadedSpear: {
 
 TrueDeathSickle: {
 	DisplayName: True Death Sickle
-	Tooltip: ""
+	Tooltip: Sets enemies ablaze with deathflame
 }
 
 TungstenClub_Item: {
 	DisplayName: Tungsten Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 TungstenStabbingSword: {
@@ -581,7 +590,12 @@ TwilightEucalyptusCuffSickle: {
 
 VegetationBayonet: {
 	DisplayName: Vegetation Bayonet
-	Tooltip: ""
+	Tooltip:
+		'''
+		Poisons enemies
+		After 6 seconds of use, you go wild as well
+		'See that bat? Six times the protein of beef.'
+		'''
 }
 
 VertebralSpur: {
@@ -595,22 +609,35 @@ VertebralSpur: {
 
 VortexVanquisherItem: {
 	DisplayName: Vortex Vanquisher Item
-	Tooltip: ""
+	Tooltip:
+		'''
+		Right-click to summon a Stone Stele and gain a Jade Shield that absorbs damage
+		Middle-click to call down a meteor that deals area damage and petrifies enemies
+		'''
 }
 
 WoodenClub_Item: {
 	DisplayName: Wooden Club
-	Tooltip: ""
+	Tooltip: Right-click from sufficient height to slam down
 }
 
 World: {
 	DisplayName: World
-	Tooltip: ""
+	Tooltip:
+		'''
+		Right-click to switch between follow and slash modes
+		In follow mode, the blade stays at the cursor and cuts through enemies in its path
+		In slash mode, the blade repeatedly dashes through the cursor
+		'''
 }
 
 YoenLeZed: {
 	DisplayName: Yoen Le Zed
-	Tooltip: ""
+	Tooltip:
+		'''
+		Strikes call down lightning that deals triple damage in water and arcs more easily
+		'More of a shock than forgetting your ID on exam day.'
+		'''
 }
 
 EldamberBroadsword: {

@@ -5,10 +5,16 @@ CanteenMaid: {
 		Content: I am content.
 		DislikeBiome: I dislike {BiomeName}.
 		DislikeCrowded: I dislike how crowded I am.
+		DislikeNPC: "\"{NPCName} keeps rambling on about \"paid mods\"... Wish I could convince him how terrible of an idea that is.\""
 		FarFromHome: I am too far from home.
+		HateBiome: It's kind of hard to mod while being attacked by monsters in {BiomeName}.
 		HateCrowded: I hate how crowded I am.
+		HateNPC: I hate all the loud noises caused by {NPCName} and his explosives! I just want peace and quiet.
 		LikeBiome: I like {BiomeName}.
+		LikeNPC: I can respect {NPCName} as a fellow guide and educator!
 		LikeNPC_Princess: I like {NPCName}.
+		LoveBiome: I love {BiomeName}.
+		LoveNPC: Do you think {NPCName} notices me?
 		LoveSpace: I love having so much space.
 		NoHome: I hate not having a home.
 		Princess_LovesNPC: I like {NPCName}.

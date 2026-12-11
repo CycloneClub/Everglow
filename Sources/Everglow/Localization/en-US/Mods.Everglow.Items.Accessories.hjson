@@ -51,7 +51,7 @@ BlueTorchFlower: {
 
 BurningFrozenHeart: {
 	DisplayName: Burning Frozen Heart
-	Tooltip: ""
+	Tooltip: Grants immunity to most cold-related debuffs and emits a frostfire glow
 }
 
 CelesteStoneWaistPendant: {
@@ -104,7 +104,11 @@ CorruptEye: {
 
 CrystalSkull: {
 	DisplayName: Crystal Skull
-	Tooltip: ""
+	Tooltip:
+		'''
+		Reveals the full power of the spells in your spellbooks
+		'And here I was swinging a rifle like a club.'
+		'''
 	SpellbookEnhanced: "{0} has been enhanced"
 }
 
@@ -165,7 +169,7 @@ EmptyFowlbeast: {
 
 EnergyBand: {
 	DisplayName: Energy Band
-	Tooltip: ""
+	Tooltip: Reduces stamina consumption by 25%
 }
 
 FireflyBorageBadge: {
@@ -429,7 +433,7 @@ MothEye: {
 
 Odd8Ring: {
 	DisplayName: Odd8 Ring
-	Tooltip: ""
+	Tooltip: Your hits against enemies deal at least 8 damage
 }
 
 OrangeCrown: {
@@ -467,7 +471,7 @@ OsmoticPressureMonitor: {
 
 PearlOfCyan: {
 	DisplayName: Pearl Of Cyan
-	Tooltip: ""
+	Tooltip: Critical hits release pine needles that deal 4 base magic damage
 }
 
 PinkFourPedal: {
@@ -585,7 +589,7 @@ SkullCollection: {
 
 SnowPineLockBox: {
 	DisplayName: Snow Pine Lock Box
-	Tooltip: ""
+	Tooltip: Summons a pine spirit to fight for you
 }
 
 SpikedParma: {

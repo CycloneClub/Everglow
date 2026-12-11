@@ -55,7 +55,7 @@ CaterpillarJuice: {
 
 CelticKeyStone: {
 	DisplayName: Celtic Key Stone
-	Tooltip: ""
+	Tooltip: Place it at the base of the green castle in the Twilight Forest to open a hidden chamber
 }
 
 ChoppedPoultry: {

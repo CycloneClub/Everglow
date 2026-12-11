@@ -1,62 +1,62 @@
-ActivatedJellyGlandBeam.DisplayName: Activated Jelly Gland Beam
-ActivatedJellyGlandExplosion.DisplayName: Activated Jelly Gland Explosion
-ActivatedJellyGlandMinion.DisplayName: Activated Jelly Gland Minion
-AuburnBellMinion.DisplayName: Auburn Bell Minion
-BlackCorruptRain3Friendly.DisplayName: Black Corrupt Rain3 Friendly
-BlackCorruptRainFriendly.DisplayName: Black Corrupt Rain Friendly
-CrimsonMoonAlgaeSummonStaff_Minion_Explosion.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.RedAlgaeMinionStaff.DisplayName}"
-CrimsonMoonAlgaeSummonStaff_Minion_Spore.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.RedAlgaeMinionStaff.DisplayName}"
-CrimsonMoonAlgaeSummonStaff_Minion.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.RedAlgaeMinionStaff.DisplayName}"
-DarkFan.DisplayName: Dark Fan
-DarkFanFly.DisplayName: Dark Fan Fly
+ActivatedJellyGlandBeam.DisplayName: 活化球冻腺体·光束
+ActivatedJellyGlandExplosion.DisplayName: 活化球冻腺体·爆炸
+ActivatedJellyGlandMinion.DisplayName: 活化球冻腺体·仆从
+AuburnBellMinion.DisplayName: 小金棕飞棍
+BlackCorruptRain3Friendly.DisplayName: 黑色腐蚀球·友方
+BlackCorruptRainFriendly.DisplayName: 黑色腐蚀雨·友方
+CrimsonMoonAlgaeSummonStaff_Minion_Explosion.DisplayName: 红月水藻灵杖
+CrimsonMoonAlgaeSummonStaff_Minion_Spore.DisplayName: 红月水藻灵杖
+CrimsonMoonAlgaeSummonStaff_Minion.DisplayName: 红月水藻灵杖
+DarkFan.DisplayName: 幻蝶萤火扇
+DarkFanFly.DisplayName: 幻蝶萤火扇·飞扇
 DeadBeetleEgg_Beetle_Proj.DisplayName: 死甲虫卵·甲虫
 DeadBeetleEgg_Beetle.DisplayName: 死甲虫卵·甲虫
 DeadBeetleEgg_Egg.DisplayName: 死甲虫卵·虫卵
-DevilHeartGyroscope_Proj_Hit.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.DevilHeartGyroscope.DisplayName}"
-DevilHeartGyroscope_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.DevilHeartGyroscope.DisplayName}"
-EvilChrysalis.DisplayName: Evil Chrysalis
-EvilChrysalisRightClick.DisplayName: Evil Chrysalis Right Click
+DevilHeartGyroscope_Proj_Hit.DisplayName: 魔心陀螺
+DevilHeartGyroscope_Proj.DisplayName: 魔心陀螺
+EvilChrysalis.DisplayName: 邪茧孵化杖
+EvilChrysalisRightClick.DisplayName: 邪茧孵化杖·孵化
 EvilMusicRemnant_Explosion.DisplayName: 魔律残章·爆炸
 EvilMusicRemnant_Minion_Flame.DisplayName: 魔律残章·仆从火焰
 EvilMusicRemnant_Minion.DisplayName: 魔律残章·仆从
 EvilMusicRemnant_Note_Mark.DisplayName: 魔律残章·音符印记
 EvilMusicRemnant_Projectile.DisplayName: 魔律残章
-Fae.DisplayName: Fae
-FaeCharmRing.DisplayName: Fae Charm Ring
-Faelanternbranch.DisplayName: Faelanternbranch
-FaelanternProj.DisplayName: Faelantern Proj
-FanHit.DisplayName: Fan Hit
-GlowingButterfly.DisplayName: Glowing Butterfly
-GlowMoth.DisplayName: Glow Moth
+Fae.DisplayName: 精灵
+FaeCharmRing.DisplayName: 精灵法环
+Faelanternbranch.DisplayName: 精灵提灯·灯枝
+FaelanternProj.DisplayName: 精灵提灯
+FanHit.DisplayName: 幻蝶萤火扇·命中
+GlowingButterfly.DisplayName: 荧光蝴蝶
+GlowMoth.DisplayName: 荧光飞蛾
 GoldenLotusStaff_Proj.DisplayName: 金莲法杖
 GoldenLotusStaff_Subproj.DisplayName: 金莲法杖·子弹体
-GreenVineWhip_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.GreenVineWhip.DisplayName}"
+GreenVineWhip_Proj.DisplayName: 青蔓鞭
 GrilledSquidTentacle_Proj.DisplayName: 烤鱿鱼须
-Legume_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.LegumeGyroscope.DisplayName}"
-LegumeGyroscope_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.LegumeGyroscope.DisplayName}"
+Legume_Proj.DisplayName: 裂荚陀螺
+LegumeGyroscope_Proj.DisplayName: 裂荚陀螺
 LichenTentacle_Proj.DisplayName: 真菌触手
 MeltingSideGyroscope_Proj.DisplayName: 熔边陀螺
-MothMagicArray.DisplayName: Moth Magic Array
-PhantomMoth.DisplayName: Phantom Moth
-PineSprite.DisplayName: Pine Sprite
-RedAlgaeMagicWhip_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.RedAlgaeMagicWhip.DisplayName}"
-RedAlgaeMinionGyroscope_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.RedAlgaeMinionGyroscope.DisplayName}"
-RestrictionDroneRE01.DisplayName: Restriction DroneRE01
-RestrictionDroneRE01Laser.DisplayName: Restriction DroneRE01 Laser
+MothMagicArray.DisplayName: 飞蛾法阵
+PhantomMoth.DisplayName: 幻影蛾
+PineSprite.DisplayName: 松树之灵
+RedAlgaeMagicWhip_Proj.DisplayName: 红月水藻鞭
+RedAlgaeMinionGyroscope_Proj.DisplayName: 红月水藻陀螺
+RestrictionDroneRE01.DisplayName: RE01型限制无人机
+RestrictionDroneRE01Laser.DisplayName: RE01型限制无人机·激光
 Thermoprobe_Fireball.DisplayName: 热探针·火球
-Thermoprobe.DisplayName: Thermoprobe
-TuskSummon.DisplayName: Tusk Summon
+Thermoprobe.DisplayName: 热探针
+TuskSummon.DisplayName: 飞獠牙
 WiltedForestLamp_Proj_Shoot.DisplayName: 凋零森灯·射击
 WiltedForestLamp_Proj.DisplayName: 凋零森灯
-Wither_Activated_Dog_Summon_Background.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.ActivatedDogStaff.DisplayName}"
-Wither_Activated_Dog_Summon.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.ActivatedDogStaff.DisplayName}"
-Wither_Activated_Dog.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.ActivatedDogStaff.DisplayName}"
+Wither_Activated_Dog_Summon_Background.DisplayName: 活化之犬召唤杖
+Wither_Activated_Dog_Summon.DisplayName: 活化之犬召唤杖
+Wither_Activated_Dog.DisplayName: 活化之犬召唤杖
 WitherbarkMinion_Leaf.DisplayName: 枯木仆从·飞叶
-WitherbarkMinion.DisplayName: Witherbark Minion
+WitherbarkMinion.DisplayName: 枯木仆从
 WoodlandWraithStaff_BloodStream.DisplayName: 森宇幽魂血流
 WoodlandWraithStaff_FungiBall.DisplayName: 森宇幽魂
 WoodlandWraithStaff_SetAnimation.DisplayName: 归墟之力
 WoodlandWraithStaff_SporeBeam.DisplayName: 森宇幽魂孢子
 WoodlandWraithStaff_SporeZone.DisplayName: 孢子领域
-XmasWhip.DisplayName: Xmas Whip
+XmasWhip.DisplayName: 圣诞树鞭
 YggdrasilStoneGyroscope_Proj.DisplayName: 天穹岩陀螺
