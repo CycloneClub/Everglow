@@ -41,31 +41,31 @@ public class JellyBallSecretion : ModTile
 
 	public override void RandomUpdate(int i, int j)
 	{
-		//Tile tile = Main.tile[i, j];
-		//Tile tileLeft = Main.tile[i + 1, j];
-		//Tile tileRight = Main.tile[i - 1, j];
-		//if (tile.Slope == SlopeType.Solid && tileLeft.TileType == Type && tileRight.TileType == Type && tileLeft.HasTile && tileRight.HasTile)
-		//{
-		//	if (Main.rand.NextBool(1))
-		//	{
-		//		Tile t2 = Main.tile[i, j + 1];
-		//		if (!t2.HasTile)
-		//		{
-		//			t2.TileType = (ushort)ModContent.TileType<JellyBeadString>();
-		//			t2.HasTile = true;
-		//		}
-		//	}
-		//	if (Main.rand.NextBool(1))
-		//	{
-		//		Tile t2 = Main.tile[i, j - 1];
-		//		if (!t2.HasTile)
-		//		{
-		//			t2.TileType = (ushort)ModContent.TileType<HaloGrass>();
-		//			t2.TileFrameX = (short)(18 * Main.rand.Next(6));
-		//			t2.HasTile = true;
-		//		}
-		//	}
-		//}
+		// Tile tile = Main.tile[i, j];
+		// Tile tileLeft = Main.tile[i + 1, j];
+		// Tile tileRight = Main.tile[i - 1, j];
+		// if (tile.Slope == SlopeType.Solid && tileLeft.TileType == Type && tileRight.TileType == Type && tileLeft.HasTile && tileRight.HasTile)
+		// {
+		// 	if (Main.rand.NextBool(1))
+		// 	{
+		// 		Tile t2 = Main.tile[i, j + 1];
+		// 		if (!t2.HasTile)
+		// 		{
+		// 			t2.TileType = (ushort)ModContent.TileType<JellyBeadString>();
+		// 			t2.HasTile = true;
+		// 		}
+		// 	}
+		// 	if (Main.rand.NextBool(1))
+		// 	{
+		// 		Tile t2 = Main.tile[i, j - 1];
+		// 		if (!t2.HasTile)
+		// 		{
+		// 			t2.TileType = (ushort)ModContent.TileType<HaloGrass>();
+		// 			t2.TileFrameX = (short)(18 * Main.rand.Next(6));
+		// 			t2.HasTile = true;
+		// 		}
+		// 	}
+		// }
 
 		Vector2 pos = new Point(i, j).ToWorldCoordinates();
 		if (!Collision.IsWorldPointSolid(pos + new Vector2(0, -120)) && TileUtils.SafeGetTile(i, j - 7).LiquidAmount <= 0)
@@ -74,7 +74,6 @@ public class JellyBallSecretion : ModTile
 			d.alpha = 255;
 			d.scale = Main.rand.NextFloat(1.5f, 3f);
 		}
-
 	}
 }
 

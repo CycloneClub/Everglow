@@ -108,7 +108,7 @@ internal sealed class MirrorWallReflectionCollector
 		Rectangle visible = new(startX, startY, endX - startX + 1, endY - startY + 1);
 		collectBackgroundWalls?.Invoke(visible, (position, wallType) =>
 		{
-			if (visible.Contains(position) && Main.tile[position.X, position.Y].WallType == 0 && wallMaterials.TryGetValue(wallType, out var wall))
+			if (visible.Contains(position) && Main.tile[position.X, position.Y].WallType == WallID.None && wallMaterials.TryGetValue(wallType, out var wall))
 			{
 				wall.Group.Walls.Add((new Rectangle(position.X * 16, position.Y * 16, 16, 16), wall.Tint));
 			}
@@ -126,7 +126,7 @@ internal sealed class MirrorWallReflectionCollector
 			{
 				for (int x = clipped.Left / 16; x <= (clipped.Right - 1) / 16; x++)
 				{
-					if (Main.tile[x, y].WallType == 0)
+					if (Main.tile[x, y].WallType == WallID.None)
 					{
 						var cell = new Rectangle(x * 16, y * 16, 16, 16);
 						wall.Group.Walls.Add((Rectangle.Intersect(clipped, cell), wall.Tint));

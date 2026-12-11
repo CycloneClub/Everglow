@@ -1,4 +1,4 @@
-﻿namespace Everglow.UnitTests.Modules.Yggdrasil;
+namespace Everglow.UnitTests.Modules.Yggdrasil;
 
 internal class NylonRope
 {

@@ -68,7 +68,7 @@ public class UIQuestList : UIBlock
 	{
 		bool hasOverflow = _questList.Elements.Any(element =>
 		element.Info.Top.GetPixelBaseParent(_questList.Info.Size.Y)
-		+ element.Info.Height.GetPixelBaseParent(_questList.Info.Size.Y) > _questList.Info.Size.Y);		
+		+ element.Info.Height.GetPixelBaseParent(_questList.Info.Size.Y) > _questList.Info.Size.Y);
 		return hasOverflow;
 	}
 

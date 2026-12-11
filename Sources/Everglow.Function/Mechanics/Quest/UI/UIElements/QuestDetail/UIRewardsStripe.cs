@@ -25,15 +25,14 @@ public class UIRewardsStripe : UIBlock
 			rewards = value ?? [];
 			Info.IsVisible = rewards.Count > 0;
 
-			ChildrenElements.Clear();
+			RemoveAll();
+			_scrollBar = null;
 			rewardUIElements = rewards.Select(reward => new UIRewardsStripeItem(reward)).ToList();
 			foreach (UIRewardsStripeItem rewardElement in rewardUIElements)
 			{
 				Register(rewardElement);
 			}
-			_scrollBar = new UIQuestRewardHorizontalScrollbar();
-			Register(_scrollBar);
-			_scrollBar.WheelValue = 0f;
+			Calculation();
 		}
 	}
 
@@ -51,30 +50,25 @@ public class UIRewardsStripe : UIBlock
 		Info.IsSensitive = true;
 		Info.HiddenOverflow = true;
 		Info.IsVisible = false;
-		_scrollBar = new UIQuestRewardHorizontalScrollbar();
-		Register(_scrollBar);
 	}
 
 	public override void Calculation()
 	{
-		if (_scrollBar is not null && ChildrenElements.Contains(_scrollBar))
+		base.Calculation();
+		if (rewards.Count == 0 || HitBox.Width <= 0 || (rewards.Count - 1) * Padding + 128 <= HitBox.Width)
 		{
+			Remove(_scrollBar);
+			_scrollBar = null;
+		}
+		else if (_scrollBar is null)
+		{
+			_scrollBar = new UIQuestRewardHorizontalScrollbar();
 			_scrollBar.Info.Width.SetValue(-28, 1f);
 			_scrollBar.Info.Height.SetValue(20);
 			_scrollBar.Info.Top.SetValue(-60);
 			_scrollBar.Info.Left.SetValue(14f);
-			if (rewardUIElements != null && rewardUIElements.Count * Padding > Info.HitBox.Width)
-			{
-				_scrollBar.Info.IsVisible = true;
-			}
-			else
-			{
-				_scrollBar.Info.IsVisible = false;
-				_scrollBar.WheelValue = 0;
-			}
+			Register(_scrollBar);
 		}
-
-		base.Calculation();
 	}
 
 	public override void Update(GameTime gt)
@@ -88,10 +82,6 @@ public class UIRewardsStripe : UIBlock
 
 		// Update global offset moving to current icon
 		float wheelValue = _scrollBar?.WheelValue ?? 0f;
-		if (!_scrollBar.Info.IsVisible)
-		{
-			wheelValue = 0;
-		}
 		float targetOffset = -Padding * wheelValue * rewardUIElements.Count + (Info.HitBox.Width + Padding - 128) * wheelValue;
 
 		globalMotionOffset = targetOffset;

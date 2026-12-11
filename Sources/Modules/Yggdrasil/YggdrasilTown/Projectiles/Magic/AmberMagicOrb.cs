@@ -93,8 +93,8 @@ public class AmberMagicOrb : HandheldProjectile
 				colorG.colorList.Add((new Color(0f, 0f, 0f, 0f), 1f));
 				if (player.itemTime < 16)
 				{
-					Texture2D swirl = Commons.ModAsset.RadioRing_sharp.Value;
-					Texture2D swirlBlack = Commons.ModAsset.RadioRing_sharp_black.Value;
+					Texture2D swirl = Commons.ModAsset.RadioRing_Sharp.Value;
+					Texture2D swirlBlack = Commons.ModAsset.RadioRing_Sharp_Black.Value;
 					float value = player.itemTime / 16f;
 					Main.EntitySpriteDraw(swirlBlack, Projectile.Center - Main.screenPosition, null, Color.White * (1 - value), 0, swirlBlack.Size() / 2f, value * 0.5f, SpriteEffects.None, 0);
 					Main.EntitySpriteDraw(swirl, Projectile.Center - Main.screenPosition, null, new Color(0.9f, 0.4f, 0, 0) * (1 - value), 0, swirl.Size() / 2f, value * 0.5f, SpriteEffects.None, 0);
@@ -121,7 +121,6 @@ public class AmberMagicOrb : HandheldProjectile
 			}
 			Main.EntitySpriteDraw(tex, Projectile.Center - Main.screenPosition + pos, frame_subProj, lightColor, rotation, frame_subProj.Size() / 2f, Projectile.scale, SpriteEffects.None, 0);
 		}
-
 
 		if (Projectile.timeLeft < 5)
 		{

@@ -7,7 +7,6 @@ namespace Everglow.Myth.LanternMoon.Items.Banners;
 
 public class BombLanternBanner : BannerItemBase<LanternMoonBannerTile>
 {
-
 	public override int BannerTileStyle => 1;
 
 	public override int BannerNPCType => ModContent.NPCType<BombLantern>();

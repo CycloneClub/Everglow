@@ -48,7 +48,7 @@ public class JellyBallDashBubble_Proj : ModProjectile
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
-		Texture2D glow = ModAsset.JellyBallDashBubble_Proj_glow.Value;
+		Texture2D glow = ModAsset.JellyBallDashBubble_Proj_Glow.Value;
 		Rectangle frame = new Rectangle(0, 0, 58, 58);
 		if (Projectile.timeLeft < 15)
 		{

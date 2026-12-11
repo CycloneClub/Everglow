@@ -134,27 +134,27 @@ public class AmberBall : ModProjectile
 			};
 			Ins.VFXManager.Add(stickDust);
 		}
-		//for (int x = 0; x < 4; x++)
-		//{
-		//	Vector2 newVelocity = new Vector2(0, Main.rand.NextFloat(0f, 8f)).RotatedByRandom(MathHelper.TwoPi);
-		//	var dust = Dust.NewDustDirect(Projectile.Center, 0, 0, ModContent.DustType<YggdrasilAmberFlame>());
-		//	dust.velocity = newVelocity;
-		//	dust.noGravity = true;
-		//}
-		//for (int x = 0; x < 6; x++)
-		//{
-		//	Vector2 newVelocity = new Vector2(0, Main.rand.NextFloat(0f, 8f)).RotatedByRandom(MathHelper.TwoPi);
-		//	var dust = Dust.NewDustDirect(Projectile.Center, 0, 0, ModContent.DustType<YggdrasilAmberMoon>());
-		//	dust.velocity = newVelocity;
-		//	dust.scale = Main.rand.NextFloat(1.2f, 2f);
-		//}
-		//for (int x = 0; x < 8; x++)
-		//{
-		//	var d = Dust.NewDustDirect(Projectile.Center - new Vector2(4), 0, 0, ModContent.DustType<YggdrasilAmber_Crack>());
-		//	d.velocity = new Vector2(0, Main.rand.NextFloat(0, 5.5f)).RotatedByRandom(MathHelper.TwoPi);
-		//	d.position += new Vector2(0, Main.rand.NextFloat(0f, 20f)).RotatedByRandom(MathHelper.TwoPi);
-		//	d.scale *= 3f;
-		//}
+		// for (int x = 0; x < 4; x++)
+		// {
+		// 	Vector2 newVelocity = new Vector2(0, Main.rand.NextFloat(0f, 8f)).RotatedByRandom(MathHelper.TwoPi);
+		// 	var dust = Dust.NewDustDirect(Projectile.Center, 0, 0, ModContent.DustType<YggdrasilAmberFlame>());
+		// 	dust.velocity = newVelocity;
+		// 	dust.noGravity = true;
+		// }
+		// for (int x = 0; x < 6; x++)
+		// {
+		// 	Vector2 newVelocity = new Vector2(0, Main.rand.NextFloat(0f, 8f)).RotatedByRandom(MathHelper.TwoPi);
+		// 	var dust = Dust.NewDustDirect(Projectile.Center, 0, 0, ModContent.DustType<YggdrasilAmberMoon>());
+		// 	dust.velocity = newVelocity;
+		// 	dust.scale = Main.rand.NextFloat(1.2f, 2f);
+		// }
+		// for (int x = 0; x < 8; x++)
+		// {
+		// 	var d = Dust.NewDustDirect(Projectile.Center - new Vector2(4), 0, 0, ModContent.DustType<YggdrasilAmber_Crack>());
+		// 	d.velocity = new Vector2(0, Main.rand.NextFloat(0, 5.5f)).RotatedByRandom(MathHelper.TwoPi);
+		// 	d.position += new Vector2(0, Main.rand.NextFloat(0f, 20f)).RotatedByRandom(MathHelper.TwoPi);
+		// 	d.scale *= 3f;
+		// }
 		SoundEngine.PlaySound(SoundID.NPCDeath1.WithPitchOffset(1), Projectile.Center);
 	}
 

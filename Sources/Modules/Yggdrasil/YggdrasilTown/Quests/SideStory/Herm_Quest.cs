@@ -53,7 +53,7 @@ public sealed class Herm_Quest : WorldQuestBase
 
 	public override void Initialize()
 	{
-		HintClues = [new QuestClue(ModAsset.Herm_Portrait, align: QuestClue.Alignment.Bottom)];
+		HintClues = [new QuestClue(static () => ModAsset.Herm_Portrait.Value, align: QuestClue.Alignment.Bottom)];
 
 		int hermType = ModContent.NPCType<Herm>();
 		int counterType = ModContent.NPCType<QuestCounter_Consultant>();

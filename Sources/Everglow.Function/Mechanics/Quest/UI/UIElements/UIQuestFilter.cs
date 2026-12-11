@@ -215,7 +215,7 @@ public class UIQuestFilter : BaseElement
 		QuestType? questType = RotationToQuestTypeCheckGemMisalignment(_outerRotation);
 		QuestViewState? questState = RotationToQuestStateCheckGemMisalignment(_innerRotation);
 		bool filterChanged = QuestTypeValue != questType || QuestStateValue != questState;
-		//Main.NewText(_outerClickTargetRotation.Value - _outerRotation);
+		// Main.NewText(_outerClickTargetRotation.Value - _outerRotation);
 
 		if (filterChanged)
 		{

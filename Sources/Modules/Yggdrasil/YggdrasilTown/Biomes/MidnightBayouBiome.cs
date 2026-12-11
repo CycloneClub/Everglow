@@ -132,6 +132,4 @@ public class MidnightBayouBiome : ModBiome
 			bgSystem.AddBackgroundSlide(pSC1);
 		}
 	}
-
-
 }
