@@ -73,6 +73,7 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		_descriptionContainer = new UIContainerPanel();
 		_descriptionContainer.SetVerticalScrollbar(_descriptionTextScrollbar);
 		_description.Register(_descriptionContainer);
+		QuestScrollThumb.BindWheel(_description, () => _descriptionTextScrollbar.Thumb);
 
 		// Objective
 		_objective = new UIQuestBlock();
@@ -91,6 +92,7 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		_objectiveContainer = new UIContainerPanel();
 		_objectiveContainer.SetVerticalScrollbar(_objectiveTextScrollbar);
 		_objective.Register(_objectiveContainer);
+		QuestScrollThumb.BindWheel(_objective, () => _objectiveTextScrollbar.Thumb);
 
 		_objectiveChangeQuest = new UIQuestActionButton(OnClickChange);
 		_objective.Register(_objectiveChangeQuest);
@@ -120,11 +122,7 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		_description.Info.Left.SetValue(detailPanelDistance * Scale);
 		_description.Info.Top.SetValue(iconHeight + 112);
 
-		_descriptionContainer.Info.Width.SetValue(PositionStyle.Full.Pixel - 54f);
-		if (!ContainerHasOverFlow(_descriptionContainer))
-		{
-			_descriptionContainer.Info.Width.SetValue(PositionStyle.Full.Pixel - 34f);
-		}
+		_descriptionContainer.Info.Width.SetValue(_descriptionContainer.HasVerticalOverflow ? -54f : -34f);
 		_descriptionContainer.Info.Height.SetValue(_descriptionTextScrollbar.Info.Height);
 		_descriptionContainer.Info.Left.SetValue(PositionStyle.Full - _descriptionTextScrollbar.Info.Left - _descriptionTextScrollbar.Info.Width);
 		_descriptionContainer.Info.Top.SetValue(_descriptionTextScrollbar.Info.Top);
@@ -138,11 +136,7 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		_objective.Info.Left.SetValue((detailPanelDistance + detailPanelWidth + detailPanelDistance) * Scale);
 		_objective.Info.Top.SetValue(60);
 
-		_objectiveContainer.Info.Width.SetValue(PositionStyle.Full.Pixel - 54f);
-		if (!ContainerHasOverFlow(_objectiveContainer))
-		{
-			_objectiveContainer.Info.Width.SetValue(PositionStyle.Full.Pixel - 34f);
-		}
+		_objectiveContainer.Info.Width.SetValue(_objectiveContainer.HasVerticalOverflow ? -54f : -34f);
 		_objectiveContainer.Info.Height.SetValue(-200, 1f);
 		_objectiveContainer.Info.Left.SetValue(30);
 		_objectiveContainer.Info.Top.SetValue(_objectiveTextScrollbar.Info.Top);
@@ -189,8 +183,8 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 			}
 		}
 
-		UpdateScrollbarVisibility(_descriptionContainer, _descriptionTextScrollbar);
-		UpdateScrollbarVisibility(_objectiveContainer, _objectiveTextScrollbar);
+		_descriptionTextScrollbar.Thumb.SetView(_descriptionContainer.Info.Size.Y, _descriptionContainer.ContentHeight);
+		_objectiveTextScrollbar.Thumb.SetView(_objectiveContainer.Info.Size.Y, _objectiveContainer.ContentHeight);
 
 		oldWidth = Info.Width.Pixel;
 		oldHeight = Info.Height.Pixel;
@@ -297,27 +291,6 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 			elements.Add(item);
 		}
 		_objectiveContainer.AddElements(elements);
-	}
-
-	private static void UpdateScrollbarVisibility(UIContainerPanel container, UIQuestTextVerticalScrollbar scrollbar)
-	{
-		bool hasOverflow = ContainerHasOverFlow(container);
-		scrollbar.Info.IsVisible = hasOverflow;
-		if (!hasOverflow)
-		{
-			scrollbar.WheelValue = 0f;
-		}
-	}
-
-	private static bool ContainerHasOverFlow(UIContainerPanel container)
-	{
-		float contentBottom = container.Elements
-	    .Select(element => element.Info.Top.GetPixelBaseParent(container.Info.Size.Y)
-	    	+ element.Info.Height.GetPixelBaseParent(container.Info.Size.Y))
-    	.DefaultIfEmpty(0f)
-    	.Max();
-		bool hasOverflow = contentBottom > container.Info.Size.Y;
-		return hasOverflow;
 	}
 
 	private void LayoutObjectiveItems()

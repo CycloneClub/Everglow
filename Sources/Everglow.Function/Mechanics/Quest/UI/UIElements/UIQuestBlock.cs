@@ -128,13 +128,7 @@ public class UIQuestBlock : UIBlock
 		{
 			if (item is UIContainerPanel container)
 			{
-				float contentBottom = container.Elements
-	    		.Select(element => element.Info.Top.GetPixelBaseParent(container.Info.Size.Y)
-		 	    	+ element.Info.Height.GetPixelBaseParent(container.Info.Size.Y))
-		    	.DefaultIfEmpty(0f)
-		    	.Max();
-				bool hasOverflow = contentBottom > container.Info.Size.Y;
-				return hasOverflow;
+				return container.HasVerticalOverflow;
 			}
 		}
 		return false;

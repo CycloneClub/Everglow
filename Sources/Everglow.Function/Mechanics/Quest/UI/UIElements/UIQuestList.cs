@@ -48,6 +48,7 @@ public class UIQuestList : UIBlock
 		_transitionInputBlock.Info.InteractiveMask = true;
 		_transitionInputBlock.Info.IsVisible = false;
 		Register(_transitionInputBlock);
+		QuestScrollThumb.BindWheel(this, () => IsFilterTransitioning ? null : _questScrollbar.Thumb);
 	}
 
 	public override void Calculation()
@@ -56,21 +57,12 @@ public class UIQuestList : UIBlock
 		_questScrollbar.Info.Width.SetValue(33);
 		_questScrollbar.Info.Height.SetValue(PositionStyle.Full - (6, 0));
 		_questScrollbar.Info.Left.SetValue(PositionStyle.Full - _questScrollbar.Info.Width);
-		_questScrollbar.Info.IsVisible = QuestContainer.Instance.QuestListHasOverflow();
 		base.Calculation();
 
-		_questList.Info.Width.SetValue(PositionStyle.Full);
-		_questList.Calculation();
-		_questScrollbar.Calculation();
+		_questScrollbar.Thumb.SetView(_questList.Info.Size.Y, _questList.ContentHeight);
 	}
 
-	public bool HasOverflow()
-	{
-		bool hasOverflow = _questList.Elements.Any(element =>
-		element.Info.Top.GetPixelBaseParent(_questList.Info.Size.Y)
-		+ element.Info.Height.GetPixelBaseParent(_questList.Info.Size.Y) > _questList.Info.Size.Y);
-		return hasOverflow;
-	}
+	public bool HasOverflow() => _questList.HasVerticalOverflow;
 
 	public override void Update(GameTime gt)
 	{
@@ -85,7 +77,6 @@ public class UIQuestList : UIBlock
 			PositionStyle top = (QuestContainer.Scale, 0f);
 			foreach (var mI in _questList.Elements)
 			{
-				mI.OnInitialization();
 				mI.Info.Top.SetValue(top);
 
 				top += mI.Info.Height;
@@ -101,7 +92,6 @@ public class UIQuestList : UIBlock
 		newHitBox.Height -= 7;
 		newHitBox.X += 24;
 		newHitBox.Width -= 60;
-		_questScrollbar.Info.IsVisible = QuestContainer.Instance.QuestListHasOverflow();
 		if (!_questScrollbar.Info.IsVisible)
 		{
 			newHitBox.Width += 33;
@@ -242,7 +232,6 @@ public class UIQuestList : UIBlock
 		foreach (QuestPresentationEntry entry in quests)
 		{
 			var element = new UIQuestItem(entry);
-			element.OnInitialization();
 			element.Info.Top.SetValue(top);
 			element.Events.OnLeftDown += e =>
 			{

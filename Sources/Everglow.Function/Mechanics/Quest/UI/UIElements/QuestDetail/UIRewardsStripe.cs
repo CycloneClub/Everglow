@@ -8,13 +8,12 @@ namespace Everglow.Commons.Mechanics.Quest.UI.UIElements.QuestDetail;
 
 public class UIRewardsStripe : UIBlock
 {
-	private const int Padding = 144;
+	private const int IconSize = 128;
 
-	private float globalMotionOffset = 0;
+	private const int ItemSpacing = 144;
 
 	private UIQuestRewardHorizontalScrollbar _scrollBar;
 
-	private List<UIRewardsStripeItem> rewardUIElements;
 	private IReadOnlyList<RewardView> rewards = [];
 
 	public IReadOnlyList<RewardView> Rewards
@@ -27,10 +26,16 @@ public class UIRewardsStripe : UIBlock
 
 			RemoveAll();
 			_scrollBar = null;
-			rewardUIElements = rewards.Select(reward => new UIRewardsStripeItem(reward)).ToList();
-			foreach (UIRewardsStripeItem rewardElement in rewardUIElements)
+			foreach (var reward in rewards)
 			{
-				Register(rewardElement);
+				var icon = new UIRewardsStripeItem(reward);
+				icon.BorderColor = Color.Gray;
+				icon.PanelColor = Color.White;
+				icon.Info.HiddenOverflow = true;
+				icon.Info.Width.SetValue(IconSize);
+				icon.Info.Height.SetValue(IconSize);
+				icon.Info.Top.SetValue(-IconSize / 2, 0.5f);
+				Register(icon);
 			}
 			Calculation();
 		}
@@ -47,87 +52,39 @@ public class UIRewardsStripe : UIBlock
 		PanelColor = Color.Transparent;
 		BorderColor = Color.Transparent;
 		Info.SetMargin(0);
-		Info.IsSensitive = true;
 		Info.HiddenOverflow = true;
 		Info.IsVisible = false;
+		QuestScrollThumb.BindWheel(this, () => _scrollBar?.Thumb);
 	}
 
 	public override void Calculation()
 	{
 		base.Calculation();
-		if (rewards.Count == 0 || HitBox.Width <= 0 || (rewards.Count - 1) * Padding + 128 <= HitBox.Width)
+		if (rewards.Count == 0)
 		{
-			Remove(_scrollBar);
-			_scrollBar = null;
+			return;
 		}
-		else if (_scrollBar is null)
+
+		float contentWidth = ItemSpacing * (rewards.Count - 1) + IconSize;
+		int viewportWidth = Info.HitBox.Width;
+		float scrollRange = Math.Max(0f, contentWidth - viewportWidth);
+		if (_scrollBar is null && viewportWidth > 0 && scrollRange > 0f)
 		{
 			_scrollBar = new UIQuestRewardHorizontalScrollbar();
-			_scrollBar.Info.Width.SetValue(-28, 1f);
-			_scrollBar.Info.Height.SetValue(20);
-			_scrollBar.Info.Top.SetValue(-60);
-			_scrollBar.Info.Left.SetValue(14f);
 			Register(_scrollBar);
 		}
-	}
+		_scrollBar?.Thumb.SetView(viewportWidth, contentWidth);
 
-	public override void Update(GameTime gt)
-	{
-		base.Update(gt);
-
-		if (rewardUIElements == null || rewardUIElements.Count == 0)
+		float offset = scrollRange * (_scrollBar?.WheelValue ?? 0f);
+		for (int i = 0; i < rewards.Count; i++)
 		{
-			return;
-		}
-
-		// Update global offset moving to current icon
-		float wheelValue = _scrollBar?.WheelValue ?? 0f;
-		float targetOffset = -Padding * wheelValue * rewardUIElements.Count + (Info.HitBox.Width + Padding - 128) * wheelValue;
-
-		globalMotionOffset = targetOffset;
-
-		if (Math.Abs(globalMotionOffset - targetOffset) < 0.5f)
-		{
-			globalMotionOffset = targetOffset;
-		}
-		for (int i = 0; i < rewardUIElements.Count; i++)
-		{
-			var scale = QuestContainer.Scale;
-			var offsetX = (int)((Padding * i + globalMotionOffset) * QuestContainer.Scale);
-			var offsetY = 0;
-
-			var lerpValue = Math.Clamp(Math.Abs(offsetX) / (Padding * scale) - 2, 0, 1);
-
-			var width = 64;
-
-			offsetY += HitBox.Height / 2 - width;
-
-			var icon = rewardUIElements[i];
-			icon.BorderColor = Color.Gray;
-			icon.Info.HiddenOverflow = true;
-			icon.Info.Width.SetValue(width * 2);
-			icon.Info.Height.SetValue(width * 2);
-			icon.Info.Left.SetValue(offsetX);
-			icon.Info.Top.SetValue(offsetY);
-			icon.Color = Color.White;
-			icon.PanelColor = Color.White;
-			icon.Scale = 1;
-		}
-	}
-
-	protected override void DrawChildren(SpriteBatch sb)
-	{
-		if (rewardUIElements == null || rewardUIElements.Count == 0)
-		{
-			return;
-		}
-		for (int i = 0; i < rewardUIElements.Count; i++)
-		{
-			rewardUIElements[i].Draw(sb);
-		}
-		if (ChildrenElements.Contains(_scrollBar))
-		{
-			_scrollBar.Draw(sb);
+			var icon = ChildrenElements[i];
+			float left = i * ItemSpacing - offset;
+			if (icon.Info.Left.Pixel != left)
+			{
+				icon.Info.Left.SetValue(left);
+				icon.Calculation();
+			}
 		}
 	}
 }

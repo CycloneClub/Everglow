@@ -48,6 +48,10 @@ public class UIContainerPanel : BaseElement
 
 	public List<BaseElement> Elements { get => _innerPanel.ChildrenElements; }
 
+	internal float ContentHeight => innerPanelMaxLocation.Y - innerPanelMinLocation.Y;
+
+	internal bool HasVerticalOverflow => Info.Size.Y > 0f && ContentHeight > Info.Size.Y;
+
 	public float VerticalScrollDistance => _innerPanel.Info.Top.Pixel;
 
 	public float HorizontalScrollDistance => _innerPanel.Info.Left.Pixel;

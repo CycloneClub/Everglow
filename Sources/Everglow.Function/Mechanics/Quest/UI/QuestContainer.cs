@@ -391,13 +391,6 @@ public class QuestContainer : UIContainerElement
 		_questDetailTip.Info.Height.SetValue(height - 120);
 
 		float questListWidth = leftPartWidth - 130;
-		bool questList_hasOverflow = _questList.QuestItems.Any(element =>
-			element.Info.Top.GetPixelBaseParent(_questList.Info.Size.Y)
-				+ element.Info.Height.GetPixelBaseParent(_questList.Info.Size.Y) > _questList.Info.Size.Y);
-		// if (!questList_hasOverflow)
-		// {
-		// questListWidth += 33;
-		// }
 
 		_questList.Info.Top.SetValue(414f * ResolutionFactor, 0);
 		_questList.Info.Left.SetValue(40f * ResolutionFactor, 0);
@@ -436,13 +429,7 @@ public class QuestContainer : UIContainerElement
 		LeftPartOffsetWidth = Math.Clamp(LeftPartOffsetWidth, -originalLeftPartWidth + 420, (int)_panel.Info.Width.Pixel - 450 - originalLeftPartWidth);
 	}
 
-	public bool QuestListHasOverflow()
-	{
-		bool questList_hasOverflow = _questList.QuestItems.Any(element =>
-					element.Info.Top.GetPixelBaseParent(_questList.Info.Size.Y)
-						+ element.Info.Height.GetPixelBaseParent(_questList.Info.Size.Y) > _questList.Info.Size.Y);
-		return questList_hasOverflow;
-	}
+	public bool QuestListHasOverflow() => _questList.HasOverflow();
 
 	public override void Update(GameTime gt)
 	{

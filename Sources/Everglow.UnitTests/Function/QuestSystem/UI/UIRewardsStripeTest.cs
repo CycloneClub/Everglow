@@ -35,6 +35,18 @@ public class UIRewardsStripeTest
 	}
 
 	[TestMethod]
+	public void SetRewards_ZeroWidthViewportKeepsOnlyRewardItems()
+	{
+		var stripe = new UIRewardsStripe();
+		stripe.OnInitialization();
+		stripe.Info.Width.SetValue(0f, 0f);
+		stripe.SetRewards([new RewardView { Item = new Item { type = ItemID.GoldBar } }]);
+
+		Assert.HasCount(1, stripe.ChildrenElements);
+		Assert.IsInstanceOfType<UIRewardsStripeItem>(stripe.ChildrenElements[0]);
+	}
+
+	[TestMethod]
 	public void Constructor_CachesItemQuestIconForItemReward()
 	{
 		var reward = new RewardView
