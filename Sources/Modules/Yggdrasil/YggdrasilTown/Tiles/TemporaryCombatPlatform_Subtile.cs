@@ -42,6 +42,7 @@ public class TemporaryCombatPlatform_Subtile : ModTile
 		ValidPlatformCenterTileTypes = new List<int>();
 		ValidPlatformCenterTileTypes.Add(ModContent.TileType<TemporaryCombatPlatform_Alpha>());
 		ValidPlatformCenterTileTypes.Add(ModContent.TileType<TemporaryCombatPlatform_Beta>());
+		ValidPlatformCenterTileTypes.Add(ModContent.TileType<UltimateConvenientRackTree_Joint>());
 	}
 
 	public static List<int> ValidPlatformCenterTileTypes = new List<int>();
@@ -71,9 +72,7 @@ public class TemporaryCombatPlatform_Subtile : ModTile
 			{
 				if (!tileLeft.HasTile || !ValidPlatformCenterTileTypes.Contains(tileLeft.TileType))
 				{
-					tile.HasTile = false;
-					tile.TileType = TileID.Dirt;
-					tile.ClearTile();
+					RemoveTile(i, j);
 					tileRight.TileFrameY = 18;
 				}
 			}
@@ -81,14 +80,25 @@ public class TemporaryCombatPlatform_Subtile : ModTile
 			{
 				if (!tileRight.HasTile || !ValidPlatformCenterTileTypes.Contains(tileRight.TileType))
 				{
-					tile.HasTile = false;
-					tile.TileType = TileID.Dirt;
-					tile.ClearTile();
+					RemoveTile(i, j);
 					tileLeft.TileFrameY = 18;
 				}
 			}
+			if (!tileLeft.HasTile && !tileRight.HasTile)
+			{
+				RemoveTile(i, j);
+			}
 		}
 		base.NearbyEffects(i, j, closer);
+	}
+
+	public void RemoveTile(int i, int j)
+	{
+		var tile = Main.tile[i, j];
+		tile.HasTile = false;
+		tile.TileType = TileID.Dirt;
+		tile.ClearTile();
+
 	}
 
 	public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)

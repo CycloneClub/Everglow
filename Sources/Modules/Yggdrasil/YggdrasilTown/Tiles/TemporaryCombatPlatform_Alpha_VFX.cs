@@ -124,6 +124,10 @@ public class TemporaryCombatPlatform_Alpha_VFX : TileVFX
 
 	public override void Draw()
 	{
+		if (!VFXManager.InScreen(Position, 64 * 16))
+		{
+			return;
+		}
 		float value = GetDurationValue();
 		Texture2D tex = ModAsset.TemporaryCombatPlatform_Alpha_VFX.Value;
 		Rectangle frameLeft = new Rectangle(18, 0, 16, 10);

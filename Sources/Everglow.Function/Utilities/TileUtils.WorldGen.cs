@@ -1970,6 +1970,10 @@ public partial class TileUtils
 		{
 			return count;
 		}
+		if (y0 > Main.maxTilesY || y0 < 0)
+		{
+			return count;
+		}
 		while (!SafeGetTile(x0, y0).HasTile)
 		{
 			if (y0 > Main.maxTilesY)
@@ -2004,6 +2008,10 @@ public partial class TileUtils
 		int count = 0;
 		int x0 = x;
 		int y0 = y;
+		if (x0 > Main.maxTilesX || x0 < 0)
+		{
+			return count;
+		}
 		if (y0 > Main.maxTilesY || y0 < 0)
 		{
 			return count;
@@ -2043,6 +2051,10 @@ public partial class TileUtils
 		int count = 0;
 		int x0 = x;
 		int y0 = y;
+		if (x0 > Main.maxTilesX || x0 < 0)
+		{
+			return count;
+		}
 		if (y0 > Main.maxTilesY || y0 < 0)
 		{
 			return count;
@@ -2071,6 +2083,10 @@ public partial class TileUtils
 		int count = 0;
 		int x0 = x;
 		int y0 = y;
+		if (x0 > Main.maxTilesX || x0 < 0)
+		{
+			return count;
+		}
 		if (y0 > Main.maxTilesY || y0 < 0)
 		{
 			return count;
@@ -2103,6 +2119,10 @@ public partial class TileUtils
 		{
 			return count;
 		}
+		if (y0 > Main.maxTilesY || y0 < 0)
+		{
+			return count;
+		}
 		while (!SafeGetTile(x0, y0).HasTile || (!IsTileSolid(x0, y0) && ignore_none_solid))
 		{
 			if (y0 < 0)
@@ -2127,6 +2147,10 @@ public partial class TileUtils
 		int count = 0;
 		int x0 = x;
 		int y0 = y;
+		if (x0 > Main.maxTilesX || x0 < 0)
+		{
+			return count;
+		}
 		if (y0 > Main.maxTilesY || y0 < 0)
 		{
 			return count;

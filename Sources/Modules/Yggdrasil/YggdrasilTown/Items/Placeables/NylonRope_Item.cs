@@ -10,6 +10,5 @@ public class NylonRope_Item : ModItem
 		Item.width = 16;
 		Item.height = 16;
 		Item.value = 3;
-		Item.maxStack = Item.CommonMaxStack;
 	}
 }

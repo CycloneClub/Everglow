@@ -13,7 +13,7 @@ public class TemporaryCombatPlatform_Beta_VFX : TileVFX
 	public override CodeLayer DrawLayer => CodeLayer.PostDrawTiles;
 
 	public float Duration;
-	public float MaxDuration = 120f;
+	public float MaxDuration = 60f;
 
 	/// <summary>
 	/// 0: stable, 1: expanding, 2:shrinking
@@ -125,6 +125,10 @@ public class TemporaryCombatPlatform_Beta_VFX : TileVFX
 
 	public override void Draw()
 	{
+		if (!VFXManager.InScreen(Position, 128 * 16))
+		{
+			return;
+		}
 		float value = GetDurationValue();
 		Texture2D tex = ModAsset.TemporaryCombatPlatform_Beta_VFX.Value;
 		Rectangle frameLeft = new Rectangle(18, 0, 16, 10);

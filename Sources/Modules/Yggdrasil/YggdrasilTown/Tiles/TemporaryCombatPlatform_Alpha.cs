@@ -66,7 +66,7 @@ public class TemporaryCombatPlatform_Alpha : ModTile, ISceneTile
 			Active = true,
 			OriginTilePos = new Point(i, j),
 			OriginTileType = Type,
-			MaxDiatanceOutOfScreen = 1000f,
+			MaxDiatanceOutOfScreen = float.PositiveInfinity,
 			MaxReachLeft = TileUtils.CheckSpaceLeft(i - 1, j, true),
 			MaxReachRight = TileUtils.CheckSpaceRight(i + 1, j, true),
 		};
@@ -88,8 +88,6 @@ public class TemporaryCombatPlatform_Alpha : ModTile, ISceneTile
 		}
 		return false;
 	}
-
-	public override IEnumerable<Item> GetItemDrops(int i, int j) => base.GetItemDrops(i, j);
 
 	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch) => false;
 }
