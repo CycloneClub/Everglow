@@ -1,6 +1,6 @@
 using Terraria.ObjectData;
 
-namespace Everglow.Yggdrasil.YggdrasilTown.Tiles;
+namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.ConvenientTiles;
 
 public class SkyScrapingRope_Subtile : ModTile
 {

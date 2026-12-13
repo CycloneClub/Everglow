@@ -1,7 +1,7 @@
 using Terraria.Localization;
 using Terraria.ObjectData;
 
-namespace Everglow.Yggdrasil.YggdrasilTown.Tiles;
+namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.ConvenientTiles;
 
 public class TemporaryCombatPlatform_Subtile : ModTile
 {

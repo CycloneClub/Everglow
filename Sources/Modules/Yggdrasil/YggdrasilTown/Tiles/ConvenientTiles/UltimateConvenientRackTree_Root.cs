@@ -1,7 +1,7 @@
 using Everglow.Commons.VFX.Scene;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables;
 
-namespace Everglow.Yggdrasil.YggdrasilTown.Tiles;
+namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.ConvenientTiles;
 
 public class UltimateConvenientRackTree_Root : ModTile, ISceneTile
 {

@@ -209,11 +209,6 @@ public class KingJellyBall : ModNPC
 		if (!player.active || player.dead)
 		{
 			NPC.velocity.Y += 0.25f;
-			NPC.noTileCollide = true;
-		}
-		else
-		{
-			NPC.noTileCollide = false;
 		}
 	}
 

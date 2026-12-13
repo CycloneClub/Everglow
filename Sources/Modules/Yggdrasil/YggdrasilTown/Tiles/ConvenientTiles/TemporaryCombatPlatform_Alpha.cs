@@ -5,9 +5,9 @@ using Terraria.Enums;
 using Terraria.Localization;
 using Terraria.ObjectData;
 
-namespace Everglow.Yggdrasil.YggdrasilTown.Tiles;
+namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.ConvenientTiles;
 
-public class TemporaryCombatPlatform_Beta : ModTile, ISceneTile
+public class TemporaryCombatPlatform_Alpha : ModTile, ISceneTile
 {
 	public override void SetStaticDefaults()
 	{
@@ -54,21 +54,21 @@ public class TemporaryCombatPlatform_Beta : ModTile, ISceneTile
 		}
 
 		noItem = true;
-		Item.NewItem(WorldGen.GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 16, 16, ModContent.ItemType<TemporaryCombatPlatform_Beta_Item>());
+		Item.NewItem(WorldGen.GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 16, 16, ModContent.ItemType<TemporaryCombatPlatform_Alpha_Item>());
 	}
 
 	public void AddScene(int i, int j)
 	{
 		Tile tile = Main.tile[i, j];
-		TemporaryCombatPlatform_Beta_VFX scene = new TemporaryCombatPlatform_Beta_VFX
+		TemporaryCombatPlatform_Alpha_VFX scene = new TemporaryCombatPlatform_Alpha_VFX
 		{
 			Position = new Point(i, j).ToWorldCoordinates(),
 			Active = true,
 			OriginTilePos = new Point(i, j),
 			OriginTileType = Type,
 			MaxDiatanceOutOfScreen = float.PositiveInfinity,
-			MaxReachLeft = TileUtils.CheckSpaceLeft(i - 1, j),
-			MaxReachRight = TileUtils.CheckSpaceRight(i + 1, j),
+			MaxReachLeft = TileUtils.CheckSpaceLeft(i - 1, j, true),
+			MaxReachRight = TileUtils.CheckSpaceRight(i + 1, j, true),
 		};
 		Ins.VFXManager.Add(scene);
 	}

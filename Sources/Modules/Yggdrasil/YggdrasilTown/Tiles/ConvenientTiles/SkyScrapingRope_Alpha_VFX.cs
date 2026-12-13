@@ -5,7 +5,7 @@ using Everglow.Commons.VFX.Scene;
 using Everglow.Food.UI;
 using static Terraria.GameContent.Animations.Actions.Sprites;
 
-namespace Everglow.Yggdrasil.YggdrasilTown.Tiles;
+namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.ConvenientTiles;
 
 [Pipeline(typeof(WCSPipeline))]
 public class SkyScrapingRope_Alpha_VFX : TileVFX

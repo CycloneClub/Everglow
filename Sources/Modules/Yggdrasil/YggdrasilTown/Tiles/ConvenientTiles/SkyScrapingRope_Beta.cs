@@ -1,9 +1,9 @@
 using Everglow.Commons.VFX.Scene;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables;
 
-namespace Everglow.Yggdrasil.YggdrasilTown.Tiles;
+namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.ConvenientTiles;
 
-public class SkyScrapingRope_Alpha : ModTile, ISceneTile
+public class SkyScrapingRope_Beta : ModTile, ISceneTile
 {
 	public override void SetStaticDefaults()
 	{
@@ -28,13 +28,13 @@ public class SkyScrapingRope_Alpha : ModTile, ISceneTile
 		}
 
 		noItem = true;
-		Item.NewItem(WorldGen.GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 16, 16, ModContent.ItemType<SkyScrapingRope_Alpha_Item>());
+		Item.NewItem(WorldGen.GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 16, 16, ModContent.ItemType<SkyScrapingRope_Beta_Item>());
 	}
 
 	public void AddScene(int i, int j)
 	{
 		Tile tile = Main.tile[i, j];
-		SkyScrapingRope_Alpha_VFX scene = new SkyScrapingRope_Alpha_VFX
+		SkyScrapingRope_Beta_VFX scene = new SkyScrapingRope_Beta_VFX
 		{
 			Position = new Point(i, j).ToWorldCoordinates(),
 			Active = true,

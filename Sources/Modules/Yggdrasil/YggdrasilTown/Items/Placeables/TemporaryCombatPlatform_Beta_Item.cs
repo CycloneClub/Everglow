@@ -1,5 +1,5 @@
 using Everglow.Yggdrasil.YggdrasilTown.Items.Materials;
-using Everglow.Yggdrasil.YggdrasilTown.Tiles;
+using Everglow.Yggdrasil.YggdrasilTown.Tiles.ConvenientTiles;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Items.Placeables;
 

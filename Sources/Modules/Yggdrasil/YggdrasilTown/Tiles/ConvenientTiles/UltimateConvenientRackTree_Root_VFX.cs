@@ -1,6 +1,6 @@
 using Everglow.Commons.VFX.Scene;
 
-namespace Everglow.Yggdrasil.YggdrasilTown.Tiles;
+namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.ConvenientTiles;
 
 [Pipeline(typeof(WCSPipeline))]
 public class UltimateConvenientRackTree_Root_VFX : TileVFX
@@ -87,6 +87,10 @@ public class UltimateConvenientRackTree_Root_VFX : TileVFX
 					State = 1;
 				}
 			}
+			if (!AllPlatformReachedMax())
+			{
+				State = 1;
+			}
 		}
 		Lighting.AddLight(Position + new Vector2(0, -GetDurationValue() * MaxDistance_Y * 16 + 8), new Vector3(1.2f, 0f, 0f) * (MathF.Sin(Timer * 0.03f) * 0.5f + 0.5f));
 		base.Update();
@@ -126,8 +130,7 @@ public class UltimateConvenientRackTree_Root_VFX : TileVFX
 		float value = GetSubDurationValue(index);
 		int maxReachLeft = GetMaxReachLeft(point);
 		int maxReachRight = GetMaxReachRight(point);
-		int max_Horizontal = Math.Max(maxReachLeft, maxReachRight);
-		return SubDuration[index] >= MaxDuration || value * MaxDistance_X > max_Horizontal;
+		return SubDuration[index] >= MaxDuration || (value * MaxDistance_X >= maxReachLeft && value * MaxDistance_X >= maxReachRight);
 	}
 
 	public float GetDurationValue(bool nextStep = false)
@@ -196,23 +199,24 @@ public class UltimateConvenientRackTree_Root_VFX : TileVFX
 		{
 			return;
 		}
-		// if (index == 0)
-		// {
-		// Main.NewText(SubDuration[index]);
-		// }
-		if (State == 1 && SubDuration[index] < MaxDuration)
+
+		Point point = OriginTilePos + new Point(0, -(index + 1) * 24 + 2);
+		float value = GetSubDurationValue(index);
+		int maxReachLeft = GetMaxReachLeft(point);
+		int maxReachRight = GetMaxReachRight(point);
+		float distance = value * MaxDistance_X;
+		if (State == 1)
 		{
-			SubDuration[index]++;
+			if (SubDuration[index] < MaxDuration && (distance <= maxReachLeft || distance <= maxReachRight))
+			{
+				SubDuration[index]++;
+			}
 		}
 		if (State == 2 && SubDuration[index] > 0)
 		{
 			SubDuration[index]--;
 		}
-		Point point = OriginTilePos + new Point(0, -(index + 1) * 24 + 2);
-		float value = GetSubDurationValue(index);
-		int MaxReachLeft = GetMaxReachLeft(point);
-		int MaxReachRight = GetMaxReachRight(point);
-		for (int x = -MaxReachLeft; x <= MaxReachRight; x++)
+		for (int x = -maxReachLeft; x <= maxReachRight; x++)
 		{
 			if (x == 0)
 			{
@@ -354,11 +358,11 @@ public class UltimateConvenientRackTree_Root_VFX : TileVFX
 	public override void Draw()
 	{
 		float value = GetDurationValue();
-		Texture2D tex = ModAsset.SkyScrapingRope_Beta_VFX.Value;
-		Rectangle frame = new Rectangle(0, 18, 16, 16);
-		Rectangle frameTop = new Rectangle(0, 0, 16, 16);
-		Rectangle frameTopGlow = new Rectangle(16, 0, 16, 16);
-		Rectangle frameBottom = new Rectangle(0, 36, 16, 18);
+		Texture2D tex = ModAsset.UltimateConvenientRackTree_VFX.Value;
+		Rectangle frame = new Rectangle(126, 18, 16, 16);
+		Rectangle frameTop = new Rectangle(126, 0, 16, 16);
+		Rectangle frameTopGlow = new Rectangle(144, 0, 16, 16);
+		Rectangle frameBottom = new Rectangle(126, 36, 16, 18);
 		for (int s = 1; s <= value * MaxDistance_Y; s++)
 		{
 			if (value * MaxDistance_Y - s >= 0)
@@ -372,12 +376,12 @@ public class UltimateConvenientRackTree_Root_VFX : TileVFX
 		Ins.Batch.Draw(tex, topPos, frameTopGlow, Color.White * (MathF.Sin(Timer * 0.03f) * 0.5f + 0.5f), 0, frameTopGlow.Size() * new Vector2(0.5f, 1f), 1f, SpriteEffects.None);
 		Ins.Batch.Draw(tex, Position + new Vector2(0, 10), frameBottom, Lighting.GetColor(OriginTilePos), 0, frameBottom.Size() * new Vector2(0.5f, 1f), 1f, SpriteEffects.None);
 
-		Texture2D tex_platf = ModAsset.TemporaryCombatPlatform_Beta_VFX.Value;
-		Rectangle frameLeft = new Rectangle(18, 0, 16, 10);
+		Rectangle frameLeft = new Rectangle(36, 0, 16, 10);
 		Rectangle frameLeftTip = new Rectangle(0, 0, 16, 10);
-		Rectangle frameRight = new Rectangle(54, 0, 16, 10);
-		Rectangle frameRightTip = new Rectangle(72, 0, 16, 10);
-		Rectangle frameMiddle = new Rectangle(36, 0, 16, 10);
+		Rectangle frameLeftLight = new Rectangle(18, 0, 16, 10);
+		Rectangle frameRight = new Rectangle(72, 0, 16, 10);
+		Rectangle frameRightLight = new Rectangle(90, 0, 16, 10);
+		Rectangle frameRightTip = new Rectangle(108, 0, 16, 10);
 		for (int t = 1; t <= value * MaxDistance_Y; t++)
 		{
 			if (t % 24 == 22)
@@ -397,25 +401,41 @@ public class UltimateConvenientRackTree_Root_VFX : TileVFX
 						{
 							if (s <= value_platform * MaxDistance_X - 1)
 							{
-								Ins.Batch.Draw(tex_platf, platPos + new Vector2(-16 * s, -4), frameLeft, drawColorLeft, 0, frameLeft.Size() * 0.5f, 1f, SpriteEffects.None);
+								if (s % 18 != 9)
+								{
+									Ins.Batch.Draw(tex, platPos + new Vector2(-16 * s, -4), frameLeft, drawColorLeft, 0, frameLeft.Size() * 0.5f, 1f, SpriteEffects.None);
+								}
+								else
+								{
+									Ins.Batch.Draw(tex, platPos + new Vector2(-16 * s, -4), frameLeftLight, drawColorLeft, 0, frameLeftLight.Size() * 0.5f, 1f, SpriteEffects.None);
+									Lighting.AddLight(platPos + new Vector2(-16 * s, -4), new Vector3(1f, 0.75f, 0.6f));
+								}
 							}
 							else
 							{
 								float offset = s - value_platform * MaxDistance_X + 1;
 								Rectangle smoothFrame = frameLeftTip;
 								smoothFrame.Width = 16 - (int)(offset * 16);
-								Ins.Batch.Draw(tex_platf, platPos + new Vector2(-16 * s + 8, -4), smoothFrame, drawColorLeft, 0, smoothFrame.Size() * new Vector2(1, 0.5f), 1f, SpriteEffects.None);
+								Ins.Batch.Draw(tex, platPos + new Vector2(-16 * s + 8, -4), smoothFrame, drawColorLeft, 0, smoothFrame.Size() * new Vector2(1, 0.5f), 1f, SpriteEffects.None);
 							}
 						}
 						else if (s == MaxReachLeft)
 						{
-							Ins.Batch.Draw(tex_platf, platPos + new Vector2(-16 * s, -4), frameLeftTip, drawColorLeft, 0, frameLeftTip.Size() * 0.5f, 1f, SpriteEffects.None);
+							Ins.Batch.Draw(tex, platPos + new Vector2(-16 * s, -4), frameLeftTip, drawColorLeft, 0, frameLeftTip.Size() * 0.5f, 1f, SpriteEffects.None);
 						}
 						if (s < MaxReachRight)
 						{
 							if (s <= value_platform * MaxDistance_X - 1)
 							{
-								Ins.Batch.Draw(tex_platf, platPos + new Vector2(16 * s, -4), frameRight, drawColorRight, 0, frameRight.Size() * 0.5f, 1f, SpriteEffects.None);
+								if (s % 18 != 9)
+								{
+									Ins.Batch.Draw(tex, platPos + new Vector2(16 * s, -4), frameRight, drawColorRight, 0, frameRight.Size() * 0.5f, 1f, SpriteEffects.None);
+								}
+								else
+								{
+									Ins.Batch.Draw(tex, platPos + new Vector2(16 * s, -4), frameRightLight, drawColorRight, 0, frameRightLight.Size() * 0.5f, 1f, SpriteEffects.None);
+									Lighting.AddLight(platPos + new Vector2(16 * s, -4), new Vector3(1f, 0.75f, 0.6f));
+								}
 							}
 							else
 							{
@@ -423,18 +443,20 @@ public class UltimateConvenientRackTree_Root_VFX : TileVFX
 								Rectangle smoothFrame = frameRightTip;
 								smoothFrame.X += (int)(offset * 16);
 								smoothFrame.Width = 16 - (int)(offset * 16);
-								Ins.Batch.Draw(tex_platf, platPos + new Vector2(16 * s - 8, -4), smoothFrame, drawColorRight, 0, smoothFrame.Size() * new Vector2(0, 0.5f), 1f, SpriteEffects.None);
+								Ins.Batch.Draw(tex, platPos + new Vector2(16 * s - 8, -4), smoothFrame, drawColorRight, 0, smoothFrame.Size() * new Vector2(0, 0.5f), 1f, SpriteEffects.None);
 							}
 						}
 						else if (s == MaxReachRight)
 						{
-							Ins.Batch.Draw(tex_platf, platPos + new Vector2(16 * s, -4), frameRightTip, drawColorRight, 0, frameRightTip.Size() * 0.5f, 1f, SpriteEffects.None);
+							Ins.Batch.Draw(tex, platPos + new Vector2(16 * s, -4), frameRightTip, drawColorRight, 0, frameRightTip.Size() * 0.5f, 1f, SpriteEffects.None);
 						}
 					}
 				}
-				Ins.Batch.Draw(tex_platf, platPos + new Vector2(0, -4), frameMiddle, Lighting.GetColor(OriginTilePos), 0, frameMiddle.Size() * 0.5f, 1f, SpriteEffects.None);
+				Rectangle frameMiddle = new Rectangle(54, 0, 16, 10);
+				Ins.Batch.Draw(tex, platPos + new Vector2(0, -4), frameMiddle, Lighting.GetColor(platPos.ToTileCoordinates()), 0, frameMiddle.Size() * 0.5f, 1f, SpriteEffects.None);
 				frameMiddle.Y += 10;
-				Ins.Batch.Draw(tex_platf, platPos + new Vector2(0, -4), frameMiddle, Color.White * (MathF.Sin(Timer * 0.03f) * 0.5f + 0.5f), 0, frameMiddle.Size() * 0.5f, 1f, SpriteEffects.None);
+				Ins.Batch.Draw(tex, platPos + new Vector2(0, -4), frameMiddle, Color.White * (MathF.Sin(Timer * 0.03f) * 0.5f + 0.5f), 0, frameMiddle.Size() * 0.5f, 1f, SpriteEffects.None);
+				Lighting.AddLight(platPos + new Vector2(0, -4), new Vector3(1.2f, 0f, 0f) * (MathF.Sin(Timer * 0.03f) * 0.5f + 0.5f));
 				// UpdateSubPlatforms(OriginTilePos + new Point(0, -t));
 			}
 		}
