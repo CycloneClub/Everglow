@@ -42,16 +42,16 @@ public class KingJellyBall : ModNPC
 		NPC.aiStyle = -1;
 		NPC.damage = 30;
 		NPC.defense = 10;
-		NPC.lifeMax = 2200;
+		NPC.lifeMax = 2600;
 		if (Main.expertMode)
 		{
 			NPC.damage = 40;
-			NPC.lifeMax = 2600;
+			NPC.lifeMax = 3300;
 		}
 		if (Main.masterMode)
 		{
 			NPC.damage = 55;
-			NPC.lifeMax = 3000;
+			NPC.lifeMax = 4200;
 		}
 		NPC.HitSound = SoundID.NPCHit3;
 		NPC.DeathSound = SoundID.NPCDeath3;
