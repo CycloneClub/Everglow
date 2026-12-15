@@ -14,7 +14,7 @@ public class BadrProj : ModProjectile
 
 	public override void SetStaticDefaults()
 	{
-		Main.projFrames[Projectile.type] = 5;
+		Main.projFrames[Projectile.type] = 21;
 		Main.projPet[Projectile.type] = true;
 		ProjectileID.Sets.LightPet[Projectile.type] = true;
 	}
@@ -35,7 +35,7 @@ public class BadrProj : ModProjectile
 		}
 
 		HandleFrames();
-		DoSpinEffect();
+		//DoSpinEffect();
 		HoverTowardsOwnersShoulder();
 
 		// Look in the same direction as the projectile's owner.
@@ -67,7 +67,7 @@ public class BadrProj : ModProjectile
 	public void HandleFrames()
 	{
 		Projectile.frameCounter++;
-		Projectile.frame = Projectile.frameCounter / 10 % Main.projFrames[Projectile.type];
+		Projectile.frame = Projectile.frameCounter / 4 % Main.projFrames[Projectile.type];
 	}
 
 	public void DoSpinEffect()
