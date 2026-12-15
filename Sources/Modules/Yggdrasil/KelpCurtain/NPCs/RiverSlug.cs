@@ -74,7 +74,7 @@ public class RiverSlug : ModNPC
 		NPC.height = 20; // 26;
 
 		NPC.life = 5;
-		NPC.damage = 10;
+		NPC.damage = 0;
 		NPC.defense = 0;
 		NPC.knockBackResist = 0f;
 

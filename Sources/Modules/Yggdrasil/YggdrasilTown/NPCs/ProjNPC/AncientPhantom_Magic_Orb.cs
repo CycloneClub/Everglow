@@ -9,6 +9,11 @@ public class AncientPhantom_Magic_Orb : ModNPC
 {
 	public int Timer = 0;
 
+	public override void SetStaticDefaults()
+	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Hide = true };
+	}
+
 	public override void SetDefaults()
 	{
 		NPC.width = 18;

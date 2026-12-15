@@ -10,6 +10,7 @@ public class BlueCore : ModNPC
 	public override void SetStaticDefaults()
 	{
 		Main.npcFrameCount[NPC.type] = 4;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Hide = true };
 	}
 
 	public override void SetDefaults()

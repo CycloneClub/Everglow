@@ -36,6 +36,7 @@ public sealed class Herm : ModNPC
 		NPC.height = 42;
 		NPC.lifeMax = 250;
 		NPC.rarity = 1;
+		NPC.townNPC = true;
 		NPC.friendly = true;
 		NPC.dontTakeDamage = true;
 		NPC.damage = 0;

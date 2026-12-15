@@ -7,6 +7,11 @@ using static Everglow.Myth.Common.MythUtils;
 
 public class ExplosiveLantern_Growing : ModNPC
 {
+	public override void SetStaticDefaults()
+	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Hide = true };
+	}
+
 	public override void SetDefaults()
 	{
 		NPC.width = 120;
