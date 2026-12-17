@@ -13,6 +13,8 @@ public class TangledSubmineBiome : ModBiome
 
 	public override string BackgroundPath => ModAsset.YggdrasilTown_MapBackground_Mod;
 
+	public override Color? BackgroundColor => new Color(214, 223, 236);
+
 	public override int Music => -1;
 
 	public override bool IsBiomeActive(Player player) =>

@@ -1,4 +1,5 @@
 using Everglow.Commons.Coroutines;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Commons.DataStructures;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs;
 using SubworldLibrary;
@@ -33,6 +34,7 @@ public class Guard_Of_YggdrasilTown : TownNPC_LiveInYggdrasil
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 0.8f };
 		Main.npcFrameCount[NPC.type] = 15;
 	}
@@ -40,6 +42,7 @@ public class Guard_Of_YggdrasilTown : TownNPC_LiveInYggdrasil
 	public override void SetDefaults()
 	{
 		base.SetDefaults();
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		StandFrame = new Rectangle(0, 0, 40, 56);
 		SitFrame = new Rectangle(0, 784, 40, 56);
 		NPC.frame = StandFrame;

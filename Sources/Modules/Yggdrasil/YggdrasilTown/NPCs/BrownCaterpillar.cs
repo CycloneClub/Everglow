@@ -1,4 +1,5 @@
 using Everglow.Commons.Mechanics.Miscs;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Commons.Templates.Enemies;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.YggdrasilTown.Dusts;
@@ -13,11 +14,13 @@ public class BrownCaterpillar : Caterpillar
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.2f, PortraitScale = 0.55f };
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		NPC.lifeMax = Main.masterMode ? 180 : Main.expertMode ? 120 : 60;
 		DustType = ModContent.DustType<VerdantBlood>();
 	}

@@ -35,6 +35,8 @@ public class YggdrasilTownBiome : ModBiome
 
 	public override string BackgroundPath => ModAsset.YggdrasilTown_MapBackground_Mod;
 
+	public override Color? BackgroundColor => new Color(255, 235, 206);
+
 	public override string MapBackground => ModAsset.YggdrasilTown_MapBackground_Mod;
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<Water.YggdrasilTownWaterStyle>();

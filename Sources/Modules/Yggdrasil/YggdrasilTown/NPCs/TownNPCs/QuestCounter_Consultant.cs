@@ -1,4 +1,5 @@
 using Everglow.Commons.Mechanics.Quest.Core.Dialogue;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Armors.Valiant;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Miscs;
 using Everglow.Yggdrasil.YggdrasilTown.Items.PermanentBoosters;
@@ -14,8 +15,14 @@ public class QuestCounter_Consultant : ModNPC
 
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.TownNPCs;
 
+	public override void SetStaticDefaults()
+	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
+	}
+
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		NPC.width = 38;
 		NPC.height = 32;
 		NPC.townNPC = true;

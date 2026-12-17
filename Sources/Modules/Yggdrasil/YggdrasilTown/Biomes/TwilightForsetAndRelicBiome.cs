@@ -14,7 +14,9 @@ public class TwilightForsetAndRelic : ModBiome
 
 	public override string BestiaryIcon => ModAsset.YggdrasilTownIcon_Mod;
 
-	public override string BackgroundPath => ModAsset.LampWood_MapBackground_Mod;
+	public override string BackgroundPath => ModAsset.YggdrasilTown_MapBackground_Mod;
+
+	public override Color? BackgroundColor => new Color(215, 190, 255);
 
 	public override string MapBackground => ModAsset.LampWood_MapBackground_Mod;
 

@@ -17,19 +17,19 @@ public class BarkSpicyCaterpillar : Caterpillar
 {
 	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
 	{
-		bestiaryEntry.Info.Add(ModContent.GetInstance<LampWoodForest>().ModBiomeBestiaryInfoElement);
 		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.DayTime);
-		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("LampWoodDay")));
 	}
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.52f, PortraitScale = 1.35f };
 	}
 
 	public override void SetDefaults()
 	{
 		base.SetDefaults();
+		SpawnModBiomes = [ModContent.GetInstance<LampWoodForest>().Type];
 		Banner = Type;
 		BannerItem = ModContent.ItemType<BarkSpicyCaterpillarBanner>();
 		NPC.defense = 4;

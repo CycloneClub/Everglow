@@ -15,19 +15,20 @@ public class CrimsonSpell : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 4;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Position = new Vector2(0, 10) };
 		Main.npcFrameCount[NPC.type] = 11;
 	}
 
 	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
 	{
-		bestiaryEntry.Info.Add(ModContent.GetInstance<LampWoodForest>().ModBiomeBestiaryInfoElement);
 		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime);
-		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("LampWoodNight")));
+		bestiaryEntry.Info.Add(new RareSpawnBestiaryInfoElement(1));
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<LampWoodForest>().Type];
 		Banner = Type;
 		BannerItem = ModContent.ItemType<CrimsonSpellBanner>();
 		NPC.width = 32;

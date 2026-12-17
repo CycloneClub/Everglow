@@ -1,4 +1,5 @@
 using Everglow.Commons.Mechanics.Quest.Core.Dialogue;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Commons.Mechanics.NPCSpawn;
 using Everglow.Commons.Netcode;
 using Everglow.Commons.Utilities;
@@ -28,10 +29,15 @@ public sealed class Herm : ModNPC
 
 	public override string LocalizationCategory => LocalizationUtils.Categories.TownNPCs;
 
-	public override void SetStaticDefaults() => Main.npcFrameCount[Type] = 1;
+	public override void SetStaticDefaults()
+	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 3;
+		Main.npcFrameCount[Type] = 1;
+	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<TangledSubmineBiome>().Type];
 		NPC.width = 32;
 		NPC.height = 42;
 		NPC.lifeMax = 250;

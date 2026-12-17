@@ -1,7 +1,6 @@
 using Everglow.Commons.Utilities;
 using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
-using Terraria.GameContent.Bestiary;
 using Everglow.Commons.Coroutines;
 using Everglow.Commons.Templates.Enemies;
 using Everglow.Yggdrasil.Common;
@@ -16,21 +15,16 @@ public class CarapaceCaterpillar : Caterpillar
 {
 	protected override int BestiaryBodyStyle => 2;
 
-	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-	{
-		bestiaryEntry.Info.Add(ModContent.GetInstance<YggdrasilTownBiome>().ModBiomeBestiaryInfoElement);
-		bestiaryEntry.Info.Add(ModContent.GetInstance<JellyBallHotbedBiome>().ModBiomeBestiaryInfoElement);
-		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("TownDeepMineAndHotbed")));
-	}
-
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 3;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.34f, PortraitScale = 0.94f };
 	}
 
 	public override void SetDefaults()
 	{
 		base.SetDefaults();
+		SpawnModBiomes = [ModContent.GetInstance<TangledSubmineBiome>().Type, ModContent.GetInstance<JellyBallHotbedBiome>().Type];
 		Banner = Type;
 		BannerItem = ModContent.ItemType<CarapaceCaterpillarBanner>();
 		SegmentBehavioralSize = 16;

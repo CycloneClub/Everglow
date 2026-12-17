@@ -1,4 +1,5 @@
 using Everglow.Commons.Coroutines;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.NPCs.TownNPCs;
@@ -14,12 +15,14 @@ public class Howard_Warden : TownNPC_LiveInYggdrasil
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 0.8f };
 		Main.npcFrameCount[NPC.type] = 13;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		StandFrame = new Rectangle(0, 0, 42, 60);
 		SitFrame = new Rectangle(0, 660, 42, 60);
 		NPC.frame = StandFrame;

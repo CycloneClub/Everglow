@@ -1,5 +1,6 @@
 CanteenMaid: {
 	DisplayName: 餐厅女仆贝蒂
+	Bestiary.Description: <No Description>
 
 	TownNPCMood: {
 		Content: I feel pretty fine right now.
@@ -21,10 +22,14 @@ CanteenMaid: {
 	}
 }
 
-Fevens.DisplayName: 霏文士
+Fevens: {
+	DisplayName: 霏文士
+	Bestiary.Description: <No Description>
+}
 
 Guard_Of_YggdrasilTown: {
 	DisplayName: 天穹引路人
+	Bestiary.Description: <No Description>
 
 	TownNPCMood: {
 		Content: 我对现在的生活挺满意。
@@ -42,15 +47,28 @@ Guard_Of_YggdrasilTown: {
 
 Herm: {
 	DisplayName: "赫姆"
+	Bestiary.Description: <No Description>
 	Greeting: "你好，朋友。"
 	Waiting: "麻烦你把通勤卡带给工会。巴德尔会陪着我的。"
 	Silence: "……"
 }
 
-Howard_Warden.DisplayName: 警长霍华德
-InnKeeper.DisplayName: 酒馆老板格尔格
-Restauranteur.DisplayName: 餐厅老板罗尔
-TeahouseLady.DisplayName: 茶馆老板娘夜璃
+Howard_Warden: {
+	DisplayName: 警长霍华德
+	Bestiary.Description: <No Description>
+}
+InnKeeper: {
+	DisplayName: 酒馆老板格尔格
+	Bestiary.Description: <No Description>
+}
+Restauranteur: {
+	DisplayName: 餐厅老板罗尔
+	Bestiary.Description: <No Description>
+}
+TeahouseLady: {
+	DisplayName: 茶馆老板娘夜璃
+	Bestiary.Description: <No Description>
+}
 
 Acytaea: {
 	DisplayName: 雅斯塔亚
@@ -69,5 +87,8 @@ Acytaea: {
 	}
 }
 
-QuestCounter_Consultant.DisplayName: 工会接待员
-QuestCounter_Consultant.Greeting: "欢迎来到攀登者工会。"
+QuestCounter_Consultant: {
+	DisplayName: 工会接待员
+	Bestiary.Description: <No Description>
+	Greeting: "欢迎来到攀登者工会。"
+}

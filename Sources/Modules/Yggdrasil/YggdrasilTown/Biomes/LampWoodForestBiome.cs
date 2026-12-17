@@ -14,6 +14,8 @@ public class LampWoodForest : ModBiome
 
 	public override string BackgroundPath => ModAsset.LampWood_MapBackground_Mod;
 
+	public override Color? BackgroundColor => new Color(226, 236, 255);
+
 	public override string MapBackground => ModAsset.LampWood_MapBackground_Mod;
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<Water.YggdrasilTownWaterStyle>();

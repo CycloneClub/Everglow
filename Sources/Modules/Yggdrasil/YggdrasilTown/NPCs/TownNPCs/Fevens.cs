@@ -1,4 +1,5 @@
 using Everglow.Commons.Coroutines;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs.Fevens;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
 using SubworldLibrary;
@@ -21,6 +22,7 @@ public class Fevens : TownNPC_LiveInYggdrasil
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 0.8f, Scale = 0.82f };
 		Main.npcFrameCount[NPC.type] = 10;
 	}
@@ -28,6 +30,7 @@ public class Fevens : TownNPC_LiveInYggdrasil
 	public override void SetDefaults()
 	{
 		base.SetDefaults();
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		StandFrame = new Rectangle(0, 0, 48, 70);
 		SitFrame = new Rectangle(0, 630, 48, 70);
 		NPC.frame = StandFrame;

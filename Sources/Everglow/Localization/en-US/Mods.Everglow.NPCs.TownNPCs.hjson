@@ -1,5 +1,6 @@
 CanteenMaid: {
 	DisplayName: Canteen Maid
+	Bestiary.Description: <No Description>
 
 	TownNPCMood: {
 		Content: I am content.
@@ -21,10 +22,14 @@ CanteenMaid: {
 	}
 }
 
-Fevens.DisplayName: Fevens
+Fevens: {
+	DisplayName: Fevens
+	Bestiary.Description: <No Description>
+}
 
 Guard_Of_YggdrasilTown: {
 	DisplayName: Guide of Yggdrasil Town
+	Bestiary.Description: <No Description>
 
 	TownNPCMood: {
 		Content: I am content.
@@ -42,15 +47,28 @@ Guard_Of_YggdrasilTown: {
 
 Herm: {
 	DisplayName: "Herm"
+	Bestiary.Description: <No Description>
 	Greeting: "Hello, friend."
 	Waiting: "Please take my card to the guild. Balder will keep me company."
 	Silence: "..."
 }
 
-Howard_Warden.DisplayName: Warden Howard
-InnKeeper.DisplayName: Inn Keeper
-Restauranteur.DisplayName: Restauranteur
-TeahouseLady.DisplayName: Teahouse Lady
+Howard_Warden: {
+	DisplayName: Warden Howard
+	Bestiary.Description: <No Description>
+}
+InnKeeper: {
+	DisplayName: Inn Keeper
+	Bestiary.Description: <No Description>
+}
+Restauranteur: {
+	DisplayName: Restauranteur
+	Bestiary.Description: <No Description>
+}
+TeahouseLady: {
+	DisplayName: Teahouse Lady
+	Bestiary.Description: <No Description>
+}
 
 Acytaea: {
 	DisplayName: Acytaea
@@ -69,5 +87,8 @@ Acytaea: {
 	}
 }
 
-QuestCounter_Consultant.DisplayName: Guild Receptionist
-QuestCounter_Consultant.Greeting: "Welcome to the climbing guild."
+QuestCounter_Consultant: {
+	DisplayName: Guild Receptionist
+	Bestiary.Description: <No Description>
+	Greeting: "Welcome to the climbing guild."
+}

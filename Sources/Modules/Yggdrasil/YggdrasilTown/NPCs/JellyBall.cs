@@ -1,7 +1,6 @@
 using Everglow.Commons.Utilities;
 using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
-using Terraria.GameContent.Bestiary;
 using Everglow.Commons.CustomTiles;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.YggdrasilTown.Dusts;
@@ -10,7 +9,6 @@ using Everglow.Yggdrasil.YggdrasilTown.Items.Weapons;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
 using Terraria.DataStructures;
 using Terraria.GameContent.ItemDropRules;
-using Terraria.Localization;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.NPCs;
 
@@ -18,19 +16,14 @@ public class JellyBall : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.8f, PortraitScale = 1f };
 		Main.npcFrameCount[NPC.type] = 5;
 	}
 
-	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-	{
-		bestiaryEntry.Info.Add(ModContent.GetInstance<YggdrasilTownBiome>().ModBiomeBestiaryInfoElement);
-		bestiaryEntry.Info.Add(ModContent.GetInstance<JellyBallHotbedBiome>().ModBiomeBestiaryInfoElement);
-		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("TownMineAndHotbed")));
-	}
-
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<TangledSubmineBiome>().Type, ModContent.GetInstance<JellyBallHotbedBiome>().Type];
 		Banner = Type;
 		BannerItem = ModContent.ItemType<JellyBallBanner>();
 		NPC.width = 40;
@@ -342,19 +335,7 @@ internal class JellyBallNoneDerivativeCondition : IItemDropRuleCondition
 		return false;
 	}
 
-	public bool CanShowItemDropInUI()
-	{
-		return false;
-	}
+	public bool CanShowItemDropInUI() => true;
 
-	public string GetConditionDescription()
-	{
-		string desc = "None boss summoned jelly ball";
-		if (Language.ActiveCulture.Name == "zh-Hans")
-		{
-			desc = "非boss召唤的球冻";
-		}
-
-		return desc;
-	}
+	public string GetConditionDescription() => null;
 }

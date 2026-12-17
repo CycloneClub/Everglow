@@ -1,4 +1,5 @@
 using Everglow.Yggdrasil.YggdrasilTown.Items.Materials;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Commons.Coroutines;
 using Everglow.Commons.CustomTiles;
 using Everglow.Commons.DataStructures;
@@ -28,6 +29,7 @@ public class SquamousShell : ModNPC
 {
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		NPC.aiStyle = -1;
 		NPC.width = 140;
 		NPC.height = 150;
@@ -82,6 +84,7 @@ public class SquamousShell : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 5;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.32f, PortraitScale = 0.68f };
 		Main.npcFrameCount[NPC.type] = 1;
 		NPCID.Sets.MPAllowedEnemies[Type] = true;

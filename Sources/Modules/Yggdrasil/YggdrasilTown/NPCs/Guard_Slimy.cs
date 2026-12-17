@@ -1,4 +1,5 @@
 using Everglow.Commons.Mechanics.Miscs;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.YggdrasilTown.NPCs.TownNPCs;
 using Terraria.DataStructures;
@@ -14,11 +15,13 @@ public class Guard_Slimy : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
 		Main.npcFrameCount[NPC.type] = 4;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		NPC.width = 22;
 		NPC.height = 22;
 		NPC.lifeMax = 250;

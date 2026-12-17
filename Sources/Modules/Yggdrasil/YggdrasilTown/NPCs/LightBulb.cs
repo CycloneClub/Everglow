@@ -34,19 +34,19 @@ public class LightBulb : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.68f, PortraitScale = 1.05f, Position = new Vector2(0, -5), PortraitPositionYOverride = -26f };
 		Main.npcFrameCount[NPC.type] = 12;
 	}
 
 	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
 	{
-		bestiaryEntry.Info.Add(ModContent.GetInstance<LampWoodForest>().ModBiomeBestiaryInfoElement);
 		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.DayTime);
-		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("LampWoodDay")));
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<LampWoodForest>().Type];
 		Banner = Type;
 		BannerItem = ModContent.ItemType<LightBulbBanner>();
 		NPC.width = 42;

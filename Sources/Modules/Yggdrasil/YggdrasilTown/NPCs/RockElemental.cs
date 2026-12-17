@@ -22,6 +22,7 @@ public class RockElemental : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 4;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.72f };
 		Main.npcFrameCount[NPC.type] = 8;
 		NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Confused] = true;
@@ -37,12 +38,12 @@ public class RockElemental : ModNPC
 
 	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
 	{
-		bestiaryEntry.Info.Add(ModContent.GetInstance<YggdrasilTownBiome>().ModBiomeBestiaryInfoElement);
-		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("TownMine")));
+		bestiaryEntry.Info.Add(new RareSpawnBestiaryInfoElement(1));
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<TangledSubmineBiome>().Type];
 		Banner = Type;
 		BannerItem = ModContent.ItemType<RockElementalBanner>();
 		NPC.width = 64;

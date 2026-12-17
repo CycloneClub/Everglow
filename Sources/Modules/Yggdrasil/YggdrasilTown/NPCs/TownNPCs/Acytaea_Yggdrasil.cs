@@ -1,4 +1,5 @@
 using Everglow.Commons.Coroutines;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs.Fevens;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
 using Terraria.DataStructures;
@@ -23,11 +24,13 @@ public class Acytaea_Yggdrasil : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 5;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.85f };
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		NPC.width = 26;
 		NPC.height = 36;
 		NPC.aiStyle = NPCAIStyleID.Passive;

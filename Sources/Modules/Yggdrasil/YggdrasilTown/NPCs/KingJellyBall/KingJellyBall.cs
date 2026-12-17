@@ -1,4 +1,5 @@
 using Everglow.Commons.DataStructures;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Commons.Mechanics.Miscs;
 using Everglow.Commons.Netcode;
 using Everglow.Commons.Utilities;
@@ -31,6 +32,7 @@ public class KingJellyBall : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 5;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.24f, PortraitScale = 0.42f };
 		Main.npcFrameCount[NPC.type] = 1;
 		NPCID.Sets.MPAllowedEnemies[Type] = true;
@@ -38,6 +40,7 @@ public class KingJellyBall : ModNPC
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		NPC.width = 160;
 		NPC.height = 200;
 		NPC.aiStyle = -1;

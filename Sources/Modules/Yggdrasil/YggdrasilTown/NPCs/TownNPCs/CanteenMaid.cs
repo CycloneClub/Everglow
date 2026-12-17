@@ -1,4 +1,5 @@
 using Everglow.Commons.Coroutines;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Food.Items.ModFood;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs;
 using Terraria.Localization;
@@ -69,6 +70,7 @@ public class CanteenMaid : TownNPC_LiveInYggdrasil
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 0.8f };
 		Main.npcFrameCount[NPC.type] = 13;
 	}
@@ -76,6 +78,7 @@ public class CanteenMaid : TownNPC_LiveInYggdrasil
 	public override void SetDefaults()
 	{
 		base.SetDefaults();
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		StandFrame = new Rectangle(0, 0, 38, 52);
 		SitFrame = new Rectangle(0, 676, 38, 52);
 		NPC.frame = StandFrame;

@@ -1,18 +1,36 @@
 Acytaea_Boss.DisplayName: 雅斯塔亚
-Acytaea_Yggdrasil.DisplayName: 雅斯塔亚
+Acytaea_Yggdrasil: {
+	DisplayName: 雅斯塔亚
+	Bestiary.Description: <No Description>
+}
 AlgaeOctopus.DisplayName: 覆藻章鱼
-AncientPhantom_Bow.DisplayName: 古代幻影弓箭手
-AncientPhantom_Magic.DisplayName: 古代幻影法师
+AncientPhantom_Bow: {
+	DisplayName: 古代幻影弓箭手
+	Bestiary.Description: <No Description>
+}
+AncientPhantom_Magic: {
+	DisplayName: 古代幻影法师
+	Bestiary.Description: <No Description>
+}
 AncientPhantom_Magic_Orb.DisplayName: 古代幻影法球
-AncientPhantom_Sheild.DisplayName: 古代幻影守卫
-AncientPhantom_Spear.DisplayName: 古代幻影战士
+AncientPhantom_Sheild: {
+	DisplayName: 古代幻影守卫
+	Bestiary.Description: <No Description>
+}
+AncientPhantom_Spear: {
+	DisplayName: 古代幻影战士
+	Bestiary.Description: <No Description>
+}
 AnimatedWitherbarkHound.DisplayName: 枯木活化猎犬
 AnimatedWitherbarkSoldier.DisplayName: 枯木活化战士
 AnimatedWitherbarkSoldierRanged.DisplayName: 枯木活化射手
 AnimatedWitherbarkSoldierSpell.DisplayName: 枯木活化法师
 ArmoredShrimp.DisplayName: 装甲虾
 AssassinRaspberry.DisplayName: 阿萨辛覆盆子
-BarkSpicyCaterpillar.DisplayName: 树皮刺毛虫
+BarkSpicyCaterpillar: {
+	DisplayName: 树皮刺毛虫
+	Bestiary.Description: <No Description>
+}
 BlackStarFruit: {
 	DisplayName: 萤灯果
 	Bestiary.Description: <No Description>
@@ -32,9 +50,15 @@ BombLantern: {
 	Bestiary.Description: <No Description>
 }
 BrodieFlydragon.DisplayName: 布罗迪蝇蜓
-BrownCaterpillar.DisplayName: 棕色毛虫
+BrownCaterpillar: {
+	DisplayName: 棕色毛虫
+	Bestiary.Description: <No Description>
+}
 CannonBarnacle.DisplayName: 炮弹藤壶
-CarapaceCaterpillar.DisplayName: 石甲壳毛虫
+CarapaceCaterpillar: {
+	DisplayName: 石甲壳毛虫
+	Bestiary.Description: <No Description>
+}
 CentipedeBody.DisplayName: 流萤蜈蚣
 CentipedeHead: {
 	DisplayName: 流萤蜈蚣
@@ -46,15 +70,30 @@ CorruptMoth: {
 	Bestiary.Description: 有些时候，腐化蠕虫也能破茧……
 }
 CourtCommander.DisplayName: 王庭号令者
-CrimsonSpell.DisplayName: 血月教徒
-CrystalCell.DisplayName: 晶胞虫
-CrystalCell_Small.DisplayName: 晶胞虫
-CyanOreBeetle.DisplayName: 青缎甲虫
+CrimsonSpell: {
+	DisplayName: 血月教徒
+	Bestiary.Description: <No Description>
+}
+CrystalCell: {
+	DisplayName: 晶胞虫
+	Bestiary.Description: <No Description>
+}
+CrystalCell_Small: {
+	DisplayName: 晶胞虫
+	Bestiary.Description: <No Description>
+}
+CyanOreBeetle: {
+	DisplayName: 青缎甲虫
+	Bestiary.Description: <No Description>
+}
 CylindricalLantern: {
 	DisplayName: 火柱灯笼
 	Bestiary.Description: <No Description>
 }
-DarkGlimmeringRods.DisplayName: 金棕飞棍
+DarkGlimmeringRods: {
+	DisplayName: 金棕飞棍
+	Bestiary.Description: <No Description>
+}
 Dendroid_Normal: {
 	DisplayName: 流萤枯木人
 	Bestiary.Description: <No Description>
@@ -67,7 +106,10 @@ EvilPack: {
 	DisplayName: 巨大夜光茧
 	Bestiary.Description: <No Description>
 }
-EucaLeafy.DisplayName: 拟桉叶虫
+EucaLeafy: {
+	DisplayName: 拟桉叶虫
+	Bestiary.Description: <No Description>
+}
 ExplosiveLantern_Growing.DisplayName: 爆破灯笼
 FireflyPiranha_Small: {
 	DisplayName: 流萤虎鱼
@@ -91,7 +133,10 @@ FlamingDashCore: {
 }
 FluorescentHydra.DisplayName: 荧光水螅
 GiantDandelion.DisplayName: 巨树人
-GiantJellyBall.DisplayName: 巨型球冻
+GiantJellyBall: {
+	DisplayName: 巨型球冻
+	Bestiary.Description: <No Description>
+}
 GiantTigerShrimp.DisplayName: 巨型虎虾
 GlowingFirefly: {
 	DisplayName: 流萤萤火虫
@@ -104,12 +149,24 @@ GreenFlameLantern: {
 	DisplayName: 绿焰灯笼
 	Bestiary.Description: <No Description>
 }
-Guard_Slimy.DisplayName: 小史
+Guard_Slimy: {
+	DisplayName: 小史
+	Bestiary.Description: <No Description>
+}
 GuppyConch.DisplayName: 格普螺
 JadeSpiritAnglerfish.DisplayName: 碧灵鮟鱇
-JellyBall.DisplayName: 球冻
-KingJellyBall.DisplayName: 球冻王
-LampFruitBorer.DisplayName: 灯果螟
+JellyBall: {
+	DisplayName: 球冻
+	Bestiary.Description: <No Description>
+}
+KingJellyBall: {
+	DisplayName: 球冻王
+	Bestiary.Description: <No Description>
+}
+LampFruitBorer: {
+	DisplayName: 灯果螟
+	Bestiary.Description: <No Description>
+}
 LanternGhostKing: {
 	DisplayName: 灯笼鬼王
 	Bestiary.Description: <No Description>
@@ -121,8 +178,14 @@ LargeBloodLanternGhost: {
 }
 LargeBombJellyfish.DisplayName: 大型爆弹水母
 LargeMossyThornTurtle.DisplayName: 大型荆棘苔龟
-LeafcutterAnt.DisplayName: 切叶蚁
-LightBulb.DisplayName: 灯泡花苞
+LeafcutterAnt: {
+	DisplayName: 切叶蚁
+	Bestiary.Description: <No Description>
+}
+LightBulb: {
+	DisplayName: 灯泡花苞
+	Bestiary.Description: <No Description>
+}
 LittleFireBulb: {
 	DisplayName: 小火滴
 	Bestiary.Description: <No Description>
@@ -136,7 +199,10 @@ Living_Jawbone: {
 	Bestiary.Description: <No Description>
 }
 MossyThornTurtle.DisplayName: 荆棘苔龟
-PurpleBombCaterpillar.DisplayName: 紫衣炮弹虫
+PurpleBombCaterpillar: {
+	DisplayName: 紫衣炮弹虫
+	Bestiary.Description: <No Description>
+}
 Radiolarian.DisplayName: 放射虫
 RapierMaster_Boss.DisplayName: 刺剑大师
 RedCore.DisplayName: 红核心
@@ -150,23 +216,38 @@ RedpaperGiant: {
 	Bestiary.Description: <No Description>
 }
 RiverSlug.DisplayName: 水蛞蝓
-RockElemental.DisplayName: 磐石元素
+RockElemental: {
+	DisplayName: 磐石元素
+	Bestiary.Description: <No Description>
+}
 SailfinSnakehead.DisplayName: 帆鳍鳢
 SerpentMoss.DisplayName: 蛇行苔
-ShadowstrikeCaterpillar.DisplayName: 夜行毛虫
+ShadowstrikeCaterpillar: {
+	DisplayName: 夜行毛虫
+	Bestiary.Description: <No Description>
+}
 SmallBrodieFlydragon.DisplayName: 小布罗迪蝇蜓
 SmallGuppyConch.DisplayName: 小格普螺
-SquamousShell.DisplayName: 龙鳞古壳
+SquamousShell: {
+	DisplayName: 龙鳞古壳
+	Bestiary.Description: <No Description>
+}
 SummonedButterfly: {
 	DisplayName: 幻影蛾
 	Bestiary.Description: <No Description>
 }
 ToxicToad.DisplayName: 剧毒蟾蜍
-UmbrellaTailThief.DisplayName: 伞尾贼
+UmbrellaTailThief: {
+	DisplayName: 伞尾贼
+	Bestiary.Description: <No Description>
+}
 VampireMat.DisplayName: 吸血魔毯
 VerdantRods.DisplayName: 叶飞棍
 WaterStrider.DisplayName: 水黾
-WhisperingGhost.DisplayName: 低语幽灵
+WhisperingGhost: {
+	DisplayName: 低语幽灵
+	Bestiary.Description: <No Description>
+}
 WizardLantern: {
 	DisplayName: 诡幻灯笼
 	Bestiary.Description: <No Description>

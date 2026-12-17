@@ -154,6 +154,8 @@ public class TownNpcLootTests
 			npc.type = type;
 			foreach (var drop in rates.Where(rate => rate.itemId == ModContent.ItemType<JellyBallCube>() || rate.itemId == ModContent.ItemType<ActivatedJellyGland>()))
 			{
+				Assert.IsTrue(drop.conditions.All(c => c.CanShowItemDropInUI()));
+				Assert.IsTrue(drop.conditions.All(c => c.GetConditionDescription() is null));
 				npc.ai[1] = 0;
 				Assert.IsTrue(drop.conditions.All(c => c.CanDrop(new DropAttemptInfo { npc = npc })));
 				npc.ai[1] = 127;

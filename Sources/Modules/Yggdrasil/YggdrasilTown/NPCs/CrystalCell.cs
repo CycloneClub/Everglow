@@ -1,7 +1,6 @@
 using Everglow.Commons.Utilities;
 using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
-using Terraria.GameContent.Bestiary;
 using Everglow.Yggdrasil.YggdrasilTown.Dusts.TwilightForest;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
 using Terraria.DataStructures;
@@ -35,18 +34,14 @@ public class CrystalCell : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
 		Main.npcFrameCount[NPC.type] = 8;
 		NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Confused] = true;
 	}
 
-	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-	{
-		bestiaryEntry.Info.Add(ModContent.GetInstance<TwilightForsetAndRelic>().ModBiomeBestiaryInfoElement);
-		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("TwilightForest")));
-	}
-
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<TwilightForsetAndRelic>().Type];
 		Banner = Type;
 		BannerItem = ModContent.ItemType<CrystalCellBanner>();
 		NPC.width = 32;
