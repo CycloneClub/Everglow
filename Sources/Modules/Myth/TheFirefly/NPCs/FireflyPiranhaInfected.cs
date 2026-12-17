@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Audio;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 
 namespace Everglow.Myth.TheFirefly.NPCs;
 
@@ -134,7 +135,7 @@ public class FireflyPiranhaInfected : ModNPC
 		}
 		if (toPlayer.Length() > 200f && Collision.CanHit(NPC, target) && target.wet)
 		{
-			Vector2 velocityRotation = Vector2.Normalize(toPlayer) * 25f;
+			Vector2 velocityRotation = toPlayer.SafeNormalize(Vector2.Zero) * 25f;
 			float mulVelocity = 0.15f * NPC.scale;
 			NPC.velocity = velocityRotation * mulVelocity + NPC.velocity * (1 - mulVelocity);
 			NPC.velocity.Y *= 0.85f;
@@ -143,7 +144,7 @@ public class FireflyPiranhaInfected : ModNPC
 		{
 			if (Main.rand.NextBool(20))
 			{
-				Vector2 velocityRotation = Vector2.Normalize(toPlayer) * 88f;
+				Vector2 velocityRotation = toPlayer.SafeNormalize(Vector2.Zero) * 88f;
 				NPC.velocity = velocityRotation * 0.55f + NPC.velocity * 0.45f;
 			}
 		}
@@ -251,7 +252,7 @@ public class FireflyPiranhaInfected : ModNPC
 		Vector2 toPlayer = target.Center - NPC.Center;
 		if (MathF.Abs(toPlayer.X) > 200 && Main.rand.NextBool(200))
 		{
-			Vector2 velocityRotation = Vector2.Normalize(toPlayer) * 5f;
+			Vector2 velocityRotation = toPlayer.SafeNormalize(Vector2.Zero) * 5f;
 			NPC.velocity.Y = velocityRotation.Y;
 			if (NPC.Center.X > target.Center.X)
 			{
@@ -287,70 +288,57 @@ public class FireflyPiranhaInfected : ModNPC
 
 	public override void FindFrame(int frameHeight)
 	{
-		frameHeight = 72;
-		NPC.frameCounter += Math.Max(Math.Abs(NPC.velocity.X), 0.5f) / NPC.scale;
-
-		switch (nPCFrameAnimationType)
+		const int swimFrames = 4;
+		float frameSpeed = Math.Max(Math.Abs(NPC.velocity.X), 0.5f) / NPC.scale / 12f;
+		int previousFrame = (int)NPC.frameCounter;
+		NPC.frameCounter += frameSpeed;
+		if (nPCFrameAnimationType == 0)
 		{
-			case 0:
-				if (NPC.frameCounter > 12)
-				{
-					if (NPC.frame.Y < 216)
-					{
-						NPC.frame.Y += frameHeight;
-					}
-					else
-					{
-						NPC.frame.Y = 0;
-					}
-					NPC.frameCounter = 0;
-				}
-				break;
-			case 1:
-				if (NPC.frameCounter > 12)
-				{
-					if (NPC.frame.Y < 864)
-					{
-						NPC.frame.Y += frameHeight;
-						if (NPC.frame.Y == 432 && NPC.wet)
-						{
-							NPC.velocity *= 2.8f;
-							if (NPC.velocity.Length() > 40f)
-							{
-								NPC.velocity = NPC.velocity / NPC.velocity.Length() * 40f;
-							}
-						}
-						if (NPC.frame.Y == 648)
-						{
-							NPC.velocity /= 2.8f;
-						}
-					}
-					else
-					{
-						NPC.frame.Y = 288;
-					}
-					NPC.frameCounter = 0;
-				}
-				break;
+			NPC.frameCounter %= swimFrames;
 		}
+		else
+		{
+			int frameCount = Main.npcFrameCount[Type];
+			int attackFrames = frameCount - swimFrames;
+			// 高速时可能一次跨过多帧，按顺序处理新进入的帧，避免漏掉或重复触发冲刺。
+			for (int i = previousFrame + 1; i <= NPC.frameCounter; i++)
+			{
+				int frame = i < frameCount ? i : swimFrames + (i - frameCount) % attackFrames;
+				if (frame == 6 && NPC.wet)
+				{
+					NPC.velocity *= 2.8f;
+					if (NPC.velocity.Length() > 40f)
+					{
+						NPC.velocity = NPC.velocity.SafeNormalize(Vector2.Zero) * 40f;
+					}
+				}
+				else if (frame == 9)
+				{
+					NPC.velocity /= 2.8f;
+				}
+			}
+
+			if (NPC.frameCounter >= frameCount)
+			{
+				NPC.frameCounter = swimFrames + (NPC.frameCounter - frameCount) % attackFrames;
+			}
+		}
+		NPC.frame.Y = (int)NPC.frameCounter * frameHeight;
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		return false;
-	}
-
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		Texture2D tex = ModAsset.FireflyPiranhaInfected.Value;
-		spriteBatch.Draw(tex, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, new Vector2(NPC.frame.Width, NPC.frame.Height) * 0.5f, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
-		tex = ModAsset.FireflyPiranhaInfected_Glow.Value;
+		Vector2 center = NPC.Center - screenPos;
+		Vector2 origin = NPC.frame.Size() * 0.5f;
+		SpriteEffects effects = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		spriteBatch.Draw(TextureAssets.Npc[Type].Value, center, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, effects, 0f);
 		float colorValue = 0.1f;
 		if (nPCFrameAnimationType == 1)
 		{
 			colorValue = MathF.Sin((float)Main.timeForVisualEffects * 0.3f + NPC.whoAmI * 1.5f) * 0.4f + 0.6f;
 		}
-		spriteBatch.Draw(tex, NPC.Center - screenPos, NPC.frame, new Color(colorValue, colorValue, colorValue, 0), NPC.rotation, new Vector2(NPC.frame.Width, NPC.frame.Height) * 0.5f, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+		spriteBatch.Draw(ModAsset.FireflyPiranhaInfected_Glow.Value, center, NPC.frame, new Color(colorValue, colorValue, colorValue, 0), NPC.rotation, origin, NPC.scale, effects, 0f);
+		return false;
 	}
 
 	public override void OnKill()

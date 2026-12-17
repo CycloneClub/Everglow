@@ -1,3 +1,4 @@
+using Everglow.Commons.Utilities;
 using Everglow.Myth.Common;
 using Terraria.Localization;
 
@@ -92,18 +93,7 @@ public class GlowingHeal : ModNPC
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		return false;
-	}
-
-	private Effect ef;
-
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.ZoomMatrix);
 		var bars = new List<Vertex2D>();
-		ef = ModAsset.Trail.Value;
-		Vector2 v = cent - NPC.Center;
 		int width = (int)(kx / 2);
 		for (int i = 1; i < NPC.oldPos.Length - 1; ++i)
 		{
@@ -124,10 +114,9 @@ public class GlowingHeal : ModNPC
 			bars.Add(new Vertex2D(NPC.oldPos[i] + normalDir * -width + new Vector2(4, 35), color, new Vector3((float)Math.Sqrt(factor), 0, w)));
 		}
 
-		var triangleList = new List<Vertex2D>();
-
 		if (bars.Count > 2)
 		{
+			var triangleList = new List<Vertex2D>();
 			triangleList.Add(bars[0]);
 			var vertex = new Vertex2D((bars[0].position + bars[1].position) * 0.5f + Vector2.Normalize(NPC.velocity) * 5, Color.White, new Vector3(0, 0.5f, 1));
 			triangleList.Add(bars[1]);
@@ -142,9 +131,13 @@ public class GlowingHeal : ModNPC
 				triangleList.Add(bars[i + 2]);
 				triangleList.Add(bars[i + 3]);
 			}
+			Effect ef = ModAsset.Trail.Value;
+			var batchState = spriteBatch.GetState().Value;
+			spriteBatch.End();
+			spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.ZoomMatrix);
 			RasterizerState originalState = Main.graphics.GraphicsDevice.RasterizerState;
 			var projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, 0, 1);
-			var model = Matrix.CreateTranslation(new Vector3(-Main.screenPosition.X, -Main.screenPosition.Y, 0)) * Main.GameViewMatrix.ZoomMatrix;
+			var model = Matrix.CreateTranslation(new Vector3(-screenPos, 0)) * Main.GameViewMatrix.ZoomMatrix;
 			ef.Parameters["uTransform"].SetValue(model * projection);
 			ef.Parameters["uTime"].SetValue(0);
 			Main.graphics.GraphicsDevice.Textures[0] = ModAsset.HeatMap_Blue_D.Value;
@@ -156,8 +149,9 @@ public class GlowingHeal : ModNPC
 			ef.CurrentTechnique.Passes[0].Apply();
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleList, triangleList.ToArray(), 0, triangleList.Count / 3);
 			Main.graphics.GraphicsDevice.RasterizerState = originalState;
-			Main.spriteBatch.End();
-			Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+			spriteBatch.End();
+			spriteBatch.Begin(batchState);
 		}
+		return false;
 	}
 }

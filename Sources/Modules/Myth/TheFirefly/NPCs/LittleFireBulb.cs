@@ -1,6 +1,7 @@
 using Everglow.Myth.Common;
 using Everglow.Myth.TheFirefly.Dusts;
 using Terraria;
+using Terraria.GameContent;
 
 namespace Everglow.Myth.TheFirefly.NPCs;
 
@@ -81,11 +82,11 @@ public class LittleFireBulb : ModNPC
 		{
 			NPC.noTileCollide = false;
 			NPC.dontTakeDamage = false;
-			float Leng = NPC.velocity.Length() * NPC.velocity.Length() / maxL;
-
-			NPC.velocity += TOCen / TOCen.Length() * Leng;
+			Vector2 direction = TOCen.SafeNormalize(Vector2.Zero);
+			float pull = maxL > 0 ? NPC.velocity.LengthSquared() / maxL : 0f;
+			NPC.velocity += direction * pull;
 			NPC.velocity += new Vector2(0, 0.35f);
-			NPC.velocity += TOCen / TOCen.Length() * (TOCen.Length() - maxL) * 0.01f;
+			NPC.velocity += direction * (TOCen.Length() - maxL) * 0.01f;
 			if (NPC.velocity.Length() > 1f)
 			{
 				NPC.velocity -= NPC.velocity * 0.01f;
@@ -134,36 +135,30 @@ public class LittleFireBulb : ModNPC
 		}
 	}
 
-	private Vector2[] vPos = new Vector2[200];
-
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		SpriteEffects effects = SpriteEffects.None;
-		if (NPC.spriteDirection == 1)
-		{
-			effects = SpriteEffects.FlipHorizontally;
-		}
+		Texture2D texture = TextureAssets.Npc[Type].Value;
+		Texture2D glow = ModAsset.LittleFireBulb_Glow.Value;
+		SpriteEffects effects = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		Vector2 center = NPC.Center - screenPos;
+		Color glowColor = new Color(255, 255, 255, 0);
+		Vector2 origin = new Vector2(16, 32);
+		spriteBatch.Draw(texture, staCen - screenPos + new Vector2(0, 24), new Rectangle(0, 0, 32, 8), drawColor, 0f, origin, NPC.scale, effects, 0f);
+		spriteBatch.Draw(texture, center, new Rectangle(0, 32, 32, 30), drawColor, NPC.rotation, origin, NPC.scale, effects, 0f);
+		spriteBatch.Draw(glow, center, new Rectangle(0, 32, 32, 32), glowColor, NPC.rotation, origin, NPC.scale, effects, 0f);
 
-		Texture2D tx = ModAsset.LittleFireBulb.Value;
-		Texture2D tg = ModAsset.LittleFireBulb_Glow.Value;
-		var vector = new Vector2(tx.Width / 2f, tx.Height / (float)Main.npcFrameCount[NPC.type] / 2f);
-
-		Color color0 = Lighting.GetColor((int)(NPC.Center.X / 16d), (int)(NPC.Center.Y / 16d));
-		Main.spriteBatch.Draw(tx, NPC.Center - Main.screenPosition, new Rectangle(0, 32, 32, 30), color0, NPC.rotation, vector, 1f, effects, 0f);
-		Main.spriteBatch.Draw(tx, staCen - Main.screenPosition + new Vector2(0, 24), new Rectangle(0, 0, 32, 8), color0, 0, vector, 1f, effects, 0f);
-		var color = new Color(255, 255, 255, 0);
-		Main.spriteBatch.Draw(tg, NPC.Center - Main.screenPosition, new Rectangle(0, 32, 32, 32), color, NPC.rotation, vector, 1f, effects, 0f);
-		vPos[0] = NPC.Center;
-		for (int f = 1; f < 200; f++)
+		Vector2 point = NPC.Center;
+		for (int i = 1; i < 200; i++)
 		{
-			if ((staCen - vPos[f - 1]).Length() < 24)
+			Vector2 toAnchor = staCen - point;
+			if (toAnchor.LengthSquared() < 24 * 24)
 			{
 				break;
 			}
 
-			vPos[f] = vPos[f - 1] + (staCen - vPos[f - 1]) / (staCen - vPos[f - 1]).Length() * 6;
-			Color color2 = Lighting.GetColor((int)(vPos[f].X / 16d), (int)(vPos[f].Y / 16d));
-			Main.spriteBatch.Draw(tx, vPos[f] - Main.screenPosition, new Rectangle(0, 10, 32, 6), color2, NPC.rotation, vector, 1f, effects, 0f);
+			point += toAnchor.SafeNormalize(Vector2.Zero) * 6;
+			Color color = Lighting.GetColor(point.ToTileCoordinates());
+			spriteBatch.Draw(texture, point - screenPos, new Rectangle(0, 10, 32, 6), color, NPC.rotation, origin, NPC.scale, effects, 0f);
 		}
 		return false;
 	}

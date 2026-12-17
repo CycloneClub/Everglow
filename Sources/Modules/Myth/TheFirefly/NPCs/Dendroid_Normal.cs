@@ -69,7 +69,6 @@ public class Dendroid_Normal : ModNPC
 
 	public override void FindFrame(int frameHeight)
 	{
-		frameHeight = NPC.height;
 		NPC.frameCounter++;
 		float frameChangeFrequency = Math.Max(7 - Math.Abs(NPC.velocity.X) * 5, 1);
 		if (NPC.collideY || NPC.collideX)
@@ -82,11 +81,8 @@ public class Dendroid_Normal : ModNPC
 			if (NPC.frameCounter > frameChangeFrequency)
 			{
 				NPC.frameCounter = 0;
-				if (NPC.frame.Y < 19 * frameHeight)
-				{
-					NPC.frame.Y += frameHeight;
-				}
-				else
+				NPC.frame.Y += frameHeight;
+				if (NPC.frame.Y >= Main.npcFrameCount[Type] * frameHeight)
 				{
 					NPC.frame.Y = 6 * frameHeight;
 				}
@@ -100,7 +96,7 @@ public class Dendroid_Normal : ModNPC
 
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		spriteBatch.Draw(ModAsset.Dendroid_Normal_Glow.Value, NPC.Center - Main.screenPosition, NPC.frame, new Color(255, 255, 255, 0), NPC.rotation, new Vector2(NPC.width, NPC.height) / 2f, NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+		spriteBatch.Draw(ModAsset.Dendroid_Normal_Glow.Value, NPC.Center - screenPos, NPC.frame, new Color(255, 255, 255, 0), NPC.rotation, new Vector2(NPC.width, NPC.height) / 2f, NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
 	}
 
 	public override void OnKill()

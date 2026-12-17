@@ -136,7 +136,7 @@ internal class CentipedeHead : FireWormHead
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D tex = ModAsset.CentipedeHead_Glow.Value;
-		spriteBatch.Draw(tex, NPC.Center - Main.screenPosition + new Vector2(0, -28), null, new Color(255, 255, 255, 0), NPC.rotation, tex.Size() / 2f, NPC.scale, SpriteEffects.None, 0);
+		spriteBatch.Draw(tex, NPC.Center - screenPos + new Vector2(0, -28), null, new Color(255, 255, 255, 0), NPC.rotation, tex.Size() / 2f, NPC.scale, SpriteEffects.None, 0);
 	}
 
 	private bool HeadAI_CheckCollisionForDustSpawns()
@@ -557,47 +557,23 @@ internal class CentipedeBody : FireWormBody
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		float AddRot = (float)(Math.Sin(Main.timeForVisualEffects * 0.2 + NPC.ai[2] * 0.7) * 0.3f);
-		Texture2D tex = ModAsset.CentipedeBody.Value;
-		int FrameType = (int)NPC.ai[2] % 2;
-		if (FrameType == 1 && (int)NPC.ai[2] % 4 == 1)
+		float segment = NPC.ai[2];
+		(Texture2D texture, Texture2D glow) = ((int)segment % 4) switch
 		{
-			FrameType = 2;
-		}
+			1 => (ModAsset.CentipedeBody2.Value, ModAsset.CentipedeBody2_Glow.Value),
+			3 => (ModAsset.CentipedeBody1.Value, ModAsset.CentipedeBody1_Glow.Value),
+			_ => (ModAsset.CentipedeBody.Value, null),
+		};
 
-		if (FrameType == 1)
+		float rotation = NPC.rotation + (float)(Math.Sin(Main.timeForVisualEffects * 0.2 + segment * 0.7) * 0.3f);
+		Vector2 center = NPC.Center - screenPos + new Vector2(0, -28);
+		Color color = Lighting.GetColor((int)(NPC.Center.X / 16), (int)(NPC.Center.Y / 16));
+		spriteBatch.Draw(texture, center, null, color, rotation, texture.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0);
+		if (glow != null)
 		{
-			tex = ModAsset.CentipedeBody1.Value;
+			spriteBatch.Draw(glow, center, null, new Color(255, 255, 255, 0), rotation, glow.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0);
 		}
-
-		if (FrameType == 2)
-		{
-			tex = ModAsset.CentipedeBody2.Value;
-		}
-
-		spriteBatch.Draw(tex, NPC.Center - Main.screenPosition + new Vector2(0, -28), null, Lighting.GetColor((int)(NPC.Center.X / 16), (int)(NPC.Center.Y / 16)), NPC.rotation + AddRot, tex.Size() / 2f, NPC.scale, SpriteEffects.None, 0);
 		return false;
-	}
-
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		float AddRot = (float)(Math.Sin(Main.timeForVisualEffects * 0.2 + NPC.ai[2] * 0.7) * 0.3f);
-		int FrameType = (int)NPC.ai[2] % 2;
-		if (FrameType == 1 && (int)NPC.ai[2] % 4 == 1)
-		{
-			FrameType = 2;
-		}
-
-		if (FrameType == 1)
-		{
-			Texture2D tex = ModAsset.CentipedeBody1_Glow.Value;
-			spriteBatch.Draw(tex, NPC.Center - Main.screenPosition + new Vector2(0, -28), null, new Color(255, 255, 255, 0), NPC.rotation + AddRot, tex.Size() / 2f, NPC.scale, SpriteEffects.None, 0);
-		}
-		if (FrameType == 2)
-		{
-			Texture2D tex = ModAsset.CentipedeBody2_Glow.Value;
-			spriteBatch.Draw(tex, NPC.Center - Main.screenPosition + new Vector2(0, -28), null, new Color(255, 255, 255, 0), NPC.rotation + AddRot, tex.Size() / 2f, NPC.scale, SpriteEffects.None, 0);
-		}
 	}
 
 	public override void AI()
@@ -714,7 +690,7 @@ internal class CentipedeTail : FireWormTail
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D tex = ModAsset.CentipedeTail_Glow.Value;
-		spriteBatch.Draw(tex, NPC.Center - Main.screenPosition + new Vector2(0, -28), null, new Color(255, 255, 255, 0), NPC.rotation, tex.Size() / 2f, NPC.scale, SpriteEffects.None, 0);
+		spriteBatch.Draw(tex, NPC.Center - screenPos + new Vector2(0, -28), null, new Color(255, 255, 255, 0), NPC.rotation, tex.Size() / 2f, NPC.scale, SpriteEffects.None, 0);
 	}
 
 	public override void AI()

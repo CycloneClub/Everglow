@@ -46,20 +46,6 @@ public class GlowingFirefly : ModNPC
 		Player player = Main.player[NPC.FindClosestPlayer()];
 		if (NPC.ai[1] > 0)
 		{
-			if (NPC.ai[0] < 4)
-			{
-				NPC.ai[0] += 0.18f;
-			}
-			else
-			{
-				NPC.ai[0] += 0.5f;
-			}
-
-			if (NPC.ai[0] >= 8f)
-			{
-				NPC.ai[0] = 4f;
-			}
-
 			NPC.velocity.Y = 0f;
 			UpdateMove();
 		}
@@ -113,6 +99,26 @@ public class GlowingFirefly : ModNPC
 		}
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		bool flying = NPC.ai[1] > 0;
+		if (!flying)
+		{
+			NPC.frameCounter = 0;
+			NPC.frame.Y = 0;
+			return;
+		}
+
+		// 前四帧为起飞动作，之后循环播放飞行动画。
+		const int firstFlightFrame = 4;
+		NPC.frameCounter += NPC.frameCounter < firstFlightFrame ? 0.18 : 0.5;
+		if (NPC.frameCounter >= Main.npcFrameCount[Type])
+		{
+			NPC.frameCounter = firstFlightFrame;
+		}
+		NPC.frame.Y = (int)NPC.frameCounter * frameHeight;
+	}
+
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		SpriteEffects effects = SpriteEffects.None;
@@ -123,12 +129,9 @@ public class GlowingFirefly : ModNPC
 
 		Texture2D tx = ModAsset.NPCs_GlowingFirefly.Value;
 		Texture2D tg = ModAsset.GlowingFireflyGlow.Value;
-		var vector = new Vector2(tx.Width / 2f, tx.Height / (float)Main.npcFrameCount[NPC.type] / 2f);
-
-		Color color0 = Lighting.GetColor((int)(NPC.Center.X / 16d), (int)(NPC.Center.Y / 16d));
-		var color1 = new Color(255, 255, 255, 0);
-		Main.spriteBatch.Draw(tx, NPC.Center - Main.screenPosition, new Rectangle(0, 50 * (int)NPC.ai[0], 46, 50), color0, NPC.rotation, vector, NPC.scale, effects, 0f);
-		Main.spriteBatch.Draw(tg, NPC.Center - Main.screenPosition, new Rectangle(0, 50 * (int)NPC.ai[0], 46, 50), color1, NPC.rotation, vector, NPC.scale, effects, 0f);
+		Vector2 origin = NPC.frame.Size() * 0.5f;
+		spriteBatch.Draw(tx, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, effects, 0f);
+		spriteBatch.Draw(tg, NPC.Center - screenPos, NPC.frame, new Color(255, 255, 255, 0), NPC.rotation, origin, NPC.scale, effects, 0f);
 
 		return false;
 	}

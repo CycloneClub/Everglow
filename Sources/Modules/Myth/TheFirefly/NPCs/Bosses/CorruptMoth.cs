@@ -7,6 +7,7 @@ using Everglow.Myth.TheFirefly.Items.Weapons;
 using Everglow.Myth.TheFirefly.Projectiles;
 using Everglow.Myth.TheFirefly.VFXs;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.Localization;
@@ -1462,7 +1463,7 @@ public class CorruptMoth : ModNPC
 		new Vector3(-1, -1, 1), // |
 	};
 
-	public void DrawCube(bool front = false)
+	private void DrawCube(SpriteBatch spriteBatch, Vector2 screenPos, bool front)
 	{
 		int[][] array = new int[][]
 		{
@@ -1474,8 +1475,8 @@ public class CorruptMoth : ModNPC
 			 new int[] { 1, 2, 5, 6 },
 		};
 		List<Vertex2D> vertices = new();
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+		spriteBatch.End();
+		spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
 		Main.graphics.GraphicsDevice.Textures[0] = ModAsset.CubeTexture.Value;
 		Color color = new Color(lightVisual * lightVisual, lightVisual, 1f) * lightVisual;
@@ -1552,8 +1553,8 @@ public class CorruptMoth : ModNPC
 					coord = new Vector3(0, 0, 0);
 				}
 				pos = RodriguesRotate(pos, axis, (float)Main.timeForVisualEffects * 0.03f) * 140;
-				pos.X += NPC.Center.X - Main.screenPosition.X;
-				pos.Y += NPC.Center.Y - Main.screenPosition.Y;
+				pos.X += NPC.Center.X - screenPos.X;
+				pos.Y += NPC.Center.Y - screenPos.Y;
 				Vector2 v2Pos = Projection2(pos, new Vector2(Main.screenWidth, Main.screenHeight) / 2, 1000);
 				vertices.Add(v2Pos, color * alpha, coord);
 			}
@@ -1624,16 +1625,16 @@ public class CorruptMoth : ModNPC
 					coord = new Vector3(0, 0, 0);
 				}
 				pos = RodriguesRotate(pos, axis, (float)Main.timeForVisualEffects * 0.03f) * 140;
-				pos.X += NPC.Center.X - Main.screenPosition.X;
-				pos.Y += NPC.Center.Y - Main.screenPosition.Y;
+				pos.X += NPC.Center.X - screenPos.X;
+				pos.Y += NPC.Center.Y - screenPos.Y;
 				Vector2 v2Pos = Projection2(pos, new Vector2(Main.screenWidth, Main.screenHeight) / 2, 1000);
 				vertices.Add(v2Pos, color * alpha, coord);
 			}
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, vertices.ToArray(), 0, 2);
 			vertices.Clear();
 		}
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+		spriteBatch.End();
+		spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 	}
 
 	private static Vector2 Projection2(Vector3 v3, Vector2 center, float viewZ)
@@ -1645,12 +1646,10 @@ public class CorruptMoth : ModNPC
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		Texture2D tx = ModContent.Request<Texture2D>(Texture).Value;
-		Texture2D GlowTexture = ModAsset.CorruptMoth_Glow.Value;
-		Texture2D WingDustTexture = ModAsset.CorruptMoth_WingEffect.Value;
-		Vector2 origin = new Vector2(tx.Width, tx.Height / 11) / 2;
+		Texture2D tx = TextureAssets.Npc[Type].Value;
 		Color origColor = NPC.GetAlpha(drawColor);
-		SpriteEffects effects = SpriteEffects.None;
+		Vector2 origin = NPC.frame.Size() * 0.5f;
+		SpriteEffects effects = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 		NPC cocoon = null;
 		bool hasCocoon = false;
 		foreach (var npc in Main.npc)
@@ -1674,21 +1673,17 @@ public class CorruptMoth : ModNPC
 
 			float value = 1 - Timer / 200f;
 			value *= value;
-			spriteBatch.Draw(bloom, NPC.Center - Main.screenPosition, null, new Color(1f, 1f, 1f, 0) * value, NPC.rotation + cocoon.rotation, bloom.Size() / 2, NPC.scale, SpriteEffects.FlipHorizontally, 0f);
+			spriteBatch.Draw(bloom, NPC.Center - screenPos, null, new Color(1f, 1f, 1f, 0) * value, NPC.rotation + cocoon.rotation, bloom.Size() / 2, NPC.scale, SpriteEffects.FlipHorizontally, 0f);
 
-			spriteBatch.Draw(tx, NPC.Center - Main.screenPosition, null, origColor, NPC.rotation + cocoon.rotation, tx.Size() / 2, NPC.scale, SpriteEffects.FlipHorizontally, 0f);
+			spriteBatch.Draw(tx, NPC.Center - screenPos, null, origColor, NPC.rotation + cocoon.rotation, tx.Size() / 2, NPC.scale, SpriteEffects.FlipHorizontally, 0f);
 
-			spriteBatch.Draw(glow, NPC.Center - Main.screenPosition, null, new Color(1f, 1f, 1f, 0) * (1 - value), NPC.rotation + cocoon.rotation, glow.Size() / 2, NPC.scale, SpriteEffects.FlipHorizontally, 0f);
+			spriteBatch.Draw(glow, NPC.Center - screenPos, null, new Color(1f, 1f, 1f, 0) * (1 - value), NPC.rotation + cocoon.rotation, glow.Size() / 2, NPC.scale, SpriteEffects.FlipHorizontally, 0f);
 			return false;
-		}
-		if (NPC.spriteDirection == 1)
-		{
-			effects = SpriteEffects.FlipHorizontally;
 		}
 
 		if (NPC.ai[0] >= 6 && ShieldHealthValue > 0)
 		{
-			DrawCube();
+			DrawCube(spriteBatch, screenPos, false);
 		}
 
 		for (int k = 0; k < NPC.oldPos.Length; k++)
@@ -1704,19 +1699,24 @@ public class CorruptMoth : ModNPC
 				break;
 			}
 			Color color = origColor * fadeValue;
-			spriteBatch.Draw(tx, NPC.oldPos[k] - Main.screenPosition, NPC.frame, color, NPC.rotation, origin, NPC.scale, effects, 0f);
+			spriteBatch.Draw(tx, NPC.oldPos[k] - screenPos, NPC.frame, color, NPC.rotation, origin, NPC.scale, effects, 0f);
 		}
-		spriteBatch.Draw(tx, NPC.Center - Main.screenPosition, NPC.frame, origColor, NPC.rotation, origin, NPC.scale, effects, 0f);
-
-		spriteBatch.Draw(GlowTexture, NPC.Center - Main.screenPosition, new Rectangle?(NPC.frame), new Color(1f, 1f, 1f, 0) * ((255 - NPC.alpha) / 255f), NPC.rotation, origin, NPC.scale, effects, 0f);
-		spriteBatch.Draw(WingDustTexture, NPC.Center - Main.screenPosition, new Rectangle?(NPC.frame), new Color(1f, 1f, 1f, 0) * (MathF.Pow(NPC.velocity.Length() / 20f, 1.0f) * ((255 - NPC.alpha) / 255f)), NPC.rotation, origin, NPC.scale, effects, 0f);
+		DrawMoth(spriteBatch, NPC.Center - screenPos, origColor, origin, effects);
+		Color wingColor = new Color(255, 255, 255, 0) * (NPC.velocity.Length() / 20f * NPC.Opacity);
+		spriteBatch.Draw(ModAsset.CorruptMoth_WingEffect.Value, NPC.Center - screenPos, NPC.frame, wingColor, NPC.rotation, origin, NPC.scale, effects, 0f);
 
 		if (NPC.ai[0] >= 6 && ShieldHealthValue > 0)
 		{
-			DrawCube(true);
+			DrawCube(spriteBatch, screenPos, true);
 		}
 
 		return false;
+	}
+
+	private void DrawMoth(SpriteBatch spriteBatch, Vector2 center, Color color, Vector2 origin, SpriteEffects effects)
+	{
+		spriteBatch.Draw(TextureAssets.Npc[Type].Value, center, NPC.frame, color, NPC.rotation, origin, NPC.scale, effects, 0f);
+		spriteBatch.Draw(ModAsset.CorruptMoth_Glow.Value, center, NPC.frame, new Color(255, 255, 255, 0) * NPC.Opacity, NPC.rotation, origin, NPC.scale, effects, 0f);
 	}
 }
 

@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Audio;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 
 namespace Everglow.Myth.TheFirefly.NPCs;
 
@@ -130,7 +131,7 @@ public class FireflyPiranha_Small : ModNPC
 		}
 		if (toPlayer.Length() > 200f && Collision.CanHit(NPC, target) && target.wet)
 		{
-			Vector2 velocityRotation = Vector2.Normalize(toPlayer) * 17f;
+			Vector2 velocityRotation = toPlayer.SafeNormalize(Vector2.Zero) * 17f;
 			float mulVelocity = 0.15f * NPC.scale;
 			NPC.velocity = velocityRotation * mulVelocity + NPC.velocity * (1 - mulVelocity);
 			NPC.velocity.Y *= 0.85f;
@@ -139,7 +140,7 @@ public class FireflyPiranha_Small : ModNPC
 		{
 			if (Main.rand.NextBool(20))
 			{
-				Vector2 velocityRotation = Vector2.Normalize(toPlayer) * 30f;
+				Vector2 velocityRotation = toPlayer.SafeNormalize(Vector2.Zero) * 30f;
 				NPC.velocity = velocityRotation * 0.55f + NPC.velocity * 0.45f;
 			}
 		}
@@ -247,7 +248,7 @@ public class FireflyPiranha_Small : ModNPC
 		Vector2 toPlayer = target.Center - NPC.Center;
 		if (MathF.Abs(toPlayer.X) > 200 && Main.rand.NextBool(200))
 		{
-			Vector2 velocityRotation = Vector2.Normalize(toPlayer) * 5f;
+			Vector2 velocityRotation = toPlayer.SafeNormalize(Vector2.Zero) * 5f;
 			NPC.velocity.Y = velocityRotation.Y;
 			if (NPC.Center.X > target.Center.X)
 			{
@@ -281,35 +282,21 @@ public class FireflyPiranha_Small : ModNPC
 
 	public override void FindFrame(int frameHeight)
 	{
-		frameHeight = 38;
-		NPC.frameCounter += Math.Max(Math.Abs(NPC.velocity.X), 0.5f) / NPC.scale;
-
-		if (NPC.frameCounter > 12)
-		{
-			if (NPC.frame.Y < 152)
-			{
-				NPC.frame.Y += frameHeight;
-			}
-			else
-			{
-				NPC.frame.Y = 0;
-			}
-			NPC.frameCounter = 0;
-		}
+		float frameSpeed = Math.Max(Math.Abs(NPC.velocity.X), 0.5f) / NPC.scale / 12f;
+		NPC.frameCounter += frameSpeed;
+		NPC.frameCounter %= Main.npcFrameCount[Type];
+		NPC.frame.Y = (int)NPC.frameCounter * frameHeight;
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		return false;
-	}
-
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		Texture2D tex = ModAsset.FireflyPiranha_Small.Value;
-		spriteBatch.Draw(tex, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, new Vector2(NPC.frame.Width, NPC.frame.Height) * 0.5f, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
-		tex = ModAsset.FireflyPiranha_Small_Glow.Value;
+		Vector2 center = NPC.Center - screenPos;
+		Vector2 origin = NPC.frame.Size() * 0.5f;
+		SpriteEffects effects = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		spriteBatch.Draw(TextureAssets.Npc[Type].Value, center, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, effects, 0f);
 		float colorValue = 0.6f;
-		spriteBatch.Draw(tex, NPC.Center - screenPos, NPC.frame, new Color(colorValue, colorValue, colorValue, 0), NPC.rotation, new Vector2(NPC.frame.Width, NPC.frame.Height) * 0.5f, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+		spriteBatch.Draw(ModAsset.FireflyPiranha_Small_Glow.Value, center, NPC.frame, new Color(colorValue, colorValue, colorValue, 0), NPC.rotation, origin, NPC.scale, effects, 0f);
+		return false;
 	}
 
 	public override void OnKill()
