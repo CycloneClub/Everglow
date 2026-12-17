@@ -2,6 +2,7 @@ using System.Reflection;
 using Everglow.Commons.Mechanics.Miscs;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
+using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Commons.Mechanics;
 
@@ -103,6 +104,14 @@ public class EverglowGlobalNPC : GlobalNPC
 
 			c.EmitCall(typeof(CombatText).GetMethod("NewText", new[] { typeof(Rectangle), typeof(Color), typeof(int), typeof(bool), typeof(bool) }));
 			c.EmitPop();
+		}
+	}
+
+	public override void SetBestiary(NPC npc, BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+	{
+		if (npc.ModNPC is { } modNPC && modNPC.Mod == Mod)
+		{
+			bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(modNPC.GetLocalizationKey("Bestiary.Description")));
 		}
 	}
 }
