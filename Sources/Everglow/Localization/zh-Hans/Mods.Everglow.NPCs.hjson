@@ -204,7 +204,10 @@ PurpleBombCaterpillar: {
 	Bestiary.Description: <No Description>
 }
 Radiolarian.DisplayName: 放射虫
-RapierMaster_Boss.DisplayName: 刺剑大师
+RapierMaster_Boss: {
+	DisplayName: 刺剑大师
+	Bestiary.Description: <No Description>
+}
 RedCore.DisplayName: 红核心
 RedNeedleCaterpillar.DisplayName: 红针洋辣子
 RedPackBomber: {

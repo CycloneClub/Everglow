@@ -1,3 +1,4 @@
+using Everglow.Commons.Utilities;
 using Everglow.Commons.VFX.CommonVFXDusts;
 using Everglow.EternalResolve.Bosses.Projectiles;
 using Everglow.EternalResolve.Items.Weapons.StabbingSwords;
@@ -8,7 +9,14 @@ namespace Everglow.EternalResolve.Bosses;
 
 public class RapierMaster_Boss : ModNPC
 {
-	// public override string Texture => "Terraria/Images/NPC_0";
+	public override string LocalizationCategory => LocalizationUtils.Categories.NPCs;
+
+	public override void SetStaticDefaults()
+	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 5;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 1f, PortraitScale = 1.75f, PortraitPositionYOverride = -17f };
+	}
+
 	public override void SetDefaults()
 	{
 		NPC.boss = true;
@@ -534,13 +542,14 @@ public class RapierMaster_Boss : ModNPC
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D tex = ModAsset.RapierMaster_Boss.Value;
-		Main.spriteBatch.Draw(tex, NPC.Center - Main.screenPosition, null, drawColor, NPC.rotation, tex.Size() / 2, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+		Vector2 drawPosition = NPC.Center - screenPos;
+		spriteBatch.Draw(tex, drawPosition, null, drawColor, NPC.rotation, tex.Size() / 2, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
 
 		if (noAI > 0)
 		{
 			int type = ModContent.ItemType<CrutchBayonet>();
 			Texture2D itemTexture = TextureAssets.Item[type].Value;
-			Main.spriteBatch.Draw(itemTexture, NPC.Center + new Vector2(20, 0) * NPC.spriteDirection - Main.screenPosition, null, drawColor, 0, itemTexture.Size() / 2f, 1, NPC.spriteDirection != 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
+			spriteBatch.Draw(itemTexture, drawPosition + new Vector2(20, 0) * NPC.spriteDirection, null, drawColor, 0, itemTexture.Size() / 2f, 1, NPC.spriteDirection != 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
 		}
 		return false;
 	}

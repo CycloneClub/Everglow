@@ -204,7 +204,10 @@ PurpleBombCaterpillar: {
 	Bestiary.Description: <No Description>
 }
 Radiolarian.DisplayName: Radiolarian
-RapierMaster_Boss.DisplayName: Rapier Master
+RapierMaster_Boss: {
+	DisplayName: Rapier Master
+	Bestiary.Description: <No Description>
+}
 RedCore.DisplayName: Red Core
 RedNeedleCaterpillar.DisplayName: Red Needle Caterpillar
 RedPackBomber: {
