@@ -7,21 +7,19 @@ public class Eldamber : ModTile
 {
 	public override void SetStaticDefaults()
 	{
+		Main.tileSolid[Type] = true;
+		Main.tileMerge[ModContent.TileType<StoneScaleWood>()][Type] = true;
+		TileID.Sets.ChecksForMerge[Type] = true;
+		TileID.Sets.DrawsWalls[Type] = true;
 		Main.tileMergeDirt[Type] = false;
 		Main.tileBlendAll[Type] = false;
 		Main.tileBlockLight[Type] = false;
 		Main.tileShine2[Type] = false;
-		Main.tileSolid[Type] = true;
-		Main.tileMerge[ModContent.TileType<StoneScaleWood>()][Type] = true;
 		Main.tileOreFinderPriority[Type] = 280;
-
 		DustType = ModContent.DustType<YggdrasilAmberDust>();
 		MinPick = 0;
+		RegisterItemDrop(ModContent.ItemType<EldamberItem>());
 		HitSound = SoundID.Shimmer1;
-
-		TileID.Sets.ChecksForMerge[Type] = true;
-		TileID.Sets.DrawsWalls[Type] = true;
-
 		AddMapEntry(new Color(198, 124, 19, 163), ModContent.GetInstance<EldamberItem>().DisplayName);
 	}
 

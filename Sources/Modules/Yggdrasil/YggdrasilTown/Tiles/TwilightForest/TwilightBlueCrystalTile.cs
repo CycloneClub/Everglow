@@ -11,6 +11,7 @@ public abstract class TwilightBlueCrystalTile : ModTile
 	{
 		MinPick = 75;
 		MineResist = MiningResistance;
+		Main.tileOreFinderPriority[Type] = 360;
 		RegisterItemDrop(ModContent.ItemType<Items.Materials.TwilightCrystal>());
 	}
 

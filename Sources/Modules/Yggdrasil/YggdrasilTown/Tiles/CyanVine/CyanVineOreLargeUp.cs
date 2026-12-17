@@ -22,16 +22,12 @@ public class CyanVineOreLargeUp : ModTile
 		MineResist = 24f;
 		HitSound = SoundID.NPCHit4;
 		MinPick = 40;
-		DustType = ModContent.DustType<Dusts.CyanVine>();
-		AdjTiles = new int[] { Type };
-
 		TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
 		TileObjectData.addTile(Type);
-
 		TileID.Sets.Ore[Type] = true;
-
 		AddMapEntry(new Color(84, 130, 154));
-
+		DustType = ModContent.DustType<Dusts.CyanVine>();
+		AdjTiles = new int[] { Type };
 	}
 
 	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)

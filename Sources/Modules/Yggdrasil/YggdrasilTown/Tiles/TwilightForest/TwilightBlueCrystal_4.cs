@@ -7,6 +7,7 @@ public class TwilightBlueCrystal_4 : TwilightBlueCrystalTile
 {
 	public override void SetStaticDefaults()
 	{
+		base.SetStaticDefaults();
 		Main.tileFrameImportant[Type] = true;
 		Main.tileLighted[Type] = true;
 		Main.tileLavaDeath[Type] = false;

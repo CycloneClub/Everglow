@@ -7,11 +7,12 @@ public class TwilightBlueCrystal_5 : TwilightBlueCrystalTile
 {
 	public override void SetStaticDefaults()
 	{
+		base.SetStaticDefaults();
 		Main.tileFrameImportant[Type] = true;
 		Main.tileLighted[Type] = true;
 		Main.tileLavaDeath[Type] = false;
-		Main.tileWaterDeath[Type] = false;
 
+		Main.tileWaterDeath[Type] = false;
 		TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
 		// Ore must not bypass its pickaxe requirement when the supporting block is removed.
 		TileObjectData.newTile.AnchorBottom = default;
