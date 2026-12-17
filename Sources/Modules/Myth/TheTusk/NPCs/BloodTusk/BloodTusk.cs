@@ -23,6 +23,12 @@ public class BloodTusk : ModNPC
 	// Full body height when the boss is standing.
 	private const int StandingHeight = 184;
 
+	private static readonly DrawPiece[] Phase2Pieces =
+	[
+		Gum_Middle, SubTusk3_2, SubTusk5_2, Tusk_Black, Tusk1, SubTusk0_2, SubTusk1_2,
+		SubTusk6_2, SubTusk7_2, Gum_Bottom, Gum_Surface, SubTusk2_2, SubTusk4_2, Gum_Surface_Center,
+	];
+
 	private int fightingMusic;
 
 	/// <summary>
@@ -129,15 +135,7 @@ public class BloodTusk : ModNPC
 
 	public override void SetStaticDefaults()
 	{
-		var drawModifier = new NPCID.Sets.NPCBestiaryDrawModifiers()
-		{
-			CustomTexturePath = Texture,
-			Position = new Vector2(40f, 24f),
-			PortraitPositionXOverride = 0f,
-			PortraitPositionYOverride = 12f,
-			Scale = 0.4f,
-		};
-		NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, drawModifier);
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.3f, PortraitScale = 0.48f };
 	}
 
 	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -794,12 +792,7 @@ public class BloodTusk : ModNPC
 			NPC.defense = 24;
 		}
 		ShaderDrawPieceSequence = [.. DrawPieceSequence];
-		DrawPieceSequence.Clear();
-		DrawPieceSequence = new List<DrawPiece>
-		{
-			 Gum_Middle, SubTusk3_2, SubTusk5_2, Tusk_Black, Tusk1, SubTusk0_2, SubTusk1_2,
-			 SubTusk6_2, SubTusk7_2, Gum_Bottom, Gum_Surface, SubTusk2_2, SubTusk4_2, Gum_Surface_Center,
-		};
+		DrawPieceSequence = [.. Phase2Pieces];
 
 		var rightWall = ColliderManager.Instance.Add<TuskWall>(new(1000 + Main.maxTilesX * 8, NPC.Center.Y - 760));
 		rightWall.Flip = false;
@@ -1365,8 +1358,35 @@ public class BloodTusk : ModNPC
 		}
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter = (NPC.frameCounter + 1) % 120;
+		}
+	}
+
+	private void DrawBestiary(SpriteBatch spriteBatch, Vector2 center, Color color)
+	{
+		Texture2D atlas = ModAsset.BloodTusk_Atlas.Value;
+		float phase = (float)NPC.frameCounter * MathHelper.TwoPi / 120f;
+		foreach (DrawPiece piece in Phase2Pieces)
+		{
+			// 主牙与阴影同步伸缩，两侧的小牙依次跟随。
+			float cower = 0.06f * (1f - MathF.Cos(phase - MathF.Abs(piece.Offset0.X) * 0.025f));
+			Vector2 offset = Vector2.Lerp(piece.Offset0, piece.Offset1, cower) - Phase2.Offset0;
+			spriteBatch.Draw(atlas, center + offset * NPC.scale, piece.DrawRectangle, color, 0f, piece.DrawRectangle.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0f);
+		}
+	}
+
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			DrawBestiary(spriteBatch, NPC.Center - screenPos, NPC.GetAlpha(drawColor));
+			return false;
+		}
+
 		SpriteBatchState sBS = GraphicsUtils.GetState(spriteBatch).Value;
 		Texture2D tuskAtlas = ModAsset.BloodTusk_Atlas.Value;
 		spriteBatch.End();

@@ -10,6 +10,19 @@ public class Living_Jawbone : ModNPC
 {
 	public bool OpenMouth = false;
 
+	public override void SetStaticDefaults()
+	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
+		{
+			Scale = 0.8f,
+			Position = new Vector2(-20, -11),
+			PortraitScale = 1.25f,
+			PortraitPositionXOverride = -31f,
+			PortraitPositionYOverride = -31f,
+			SpriteDirection = 1,
+		};
+	}
+
 	public override void SetDefaults()
 	{
 		NPC.width = 30;
@@ -95,17 +108,30 @@ public class Living_Jawbone : ModNPC
 		}
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter = (NPC.frameCounter + 1) % 60;
+			float time = (float)NPC.frameCounter;
+			float opening = MathF.Min(time / 36f, (42f - time) / 6f);
+			NPC.ai[0] = MathHelper.SmoothStep(0f, 0.45f, MathHelper.Clamp(opening, 0f, 1f));
+		}
+	}
+
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		Texture2D upJaw = ModAsset.Living_Jawbone_Up.Value;
-		Texture2D downJaw = ModAsset.Living_Jawbone_Down.Value;
-		SpriteEffects spriteEffects = SpriteEffects.None;
-		if (NPC.spriteDirection == -1)
+		if (NPC.IsABestiaryIconDummy)
 		{
-			spriteEffects = SpriteEffects.FlipVertically;
+			drawColor = NPC.GetAlpha(drawColor);
 		}
-		spriteBatch.Draw(upJaw, NPC.Center - Main.screenPosition, null, Lighting.GetColor(NPC.Center.ToTileCoordinates()), NPC.rotation + NPC.ai[0], new Vector2(8f, 18f), NPC.scale, spriteEffects, 0);
-		spriteBatch.Draw(downJaw, NPC.Center - Main.screenPosition, null, Lighting.GetColor(NPC.Center.ToTileCoordinates()), NPC.rotation - NPC.ai[0], new Vector2(8f, 18f), NPC.scale, spriteEffects, 0);
+
+		float angle = NPC.ai[0];
+		Vector2 center = NPC.Center - screenPos;
+		Vector2 hinge = new Vector2(8f, 18f);
+		SpriteEffects effects = NPC.spriteDirection == -1 ? SpriteEffects.FlipVertically : SpriteEffects.None;
+		spriteBatch.Draw(ModAsset.Living_Jawbone_Up.Value, center, null, drawColor, NPC.rotation + angle, hinge, NPC.scale, effects, 0f);
+		spriteBatch.Draw(ModAsset.Living_Jawbone_Down.Value, center, null, drawColor, NPC.rotation - angle, hinge, NPC.scale, effects, 0f);
 		return false;
 	}
 
