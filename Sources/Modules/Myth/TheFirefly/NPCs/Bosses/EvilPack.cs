@@ -13,6 +13,7 @@ public class EvilPack : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 4;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
 		{
 			Scale = 0.30f,
@@ -25,6 +26,7 @@ public class EvilPack : ModNPC
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<FireflyBiome>().Type];
 		NPC.damage = 0;
 		NPC.width = 150;
 		NPC.height = 180;

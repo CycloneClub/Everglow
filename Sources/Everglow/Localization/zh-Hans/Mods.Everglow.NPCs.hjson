@@ -13,7 +13,10 @@ AnimatedWitherbarkSoldierSpell.DisplayName: 枯木活化法师
 ArmoredShrimp.DisplayName: 装甲虾
 AssassinRaspberry.DisplayName: 阿萨辛覆盆子
 BarkSpicyCaterpillar.DisplayName: 树皮刺毛虫
-BlackStarFruit.DisplayName: 萤灯果
+BlackStarFruit: {
+	DisplayName: 萤灯果
+	Bestiary.Description: <No Description>
+}
 BloodLanternGhost: {
 	DisplayName: 血色灯笼
 	Bestiary.Description: <No Description>
@@ -30,9 +33,15 @@ BrownCaterpillar.DisplayName: 棕色毛虫
 CannonBarnacle.DisplayName: 炮弹藤壶
 CarapaceCaterpillar.DisplayName: 石甲壳毛虫
 CentipedeBody.DisplayName: 流萤蜈蚣
-CentipedeHead.DisplayName: 流萤蜈蚣
+CentipedeHead: {
+	DisplayName: 流萤蜈蚣
+	Bestiary.Description: 看起来就是条蜈蚣，有着超乎意料得硬的头
+}
 CentipedeTail.DisplayName: 流萤蜈蚣
-CorruptMoth.DisplayName: 腐檀巨蛾
+CorruptMoth: {
+	DisplayName: 腐檀巨蛾
+	Bestiary.Description: 有些时候，腐化蠕虫也能破茧……
+}
 CourtCommander.DisplayName: 王庭号令者
 CrimsonSpell.DisplayName: 血月教徒
 CrystalCell.DisplayName: 晶胞虫
@@ -43,18 +52,36 @@ CylindricalLantern: {
 	Bestiary.Description: <No Description>
 }
 DarkGlimmeringRods.DisplayName: 金棕飞棍
-Dendroid_Normal.DisplayName: 流萤枯木人
+Dendroid_Normal: {
+	DisplayName: 流萤枯木人
+	Bestiary.Description: <No Description>
+}
 EvilLantern: {
 	DisplayName: 鬼灯笼
 	Bestiary.Description: <No Description>
 }
-EvilPack.DisplayName: 巨大夜光茧
+EvilPack: {
+	DisplayName: 巨大夜光茧
+	Bestiary.Description: <No Description>
+}
 EucaLeafy.DisplayName: 拟桉叶虫
 ExplosiveLantern_Growing.DisplayName: 爆破灯笼
-FireflyPiranha_Small.DisplayName: 流萤虎鱼
-FireflyPiranha.DisplayName: 流萤虎鱼
-FireflyPiranhaInfected_Small.DisplayName: 感染流萤虎鱼
-FireflyPiranhaInfected.DisplayName: 感染流萤虎鱼
+FireflyPiranha_Small: {
+	DisplayName: 流萤虎鱼
+	Bestiary.Description: <No Description>
+}
+FireflyPiranha: {
+	DisplayName: 流萤虎鱼
+	Bestiary.Description: <No Description>
+}
+FireflyPiranhaInfected_Small: {
+	DisplayName: 感染流萤虎鱼
+	Bestiary.Description: <No Description>
+}
+FireflyPiranhaInfected: {
+	DisplayName: 感染流萤虎鱼
+	Bestiary.Description: <No Description>
+}
 FlamingDashCore: {
 	DisplayName: 不灭的花火幻魂心
 	Bestiary.Description: <No Description>
@@ -63,7 +90,10 @@ FluorescentHydra.DisplayName: 荧光水螅
 GiantDandelion.DisplayName: 巨树人
 GiantJellyBall.DisplayName: 巨型球冻
 GiantTigerShrimp.DisplayName: 巨型虎虾
-GlowingFirefly.DisplayName: 流萤萤火虫
+GlowingFirefly: {
+	DisplayName: 流萤萤火虫
+	Bestiary.Description: <No Description>
+}
 GlowingHeal.DisplayName: 治愈性流光
 GlowSalamander.DisplayName: 幽光蝾螈
 GreenCore.DisplayName: 绿核心
@@ -90,7 +120,10 @@ LargeBombJellyfish.DisplayName: 大型爆弹水母
 LargeMossyThornTurtle.DisplayName: 大型荆棘苔龟
 LeafcutterAnt.DisplayName: 切叶蚁
 LightBulb.DisplayName: 灯泡花苞
-LittleFireBulb.DisplayName: 小火滴
+LittleFireBulb: {
+	DisplayName: 小火滴
+	Bestiary.Description: <No Description>
+}
 LittleRedPaperFigure: {
 	DisplayName: 红纸小人
 	Bestiary.Description: <No Description>
@@ -118,7 +151,10 @@ ShadowstrikeCaterpillar.DisplayName: 夜行毛虫
 SmallBrodieFlydragon.DisplayName: 小布罗迪蝇蜓
 SmallGuppyConch.DisplayName: 小格普螺
 SquamousShell.DisplayName: 龙鳞古壳
-SummonedButterfly.DisplayName: 幻影蛾
+SummonedButterfly: {
+	DisplayName: 幻影蛾
+	Bestiary.Description: <No Description>
+}
 ToxicToad.DisplayName: 剧毒蟾蜍
 UmbrellaTailThief.DisplayName: 伞尾贼
 VampireMat.DisplayName: 吸血魔毯

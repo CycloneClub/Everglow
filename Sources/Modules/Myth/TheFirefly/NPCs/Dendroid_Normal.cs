@@ -3,6 +3,7 @@ using Everglow.Myth.TheFirefly.Items.Banners;
 using Everglow.Myth.TheFirefly.Items.Materials;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
 
 namespace Everglow.Myth.TheFirefly.NPCs;
@@ -11,12 +12,14 @@ public class Dendroid_Normal : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 0.4f };
 		Main.npcFrameCount[NPC.type] = 20;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<FireflyBiome>().Type];
 		Banner = Type;
 		BannerItem = ModContent.ItemType<Dendroid_NormalBanner>();
 		NPC.damage = 22;

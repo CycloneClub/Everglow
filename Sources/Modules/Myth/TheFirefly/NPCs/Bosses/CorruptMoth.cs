@@ -8,9 +8,7 @@ using Everglow.Myth.TheFirefly.Projectiles;
 using Everglow.Myth.TheFirefly.VFXs;
 using Terraria.Audio;
 using Terraria.GameContent;
-using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
-using Terraria.Localization;
 
 namespace Everglow.Myth.TheFirefly.NPCs.Bosses;
 
@@ -62,6 +60,7 @@ public class CorruptMoth : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 5;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
 		{
 			Scale = 0.30f,
@@ -76,6 +75,7 @@ public class CorruptMoth : ModNPC
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<FireflyBiome>().Type];
 		NPC.behindTiles = true;
 		NPC.damage = 36;
 		NPC.width = 120;
@@ -121,20 +121,6 @@ public class CorruptMoth : ModNPC
 
 	public int SummonButterfliesCount = 0;
 	public float ShieldHealthValue;
-
-	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-	{
-		// We can use AddRange instead of calling Add multiple times in order to add multiple items at once
-		bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[]
-		{
-			// Sets the spawning conditions of this NPC that is listed in the bestiary.
-			BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Surface,
-			BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.TheCorruption,
-
-			// Sets the description of this NPC that is listed in the bestiary.
-			new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.Everglow.Bestiary.CorruptMoth.Flavor")),
-		});
-	}
 
 	public override void OnKill()
 	{

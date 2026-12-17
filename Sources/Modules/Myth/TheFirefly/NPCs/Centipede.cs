@@ -5,7 +5,6 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
-using Terraria.Localization;
 
 namespace Everglow.Myth.TheFirefly.NPCs;
 
@@ -23,6 +22,7 @@ internal class CentipedeHead : FireWormHead
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 4;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
 		{
 			Scale = 0.42f,
@@ -34,6 +34,7 @@ internal class CentipedeHead : FireWormHead
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<FireflyBiome>().Type];
 		Banner = Type;
 		BannerItem = ModContent.ItemType<CentipedeHeadBanner>();
 		// Head is 10 defence, body 20, tail 30.
@@ -57,14 +58,7 @@ internal class CentipedeHead : FireWormHead
 
 	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
 	{
-		// 我们可以使用AddRange，而不是多次调用Add，以便一次添加多个项目
-		bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[]
-		{
-			BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Underground,
-			BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Caverns,
-
-			new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.Everglow.Bestiary.Centipede.Flavor")),
-		});
+		bestiaryEntry.Info.Add(new RareSpawnBestiaryInfoElement(1));
 	}
 
 	public override float SpawnChance(NPCSpawnInfo spawnInfo)

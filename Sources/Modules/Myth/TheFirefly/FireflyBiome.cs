@@ -19,6 +19,10 @@ public class FireflyBiome : ModBiome
 
 	public override string BestiaryIcon => ModAsset.FireflyIcon_Mod;
 
+	public override string BackgroundPath => ModAsset.FireflyBiomeInside_Background_Mod;
+
+	public override Color? BackgroundColor => new Color(175, 204, 255);
+
 	public override string MapBackground => ModAsset.FireflyBiomeInside_Background_Mod;
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<FireflyWaterStyle>();

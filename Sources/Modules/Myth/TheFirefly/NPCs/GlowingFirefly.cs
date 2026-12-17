@@ -1,6 +1,7 @@
 using Everglow.Myth.Common;
 using Everglow.Myth.TheFirefly.Items.Materials;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
 
 namespace Everglow.Myth.TheFirefly.NPCs;
@@ -9,6 +10,7 @@ public class GlowingFirefly : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 1f, PortraitScale = 1.5f };
 		Main.npcFrameCount[NPC.type] = 8;
 		Main.npcCatchable[NPC.type] = true;
@@ -17,6 +19,7 @@ public class GlowingFirefly : ModNPC
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<FireflyBiome>().Type];
 		NPC.damage = 0;
 		NPC.width = 20;
 		NPC.height = 20;

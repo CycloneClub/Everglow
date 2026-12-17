@@ -9,6 +9,7 @@ public class LittleFireBulb : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
 		{
 			Scale = 0.85f,
@@ -20,6 +21,7 @@ public class LittleFireBulb : ModNPC
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<FireflyBiome>().Type];
 		NPC.damage = 0;
 		NPC.width = 32;
 		NPC.height = 32;

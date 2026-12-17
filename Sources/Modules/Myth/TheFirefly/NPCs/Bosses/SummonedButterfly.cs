@@ -1,3 +1,5 @@
+using Terraria.GameContent;
+
 namespace Everglow.Myth.TheFirefly.NPCs.Bosses;
 
 public class SummonedButterfly : ModNPC
@@ -16,12 +18,14 @@ public class SummonedButterfly : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 1f, PortraitScale = 1.5f };
 		Main.npcFrameCount[NPC.type] = 4;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<FireflyBiome>().Type];
 		NPC.width = 36;
 		NPC.height = 34;
 		NPC.friendly = false;

@@ -15,8 +15,6 @@ PylonSystem.FireflyPylonLimit: A Firefly Pylon can only teleport you to another 
 // Existing NPC entries still use these legacy bestiary keys.
 Bestiary.Acytaea: ""
 Bestiary.Habitats.LanternMoon: Appears during the Lantern Moon.
-Bestiary.Centipede.Flavor: It looks like an ordinary centipede, but its head is surprisingly tough.
-Bestiary.CorruptMoth.Flavor: Sometimes even a corrupted worm can emerge from its cocoon...
 
 InfoDisplays: {
 	FoodSatietyInfoDisplay: {

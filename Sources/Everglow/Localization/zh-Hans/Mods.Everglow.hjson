@@ -15,8 +15,6 @@ PylonSystem.FireflyPylonLimit: 流萤晶塔只能将你传送到另一个流萤�
 // 保留旧版 NPC 图鉴键，供原有条目使用。
 Bestiary.Acytaea: ""
 Bestiary.Habitats.LanternMoon: 在灯笼月出现。
-Bestiary.Centipede.Flavor: 看起来就是条蜈蚣，有着超乎意料得硬的头
-Bestiary.CorruptMoth.Flavor: 有些时候，腐化蠕虫也能破茧……
 
 InfoDisplays: {
 	FoodSatietyInfoDisplay: {

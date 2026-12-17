@@ -13,7 +13,10 @@ AnimatedWitherbarkSoldierSpell.DisplayName: Animated Witherbark Mage
 ArmoredShrimp.DisplayName: Armored Shrimp
 AssassinRaspberry.DisplayName: Assassin Raspberry
 BarkSpicyCaterpillar.DisplayName: Bark Spicy Caterpillar
-BlackStarFruit.DisplayName: Black Star Fruit
+BlackStarFruit: {
+	DisplayName: Black Star Fruit
+	Bestiary.Description: <No Description>
+}
 BloodLanternGhost: {
 	DisplayName: Blood Lantern Ghost
 	Bestiary.Description: <No Description>
@@ -30,9 +33,15 @@ BrownCaterpillar.DisplayName: Brown Caterpillar
 CannonBarnacle.DisplayName: Cannon Barnacle
 CarapaceCaterpillar.DisplayName: Carapace Caterpillar
 CentipedeBody.DisplayName: Centipede Body
-CentipedeHead.DisplayName: Centipede Head
+CentipedeHead: {
+	DisplayName: Centipede Head
+	Bestiary.Description: It looks like an ordinary centipede, but its head is surprisingly tough.
+}
 CentipedeTail.DisplayName: Centipede Tail
-CorruptMoth.DisplayName: Corrupt Moth
+CorruptMoth: {
+	DisplayName: Corrupt Moth
+	Bestiary.Description: Sometimes even a corrupted worm can emerge from its cocoon...
+}
 CourtCommander.DisplayName: Court Commander
 CrimsonSpell.DisplayName: Crimson Spell
 CrystalCell.DisplayName: Crystal Cell Insect
@@ -43,18 +52,36 @@ CylindricalLantern: {
 	Bestiary.Description: <No Description>
 }
 DarkGlimmeringRods.DisplayName: Dark Glimmering Rods
-Dendroid_Normal.DisplayName: Dendroid
+Dendroid_Normal: {
+	DisplayName: Dendroid
+	Bestiary.Description: <No Description>
+}
 EvilLantern: {
 	DisplayName: Evil Lantern
 	Bestiary.Description: <No Description>
 }
-EvilPack.DisplayName: Evil Pack
+EvilPack: {
+	DisplayName: Evil Pack
+	Bestiary.Description: <No Description>
+}
 EucaLeafy.DisplayName: Eucaleafy
 ExplosiveLantern_Growing.DisplayName: Explosive Lantern
-FireflyPiranha_Small.DisplayName: Firefly Piranha
-FireflyPiranha.DisplayName: Firefly Piranha
-FireflyPiranhaInfected_Small.DisplayName: Firefly Piranha Infected
-FireflyPiranhaInfected.DisplayName: Firefly Piranha Infected
+FireflyPiranha_Small: {
+	DisplayName: Firefly Piranha
+	Bestiary.Description: <No Description>
+}
+FireflyPiranha: {
+	DisplayName: Firefly Piranha
+	Bestiary.Description: <No Description>
+}
+FireflyPiranhaInfected_Small: {
+	DisplayName: Firefly Piranha Infected
+	Bestiary.Description: <No Description>
+}
+FireflyPiranhaInfected: {
+	DisplayName: Firefly Piranha Infected
+	Bestiary.Description: <No Description>
+}
 FlamingDashCore: {
 	DisplayName: Spiritual Fiery Core
 	Bestiary.Description: <No Description>
@@ -63,7 +90,10 @@ FluorescentHydra.DisplayName: Fluorescent Hydra
 GiantDandelion.DisplayName: Giant Tree Man
 GiantJellyBall.DisplayName: Giant Jelly Ball
 GiantTigerShrimp.DisplayName: Giant Tiger Shrimp
-GlowingFirefly.DisplayName: Glowing Firefly
+GlowingFirefly: {
+	DisplayName: Glowing Firefly
+	Bestiary.Description: <No Description>
+}
 GlowingHeal.DisplayName: Glowing Heal
 GlowSalamander.DisplayName: Glowing Salamander
 GreenCore.DisplayName: Green Core
@@ -90,7 +120,10 @@ LargeBombJellyfish.DisplayName: Large Bomb Jellyfish
 LargeMossyThornTurtle.DisplayName: Large Thorn Mossy Tortoise
 LeafcutterAnt.DisplayName: Leafcutter Ant
 LightBulb.DisplayName: Light Bulb
-LittleFireBulb.DisplayName: Little Fire Bulb
+LittleFireBulb: {
+	DisplayName: Little Fire Bulb
+	Bestiary.Description: <No Description>
+}
 LittleRedPaperFigure: {
 	DisplayName: Little Red Paper Figure
 	Bestiary.Description: <No Description>
@@ -118,7 +151,10 @@ ShadowstrikeCaterpillar.DisplayName: Shadowstrike Caterpillar
 SmallBrodieFlydragon.DisplayName: Small Brodie Flydragon
 SmallGuppyConch.DisplayName: Small Guppy Conch
 SquamousShell.DisplayName: Squamous Shell
-SummonedButterfly.DisplayName: Summoned Butterfly
+SummonedButterfly: {
+	DisplayName: Summoned Butterfly
+	Bestiary.Description: <No Description>
+}
 ToxicToad.DisplayName: Toxic Toad
 UmbrellaTailThief.DisplayName: Umbrella Tail Thief
 VampireMat.DisplayName: Vampire Mat

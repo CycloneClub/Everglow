@@ -11,6 +11,7 @@ public class FireflyPiranhaInfected : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 3;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
 		{
 			Scale = 0.6f,
@@ -25,6 +26,7 @@ public class FireflyPiranhaInfected : ModNPC
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<FireflyBiome>().Type];
 		Banner = Type;
 		BannerItem = ModContent.ItemType<FireflyPiranhaInfectedBanner>();
 		NPC.damage = 36;
