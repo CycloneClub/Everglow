@@ -8,7 +8,6 @@ public class TwilightBlueCrystal_2 : TwilightBlueCrystalTile, ISceneTile
 {
 	public override void SetStaticDefaults()
 	{
-		base.SetStaticDefaults();
 		Main.tileFrameImportant[Type] = true;
 		Main.tileLighted[Type] = true;
 		Main.tileLavaDeath[Type] = false;

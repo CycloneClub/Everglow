@@ -9,6 +9,7 @@ public abstract class ShapedTwilightBlueCrystal : ShapeDataTile
 	{
 		base.SetStaticDefaults();
 		Main.tileLighted[Type] = true;
+		Main.tileOreFinderPriority[Type] = 360;
 		AddMapEntry(new Color(40, 80, 148));
 		DustType = ModContent.DustType<TwilightCrystalDust>();
 		MinPick = 75;

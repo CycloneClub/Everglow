@@ -5,13 +5,17 @@ public class CyanVineStone : ModTile
 	public override void PostSetDefaults()
 	{
 		Main.tileSolid[Type] = true;
-		Main.tileMerge[ModContent.TileType<StoneScaleWood>()][Type] = true;
-		TileID.Sets.ChecksForMerge[Type] = true;
 		Main.tileBlockLight[Type] = true;
+		Main.tileSpelunker[Type] = true;
+		Main.tileOreFinderPriority[Type] = 235;
+		Main.tileMerge[ModContent.TileType<StoneScaleWood>()][Type] = true;
+
 		DustType = ModContent.DustType<Dusts.CyanVine>();
 		MineResist = 4f;
-		Main.tileSpelunker[Type] = true;
+
+		TileID.Sets.ChecksForMerge[Type] = true;
 		TileID.Sets.Ore[Type] = true;
+
 		AddMapEntry(new Color(84, 130, 154));
 	}
 
