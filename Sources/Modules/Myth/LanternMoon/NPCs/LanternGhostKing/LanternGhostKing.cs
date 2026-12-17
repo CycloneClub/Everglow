@@ -1566,15 +1566,10 @@ public class LanternGhostKing : LanternMoonNPC
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		return false;
-	}
-
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
 		if (NPC.IsABestiaryIconDummy)
 		{
 			DrawBestiary(spriteBatch, NPC.Center - screenPos);
-			return;
+			return false;
 		}
 
 		Texture2D tex = ModAsset.LanternGhostKing_Atlas.Value;
@@ -1655,6 +1650,7 @@ public class LanternGhostKing : LanternMoonNPC
 				spriteBatch.Draw(crack, NPC.Center - Main.screenPosition, null, new Color(1f, 1f, 1f, 1f), 0, crack.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0f);
 			}
 		}
+		return false;
 	}
 
 	public void UpdateTailRope()

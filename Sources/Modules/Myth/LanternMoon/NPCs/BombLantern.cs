@@ -342,17 +342,12 @@ public class BombLantern : LanternMoonNPC
 		NPC.active = false;
 	}
 
-	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		return false;
-	}
-
 	public Vector2 Tail0 = Vector2.zeroVector;
 	public Vector2 Tail1 = Vector2.zeroVector;
 	public Vector2 Tail2 = Vector2.zeroVector;
 	public Vector2 Tail3 = Vector2.zeroVector;
 
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D texture = TextureAssets.Npc[Type].Value;
 		Vector2 center = NPC.Center - screenPos;
@@ -371,7 +366,7 @@ public class BombLantern : LanternMoonNPC
 		spriteBatch.Draw(ModAsset.BombLantern_Glow.Value, center, NPC.frame, new Color(1f, 0.6f, 0.2f, 0), NPC.rotation, origin, NPC.scale, effects, 0);
 		if (NPC.IsABestiaryIconDummy)
 		{
-			return;
+			return false;
 		}
 
 		float timeValue = (float)(Main.timeForVisualEffects * 0.12f + NPC.whoAmI * 0.428571f);
@@ -441,5 +436,6 @@ public class BombLantern : LanternMoonNPC
 		{
 			spriteBatch.Draw(glow1, center, NPC.frame, new Color(1f, 0.6f, 0.2f, 0) * (MathF.Sin(timeValue) * 0.4f + 0.6f), NPC.rotation, origin, NPC.scale, effects, 0);
 		}
+		return false;
 	}
 }
