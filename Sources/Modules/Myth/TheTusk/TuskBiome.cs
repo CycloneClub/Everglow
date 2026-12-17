@@ -21,6 +21,10 @@ public class TuskBiome : ModBiome
 
 	public override string BestiaryIcon => ModAsset.TuskIcon_Mod;
 
+	public override string BackgroundPath => ModAsset.TuskBackground_Inside_Mod;
+
+	public override Color? BackgroundColor => new Color(255, 200, 200);
+
 	public override string MapBackground => ModAsset.TuskBackground_Inside_Mod;
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<TuskWaterStyle>();

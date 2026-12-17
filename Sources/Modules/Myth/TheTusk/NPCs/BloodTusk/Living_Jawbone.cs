@@ -2,6 +2,7 @@ using Everglow.Commons.Mechanics.Miscs;
 using Everglow.Commons.VFX.CommonVFXDusts;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 
 namespace Everglow.Myth.TheTusk.NPCs.BloodTusk;
 
@@ -12,6 +13,7 @@ public class Living_Jawbone : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
 		{
 			Scale = 0.8f,
@@ -25,6 +27,7 @@ public class Living_Jawbone : ModNPC
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<TuskBiome>().Type];
 		NPC.width = 30;
 		NPC.height = 30;
 		NPC.friendly = false;

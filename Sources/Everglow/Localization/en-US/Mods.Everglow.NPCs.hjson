@@ -21,7 +21,10 @@ BloodLanternGhost: {
 	DisplayName: Blood Lantern Ghost
 	Bestiary.Description: <No Description>
 }
-BloodTusk.DisplayName: Blood Tusk
+BloodTusk: {
+	DisplayName: Blood Tusk
+	Bestiary.Description: When a hero slew its owner, this lone wolf fang fell into the Crimson. Over time, the power of Cthulhu seeped into it and gave it a mind of its own.
+}
 BlueCore.DisplayName: Blue Core
 BombJellyfish.DisplayName: Bomb Jellyfish
 BombLantern: {
@@ -128,7 +131,10 @@ LittleRedPaperFigure: {
 	DisplayName: Little Red Paper Figure
 	Bestiary.Description: <No Description>
 }
-Living_Jawbone.DisplayName: Living Jawbone
+Living_Jawbone: {
+	DisplayName: Living Jawbone
+	Bestiary.Description: <No Description>
+}
 MossyThornTurtle.DisplayName: Thorn Mossy Tortoise
 PurpleBombCaterpillar.DisplayName: Purple Bomb Caterpillar
 Radiolarian.DisplayName: Radiolarian

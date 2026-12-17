@@ -9,9 +9,8 @@ using Everglow.Myth.TheTusk.Items.BossDrops;
 using Everglow.Myth.TheTusk.Items.Weapons;
 using Everglow.Myth.TheTusk.Projectiles;
 using Terraria.DataStructures;
-using Terraria.GameContent.Bestiary;
+using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
-using Terraria.Localization;
 using static Everglow.Myth.TheTusk.NPCs.BloodTusk.BloodTuskAtlas;
 
 namespace Everglow.Myth.TheTusk.NPCs.BloodTusk;
@@ -135,26 +134,13 @@ public class BloodTusk : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 5;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.3f, PortraitScale = 0.48f };
-	}
-
-	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-	{
-		string tex = "It was just a wolf tooth, dropped to the Crimson when its owner was defeated by a hero, gradually corrupted by the power of Cthulhu and granted mentality.";
-		if (Language.ActiveCulture.Name == "zh-Hans")
-		{
-			tex = "原本只是一颗狼牙,在它的主人被勇士讨伐时掉落至猩红之地,逐渐为克苏鲁的力量所沾染,有了自己的意识";
-		}
-		bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[]
-		{
-			BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Surface,
-			BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.TheCrimson,
-			new FlavorTextBestiaryInfoElement(tex),
-		});
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<TuskBiome>().Type];
 		NPC.behindTiles = true;
 		NPC.damage = GetDamage(32);
 		NPC.width = 40;
