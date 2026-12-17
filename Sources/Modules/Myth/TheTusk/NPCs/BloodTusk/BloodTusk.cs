@@ -158,7 +158,7 @@ public class BloodTusk : ModNPC
 	public override void SetDefaults()
 	{
 		NPC.behindTiles = true;
-		NPC.damage = 0;
+		NPC.damage = GetDamage(32);
 		NPC.width = 40;
 		NPC.height = 40;
 		NPC.defense = 10;
@@ -214,11 +214,17 @@ public class BloodTusk : ModNPC
 			 SubTusk6, SubTusk7, Gum_Bottom, Gum_Surface, SubTusk2, SubTusk4, Gum_Surface_Center,
 		};
 		State = (int)States.Sleep;
+		NPC.damage = 0;
 		Projectile proj = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<BloodTusk_Sleep_Crack>(), 0, 0, owner: -1);
 		BloodTusk_Sleep_Crack crack = proj.ModProjectile as BloodTusk_Sleep_Crack;
 		crack.Tusk = NPC;
 		BottomDissolvePoint = NPC.Bottom;
 	}
+
+	// 客户端不执行 OnSpawn，初次同步和中途加入都需要当前接触伤害。
+	public override void SendExtraAI(BinaryWriter writer) => writer.Write(NPC.damage);
+
+	public override void ReceiveExtraAI(BinaryReader reader) => NPC.damage = reader.ReadInt32();
 
 	public override void AI()
 	{
@@ -366,7 +372,11 @@ public class BloodTusk : ModNPC
 			}
 			yield return new SkipThisFrame();
 		}
-		NPC.damage = GetDamage(32);
+		if (Main.netMode != NetmodeID.MultiplayerClient)
+		{
+			NPC.damage = NPC.defDamage;
+			NPC.netUpdate = true;
+		}
 		NPC.height = StandingHeight;
 		NPC.Bottom = vector;
 	}
@@ -390,7 +400,11 @@ public class BloodTusk : ModNPC
 			}
 			yield return new SkipThisFrame();
 		}
-		NPC.damage = 0;
+		if (Main.netMode != NetmodeID.MultiplayerClient)
+		{
+			NPC.damage = 0;
+			NPC.netUpdate = true;
+		}
 		NPC.height = 10;
 		NPC.alpha = 255;
 		NPC.Bottom = vector;
@@ -416,7 +430,11 @@ public class BloodTusk : ModNPC
 			}
 			yield return new SkipThisFrame();
 		}
-		NPC.damage = 0;
+		if (Main.netMode != NetmodeID.MultiplayerClient)
+		{
+			NPC.damage = 0;
+			NPC.netUpdate = true;
+		}
 		NPC.height = 10;
 		NPC.alpha = 255;
 		NPC.Bottom = vector;
@@ -1296,13 +1314,13 @@ public class BloodTusk : ModNPC
 
 	public int GetDamage(int origValue)
 	{
-		if (Main.expertMode)
-		{
-			return (int)(origValue * 1.6f);
-		}
 		if (Main.masterMode)
 		{
 			return (int)(origValue * 2.4f);
+		}
+		if (Main.expertMode)
+		{
+			return (int)(origValue * 1.6f);
 		}
 		return origValue;
 	}
