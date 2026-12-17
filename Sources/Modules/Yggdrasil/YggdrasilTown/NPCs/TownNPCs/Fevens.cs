@@ -21,6 +21,7 @@ public class Fevens : TownNPC_LiveInYggdrasil
 
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 0.8f, Scale = 0.82f };
 		Main.npcFrameCount[NPC.type] = 10;
 	}
 
@@ -1218,6 +1219,12 @@ public class Fevens : TownNPC_LiveInYggdrasil
 
 	public override void FindFrame(int frameHeight)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			WalkFrame();
+			return;
+		}
+
 		if (YggdrasilTownCentralSystem.InArena_YggdrasilTown())
 		{
 			if (State == 1)
@@ -1296,7 +1303,7 @@ public class Fevens : TownNPC_LiveInYggdrasil
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		if (YggdrasilTownCentralSystem.InArena_YggdrasilTown())
+		if (!NPC.IsABestiaryIconDummy && YggdrasilTownCentralSystem.InArena_YggdrasilTown())
 		{
 			drawColor *= (255 - NPC.alpha) / 255f;
 			if (State == 0)

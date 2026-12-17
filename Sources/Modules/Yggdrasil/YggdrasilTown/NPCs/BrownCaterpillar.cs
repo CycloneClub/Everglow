@@ -11,6 +11,11 @@ namespace Everglow.Yggdrasil.YggdrasilTown.NPCs;
 [NoGameModeScale]
 public class BrownCaterpillar : Caterpillar
 {
+	public override void SetStaticDefaults()
+	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.2f, PortraitScale = 0.55f };
+	}
+
 	public override void SetDefaults()
 	{
 		NPC.lifeMax = Main.masterMode ? 180 : Main.expertMode ? 120 : 60;

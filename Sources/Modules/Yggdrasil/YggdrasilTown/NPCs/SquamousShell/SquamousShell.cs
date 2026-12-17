@@ -82,6 +82,7 @@ public class SquamousShell : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.32f, PortraitScale = 0.68f };
 		Main.npcFrameCount[NPC.type] = 1;
 		NPCID.Sets.MPAllowedEnemies[Type] = true;
 	}
@@ -1728,8 +1729,61 @@ public class SquamousShell : ModNPC
 		}
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (!NPC.IsABestiaryIconDummy)
+		{
+			return;
+		}
+
+		EnsureSkeleton();
+		SquamousShellSkeleton.AnimationState.Update(1f / 60f);
+		SquamousShellSkeleton.AnimationState.Apply(SquamousShellSkeleton.Skeleton);
+	}
+
+	private void DrawBestiary(SpriteBatch spriteBatch, Vector2 screenPos)
+	{
+		if (NPC.hide)
+		{
+			return;
+		}
+
+		EnsureSkeleton();
+		// Keep the feet anchored while walk4 animates the individual bones.
+		SquamousShellSkeleton.Position = Vector2.Zero;
+		skeletonRenderer.UseEnvironmentLight = false;
+		skeletonRenderer.DrawOffset = Vector2.Zero;
+		var cmdList = skeletonRenderer.Draw(SquamousShellSkeleton);
+
+		SpriteBatchState state = spriteBatch.GetState().Value;
+		Vector2 anchor = NPC.Center - screenPos + new Vector2(52f, 71f) * NPC.scale;
+		Matrix model = Matrix.CreateScale(NPC.scale, NPC.scale, 1f) * Matrix.CreateTranslation(anchor.X, anchor.Y, 0f);
+		var previewState = state with { SortMode = SpriteSortMode.Immediate, TransformMatrix = model * state.TransformMatrix };
+		using var scope = previewState.BeginScope(spriteBatch);
+		var executer = new NaiveExecuter();
+		foreach (DrawIndexedMesh<Vertex2D> mesh in cmdList)
+		{
+			mesh.PipelineStateObject.RasterizerState = state.RasterizerState;
+		}
+		executer.Execute(cmdList, spriteBatch.GraphicsDevice);
+
+		// Reuse the same UVs for the glow layer. DrawWithOtherTexture applies world zoom.
+		Texture2D glow = ModAsset.monster_glow.Value;
+		foreach (DrawIndexedMesh<Vertex2D> mesh in cmdList)
+		{
+			mesh.PipelineStateObject.Texture = glow;
+		}
+		executer.Execute(cmdList, spriteBatch.GraphicsDevice);
+	}
+
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			DrawBestiary(spriteBatch, screenPos);
+			return false;
+		}
+
 		if (PhantomValue > 0)
 		{
 			SpriteBatchState sBS = Main.spriteBatch.GetState().Value;

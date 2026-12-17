@@ -1318,7 +1318,7 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		if (YggdrasilTownCentralSystem.InArena_YggdrasilTown())
+		if (!NPC.IsABestiaryIconDummy && YggdrasilTownCentralSystem.InArena_YggdrasilTown())
 		{
 			SpriteBatchState sBS = GraphicsUtils.GetState(spriteBatch).Value;
 			spriteBatch.End();

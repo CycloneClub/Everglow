@@ -22,6 +22,11 @@ public class BarkSpicyCaterpillar : Caterpillar
 		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("LampWoodDay")));
 	}
 
+	public override void SetStaticDefaults()
+	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.52f, PortraitScale = 1.35f };
+	}
+
 	public override void SetDefaults()
 	{
 		base.SetDefaults();

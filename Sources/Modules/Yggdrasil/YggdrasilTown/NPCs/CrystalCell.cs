@@ -75,7 +75,7 @@ public class CrystalCell : ModNPC
 	public override void FindFrame(int frameHeight)
 	{
 		bool walking = !isLaunched && !isImpactResting && NPC.noGravity && NPC.velocity.LengthSquared() >= 0.05f;
-		if (!walking)
+		if (!NPC.IsABestiaryIconDummy && !walking)
 		{
 			NPC.frame.Y = 0;
 			return;

@@ -33,6 +33,7 @@ public class Guard_Of_YggdrasilTown : TownNPC_LiveInYggdrasil
 
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 0.8f };
 		Main.npcFrameCount[NPC.type] = 15;
 	}
 
@@ -200,6 +201,14 @@ public class Guard_Of_YggdrasilTown : TownNPC_LiveInYggdrasil
 		if (!safe)
 		{
 			NPC.Center = AnchorForBehaviorPos.ToWorldCoordinates();
+		}
+	}
+
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			WalkFrame();
 		}
 	}
 

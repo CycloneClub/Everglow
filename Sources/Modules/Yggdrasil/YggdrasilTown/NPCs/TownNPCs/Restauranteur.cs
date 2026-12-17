@@ -69,6 +69,7 @@ public class Restauranteur : TownNPC_LiveInYggdrasil
 
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 0.8f };
 		Main.npcFrameCount[NPC.type] = 15;
 	}
 
@@ -234,6 +235,14 @@ public class Restauranteur : TownNPC_LiveInYggdrasil
 		}
 		Attacking = false;
 		EndAIPiece();
+	}
+
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			WalkFrame();
+		}
 	}
 
 	public override void WalkFrame()

@@ -13,6 +13,7 @@ public class WhisperingGhost : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.58f, PortraitScale = 0.95f, Position = new Vector2(0, -30) };
 		Main.npcFrameCount[NPC.type] = 9;
 	}
 

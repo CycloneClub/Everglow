@@ -29,6 +29,7 @@ public class PurpleBombCaterpillar : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.5f };
 		Main.npcFrameCount[NPC.type] = 10;
 	}
 
@@ -65,6 +66,14 @@ public class PurpleBombCaterpillar : ModNPC
 
 	public override void FindFrame(int frameHeight)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+			int step = (int)(NPC.frameCounter / 8 % 18);
+			NPC.frame.Y = Math.Min(step, 18 - step) * frameHeight;
+			return;
+		}
+
 		if (Sleep)
 		{
 			if (NPC.frame.Y < frameHeight * 9)
@@ -392,7 +401,7 @@ public class PurpleBombCaterpillar : ModNPC
 		SpriteEffects flip = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
 		Vector2 bottom = NPC.Bottom - screenPos;
-		Color glow = new Color(1f, 0.65f, 0.25f, 0) * GlowValue;
+		Color glow = new Color(1f, 0.65f, 0.25f, 0) * (NPC.IsABestiaryIconDummy ? 0.65f : GlowValue);
 		if (BottomPoints_Current.Count < 2)
 		{
 			Vector2 bodyOrigin = body.Size() * new Vector2(0.5f, 0.95f);

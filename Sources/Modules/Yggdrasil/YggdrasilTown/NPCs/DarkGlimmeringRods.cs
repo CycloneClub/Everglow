@@ -13,6 +13,7 @@ public class DarkGlimmeringRods : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.34f, PortraitScale = 0.92f };
 		Main.npcFrameCount[NPC.type] = 8;
 	}
 

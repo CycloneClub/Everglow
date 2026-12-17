@@ -24,6 +24,15 @@ public class CyanOreBeetle : ModNPC
 		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("TownMineAndHotbed")));
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+			NPC.frame.Y = (int)(NPC.frameCounter / 6 % 3) * frameHeight;
+		}
+	}
+
 	public override void SetDefaults()
 	{
 		Banner = Type;

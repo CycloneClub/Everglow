@@ -22,6 +22,11 @@ public class ShadowstrikeCaterpillar : Caterpillar
 		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("LampWoodNight")));
 	}
 
+	public override void SetStaticDefaults()
+	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.33f, PortraitScale = 0.92f };
+	}
+
 	public override void SetDefaults()
 	{
 		base.SetDefaults();

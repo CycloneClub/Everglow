@@ -66,6 +66,7 @@ public class InnKeeper : TownNPC_LiveInYggdrasil
 
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 0.8f };
 		Main.npcFrameCount[NPC.type] = 10;
 	}
 
@@ -140,6 +141,14 @@ public class InnKeeper : TownNPC_LiveInYggdrasil
 				BehaviorsCoroutines.Enqueue(new Coroutine(Attack2()));
 				return;
 			}
+		}
+	}
+
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			WalkFrame();
 		}
 	}
 

@@ -31,6 +31,7 @@ public class KingJellyBall : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.24f, PortraitScale = 0.42f };
 		Main.npcFrameCount[NPC.type] = 1;
 		NPCID.Sets.MPAllowedEnemies[Type] = true;
 	}
@@ -661,17 +662,52 @@ public class KingJellyBall : ModNPC
 		}
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+		}
+	}
+
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Vector2 center = NPC.Center - screenPos;
 		Vector2 shellOffset = new Vector2(0, -60);
 		SpriteBatchState coreState = spriteBatch.GetState().Value;
 		SpriteBatchState bodyState = SpriteBatchState.Immediate with { SamplerState = SamplerState.PointWrap };
-		float timeValue = (float)Main.time * 0.03f;
-		float bodyScale = NPC.scale;
-		Vector2 drawCenter = center + new Vector2(0, -120 * (bodyScale - 0.3f));
-		bodyState.TransformMatrix = Main.GameViewMatrix.TransformationMatrix;
-		bodyState.DepthStencilState = DepthStencilState.Default;
+		float timeValue;
+		float bodyScale;
+		Vector2 drawCenter;
+		Vector2 reflectionCenter;
+		float reflectionSize;
+		bool useWorldLighting;
+
+		if (NPC.IsABestiaryIconDummy)
+		{
+			// Keep the core at the icon center and scale the full-health shell with it.
+			timeValue = (float)NPC.frameCounter * 0.03f;
+			bodyScale = 1f;
+			drawCenter = Vector2.Zero;
+			Matrix model = Matrix.CreateScale(NPC.scale, NPC.scale, 1f) * Matrix.CreateTranslation(center.X, center.Y, 0f) * coreState.TransformMatrix;
+			coreState.TransformMatrix = model;
+			bodyState.TransformMatrix = model;
+			bodyState.RasterizerState = coreState.RasterizerState;
+			reflectionCenter = Vector2.Transform(shellOffset, model);
+			reflectionSize = 0.002f / model.M11;
+			useWorldLighting = false;
+		}
+		else
+		{
+			timeValue = (float)Main.time * 0.03f;
+			bodyScale = NPC.scale;
+			drawCenter = center + new Vector2(0, -120 * (bodyScale - 0.3f));
+			bodyState.TransformMatrix = Main.GameViewMatrix.TransformationMatrix;
+			bodyState.DepthStencilState = DepthStencilState.Default;
+			reflectionCenter = drawCenter + shellOffset;
+			reflectionSize = 0.002f;
+			useWorldLighting = true;
+		}
 
 		Vector2 offsetedCenter = drawCenter + shellOffset;
 		const int step = 150;
@@ -705,7 +741,7 @@ public class KingJellyBall : ModNPC
 			Vector2 toDistance = new Vector2(-r, 0).RotatedBy(theta / (float)step * MathHelper.TwoPi);
 			toDistance.Y *= 1.3f;
 			Vector2 width = Vector2.Normalize(toDistance) * 8f;
-			Color sideColor = Lighting.GetColor((offsetedCenter + toDistance + screenPos).ToTileCoordinates());
+			Color sideColor = useWorldLighting ? Lighting.GetColor((offsetedCenter + toDistance + screenPos).ToTileCoordinates()) : drawColor;
 			jellyBallBodyBound.Add(offsetedCenter + toDistance - width, sideColor * 0.8f, new Vector3(theta / (float)step, 0.2f, 0));
 			jellyBallBodyBound.Add(offsetedCenter + toDistance, sideColor, new Vector3(theta / (float)step, 0, 0));
 
@@ -723,8 +759,8 @@ public class KingJellyBall : ModNPC
 			jellyBallBodyInner_back.Add(offsetedCenter + toDistance - width, Color.Lerp(sideColor, new Color(0f, 0f, 0.2f, 1f), 0.4f), new Vector3(theta / (float)step, 0.2f, 0));
 			jellyBallBodyInner_back.Add(offsetedCenter, Color.Lerp(drawColor, new Color(0f, 0f, 0.2f, 1f), 0.8f), new Vector3(theta / (float)step, 1, 0));
 
-			jellyBallBodyInner_shallowReflect.Add(offsetedCenter + toDistance - width, sideColor * 0.1f, new Vector3(offsetedCenter, 0));
-			jellyBallBodyInner_shallowReflect.Add(offsetedCenter, drawColor * 0.1f, new Vector3(offsetedCenter, 0));
+			jellyBallBodyInner_shallowReflect.Add(offsetedCenter + toDistance - width, sideColor * 0.1f, new Vector3(reflectionCenter, 0));
+			jellyBallBodyInner_shallowReflect.Add(offsetedCenter, drawColor * 0.1f, new Vector3(reflectionCenter, 0));
 
 			jellyBallBodyInner_healGlow.Add(offsetedCenter + toDistance - width, healGlow * 0.8f, new Vector3(theta / (float)step, 0.2f, 0));
 			jellyBallBodyInner_healGlow.Add(offsetedCenter, healGlow, new Vector3(theta / (float)step, 1, 0));
@@ -768,7 +804,7 @@ public class KingJellyBall : ModNPC
 		Matrix transform = bodyState.TransformMatrix * projection;
 		effect.Parameters["uTransform"].SetValue(transform);
 		effect.Parameters["uTime"].SetValue(timeValue * 0.21f);
-		effect.Parameters["uSize"].SetValue(0.002f);
+		effect.Parameters["uSize"].SetValue(reflectionSize);
 		effect.Parameters["uThredshold"].SetValue(0.2f);
 		effect.CurrentTechnique.Passes["Test"].Apply();
 		if (jellyBallBodyInner_shallowReflect.Count >= 2)

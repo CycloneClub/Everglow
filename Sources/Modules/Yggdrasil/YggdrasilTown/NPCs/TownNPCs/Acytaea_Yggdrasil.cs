@@ -21,6 +21,11 @@ public class Acytaea_Yggdrasil : ModNPC
 
 	public override string HeadTexture => ModAsset.Acytaea_Yggdrasil_Head_Mod;
 
+	public override void SetStaticDefaults()
+	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.85f };
+	}
+
 	public override void SetDefaults()
 	{
 		NPC.width = 26;
@@ -893,6 +898,13 @@ public class Acytaea_Yggdrasil : ModNPC
 
 	public override void FindFrame(int frameHeight)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+			NPC.frame = new Rectangle(0, (int)(NPC.frameCounter / 5 % 12) * 68, 60, 68);
+			return;
+		}
+
 		if (State == 1)
 		{
 			if (NPC.frame.Width != 132)
@@ -968,6 +980,12 @@ public class Acytaea_Yggdrasil : ModNPC
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			spriteBatch.Draw(ModAsset.Acytaea_Yggdrasil_Walk.Value, NPC.Bottom - screenPos, NPC.frame, drawColor, 0f, new Vector2(30, 68), NPC.scale, SpriteEffects.None, 0f);
+			return false;
+		}
+
 		drawColor *= (255 - NPC.alpha) / 255f;
 		if (State == 0)
 		{

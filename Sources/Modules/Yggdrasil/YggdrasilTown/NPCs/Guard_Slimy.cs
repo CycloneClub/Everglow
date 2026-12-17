@@ -156,6 +156,15 @@ public class Guard_Slimy : ModNPC
 		OldPosition = NPC.position;
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+			NPC.frame.Y = (int)(NPC.frameCounter / 8 % 4) * frameHeight;
+		}
+	}
+
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D texture = ModAsset.Guard_Slimy.Value;

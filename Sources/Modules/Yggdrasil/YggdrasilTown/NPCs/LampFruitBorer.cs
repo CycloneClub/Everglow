@@ -21,6 +21,11 @@ public class LampFruitBorer : Caterpillar
 		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("LampWoodDay")));
 	}
 
+	public override void SetStaticDefaults()
+	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.55f, PortraitScale = 1.5f };
+	}
+
 	public override void SetDefaults()
 	{
 		base.SetDefaults();
@@ -235,6 +240,11 @@ public class LampFruitBorer : Caterpillar
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		base.PreDraw(spriteBatch, screenPos, drawColor);
+		if (NPC.IsABestiaryIconDummy)
+		{
+			return false;
+		}
+
 		Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
 		Color glowColor = new Color(0.5f, 0.5f, 0.5f, 0f);
 		for (int i = 1; i < Segments.Count; i++)

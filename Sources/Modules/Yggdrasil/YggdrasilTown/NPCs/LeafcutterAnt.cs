@@ -11,6 +11,7 @@ public class LeafcutterAnt : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 1f, Scale = 0.65f };
 		Main.npcFrameCount[NPC.type] = 5;
 	}
 

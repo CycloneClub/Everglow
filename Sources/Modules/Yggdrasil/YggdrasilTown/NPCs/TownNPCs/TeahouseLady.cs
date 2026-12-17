@@ -74,6 +74,7 @@ public class TeahouseLady : TownNPC_LiveInYggdrasil, INPCQuestIconFrameProvider
 
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 0.8f };
 		Main.npcFrameCount[NPC.type] = 12;
 	}
 
@@ -110,6 +111,15 @@ public class TeahouseLady : TownNPC_LiveInYggdrasil, INPCQuestIconFrameProvider
 		if (!safe)
 		{
 			TeleportHome();
+		}
+	}
+
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frame.Height = FrameHeight;
+			WalkFrame();
 		}
 	}
 

@@ -17,6 +17,7 @@ public class GiantJellyBall : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.62f };
 		Main.npcFrameCount[NPC.type] = 11;
 	}
 
@@ -67,6 +68,11 @@ public class GiantJellyBall : ModNPC
 
 	public override void FindFrame(int frameHeight)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+		}
+
 		NPC.frame.Width = 100;
 		NPC.frame.Height = 100;
 		if (Anger)

@@ -22,6 +22,7 @@ public class RockElemental : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.72f };
 		Main.npcFrameCount[NPC.type] = 8;
 		NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Confused] = true;
 		NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Poisoned] = true;
@@ -76,6 +77,11 @@ public class RockElemental : ModNPC
 
 	public override void FindFrame(int frameHeight)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+		}
+
 		if (State is (int)BehaviorState.SmashDown_1 or (int)BehaviorState.Defense)
 		{
 			if (NPC.frame.Y < 630 && NPC.frameCounter % 5 == 4)
@@ -864,9 +870,13 @@ public class RockElemental : ModNPC
 				return false;
 			}
 		}
+		if (NPC.IsABestiaryIconDummy)
+		{
+			drawColor = NPC.GetAlpha(drawColor);
+		}
 		spriteBatch.Draw(texture, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 		spriteBatch.Draw(glow, NPC.Center - screenPos, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
-		if (OpenEyes)
+		if (OpenEyes || NPC.IsABestiaryIconDummy)
 		{
 			spriteBatch.Draw(eyes, NPC.Center - screenPos, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 		}

@@ -33,6 +33,13 @@ public abstract class Caterpillar : ModNPC
 	/// </summary>
 	public List<Segment> Segments = new List<Segment>();
 
+	private Vector2[] previewPositions;
+
+	/// <summary>
+	/// 图鉴中重复体节的样式。头部为 0，尾部紧随体节样式。
+	/// </summary>
+	protected virtual int BestiaryBodyStyle => 1;
+
 	public override void SetDefaults()
 	{
 		NPCID.Sets.DontDoHardmodeScaling[Type] = true;
@@ -754,6 +761,47 @@ public abstract class Caterpillar : ModNPC
 		}
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (!NPC.IsABestiaryIconDummy)
+		{
+			return;
+		}
+
+		NPC.noGravity = true;
+		previewPositions ??= new Vector2[SegmentCount];
+
+		// 对应 Crawling 和 CrawlingII 两个阶段，先固定头部收尾拱背，再固定尾部向前伸展。
+		const int phaseSteps = 60;
+		const float previewDurationScale = 1.5f;
+		NPC.frameCounter = (NPC.frameCounter + AnimationSpeed) % (2 * phaseSteps * previewDurationScale);
+		float step = (float)NPC.frameCounter / previewDurationScale;
+		float reach = MathF.Max(0f, step / phaseSteps - 1f);
+		float curl = (1f - MathF.Pow(0.97f, MathF.Min(step, phaseSteps))) * (1f - reach);
+		float length = (SegmentCount - 1) * SegmentBehavioralSize;
+		float contraction = length - SegmentCount * SegmentBehavioralSize / 3f;
+		float stride = contraction * (1f - MathF.Pow(0.97f, phaseSteps));
+		float headX = -length * 0.5f + stride * (step / (2 * phaseSteps) - reach);
+		float headLift = SegmentBehavioralSize * MathF.Sin(reach * MathHelper.Pi);
+		float arch = SegmentBehavioralSize * SegmentCount / 5f * curl;
+
+		// 图鉴没有实际地形，按平地计算体节位置。
+		for (int i = 0; i < SegmentCount; i++)
+		{
+			float along = i / (float)(SegmentCount - 1);
+			float x = headX + along * (length - contraction * curl);
+			float y = SegmentBehavioralSize - headLift * MathF.Pow(1f - along, 4f);
+			previewPositions[i] = new Vector2(x, y);
+			if (i > 0 && i < SegmentCount - 1)
+			{
+				float t = i / (float)SegmentCount;
+				float middle = 1f - MathF.Abs(2f * t - 1f);
+				Vector2 bend = new Vector2(0, 0.7f).RotatedBy(t * MathHelper.TwoPi) - Vector2.UnitY;
+				previewPositions[i] += bend * (arch * 0.75f * MathF.Sin(middle * middle * MathHelper.PiOver2));
+			}
+		}
+	}
+
 	/// <summary>
 	/// 获取绘制帧
 	/// </summary>
@@ -776,6 +824,12 @@ public abstract class Caterpillar : ModNPC
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
+		if (NPC.IsABestiaryIconDummy)
+		{
+			DrawBestiary(spriteBatch, screenPos, drawColor, texture);
+			return false;
+		}
+
 		for (int i = 1; i < Segments.Count; i++)
 		{
 			Vector2 drawPos = Segments[i].SelfPosition + NPC.Center - Main.screenPosition;
@@ -816,6 +870,25 @@ public abstract class Caterpillar : ModNPC
 			}
 		}
 		return false;
+	}
+
+	private void DrawBestiary(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor, Texture2D texture)
+	{
+		Vector2 center = NPC.Center - screenPos;
+		int bodyStyle = BestiaryBodyStyle;
+		for (int i = 1; i < SegmentCount; i++)
+		{
+			int style = i == SegmentCount - 1 ? bodyStyle + 1 : Math.Min(i, bodyStyle);
+			Rectangle frame = GetDrawFrame(style);
+			Vector2 tangent = previewPositions[Math.Min(i + 1, SegmentCount - 1)] - previewPositions[i - 1];
+			Vector2 position = center + previewPositions[i] * NPC.scale;
+			spriteBatch.Draw(texture, position, frame, drawColor, tangent.ToRotation(), frame.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0f);
+		}
+
+		Rectangle head = GetDrawFrame(0);
+		Vector2 origin = new Vector2(head.Width * 2f / 3f, head.Height * 0.5f);
+		float rotation = (previewPositions[1] - previewPositions[0]).ToRotation();
+		spriteBatch.Draw(texture, center + previewPositions[0] * NPC.scale, head, drawColor, rotation, origin, NPC.scale, SpriteEffects.None, 0f);
 	}
 
 	/// <summary>

@@ -69,6 +69,7 @@ public class CanteenMaid : TownNPC_LiveInYggdrasil
 
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 0.8f };
 		Main.npcFrameCount[NPC.type] = 13;
 	}
 
@@ -91,6 +92,14 @@ public class CanteenMaid : TownNPC_LiveInYggdrasil
 				BehaviorsCoroutines.Enqueue(new Coroutine(Attack(attackIndex)));
 				return;
 			}
+		}
+	}
+
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			WalkFrame();
 		}
 	}
 

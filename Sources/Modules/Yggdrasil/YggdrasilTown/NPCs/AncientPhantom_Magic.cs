@@ -70,7 +70,7 @@ public class AncientPhantom_Magic : Fighter
 			NPC.frameCounter = 0;
 			frameNumber = 0;
 		}
-		if (!NPC.collideY)
+		if (!NPC.IsABestiaryIconDummy && !NPC.collideY)
 		{
 			frameNumber = 11;
 		}

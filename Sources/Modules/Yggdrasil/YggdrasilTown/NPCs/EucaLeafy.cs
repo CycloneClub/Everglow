@@ -125,7 +125,7 @@ public class EucaLeafy : ModNPC
 
 	public override void FindFrame(int frameHeight)
 	{
-		if (Flying)
+		if (Flying || NPC.IsABestiaryIconDummy)
 		{
 			NPC.frameCounter = (NPC.frameCounter + 1) % (5 * Main.npcFrameCount[Type]);
 			NPC.frame = new Rectangle(0, (int)(NPC.frameCounter / 5) * frameHeight, 48, frameHeight);
@@ -303,7 +303,7 @@ public class EucaLeafy : ModNPC
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D tex = ModAsset.EucaLeafy_Stop.Value;
-		if (!Flying)
+		if (!Flying && !NPC.IsABestiaryIconDummy)
 		{
 			Rectangle frame = new Rectangle(26, 0, 26, 42);
 			SpriteEffects spEffect = SpriteEffects.None;

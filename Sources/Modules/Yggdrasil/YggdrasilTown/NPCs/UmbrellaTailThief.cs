@@ -19,6 +19,7 @@ public class UmbrellaTailThief : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 1f, Scale = 0.56f };
 		Main.npcFrameCount[NPC.type] = 6;
 	}
 
@@ -276,14 +277,17 @@ public class UmbrellaTailThief : ModNPC
 	{
 		float drawOffsetY = NPC.gfxOffY;
 		float rotation = NPC.rotation;
-		Vector2 checkFront = NPC.Bottom + new Vector2(40, 0);
-		Vector2 checkBack = NPC.Bottom + new Vector2(-40, 0);
-		int y0 = CheckSpaceDown_CanBeNeg(checkFront);
-		int y1 = CheckSpaceDown_CanBeNeg(checkBack);
-		checkFront.Y += y0;
-		checkBack.Y += y1;
-		drawOffsetY += (y0 + y1) * 0.25f;
-		rotation = (checkFront - checkBack).ToRotationSafe();
+		if (!NPC.IsABestiaryIconDummy)
+		{
+			Vector2 checkFront = NPC.Bottom + new Vector2(40, 0);
+			Vector2 checkBack = NPC.Bottom + new Vector2(-40, 0);
+			int y0 = CheckSpaceDown_CanBeNeg(checkFront);
+			int y1 = CheckSpaceDown_CanBeNeg(checkBack);
+			checkFront.Y += y0;
+			checkBack.Y += y1;
+			drawOffsetY += (y0 + y1) * 0.25f;
+			rotation = (checkFront - checkBack).ToRotationSafe();
+		}
 		Vector2 drawPos = NPC.Bottom + new Vector2(0, drawOffsetY) - screenPos;
 		if (FlyTimer <= 0)
 		{

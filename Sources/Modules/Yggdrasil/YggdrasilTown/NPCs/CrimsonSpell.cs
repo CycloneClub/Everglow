@@ -15,6 +15,7 @@ public class CrimsonSpell : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Position = new Vector2(0, 10) };
 		Main.npcFrameCount[NPC.type] = 11;
 	}
 
@@ -176,6 +177,15 @@ public class CrimsonSpell : ModNPC
 			}
 		}
 		NPC.active = false;
+	}
+
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+			NPC.frame.Y = (int)(NPC.frameCounter / 5 % 11) * frameHeight;
+		}
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

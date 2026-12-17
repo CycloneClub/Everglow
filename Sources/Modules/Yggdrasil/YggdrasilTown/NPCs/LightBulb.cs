@@ -34,6 +34,7 @@ public class LightBulb : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.68f, PortraitScale = 1.05f, Position = new Vector2(0, -5), PortraitPositionYOverride = -26f };
 		Main.npcFrameCount[NPC.type] = 12;
 	}
 
@@ -70,6 +71,11 @@ public class LightBulb : ModNPC
 
 	public override void FindFrame(int frameHeight)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+		}
+
 		switch (state)
 		{
 			case (int)NPCState.Sleep:
@@ -578,14 +584,17 @@ public class LightBulb : ModNPC
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D tex = ModAsset.LightBulb.Value;
-		if (RootPos != Vector2.zeroVector)
+		// Keep the root below the clipping edge in both bestiary views.
+		Vector2 rootPos = NPC.IsABestiaryIconDummy ? NPC.Bottom + Vector2.UnitY * (80f * NPC.scale) : RootPos;
+		Vector2 rootToward = NPC.IsABestiaryIconDummy ? -Vector2.UnitY : RootToward;
+		if (rootPos != Vector2.zeroVector)
 		{
 			Texture2D root = ModAsset.LightBulb_Root.Value;
-			spriteBatch.Draw(root, RootPos - screenPos, null, drawColor, RootToward.ToRotation() + MathHelper.PiOver2, root.Size() * new Vector2(0.5f, 1f), NPC.scale, SpriteEffects.None, 0);
+			spriteBatch.Draw(root, rootPos - screenPos, null, drawColor, rootToward.ToRotation() + MathHelper.PiOver2, root.Size() * new Vector2(0.5f, 1f), NPC.scale, SpriteEffects.None, 0);
 			Texture2D stem = ModAsset.LightBulb_Stem.Value;
-			Vector2 stemStart = RootPos;
+			Vector2 stemStart = rootPos;
 			Vector2 stemEnd = NPC.Bottom;
-			Vector2 stemStartTangent = RootToward;
+			Vector2 stemStartTangent = rootToward;
 			Vector2 stemEndTangent = new Vector2(0, -1).RotatedBy(NPC.rotation);
 			float handleLength = MathHelper.Clamp(stemStart.Distance(stemEnd) * 0.35f, 24f, 100f);
 			Vector2 controlPoint1 = stemStart + stemStartTangent * handleLength;
