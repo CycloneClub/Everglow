@@ -110,6 +110,11 @@ public class CylindricalLantern : LanternMoonNPC
 		}
 	}
 
+	public override void PostAI()
+	{
+		Lighting.AddLight(NPC.Center, new Vector3(1f, 0.6f, 0.4f) * NPC.Opacity);
+	}
+
 	public void UpdateExplosion()
 	{
 		ExplosionTimer--;
@@ -181,7 +186,6 @@ public class CylindricalLantern : LanternMoonNPC
 		Texture2D flame = ModAsset.CylindricalLantern_Flame.Value;
 		Rectangle flameFrame = new Rectangle(0, NPC.frame.Y, 14, 28);
 		spriteBatch.Draw(flame, NPC.Center - Main.screenPosition, flameFrame, new Color(0.7f, 0.6f, 0.6f, 0) * mulColor, NPC.rotation, flameFrame.Size() * 0.5f, NPC.scale, effects, 0);
-		Lighting.AddLight(NPC.Center, new Vector3(1f, 0.6f, 0.4f) * mulColor);
 		return false;
 	}
 

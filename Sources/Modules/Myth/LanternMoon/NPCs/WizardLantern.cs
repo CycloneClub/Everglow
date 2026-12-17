@@ -147,6 +147,11 @@ public class WizardLantern : LanternMoonNPC
 		}
 	}
 
+	public override void PostAI()
+	{
+		Lighting.AddLight(NPC.Center, new Vector3(1f, 0.6f, 0.4f) * NPC.Opacity);
+	}
+
 	public override void OnKill()
 	{
 		for (int k = 0; k < 16; k++)
@@ -268,7 +273,6 @@ public class WizardLantern : LanternMoonNPC
 		Vector2 bodyOrigin = new Vector2(texture.Width * 0.5f, texture.Height * 0.7f);
 		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, null, drawColor * mulColor, NPC.rotation, bodyOrigin, NPC.scale, effects, 0);
 		DrawCloak(spriteBatch);
-		Lighting.AddLight(NPC.Center, new Vector3(1f, 0.6f, 0.4f) * mulColor);
 		return false;
 	}
 
