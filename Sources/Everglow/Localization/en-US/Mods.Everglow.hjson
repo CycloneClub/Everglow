@@ -12,6 +12,12 @@ Common.PylonSystem.ShabbyPylonRepairedTip: Pylon reconnected
 Common.WorldSystem.BuildMothCave: Generating the Firefly Cocoon
 PylonSystem.FireflyPylonLimit: A Firefly Pylon can only teleport you to another Firefly Pylon
 
+// Existing NPC entries still use these legacy bestiary keys.
+Bestiary.Acytaea: ""
+Bestiary.Habitats.LanternMoon: Appears during the Lantern Moon.
+Bestiary.Centipede.Flavor: It looks like an ordinary centipede, but its head is surprisingly tough.
+Bestiary.CorruptMoth.Flavor: Sometimes even a corrupted worm can emerge from its cocoon...
+
 InfoDisplays: {
 	FoodSatietyInfoDisplay: {
 		DisplayName: Food Satiety Info Display

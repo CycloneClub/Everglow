@@ -1,6 +1,8 @@
 using Everglow.Myth.Common;
 using Everglow.Myth.LanternMoon.Projectiles.DashCore;
 using Terraria.Audio;
+using Terraria.GameContent;
+using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Myth.LanternMoon.NPCs.FlamingDashCore;
 
@@ -9,7 +11,13 @@ public class FlamingDashCore : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 5;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 1f, PortraitScale = 1.5f };
+	}
+
+	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+	{
+		bestiaryEntry.Info.Add(LanternMoonNPC.DefaultBackground);
 	}
 
 	public override void SetDefaults()

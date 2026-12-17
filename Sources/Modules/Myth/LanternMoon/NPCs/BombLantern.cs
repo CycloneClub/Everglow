@@ -6,7 +6,6 @@ using Everglow.Myth.LanternMoon.Projectiles.LanternKing;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -14,14 +13,9 @@ public class BombLantern : LanternMoonNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 3;
 		Main.npcFrameCount[Type] = 4;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.65f, PortraitScale = 1f };
-	}
-
-	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-	{
-		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime);
-		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("LanternMoon")));
 	}
 
 	public override void SetDefaults()

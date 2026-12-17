@@ -1,10 +1,8 @@
-using Everglow.Commons.Utilities;
 using Everglow.Myth.LanternMoon.Items.Banners;
 using Everglow.Commons.VFX.CommonVFXDusts;
 using Everglow.Myth.LanternMoon.Buffs;
 using Everglow.Myth.LanternMoon.Gores;
 using Terraria.GameContent;
-using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -12,6 +10,7 @@ public class LittleRedPaperFigure : LanternMoonNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
 		Main.npcFrameCount[Type] = 8;
 	}
 
@@ -36,12 +35,6 @@ public class LittleRedPaperFigure : LanternMoonNPC
 	public int TeleportCooling = 0;
 
 	public int MaxTeleportTime = 60;
-
-	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-	{
-		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime);
-		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("LanternMoon")));
-	}
 
 	public override void SetDefaults()
 	{

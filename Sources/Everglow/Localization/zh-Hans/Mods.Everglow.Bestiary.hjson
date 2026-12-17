@@ -6,9 +6,8 @@
 		TownMineAndHotbed: 在天穹镇的浅层和深层矿道中活动，也会出现在球冻温床。
 		TownMine: 在天穹镇的浅层和深层矿道中活动。
 		TownDeepMineAndHotbed: 出没于天穹镇深层矿道和球冻温床。
-		LanternMoon: 在灯笼月的夜间进攻中出现。
 	}
-	Acytaea: ""
-	Centipede.Flavor: 看起来就是条蜈蚣，有着超乎意料得硬的头
-	CorruptMoth.Flavor: 有些时候，腐化蠕虫也能破茧……
+	Invasions: {
+		LanternMoon: 灯笼月
+	}
 }

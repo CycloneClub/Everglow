@@ -4,7 +4,6 @@ using Everglow.Myth.LanternMoon.Gores;
 using Everglow.Myth.LanternMoon.Projectiles.PerWave15;
 using Everglow.Myth.LanternMoon.VFX;
 using Terraria.GameContent;
-using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -18,14 +17,9 @@ public class GreenFlameLantern : LanternMoonNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 4;
 		Main.npcFrameCount[Type] = 5;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.48f, PortraitScale = 0.75f };
-	}
-
-	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-	{
-		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime);
-		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("LanternMoon")));
 	}
 
 	public override void SetDefaults()

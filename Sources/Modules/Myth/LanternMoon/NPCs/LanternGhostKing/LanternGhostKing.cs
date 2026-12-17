@@ -8,6 +8,7 @@ using Everglow.Myth.LanternMoon.Projectiles.LanternKing;
 using Everglow.Myth.LanternMoon.VFX;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
 
 namespace Everglow.Myth.LanternMoon.NPCs.LanternGhostKing;
@@ -46,6 +47,7 @@ public class LanternGhostKing : LanternMoonNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 5;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.11f, PortraitScale = 0.23f };
 	}
 

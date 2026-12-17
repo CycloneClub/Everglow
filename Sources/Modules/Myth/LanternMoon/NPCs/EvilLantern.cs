@@ -1,8 +1,6 @@
-using Everglow.Commons.Utilities;
 using Everglow.Myth.LanternMoon.Gores;
 using Everglow.Myth.LanternMoon.Items.Banners;
 using Terraria.GameContent;
-using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -10,14 +8,9 @@ public class EvilLantern : LanternMoonNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
 		Main.npcFrameCount[Type] = 8;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.58f, PortraitScale = 0.9f };
-	}
-
-	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-	{
-		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime);
-		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("LanternMoon")));
 	}
 
 	public override void SetDefaults()

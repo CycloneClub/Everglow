@@ -1,9 +1,7 @@
-using Everglow.Commons.Utilities;
 using Everglow.Myth.LanternMoon.Gores;
 using Everglow.Myth.LanternMoon.Items.Banners;
 using Everglow.Myth.LanternMoon.Projectiles.PerWave15;
 using Terraria.GameContent;
-using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -17,14 +15,9 @@ public class BloodLanternGhost : LanternMoonNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 3;
 		Main.npcFrameCount[Type] = 8;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.5f, PortraitScale = 0.8f };
-	}
-
-	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-	{
-		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime);
-		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("LanternMoon")));
 	}
 
 	public override void SetDefaults()

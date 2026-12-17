@@ -14,11 +14,17 @@ ArmoredShrimp.DisplayName: Armored Shrimp
 AssassinRaspberry.DisplayName: Assassin Raspberry
 BarkSpicyCaterpillar.DisplayName: Bark Spicy Caterpillar
 BlackStarFruit.DisplayName: Black Star Fruit
-BloodLanternGhost.DisplayName: Blood Lantern Ghost
+BloodLanternGhost: {
+	DisplayName: Blood Lantern Ghost
+	Bestiary.Description: <No Description>
+}
 BloodTusk.DisplayName: Blood Tusk
 BlueCore.DisplayName: Blue Core
 BombJellyfish.DisplayName: Bomb Jellyfish
-BombLantern.DisplayName: Bomb Lantern
+BombLantern: {
+	DisplayName: Bomb Lantern
+	Bestiary.Description: <No Description>
+}
 BrodieFlydragon.DisplayName: Brodie Flydragon
 BrownCaterpillar.DisplayName: Brown Caterpillar
 CannonBarnacle.DisplayName: Cannon Barnacle
@@ -32,10 +38,16 @@ CrimsonSpell.DisplayName: Crimson Spell
 CrystalCell.DisplayName: Crystal Cell Insect
 CrystalCell_Small.DisplayName: Crystal Cell Insect
 CyanOreBeetle.DisplayName: Cyan Ore Beetle
-CylindricalLantern.DisplayName: Cylindrical Lantern
+CylindricalLantern: {
+	DisplayName: Cylindrical Lantern
+	Bestiary.Description: <No Description>
+}
 DarkGlimmeringRods.DisplayName: Dark Glimmering Rods
 Dendroid_Normal.DisplayName: Dendroid
-EvilLantern.DisplayName: Evil Lantern
+EvilLantern: {
+	DisplayName: Evil Lantern
+	Bestiary.Description: <No Description>
+}
 EvilPack.DisplayName: Evil Pack
 EucaLeafy.DisplayName: Eucaleafy
 ExplosiveLantern_Growing.DisplayName: Explosive Lantern
@@ -43,7 +55,10 @@ FireflyPiranha_Small.DisplayName: Firefly Piranha
 FireflyPiranha.DisplayName: Firefly Piranha
 FireflyPiranhaInfected_Small.DisplayName: Firefly Piranha Infected
 FireflyPiranhaInfected.DisplayName: Firefly Piranha Infected
-FlamingDashCore.DisplayName: Spiritual Fiery Core
+FlamingDashCore: {
+	DisplayName: Spiritual Fiery Core
+	Bestiary.Description: <No Description>
+}
 FluorescentHydra.DisplayName: Fluorescent Hydra
 GiantDandelion.DisplayName: Giant Tree Man
 GiantJellyBall.DisplayName: Giant Jelly Ball
@@ -52,22 +67,34 @@ GlowingFirefly.DisplayName: Glowing Firefly
 GlowingHeal.DisplayName: Glowing Heal
 GlowSalamander.DisplayName: Glowing Salamander
 GreenCore.DisplayName: Green Core
-GreenFlameLantern.DisplayName: Green Flame Lantern
+GreenFlameLantern: {
+	DisplayName: Green Flame Lantern
+	Bestiary.Description: <No Description>
+}
 Guard_Slimy.DisplayName: Slimy
 GuppyConch.DisplayName: Guppy Conch
 JadeSpiritAnglerfish.DisplayName: Jade Spirit Anglerfish
 JellyBall.DisplayName: Jelly Ball
 KingJellyBall.DisplayName: King Jelly Ball
 LampFruitBorer.DisplayName: Lamp Fruit Borer
-LanternGhostKing.DisplayName: Lantern Ghost King
+LanternGhostKing: {
+	DisplayName: Lantern Ghost King
+	Bestiary.Description: <No Description>
+}
 LargeAlgaeOctopus.DisplayName: Large Algae-Covered Octopus
-LargeBloodLanternGhost.DisplayName: Large Blood Lantern Ghost
+LargeBloodLanternGhost: {
+	DisplayName: Large Blood Lantern Ghost
+	Bestiary.Description: <No Description>
+}
 LargeBombJellyfish.DisplayName: Large Bomb Jellyfish
 LargeMossyThornTurtle.DisplayName: Large Thorn Mossy Tortoise
 LeafcutterAnt.DisplayName: Leafcutter Ant
 LightBulb.DisplayName: Light Bulb
 LittleFireBulb.DisplayName: Little Fire Bulb
-LittleRedPaperFigure.DisplayName: Little Red Paper Figure
+LittleRedPaperFigure: {
+	DisplayName: Little Red Paper Figure
+	Bestiary.Description: <No Description>
+}
 Living_Jawbone.DisplayName: Living Jawbone
 MossyThornTurtle.DisplayName: Thorn Mossy Tortoise
 PurpleBombCaterpillar.DisplayName: Purple Bomb Caterpillar
@@ -75,8 +102,14 @@ Radiolarian.DisplayName: Radiolarian
 RapierMaster_Boss.DisplayName: Rapier Master
 RedCore.DisplayName: Red Core
 RedNeedleCaterpillar.DisplayName: Red Needle Caterpillar
-RedPackBomber.DisplayName: Red Pack Bomber
-RedpaperGiant.DisplayName: Red Paper Giant
+RedPackBomber: {
+	DisplayName: Red Pack Bomber
+	Bestiary.Description: <No Description>
+}
+RedpaperGiant: {
+	DisplayName: Red Paper Giant
+	Bestiary.Description: <No Description>
+}
 RiverSlug.DisplayName: Water Slug
 RockElemental.DisplayName: Rock Elemental
 SailfinSnakehead.DisplayName: Sailfin Snakehead
@@ -92,5 +125,8 @@ VampireMat.DisplayName: Vampire Mat
 VerdantRods.DisplayName: Verdant Rod
 WaterStrider.DisplayName: Water Strider
 WhisperingGhost.DisplayName: Whispering Ghost
-WizardLantern.DisplayName: Wizard Lantern
+WizardLantern: {
+	DisplayName: Wizard Lantern
+	Bestiary.Description: <No Description>
+}
 YellowCore.DisplayName: Yellow Core

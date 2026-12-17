@@ -6,9 +6,8 @@
 		TownMineAndHotbed: Found in the shallow and deep mines of Yggdrasil Town and in the Jelly Ball Hotbed.
 		TownMine: Found in the shallow and deep mines of Yggdrasil Town.
 		TownDeepMineAndHotbed: Found in the deep mines of Yggdrasil Town and in the Jelly Ball Hotbed.
-		LanternMoon: Appears during the Lantern Moon invasion at night.
 	}
-	Acytaea: ""
-	Centipede.Flavor: It looks like an ordinary centipede, but its head is surprisingly tough.
-	CorruptMoth.Flavor: Sometimes even a corrupted worm can emerge from its cocoon...
+	Invasions: {
+		LanternMoon: Lantern Moon
+	}
 }

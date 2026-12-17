@@ -1,9 +1,7 @@
-using Everglow.Commons.Utilities;
 using Everglow.Myth.LanternMoon.Items.Banners;
 using Everglow.Myth.LanternMoon.Gores;
 using Everglow.Myth.LanternMoon.Projectiles.PerWave15;
 using Terraria.GameContent;
-using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -31,6 +29,7 @@ public class RedpaperGiant : LanternMoonNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
 		Main.npcFrameCount[Type] = 23;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
 		{
@@ -46,12 +45,6 @@ public class RedpaperGiant : LanternMoonNPC
 		CloseTarget,
 		Attack,
 		Teleporting,
-	}
-
-	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-	{
-		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime);
-		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("LanternMoon")));
 	}
 
 	public override void SetDefaults()

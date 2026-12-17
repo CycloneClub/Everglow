@@ -6,7 +6,7 @@ using Everglow.Myth.LanternMoon.Gores;
 using Everglow.Myth.LanternMoon.Projectiles.PerWave15;
 using Everglow.Myth.LanternMoon.VFX;
 using Terraria.DataStructures;
-using Terraria.GameContent.Bestiary;
+using Terraria.GameContent;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -20,13 +20,8 @@ public class WizardLantern : LanternMoonNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 4;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.6f, PortraitScale = 0.9f };
-	}
-
-	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-	{
-		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime);
-		bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(LocalizationUtils.GetHabitatLocalizationKey("LanternMoon")));
 	}
 
 	public override void SetDefaults()

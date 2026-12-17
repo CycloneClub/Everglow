@@ -1,4 +1,5 @@
 using Everglow.Myth.LanternMoon.Items.Banners;
+using Terraria.GameContent;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -6,6 +7,7 @@ public class RedPackBomber : LanternMoonNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 3;
 		Main.npcFrameCount[Type] = 4;
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.68f, Position = new Vector2(0, -29), PortraitPositionYOverride = -23f };
 	}
