@@ -19,7 +19,7 @@ public class EliminateLightSystem : ModSystem
 	{
 		// Call first to preserve wall light.
 		EliminateLightManager.ApplyEliminateLight(x, y, ref lightColor);
-		// lightColor = Vector3.Max(lightColor, new Vector3(0.01f));
+		lightColor = Vector3.Max(lightColor, new Vector3(0.01f));
 
 		orig(self, tile, x, y, ref localRandom, ref lightColor);
 	}
