@@ -1,8 +1,8 @@
 using Everglow.Commons.Utilities;
-using Everglow.Myth.LanternMoon.Items.Banners;
-using Terraria.GameContent.Bestiary;
 using Everglow.Myth.LanternMoon.Gores;
-using Terraria.DataStructures;
+using Everglow.Myth.LanternMoon.Items.Banners;
+using Terraria.GameContent;
+using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -10,7 +10,7 @@ public class EvilLantern : LanternMoonNPC
 {
 	public override void SetStaticDefaults()
 	{
-		Main.npcFrameCount[NPC.type] = 8;
+		Main.npcFrameCount[Type] = 8;
 	}
 
 	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -39,39 +39,45 @@ public class EvilLantern : LanternMoonNPC
 		LanternMoonScore = 3f;
 	}
 
-	public override void OnSpawn(IEntitySource source)
-	{
-		NPC.ai[1] = Main.rand.Next(-120, 0);
-		NPC.ai[2] = Main.rand.NextFloat(0.3f, 1800f);
-	}
-
 	public override void AI()
 	{
+		NPC.ai[0]++;
 		if (Main.dayTime)
 		{
 			NPC.velocity.Y += 1;
-			float lightValue = MathF.Sin(NPC.ai[0] * 0.03f + NPC.whoAmI) * 0.5f + 0.5f;
-			Lighting.AddLight(NPC.Center, new Vector3(1f, 0.7f, 0.6f) * lightValue);
 			return;
 		}
 		NPC.TargetClosest(true);
 		Player player = Main.player[NPC.target];
 
 		NPC.rotation = NPC.velocity.X / 30f;
-		NPC.ai[0] += 1;
 
-		Vector2 v = player.Center + new Vector2((float)Math.Sin(NPC.ai[0] / 40f) * 500f, (float)Math.Sin((NPC.ai[0] + 200) / 40f) * 50f - 150) - NPC.Center;
+		Vector2 toTarget = player.Center + new Vector2((float)Math.Sin(NPC.ai[0] / 40f) * 500f, (float)Math.Sin((NPC.ai[0] + 200) / 40f) * 50f - 150) - NPC.Center;
 		if (NPC.velocity.Length() < 9f)
 		{
-			NPC.velocity += v / v.Length() * 0.35f;
+			NPC.velocity += toTarget.SafeNormalize(Vector2.Zero) * 0.35f;
 		}
 		NPC.velocity *= 0.96f;
 	}
 
+	public override void PostAI()
+	{
+		float lightValue = MathF.Sin(NPC.ai[0] * 0.03f + NPC.whoAmI) * 0.5f + 0.5f;
+		Lighting.AddLight(NPC.Center, new Vector3(1f, 0.7f, 0.6f) * lightValue);
+	}
+
 	public override void FindFrame(int frameHeight)
 	{
-		int frameIndex = (int)(NPC.ai[0] / 6f + 1000) % 8;
-		NPC.frame = new Rectangle(0, 106 * frameIndex, 62, 106);
+		NPC.frameCounter++;
+		if (NPC.frameCounter >= 6)
+		{
+			NPC.frameCounter = 0;
+			NPC.frame.Y += frameHeight;
+			if (NPC.frame.Y >= frameHeight * Main.npcFrameCount[Type])
+			{
+				NPC.frame.Y = 0;
+			}
+		}
 	}
 
 	public override void HitEffect(NPC.HitInfo hit)
@@ -161,28 +167,13 @@ public class EvilLantern : LanternMoonNPC
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		var texture = (Texture2D)ModContent.Request<Texture2D>(Texture);
-		SpriteEffects effects = SpriteEffects.None;
-		if (NPC.spriteDirection == 1)
-		{
-			effects = SpriteEffects.FlipHorizontally;
-		}
-
-		Vector2 drawPos = NPC.Center - Main.screenPosition;
-		spriteBatch.Draw(texture, drawPos, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * 0.5f, 1f, effects, 0f);
+		Texture2D texture = TextureAssets.Npc[Type].Value;
+		Texture2D glow = ModAsset.EvilLantern_Glow.Value;
+		SpriteEffects effects = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		Vector2 drawPos = NPC.Center - screenPos;
+		Vector2 origin = NPC.frame.Size() * 0.5f;
+		spriteBatch.Draw(texture, drawPos, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, effects, 0f);
+		spriteBatch.Draw(glow, drawPos, NPC.frame, new Color(200, 200, 200, 0), NPC.rotation, origin, NPC.scale, effects, 0f);
 		return false;
-	}
-
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		Texture2D tg = ModAsset.EvilLantern_Glow.Value;
-		SpriteEffects effects = SpriteEffects.None;
-		if (NPC.spriteDirection == 1)
-		{
-			effects = SpriteEffects.FlipHorizontally;
-		}
-
-		Vector2 drawPos = NPC.Center - Main.screenPosition;
-		spriteBatch.Draw(tg, drawPos, NPC.frame, new Color(200, 200, 200, 0), NPC.rotation, NPC.frame.Size() * 0.5f, 1f, effects, 0f);
 	}
 }

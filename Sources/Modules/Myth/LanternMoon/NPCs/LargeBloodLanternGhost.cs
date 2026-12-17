@@ -1,9 +1,10 @@
 using Everglow.Commons.Utilities;
-using Everglow.Myth.LanternMoon.Items.Banners;
-using Terraria.GameContent.Bestiary;
 using Everglow.Myth.LanternMoon.Gores;
+using Everglow.Myth.LanternMoon.Items.Banners;
 using Everglow.Myth.LanternMoon.Projectiles.PerWave15;
 using Everglow.Myth.LanternMoon.VFX;
+using Terraria.GameContent;
+using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -11,7 +12,7 @@ public class LargeBloodLanternGhost : LanternMoonNPC
 {
 	public override void SetStaticDefaults()
 	{
-		Main.npcFrameCount[NPC.type] = 8;
+		Main.npcFrameCount[Type] = 8;
 	}
 
 	public enum BehaviorState
@@ -58,12 +59,11 @@ public class LargeBloodLanternGhost : LanternMoonNPC
 	public override void FindFrame(int frameHeight)
 	{
 		NPC.frameCounter++;
-		frameHeight = 142;
 		if (NPC.frameCounter >= 6)
 		{
 			NPC.frameCounter = 0;
 			NPC.frame.Y += frameHeight;
-			if (NPC.frame.Y >= frameHeight * Main.npcFrameCount[NPC.type])
+			if (NPC.frame.Y >= frameHeight * Main.npcFrameCount[Type])
 			{
 				NPC.frame.Y = 0;
 			}
@@ -129,7 +129,7 @@ public class LargeBloodLanternGhost : LanternMoonNPC
 								Vector2 v0 = NPC.Center - npc.Center;
 								if (v0.Length() < 60)
 								{
-									NPC.velocity += Vector2.Normalize(v0) * 2.5f;
+									NPC.velocity += v0.SafeNormalize(Vector2.Zero) * 2.5f;
 								}
 							}
 						}
@@ -206,7 +206,7 @@ public class LargeBloodLanternGhost : LanternMoonNPC
 					Vector2 v0 = NPC.Center - npc.Center;
 					if (v0.Length() < 400)
 					{
-						NPC.velocity += Vector2.Normalize(v0) * 2.5f;
+						NPC.velocity += v0.SafeNormalize(Vector2.Zero) * 2.5f;
 						break;
 					}
 				}
@@ -316,18 +316,9 @@ public class LargeBloodLanternGhost : LanternMoonNPC
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
+		Texture2D texture = TextureAssets.Npc[Type].Value;
+		SpriteEffects effects = NPC.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		spriteBatch.Draw(texture, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, effects, 0);
 		return false;
-	}
-
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		var texture = (Texture2D)ModContent.Request<Texture2D>(Texture);
-		SpriteEffects effects = SpriteEffects.None;
-		NPC.spriteDirection = NPC.direction;
-		if (NPC.spriteDirection == 1)
-		{
-			effects = SpriteEffects.FlipHorizontally;
-		}
-		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, effects, 0);
 	}
 }

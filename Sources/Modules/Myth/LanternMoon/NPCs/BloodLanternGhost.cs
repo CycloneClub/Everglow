@@ -1,9 +1,9 @@
 using Everglow.Commons.Utilities;
-using Everglow.Myth.LanternMoon.Items.Banners;
-using Terraria.GameContent.Bestiary;
 using Everglow.Myth.LanternMoon.Gores;
+using Everglow.Myth.LanternMoon.Items.Banners;
 using Everglow.Myth.LanternMoon.Projectiles.PerWave15;
-using Terraria.DataStructures;
+using Terraria.GameContent;
+using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -17,7 +17,7 @@ public class BloodLanternGhost : LanternMoonNPC
 
 	public override void SetStaticDefaults()
 	{
-		Main.npcFrameCount[NPC.type] = 8;
+		Main.npcFrameCount[Type] = 8;
 	}
 
 	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -45,20 +45,14 @@ public class BloodLanternGhost : LanternMoonNPC
 		LanternMoonScore = 22f;
 	}
 
-	public override void OnSpawn(IEntitySource source)
-	{
-		NPC.frame.Y = 0;
-	}
-
 	public override void FindFrame(int frameHeight)
 	{
 		NPC.frameCounter++;
-		frameHeight = 122;
 		if (NPC.frameCounter >= 6)
 		{
 			NPC.frameCounter = 0;
 			NPC.frame.Y += frameHeight;
-			if (NPC.frame.Y >= frameHeight * Main.npcFrameCount[NPC.type])
+			if (NPC.frame.Y >= frameHeight * Main.npcFrameCount[Type])
 			{
 				NPC.frame.Y = 0;
 			}
@@ -78,13 +72,6 @@ public class BloodLanternGhost : LanternMoonNPC
 		if (StayPosition == Vector2.zeroVector || Timer == 1)
 		{
 			Vector2 toPlayer = new Vector2(0, -Main.rand.NextFloat(180, 420)).RotatedByRandom(0.75f);
-			// player.Center - NPC.Center;
-			// toPlayer = -toPlayer.NormalizeSafe() * Main.rand.NextFloat(180, 420);
-			// toPlayer = toPlayer.RotatedByRandom(MathHelper.PiOver4);
-			// if (toPlayer.Y > 0)
-			// {
-			// toPlayer.Y *= -1;
-			// }
 			StayPosition = player.Center + toPlayer;
 		}
 		if (Timer > 1 && Timer < 60)
@@ -102,7 +89,7 @@ public class BloodLanternGhost : LanternMoonNPC
 						Vector2 v0 = NPC.Center - npc.Center;
 						if (v0.Length() < 60)
 						{
-							NPC.velocity += Vector2.Normalize(v0) * 2.5f;
+							NPC.velocity += v0.SafeNormalize(Vector2.Zero) * 2.5f;
 						}
 					}
 				}
@@ -128,7 +115,7 @@ public class BloodLanternGhost : LanternMoonNPC
 					Vector2 v0 = NPC.Center - npc.Center;
 					if (v0.Length() < 400)
 					{
-						NPC.velocity += Vector2.Normalize(v0) * 2.5f;
+						NPC.velocity += v0.SafeNormalize(Vector2.Zero) * 2.5f;
 						break;
 					}
 				}
@@ -169,14 +156,9 @@ public class BloodLanternGhost : LanternMoonNPC
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		var texture = (Texture2D)ModContent.Request<Texture2D>(Texture);
-		SpriteEffects effects = SpriteEffects.None;
-		NPC.spriteDirection = NPC.direction;
-		if (NPC.spriteDirection == 1)
-		{
-			effects = SpriteEffects.FlipHorizontally;
-		}
-		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, effects, 0);
+		Texture2D texture = TextureAssets.Npc[Type].Value;
+		SpriteEffects effects = NPC.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		spriteBatch.Draw(texture, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, effects, 0);
 		return false;
 	}
 }

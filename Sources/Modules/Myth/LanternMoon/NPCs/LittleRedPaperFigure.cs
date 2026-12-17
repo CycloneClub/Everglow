@@ -1,9 +1,10 @@
 using Everglow.Commons.Utilities;
 using Everglow.Myth.LanternMoon.Items.Banners;
-using Terraria.GameContent.Bestiary;
 using Everglow.Commons.VFX.CommonVFXDusts;
 using Everglow.Myth.LanternMoon.Buffs;
 using Everglow.Myth.LanternMoon.Gores;
+using Terraria.GameContent;
+using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -11,7 +12,7 @@ public class LittleRedPaperFigure : LanternMoonNPC
 {
 	public override void SetStaticDefaults()
 	{
-		Main.npcFrameCount[NPC.type] = 8;
+		Main.npcFrameCount[Type] = 8;
 	}
 
 	public enum BehaviorState
@@ -64,46 +65,39 @@ public class LittleRedPaperFigure : LanternMoonNPC
 	public override void FindFrame(int frameHeight)
 	{
 		Timer++;
-		NPC.frame.Width = 52;
-		NPC.frame.Height = 52;
-		if (State == (int)BehaviorState.Fighter)
+		// 每列是一个动作，单帧为正方形。
+		NPC.frame.Width = frameHeight;
+		NPC.frame.Height = frameHeight;
+		switch ((BehaviorState)State)
 		{
-			NPC.frameCounter++;
-			NPC.frame.X = 0;
-			Main.npcFrameCount[NPC.type] = 8;
-			if (NPC.frameCounter >= 8)
-			{
-				NPC.frameCounter = 0;
-				NPC.frame.Y += NPC.frame.Height;
-				if (NPC.frame.Y >= NPC.frame.Height * Main.npcFrameCount[NPC.type])
+			case BehaviorState.Fighter:
+				NPC.frame.X = 0;
+				break;
+			case BehaviorState.Fly:
+				NPC.frame.X = frameHeight;
+				if (Timer % 2 != 0)
 				{
-					NPC.frame.Y = 0;
+					return;
 				}
-			}
-		}
-		else if (State == (int)BehaviorState.Fly)
-		{
-			if (Timer % 2 == 0)
-			{
-				NPC.frameCounter++;
-			}
-			NPC.frame.X = 52;
-			Main.npcFrameCount[NPC.type] = 8;
-			if (NPC.frameCounter >= 8)
-			{
+				break;
+			case BehaviorState.Attach:
+				NPC.frame.X = 2 * frameHeight;
+				NPC.frame.Y = 0;
 				NPC.frameCounter = 0;
-				NPC.frame.Y += NPC.frame.Height;
-				if (NPC.frame.Y >= NPC.frame.Height * Main.npcFrameCount[NPC.type])
-				{
-					NPC.frame.Y = 0;
-				}
-			}
+				return;
+			default:
+				return;
 		}
-		else if (State == (int)BehaviorState.Attach)
+
+		NPC.frameCounter++;
+		if (NPC.frameCounter >= 8)
 		{
-			NPC.frame.X = 104;
-			NPC.frame.Y = 0;
 			NPC.frameCounter = 0;
+			NPC.frame.Y += frameHeight;
+			if (NPC.frame.Y >= frameHeight * Main.npcFrameCount[Type])
+			{
+				NPC.frame.Y = 0;
+			}
 		}
 	}
 
@@ -329,26 +323,28 @@ public class LittleRedPaperFigure : LanternMoonNPC
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		Player target = Main.player[NPC.target];
-		NPC.spriteDirection = NPC.direction;
-		Texture2D texture = ModAsset.LittleRedPaperFigure.Value;
-		if (State != (int)BehaviorState.Attach && !target.creativeGodMode)
+		int direction = NPC.direction;
+		if (NPC.HasPlayerTarget)
 		{
-			if (State == (int)BehaviorState.Teleporting)
+			Player target = Main.player[NPC.target];
+			if (State == (int)BehaviorState.Attach)
 			{
-				drawColor *= (float)Math.Abs(TeleportTimer - MaxTeleportTime / 2) / (MaxTeleportTime / 2);
-				spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+				direction = target.direction;
 			}
-			else
+			else if (target.creativeGodMode)
 			{
-				spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+				return false;
 			}
-		}
-		if (State == (int)BehaviorState.Attach)
-		{
-			spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, target.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
 		}
 
+		if (State == (int)BehaviorState.Teleporting)
+		{
+			drawColor *= (float)Math.Abs(TeleportTimer - MaxTeleportTime / 2) / (MaxTeleportTime / 2);
+		}
+
+		Texture2D texture = TextureAssets.Npc[Type].Value;
+		SpriteEffects effects = direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		spriteBatch.Draw(texture, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, effects, 0);
 		return false;
 	}
 }

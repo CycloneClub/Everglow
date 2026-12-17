@@ -1,14 +1,18 @@
 using Everglow.Commons.Utilities;
 using Everglow.Myth.LanternMoon.Items.Banners;
-using Terraria.GameContent.Bestiary;
 using Everglow.Myth.LanternMoon.Gores;
 using Everglow.Myth.LanternMoon.Projectiles.PerWave15;
 using Terraria.DataStructures;
+using Terraria.GameContent;
+using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
 public class CylindricalLantern : LanternMoonNPC
 {
+	private const int FlameFrameCount = 3;
+	private const int FlameFrameDuration = 5;
+
 	public float FadeTimer = 0f;
 
 	public float TeleportTimer = 0f;
@@ -174,32 +178,18 @@ public class CylindricalLantern : LanternMoonNPC
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		var texture = (Texture2D)ModContent.Request<Texture2D>(Texture);
-		float mulColor = (255 - NPC.alpha) / 255f;
-		SpriteEffects effects = SpriteEffects.None;
-		NPC.spriteDirection = NPC.direction;
-		if (NPC.spriteDirection == 1)
-		{
-			effects = SpriteEffects.FlipHorizontally;
-		}
-		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, null, drawColor * mulColor, NPC.rotation, texture.Size() * 0.5f, NPC.scale, effects, 0);
+		Texture2D texture = TextureAssets.Npc[Type].Value;
 		Texture2D flame = ModAsset.CylindricalLantern_Flame.Value;
-		Rectangle flameFrame = new Rectangle(0, NPC.frame.Y, 14, 28);
-		spriteBatch.Draw(flame, NPC.Center - Main.screenPosition, flameFrame, new Color(0.7f, 0.6f, 0.6f, 0) * mulColor, NPC.rotation, flameFrame.Size() * 0.5f, NPC.scale, effects, 0);
+		Rectangle flameFrame = flame.Frame(1, FlameFrameCount, 0, (int)NPC.frameCounter / FlameFrameDuration);
+		SpriteEffects effects = NPC.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		Vector2 drawPos = NPC.Center - screenPos;
+		spriteBatch.Draw(texture, drawPos, null, drawColor * NPC.Opacity, NPC.rotation, texture.Size() * 0.5f, NPC.scale, effects, 0);
+		spriteBatch.Draw(flame, drawPos, flameFrame, new Color(0.7f, 0.6f, 0.6f, 0) * NPC.Opacity, NPC.rotation, flameFrame.Size() * 0.5f, NPC.scale, effects, 0);
 		return false;
 	}
 
 	public override void FindFrame(int frameHeight)
 	{
-		NPC.frameCounter++;
-		if (NPC.frameCounter > 4)
-		{
-			NPC.frameCounter = 0;
-			NPC.frame.Y += 28;
-			if (NPC.frame.Y >= 84)
-			{
-				NPC.frame.Y = 0;
-			}
-		}
+		NPC.frameCounter = (NPC.frameCounter + 1) % (FlameFrameCount * FlameFrameDuration);
 	}
 }

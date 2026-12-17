@@ -1,12 +1,12 @@
 using Everglow.Commons.Utilities;
 using Everglow.Myth.LanternMoon.Items.Banners;
-using Terraria.GameContent.Bestiary;
 using Everglow.Commons.DataStructures;
 using Everglow.Commons.Physics.MassSpringSystem;
 using Everglow.Myth.LanternMoon.Gores;
 using Everglow.Myth.LanternMoon.Projectiles.PerWave15;
 using Everglow.Myth.LanternMoon.VFX;
 using Terraria.DataStructures;
+using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -139,7 +139,7 @@ public class WizardLantern : LanternMoonNPC
 					Vector2 v0 = NPC.Center - npc.Center;
 					if (v0.Length() < 400)
 					{
-						NPC.velocity += Vector2.Normalize(v0) * 2.5f;
+						NPC.velocity += v0.SafeNormalize(Vector2.Zero) * 2.5f;
 						break;
 					}
 				}
@@ -262,16 +262,11 @@ public class WizardLantern : LanternMoonNPC
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		var texture = ModAsset.WizardLantern_Body.Value;
-		float mulColor = (255 - NPC.alpha) / 255f;
-		SpriteEffects effects = SpriteEffects.None;
-		NPC.spriteDirection = NPC.direction;
-		if (NPC.spriteDirection == 1)
-		{
-			effects = SpriteEffects.FlipHorizontally;
-		}
-		Vector2 bodyOrigin = new Vector2(texture.Width * 0.5f, texture.Height * 0.7f);
-		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, null, drawColor * mulColor, NPC.rotation, bodyOrigin, NPC.scale, effects, 0);
+		Texture2D texture = ModAsset.WizardLantern_Body.Value;
+		Vector2 center = NPC.Center - screenPos;
+		Vector2 origin = new Vector2(texture.Width * 0.5f, texture.Height * 0.7f);
+		SpriteEffects effects = NPC.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		spriteBatch.Draw(texture, center, null, drawColor * NPC.Opacity, NPC.rotation, origin, NPC.scale, effects, 0f);
 		DrawCloak(spriteBatch);
 		return false;
 	}
@@ -323,7 +318,7 @@ public class WizardLantern : LanternMoonNPC
 		}
 		Texture2D tex = ModAsset.WizardLantern_Cloak.Value;
 		float effectWidth = 48f;
-		float alphaFade = (255 - NPC.alpha) / 255f;
+		float alphaFade = NPC.Opacity;
 		List<Vertex2D> bars = new List<Vertex2D>();
 		for (int i = 0; i < LanternCloak.Masses.Length; i++)
 		{

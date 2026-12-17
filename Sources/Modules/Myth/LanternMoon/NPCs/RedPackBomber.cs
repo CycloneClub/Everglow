@@ -6,7 +6,7 @@ public class RedPackBomber : LanternMoonNPC
 {
 	public override void SetStaticDefaults()
 	{
-		Main.npcFrameCount[NPC.type] = 4;
+		Main.npcFrameCount[Type] = 4;
 	}
 
 	public override void SetDefaults()
@@ -30,6 +30,20 @@ public class RedPackBomber : LanternMoonNPC
 
 	private int a2 = 0;
 
+	public override void FindFrame(int frameHeight)
+	{
+		NPC.frameCounter++;
+		if (NPC.frameCounter >= 8)
+		{
+			NPC.frameCounter = 0;
+			NPC.frame.Y += frameHeight;
+			if (NPC.frame.Y >= frameHeight * Main.npcFrameCount[Type])
+			{
+				NPC.frame.Y = 0;
+			}
+		}
+	}
+
 	public override void AI()
 	{
 		NPC.TargetClosest(false);
@@ -39,38 +53,14 @@ public class RedPackBomber : LanternMoonNPC
 		Vector2 v = player.Center + new Vector2((float)Math.Sin(a2 / 60f) * 1000f, (float)Math.Sin((a2 + 200) / 60f) * 50f - 300) - NPC.Center;
 		if (NPC.velocity.Length() < 14f)
 		{
-			NPC.velocity += v / v.Length() * 0.5f;
+			NPC.velocity += v.SafeNormalize(Vector2.Zero) * 0.5f;
 		}
 
 		NPC.velocity *= 0.96f;
 		NPC.spriteDirection = NPC.velocity.X > 0 ? -1 : 1;
-		/*if(Math.Abs(NPC.velocity.X) > 5 && A2 % 32 == 1)
-            {
-                Projectile.NewProjectile(NPC.Center.X, NPC.Center.Y + 30f, NPC.velocity.X / 3f, NPC.velocity.Y * 0.25f + 1.5f, mod.ProjectileType("红包"), 45, 0f, Main.myPlayer, 0f, 0f);
-            }*/
 		if (Main.dayTime)
 		{
-			NPC.noTileCollide = true;
 			NPC.velocity.Y += 1;
-		}
-		if (a2 % 32 < 8)
-		{
-			NPC.frame.Y = 0;
-		}
-
-		if (a2 % 32 >= 8 && a2 % 32 < 16)
-		{
-			NPC.frame.Y = 36;
-		}
-
-		if (a2 % 32 >= 16 && a2 % 32 < 24)
-		{
-			NPC.frame.Y = 72;
-		}
-
-		if (a2 % 32 >= 24)
-		{
-			NPC.frame.Y = 108;
 		}
 	}
 }

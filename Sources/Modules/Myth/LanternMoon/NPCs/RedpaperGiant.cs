@@ -1,10 +1,9 @@
 using Everglow.Commons.Utilities;
 using Everglow.Myth.LanternMoon.Items.Banners;
-using Terraria.GameContent.Bestiary;
-using Everglow.Commons.DataStructures;
 using Everglow.Myth.LanternMoon.Gores;
 using Everglow.Myth.LanternMoon.Projectiles.PerWave15;
-using Spine;
+using Terraria.GameContent;
+using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -32,7 +31,7 @@ public class RedpaperGiant : LanternMoonNPC
 
 	public override void SetStaticDefaults()
 	{
-		Main.npcFrameCount[NPC.type] = 23;
+		Main.npcFrameCount[Type] = 23;
 	}
 
 	public enum BehaviorState
@@ -71,33 +70,23 @@ public class RedpaperGiant : LanternMoonNPC
 
 	public override void FindFrame(int frameHeight)
 	{
-		frameHeight = 160;
 		NPC.frameCounter++;
-		if (State == (int)BehaviorState.CloseTarget)
+		int frameNumber;
+		switch ((BehaviorState)State)
 		{
-			int frameNumber = (int)(NPC.frameCounter / 8f) % 3;
-			NPC.frame = new Rectangle(0, frameHeight * frameNumber, frameHeight, frameHeight);
+			case BehaviorState.CloseTarget:
+				frameNumber = (int)(NPC.frameCounter / 8f) % 3;
+				break;
+			case BehaviorState.Attack:
+				frameNumber = 2 + Math.Clamp((int)((MaxAttackTime - AttackTimer) / (float)MaxAttackTime * 13), 0, 12);
+				break;
+			case BehaviorState.Teleporting:
+				frameNumber = 15 + Math.Clamp((int)((MaxTeleportTime - TeleportTimer) / (float)MaxTeleportTime * 7), 0, 6);
+				break;
+			default:
+				return;
 		}
-		if (State == (int)BehaviorState.Attack)
-		{
-			int frameNumber = (int)((MaxAttackTime - AttackTimer) / (float)MaxAttackTime * 13);
-			if (frameNumber > 12)
-			{
-				frameNumber = 12;
-			}
-			frameNumber += 2;
-			NPC.frame = new Rectangle(0, frameHeight * frameNumber, frameHeight, frameHeight);
-		}
-		if (State == (int)BehaviorState.Teleporting)
-		{
-			int frameNumber = (int)((MaxTeleportTime - TeleportTimer) / (float)MaxTeleportTime * 7);
-			if (frameNumber > 6)
-			{
-				frameNumber = 6;
-			}
-			frameNumber += 15;
-			NPC.frame = new Rectangle(0, frameHeight * frameNumber, frameHeight, frameHeight);
-		}
+		NPC.frame.Y = frameHeight * frameNumber;
 	}
 
 	public override void AI()
@@ -209,7 +198,7 @@ public class RedpaperGiant : LanternMoonNPC
 								Vector2 v0 = NPC.Center - npc.Center;
 								if (v0.Length() < 60)
 								{
-									NPC.velocity += Vector2.Normalize(v0) * 2.5f;
+									NPC.velocity += v0.SafeNormalize(Vector2.Zero) * 2.5f;
 								}
 							}
 						}
@@ -331,20 +320,18 @@ public class RedpaperGiant : LanternMoonNPC
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		NPC.spriteDirection = NPC.direction;
-		Texture2D texture = ModAsset.RedpaperGiant.Value;
-		Texture2D texture_attack = ModAsset.RedpaperGiant_Attack.Value;
-		SpriteBatchState sBS = spriteBatch.GetState().Value;
-		spriteBatch.End();
-		spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-
-		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * 0.5f, new Vector2(-NPC.spriteDirection * (7.5f - FlipTimer) / 7.5f, NPC.scale), SpriteEffects.None, 0);
-		spriteBatch.Draw(texture_attack, NPC.Center - Main.screenPosition, NPC.frame, Color.Lerp(Color.White, drawColor, 0.7f), NPC.rotation, NPC.frame.Size() * 0.5f, new Vector2(-NPC.spriteDirection * (7.5f - FlipTimer) / 7.5f, NPC.scale), SpriteEffects.None, 0);
-
-		spriteBatch.End();
-		spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-		spriteBatch.End();
-		spriteBatch.Begin(sBS);
+		Texture2D texture = TextureAssets.Npc[Type].Value;
+		Vector2 center = NPC.Center - screenPos;
+		Vector2 origin = NPC.frame.Size() * 0.5f;
+		// 翻身时用水平翻转切换朝向，保持正缩放以沿用当前的绘制状态。
+		float flip = -NPC.direction * (7.5f - FlipTimer) / 7.5f;
+		SpriteEffects effects = flip < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		Vector2 scale = new Vector2(MathF.Abs(flip), 1f) * NPC.scale;
+		spriteBatch.Draw(texture, center, NPC.frame, drawColor, NPC.rotation, origin, scale, effects, 0);
+		if (State == (int)BehaviorState.Attack)
+		{
+			spriteBatch.Draw(ModAsset.RedpaperGiant_Attack.Value, center, NPC.frame, Color.Lerp(Color.White, drawColor, 0.7f), NPC.rotation, origin, scale, effects, 0);
+		}
 		return false;
 	}
 }
