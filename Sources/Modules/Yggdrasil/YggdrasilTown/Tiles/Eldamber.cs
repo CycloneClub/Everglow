@@ -18,7 +18,6 @@ public class Eldamber : ModTile
 		Main.tileOreFinderPriority[Type] = 280;
 		DustType = ModContent.DustType<YggdrasilAmberDust>();
 		MinPick = 0;
-		RegisterItemDrop(ModContent.ItemType<EldamberItem>());
 		HitSound = SoundID.Shimmer1;
 		AddMapEntry(new Color(198, 124, 19, 163), ModContent.GetInstance<EldamberItem>().DisplayName);
 	}
