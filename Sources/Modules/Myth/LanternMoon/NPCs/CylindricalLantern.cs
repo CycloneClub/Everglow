@@ -19,6 +19,11 @@ public class CylindricalLantern : LanternMoonNPC
 
 	public float TeleportMax = 600;
 
+	public override void SetStaticDefaults()
+	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.8f, PortraitScale = 1f };
+	}
+
 	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
 	{
 		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime);

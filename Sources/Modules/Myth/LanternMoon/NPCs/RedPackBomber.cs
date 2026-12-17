@@ -7,6 +7,7 @@ public class RedPackBomber : LanternMoonNPC
 	public override void SetStaticDefaults()
 	{
 		Main.npcFrameCount[Type] = 4;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.68f, Position = new Vector2(0, -29), PortraitPositionYOverride = -23f };
 	}
 
 	public override void SetDefaults()

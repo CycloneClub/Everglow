@@ -13,6 +13,7 @@ public class LargeBloodLanternGhost : LanternMoonNPC
 	public override void SetStaticDefaults()
 	{
 		Main.npcFrameCount[Type] = 8;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.43f, PortraitScale = 0.68f };
 	}
 
 	public enum BehaviorState

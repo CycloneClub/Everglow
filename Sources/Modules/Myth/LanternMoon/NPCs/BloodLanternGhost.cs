@@ -18,6 +18,7 @@ public class BloodLanternGhost : LanternMoonNPC
 	public override void SetStaticDefaults()
 	{
 		Main.npcFrameCount[Type] = 8;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.5f, PortraitScale = 0.8f };
 	}
 
 	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

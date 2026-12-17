@@ -15,6 +15,7 @@ public class BombLantern : LanternMoonNPC
 	public override void SetStaticDefaults()
 	{
 		Main.npcFrameCount[Type] = 4;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.65f, PortraitScale = 1f };
 	}
 
 	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -360,16 +361,25 @@ public class BombLantern : LanternMoonNPC
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D texture = TextureAssets.Npc[Type].Value;
-		Texture2D tail = ModAsset.BombLantern_Tail.Value;
 		Vector2 center = NPC.Center - screenPos;
 		Vector2 origin = NPC.frame.Size() * 0.5f;
 		SpriteEffects effects = NPC.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+
 		spriteBatch.Draw(texture, center, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, effects, 0);
-		spriteBatch.Draw(tail, Tail1 - screenPos, new Rectangle(0, 0, 16, 24), drawColor, (Tail1 - Tail0).ToRotation() - MathHelper.PiOver2, new Vector2(8, 12), NPC.scale, effects, 0);
-		spriteBatch.Draw(tail, Tail2 - screenPos, new Rectangle(0, 26, 16, 22), drawColor, (Tail2 - Tail1).ToRotation() - MathHelper.PiOver2, new Vector2(8, 11), NPC.scale, effects, 0);
-		spriteBatch.Draw(tail, Tail3 - screenPos, new Rectangle(0, 46, 18, 20), drawColor, (Tail3 - Tail2).ToRotation() - MathHelper.PiOver2, new Vector2(9, 10), NPC.scale, effects, 0);
+		if (!NPC.IsABestiaryIconDummy)
+		{
+			Texture2D tail = ModAsset.BombLantern_Tail.Value;
+			spriteBatch.Draw(tail, Tail1 - screenPos, new Rectangle(0, 0, 16, 24), drawColor, (Tail1 - Tail0).ToRotation() - MathHelper.PiOver2, new Vector2(8, 12), NPC.scale, effects, 0);
+			spriteBatch.Draw(tail, Tail2 - screenPos, new Rectangle(0, 26, 16, 22), drawColor, (Tail2 - Tail1).ToRotation() - MathHelper.PiOver2, new Vector2(8, 11), NPC.scale, effects, 0);
+			spriteBatch.Draw(tail, Tail3 - screenPos, new Rectangle(0, 46, 18, 20), drawColor, (Tail3 - Tail2).ToRotation() - MathHelper.PiOver2, new Vector2(9, 10), NPC.scale, effects, 0);
+		}
 
 		spriteBatch.Draw(ModAsset.BombLantern_Glow.Value, center, NPC.frame, new Color(1f, 0.6f, 0.2f, 0), NPC.rotation, origin, NPC.scale, effects, 0);
+		if (NPC.IsABestiaryIconDummy)
+		{
+			return;
+		}
+
 		float timeValue = (float)(Main.timeForVisualEffects * 0.12f + NPC.whoAmI * 0.428571f);
 		Texture2D glow1 = ModAsset.BombLantern_Glow2.Value;
 		if (ExplosionTimer > 0)

@@ -32,6 +32,13 @@ public class RedpaperGiant : LanternMoonNPC
 	public override void SetStaticDefaults()
 	{
 		Main.npcFrameCount[Type] = 23;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
+		{
+			Scale = 1f,
+			Position = new Vector2(0, 32),
+			PortraitScale = 1.6f,
+			PortraitPositionYOverride = 52f,
+		};
 	}
 
 	public enum BehaviorState

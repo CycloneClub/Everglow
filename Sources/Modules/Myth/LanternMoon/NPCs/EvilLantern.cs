@@ -11,6 +11,7 @@ public class EvilLantern : LanternMoonNPC
 	public override void SetStaticDefaults()
 	{
 		Main.npcFrameCount[Type] = 8;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.58f, PortraitScale = 0.9f };
 	}
 
 	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

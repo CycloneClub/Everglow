@@ -44,6 +44,11 @@ public class LanternGhostKing : LanternMoonNPC
 	public static MassSpringContainer LanternGhostKingMassSpringSystem = new MassSpringContainer();
 	public static PBDSolver LanternGhostKingPBDSolver = new PBDSolver(8);
 
+	public override void SetStaticDefaults()
+	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.11f, PortraitScale = 0.23f };
+	}
+
 	public override void SetDefaults()
 	{
 		NPC.damage = 100;
@@ -1528,9 +1533,33 @@ public class LanternGhostKing : LanternMoonNPC
 		OldSkillInPhase2.Add(value);
 	}
 
+	// 图鉴不运行灯穗的物理模拟，也不切换世界着色器。
+	private void DrawBestiary(SpriteBatch spriteBatch, Vector2 center)
+	{
+		var atlas = ModAsset.LanternGhostKing_Atlas.Value;
+		float time = (float)NPC.frameCounter * 0.045f;
+		float sway = MathF.Sin(time) * 0.12f;
+		float scale = NPC.scale;
+		var body = center + new Vector2(0, -40 + 8 * MathF.Cos(time)) * scale;
+		var hook = body + new Vector2(0, 50) * scale;
+		var tail = new Rectangle(812, 100, 100, 202);
+		spriteBatch.Draw(atlas, hook, tail, Color.White, sway, new Vector2(50, 0), scale, SpriteEffects.None, 0f);
+		spriteBatch.Draw(atlas, hook, CoreAndTailFrame, Color.White, sway, new Vector2(50, 48), scale, SpriteEffects.None, 0f);
+		spriteBatch.Draw(atlas, body, BodyFrame, Color.White, 0f, BodyFrame.Size() * 0.5f, scale, SpriteEffects.None, 0f);
+		spriteBatch.Draw(atlas, body, ExteriorFrameworkFrame, Color.White, -sway * 0.25f, new Vector2(ExteriorFrameworkFrame.Width * 0.5f, 170), scale, SpriteEffects.None, 0f);
+	}
+
 	public override bool SpecialOnKill()
 	{
 		return false;
+	}
+
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+		}
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
@@ -1540,6 +1569,12 @@ public class LanternGhostKing : LanternMoonNPC
 
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			DrawBestiary(spriteBatch, NPC.Center - screenPos);
+			return;
+		}
+
 		Texture2D tex = ModAsset.LanternGhostKing_Atlas.Value;
 		Vector2 drawPos = NPC.Center;
 		DrawTail(spriteBatch);

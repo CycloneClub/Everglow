@@ -18,6 +18,11 @@ public class WizardLantern : LanternMoonNPC
 
 	public Vector2 SkillReleasePosition;
 
+	public override void SetStaticDefaults()
+	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.6f, PortraitScale = 0.9f };
+	}
+
 	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
 	{
 		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime);
@@ -260,14 +265,39 @@ public class WizardLantern : LanternMoonNPC
 	public static MassSpringContainer WizardLanternMassSpringSystem = new MassSpringContainer();
 	public static PBDSolver WizardLanternPBDSolver = new PBDSolver(8);
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+		}
+	}
+
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D texture = ModAsset.WizardLantern_Body.Value;
 		Vector2 center = NPC.Center - screenPos;
 		Vector2 origin = new Vector2(texture.Width * 0.5f, texture.Height * 0.7f);
 		SpriteEffects effects = NPC.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		float sway = 0f;
+		if (NPC.IsABestiaryIconDummy)
+		{
+			sway = MathF.Sin((float)NPC.frameCounter * 0.07f);
+			center.Y += (-51f + sway * 3f) * NPC.scale;
+			origin.Y = 0f;
+		}
+
 		spriteBatch.Draw(texture, center, null, drawColor * NPC.Opacity, NPC.rotation, origin, NPC.scale, effects, 0f);
-		DrawCloak(spriteBatch);
+		if (NPC.IsABestiaryIconDummy)
+		{
+			// 图鉴不运行 AI，直接摆动披风贴图，避免创建物理绳索。
+			Texture2D cloak = ModAsset.WizardLantern_Cloak.Value;
+			spriteBatch.Draw(cloak, center + new Vector2(0, 39) * NPC.scale, null, drawColor, sway * 0.14f, new Vector2(cloak.Width / 2f, 0), NPC.scale, effects, 0f);
+		}
+		else
+		{
+			DrawCloak(spriteBatch);
+		}
 		return false;
 	}
 

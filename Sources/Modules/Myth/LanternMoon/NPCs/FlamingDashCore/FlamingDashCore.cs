@@ -7,6 +7,11 @@ namespace Everglow.Myth.LanternMoon.NPCs.FlamingDashCore;
 [AutoloadBossHead]
 public class FlamingDashCore : ModNPC
 {
+	public override void SetStaticDefaults()
+	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 1f, PortraitScale = 1.5f };
+	}
+
 	public override void SetDefaults()
 	{
 		NPC.damage = 180;
@@ -769,8 +774,37 @@ public class FlamingDashCore : ModNPC
 
 	private Effect ef2;
 
+	private void DrawBestiary(SpriteBatch spriteBatch, Vector2 center)
+	{
+		var light = ModAsset.LightEffect.Value;
+		var core = ModAsset.FlamingDashCore_Head_Boss.Value;
+		float time = (float)NPC.frameCounter * 0.04f;
+		float pulse = 1f + MathF.Sin(time * 2f) * 0.1f;
+		float scale = NPC.scale * pulse;
+		spriteBatch.Draw(core, center, null, Color.White, 0f, core.Size() * 0.5f, scale, SpriteEffects.None, 0f);
+		for (int i = 0; i < 4; i++)
+		{
+			float angle = i * MathHelper.PiOver4 + time * 0.5f;
+			var color = i % 2 == 0 ? new Color(255, 105, 30, 0) : new Color(255, 210, 85, 0);
+			spriteBatch.Draw(light, center, null, color * 0.65f, angle, light.Size() * 0.5f, scale * 0.32f, SpriteEffects.None, 0f);
+		}
+	}
+
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+		}
+	}
+
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			return false;
+		}
+
 		Main.spriteBatch.End();
 		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.ZoomMatrix);
 		var bars = new List<DashCoreVertexInfo>();
@@ -938,6 +972,12 @@ public class FlamingDashCore : ModNPC
 
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			DrawBestiary(spriteBatch, NPC.Center - screenPos);
+			return;
+		}
+
 		if (CheckNewBoss)
 		{
 			if (Main.netMode != NetmodeID.SinglePlayer)
