@@ -30,10 +30,10 @@ public sealed class TownBestiaryBackgrounds : GlobalNPC
 		}
 		else if (info.Contains(ModContent.GetInstance<TwilightForsetAndRelic>().ModBiomeBestiaryInfoElement))
 		{
+			// Outside the central relic, only the sky and the two forest foreground layers are active.
 			info.Add(new Backdrop(() => ModAsset.TwilightSky, ModContent.GetInstance<TwilightForsetAndRelic>().BackgroundColor));
-			info.Add(new Layer(() => ModAsset.TwilightMiddleFar, 1f));
-			info.Add(new Layer(() => ModAsset.TwilightMiddle, 2f));
-			info.Add(new Layer(() => ModAsset.TwilightClose, 3f));
+			info.Add(new Layer(() => ModAsset.TwilightVeryClose, 1f));
+			info.Add(new Layer(() => ModAsset.TwilightVeryClose_Glow, 2f, Color.White));
 		}
 		else if (npc.ModNPC is JellyBall or GiantJellyBall or KingJellyBall)
 		{
@@ -64,13 +64,13 @@ public sealed class TownBestiaryBackgrounds : GlobalNPC
 		public UIElement ProvideUIElement(BestiaryUICollectionInfo info) => null;
 	}
 
-	private sealed class Layer(Func<Asset<Texture2D>> image, float priority) : IBestiaryInfoElement, IBestiaryBackgroundOverlayAndColorProvider
+	private sealed class Layer(Func<Asset<Texture2D>> image, float priority, Color? color = null) : IBestiaryInfoElement, IBestiaryBackgroundOverlayAndColorProvider
 	{
 		public float DisplayPriority => priority;
 
 		public Asset<Texture2D> GetBackgroundOverlayImage() => image();
 
-		public Color? GetBackgroundOverlayColor() => null;
+		public Color? GetBackgroundOverlayColor() => color;
 
 		public UIElement ProvideUIElement(BestiaryUICollectionInfo info) => null;
 	}
