@@ -62,6 +62,13 @@ public class CorruptMoth : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
+		{
+			Scale = 0.30f,
+			Position = new Vector2(12f, 0f),
+			PortraitScale = 0.44f,
+			PortraitPositionXOverride = 5f,
+		};
 		Main.npcFrameCount[NPC.type] = 11;
 		NPCID.Sets.MPAllowedEnemies[Type] = true;
 		NPCID.Sets.TrailCacheLength[NPC.type] = 4;
@@ -1650,6 +1657,13 @@ public class CorruptMoth : ModNPC
 		Color origColor = NPC.GetAlpha(drawColor);
 		Vector2 origin = NPC.frame.Size() * 0.5f;
 		SpriteEffects effects = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		if (NPC.IsABestiaryIconDummy)
+		{
+			// 图鉴只绘制振翅和荧光，避免世界中的茧改变预览位置。
+			DrawMoth(spriteBatch, NPC.Center - screenPos, origColor, origin, effects);
+			return false;
+		}
+
 		NPC cocoon = null;
 		bool hasCocoon = false;
 		foreach (var npc in Main.npc)

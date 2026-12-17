@@ -6,9 +6,14 @@ namespace Everglow.Myth.TheFirefly.NPCs;
 
 public class BlackStarFruit : ModNPC
 {
-	private float entityLightTime;
+	private float entityLightTime = 1f;
 	private Vector2[] vectorRotationPosition = new Vector2[12];
 	private float[] floatLightPosition = new float[12];
+
+	public override void SetStaticDefaults()
+	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.8f, PortraitScale = 1.2f };
+	}
 
 	public override void SetDefaults()
 	{

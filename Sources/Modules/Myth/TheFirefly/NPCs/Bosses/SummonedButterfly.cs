@@ -16,6 +16,7 @@ public class SummonedButterfly : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 1f, PortraitScale = 1.5f };
 		Main.npcFrameCount[NPC.type] = 4;
 	}
 

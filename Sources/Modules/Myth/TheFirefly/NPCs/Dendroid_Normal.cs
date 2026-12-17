@@ -11,6 +11,7 @@ public class Dendroid_Normal : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 0.4f };
 		Main.npcFrameCount[NPC.type] = 20;
 	}
 
@@ -71,7 +72,7 @@ public class Dendroid_Normal : ModNPC
 	{
 		NPC.frameCounter++;
 		float frameChangeFrequency = Math.Max(7 - Math.Abs(NPC.velocity.X) * 5, 1);
-		if (NPC.collideY || NPC.collideX)
+		if (NPC.IsABestiaryIconDummy || NPC.collideY || NPC.collideX)
 		{
 			if (NPC.frame.Y < 6 * frameHeight)
 			{

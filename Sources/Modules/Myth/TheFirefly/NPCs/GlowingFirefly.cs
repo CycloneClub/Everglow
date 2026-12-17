@@ -9,6 +9,7 @@ public class GlowingFirefly : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 1f, PortraitScale = 1.5f };
 		Main.npcFrameCount[NPC.type] = 8;
 		Main.npcCatchable[NPC.type] = true;
 		NPCID.Sets.CountsAsCritter[Type] = true;
@@ -101,7 +102,7 @@ public class GlowingFirefly : ModNPC
 
 	public override void FindFrame(int frameHeight)
 	{
-		bool flying = NPC.ai[1] > 0;
+		bool flying = NPC.ai[1] > 0 || NPC.IsABestiaryIconDummy;
 		if (!flying)
 		{
 			NPC.frameCounter = 0;

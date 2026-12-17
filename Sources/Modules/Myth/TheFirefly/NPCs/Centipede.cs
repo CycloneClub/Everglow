@@ -3,6 +3,7 @@ using Everglow.Myth.TheFirefly.Items.Banners;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.Localization;
 
@@ -22,14 +23,13 @@ internal class CentipedeHead : FireWormHead
 
 	public override void SetStaticDefaults()
 	{
-		var drawModifier = new NPCID.Sets.NPCBestiaryDrawModifiers()
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
 		{
-			CustomTexturePath = ModAsset.FireflyCentipede_Bestiary_Mod,
-			Position = new Vector2(40f, 24f),
+			Scale = 0.42f,
+			Position = new Vector2(33f, 0f),
+			PortraitScale = 0.57f,
 			PortraitPositionXOverride = 0f,
-			PortraitPositionYOverride = 12f,
 		};
-		NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, drawModifier);
 	}
 
 	public override void SetDefaults()
@@ -133,10 +133,66 @@ internal class CentipedeHead : FireWormHead
 		}
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter = (NPC.frameCounter + 1) % 96;
+		}
+	}
+
+	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+	{
+		if (!NPC.IsABestiaryIconDummy)
+		{
+			return true;
+		}
+
+		DrawBestiary(spriteBatch, NPC.Center - screenPos, NPC.GetAlpha(drawColor));
+		return false;
+	}
+
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			return;
+		}
+
 		Texture2D tex = ModAsset.CentipedeHead_Glow.Value;
 		spriteBatch.Draw(tex, NPC.Center - screenPos + new Vector2(0, -28), null, new Color(255, 255, 255, 0), NPC.rotation, tex.Size() / 2f, NPC.scale, SpriteEffects.None, 0);
+	}
+
+	private void DrawBestiary(SpriteBatch spriteBatch, Vector2 center, Color drawColor)
+	{
+		// 图鉴只创建头部。沿波形从尾到头绘制各节，朝向取曲线切线。
+		const int tailIndex = 11;
+		const float spacing = 20f;
+		const float amplitude = 19f;
+		const float phaseStep = 0.6f;
+		float time = (float)NPC.frameCounter * MathHelper.TwoPi / 96f;
+		for (int i = tailIndex; i >= 0; i--)
+		{
+			(Texture2D texture, Texture2D glow) = i switch
+			{
+				0 => (TextureAssets.Npc[Type].Value, ModAsset.CentipedeHead_Glow.Value),
+				tailIndex => (ModAsset.CentipedeTail.Value, ModAsset.CentipedeTail_Glow.Value),
+				_ when (tailIndex - i) % 4 == 1 => (ModAsset.CentipedeBody2.Value, ModAsset.CentipedeBody2_Glow.Value),
+				_ when (tailIndex - i) % 4 == 3 => (ModAsset.CentipedeBody1.Value, ModAsset.CentipedeBody1_Glow.Value),
+				_ => (ModAsset.CentipedeBody.Value, null),
+			};
+
+			float phase = time - i * phaseStep;
+			var (sin, cos) = MathF.SinCos(phase);
+			Vector2 position = center + new Vector2((i - tailIndex * 0.5f) * spacing, amplitude * sin) * NPC.scale;
+			float rotation = MathF.Atan2(-amplitude * phaseStep * cos, spacing) - MathHelper.PiOver2;
+			Vector2 origin = texture.Size() * 0.5f;
+			spriteBatch.Draw(texture, position, null, drawColor, rotation, origin, NPC.scale, SpriteEffects.None, 0f);
+			if (glow != null)
+			{
+				spriteBatch.Draw(glow, position, null, new Color(255, 255, 255, 0), rotation, origin, NPC.scale, SpriteEffects.None, 0f);
+			}
+		}
 	}
 
 	private bool HeadAI_CheckCollisionForDustSpawns()

@@ -11,6 +11,15 @@ public class FireflyPiranhaInfected : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
+		{
+			Scale = 0.6f,
+			Position = new Vector2(0, 10),
+			PortraitScale = 1f,
+			PortraitPositionYOverride = -10f,
+			IsWet = true,
+			Velocity = 1.5f,
+		};
 		Main.npcFrameCount[NPC.type] = 13;
 	}
 

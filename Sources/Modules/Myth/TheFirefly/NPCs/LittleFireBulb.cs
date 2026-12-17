@@ -7,6 +7,17 @@ namespace Everglow.Myth.TheFirefly.NPCs;
 
 public class LittleFireBulb : ModNPC
 {
+	public override void SetStaticDefaults()
+	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
+		{
+			Scale = 0.85f,
+			Position = new Vector2(0, -34),
+			PortraitScale = 1.25f,
+			PortraitPositionYOverride = -54f,
+		};
+	}
+
 	public override void SetDefaults()
 	{
 		NPC.damage = 0;
@@ -142,6 +153,14 @@ public class LittleFireBulb : ModNPC
 		SpriteEffects effects = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 		Vector2 center = NPC.Center - screenPos;
 		Color glowColor = new Color(255, 255, 255, 0);
+		if (NPC.IsABestiaryIconDummy)
+		{
+			Vector2 anchor = new Vector2(texture.Width * 0.5f, 0);
+			spriteBatch.Draw(texture, center, null, drawColor, 0f, anchor, NPC.scale, effects, 0f);
+			spriteBatch.Draw(glow, center, null, glowColor, 0f, anchor, NPC.scale, effects, 0f);
+			return false;
+		}
+
 		Vector2 origin = new Vector2(16, 32);
 		spriteBatch.Draw(texture, staCen - screenPos + new Vector2(0, 24), new Rectangle(0, 0, 32, 8), drawColor, 0f, origin, NPC.scale, effects, 0f);
 		spriteBatch.Draw(texture, center, new Rectangle(0, 32, 32, 30), drawColor, NPC.rotation, origin, NPC.scale, effects, 0f);

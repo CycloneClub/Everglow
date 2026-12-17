@@ -13,6 +13,13 @@ public class EvilPack : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
+		{
+			Scale = 0.30f,
+			Position = new Vector2(0f, -6f),
+			PortraitScale = 0.48f,
+			PortraitPositionYOverride = -10f,
+		};
 		Main.npcFrameCount[NPC.type] = 7;
 	}
 
@@ -173,6 +180,14 @@ public class EvilPack : ModNPC
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D mainTex = TextureAssets.Npc[Type].Value;
+		if (NPC.IsABestiaryIconDummy)
+		{
+			Vector2 origin = NPC.frame.Size() * 0.5f;
+			spriteBatch.Draw(mainTex, NPC.Center - screenPos, NPC.frame, NPC.GetAlpha(drawColor), NPC.rotation, origin, NPC.scale, SpriteEffects.None, 0f);
+			spriteBatch.Draw(ModAsset.EvilHiveGlow.Value, NPC.Center - screenPos, NPC.frame, new Color(235, 235, 235, 0), NPC.rotation, origin, NPC.scale, SpriteEffects.None, 0f);
+			return false;
+		}
+
 		bool cracked = NPC.ai[1] > 90;
 		if (cracked)
 		{
