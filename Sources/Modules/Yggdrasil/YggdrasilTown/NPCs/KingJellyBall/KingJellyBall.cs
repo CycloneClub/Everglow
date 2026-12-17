@@ -663,16 +663,21 @@ public class KingJellyBall : ModNPC
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
+		Vector2 center = NPC.Center - screenPos;
+		Vector2 shellOffset = new Vector2(0, -60);
+		SpriteBatchState coreState = spriteBatch.GetState().Value;
+		SpriteBatchState bodyState = SpriteBatchState.Immediate with { SamplerState = SamplerState.PointWrap };
 		float timeValue = (float)Main.time * 0.03f;
+		float bodyScale = NPC.scale;
+		Vector2 drawCenter = center + new Vector2(0, -120 * (bodyScale - 0.3f));
+		bodyState.TransformMatrix = Main.GameViewMatrix.TransformationMatrix;
+		bodyState.DepthStencilState = DepthStencilState.Default;
+
+		Vector2 offsetedCenter = drawCenter + shellOffset;
+		const int step = 150;
+		using var scope = bodyState.BeginScope(spriteBatch);
 
 		// back
-		Vector2 drawCenter = NPC.Center - Main.screenPosition + new Vector2(0, -120 * (NPC.scale - 0.3f));
-		Vector2 offset = new Vector2(0, -60);
-		Vector2 offsetedCenter = drawCenter + offset;
-		int step = 150;
-		SpriteBatchState sBS = GraphicsUtils.GetState(Main.spriteBatch).Value;
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 		List<Vertex2D> jellyBallBodyBound = new List<Vertex2D>();
 		List<Vertex2D> jellyBallBodyBound_highLight = new List<Vertex2D>();
 		List<Vertex2D> jellyBallBodyBound_highLight_side = new List<Vertex2D>();
@@ -696,11 +701,11 @@ public class KingJellyBall : ModNPC
 				r += MathF.Sin((theta / (float)step * MathHelper.TwoPi - timeValue * 0.33f) * 8 * MathF.Pow(2, k)) / MathF.Pow(2f, k) * 2;
 				r += MathF.Sin((theta / (float)step * MathHelper.TwoPi + timeValue * 0.65f) * 8 * MathF.Pow(2, k)) / MathF.Pow(2f, k) * 1;
 			}
-			r *= NPC.scale;
+			r *= bodyScale;
 			Vector2 toDistance = new Vector2(-r, 0).RotatedBy(theta / (float)step * MathHelper.TwoPi);
 			toDistance.Y *= 1.3f;
 			Vector2 width = Vector2.Normalize(toDistance) * 8f;
-			Color sideColor = Lighting.GetColor((offsetedCenter + toDistance + Main.screenPosition).ToTileCoordinates());
+			Color sideColor = Lighting.GetColor((offsetedCenter + toDistance + screenPos).ToTileCoordinates());
 			jellyBallBodyBound.Add(offsetedCenter + toDistance - width, sideColor * 0.8f, new Vector3(theta / (float)step, 0.2f, 0));
 			jellyBallBodyBound.Add(offsetedCenter + toDistance, sideColor, new Vector3(theta / (float)step, 0, 0));
 
@@ -729,25 +734,19 @@ public class KingJellyBall : ModNPC
 			Main.graphics.graphicsDevice.Textures[0] = ModAsset.KingJellyBall_Color.Value;
 			Main.graphics.graphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, jellyBallBodyInner_back.ToArray(), 0, jellyBallBodyInner_back.Count - 2);
 		}
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(sBS);
 
 		// core
 		Texture2D texture = ModAsset.KingJellyBall_Core.Value;
-		spriteBatch.Draw(texture, drawCenter, null, Color.Lerp(drawColor * 0.7f, new Color(0.6f, 1f, 1f, 1f), 0.4f), NPC.rotation, texture.Size() * 0.5f, 1, SpriteEffects.None, 0);
-		if (HealLightValue > 0)
+		using (coreState.BeginScope(spriteBatch))
 		{
-			Texture2D texture_White = ModAsset.KingJellyBall_Core.Value;
-			Texture2D texture_Black = ModAsset.KingJellyBall_Core.Value;
-			spriteBatch.Draw(texture_White, drawCenter, null, Color.Lerp(Color.Cyan, Color.Transparent, HealLightValue), NPC.rotation, texture.Size() * 0.5f, 1, SpriteEffects.None, 0);
+			spriteBatch.Draw(texture, drawCenter, null, Color.Lerp(drawColor * 0.7f, new Color(0.6f, 1f, 1f, 1f), 0.4f), NPC.rotation, texture.Size() * 0.5f, 1, SpriteEffects.None, 0);
+			if (HealLightValue > 0)
+			{
+				spriteBatch.Draw(texture, drawCenter, null, Color.Lerp(Color.Cyan, Color.Transparent, HealLightValue), NPC.rotation, texture.Size() * 0.5f, 1, SpriteEffects.None, 0);
+			}
 		}
 
 		// front
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-
-		// adjust center base on the polar funtion graph.
-		// draw front (over core) structures.
 		if (jellyBallBodyBound.Count >= 2 && jellyBallBodyInner_front.Count >= 2 && jellyBallBodyBound_highLight.Count > 2 && jellyBallBodyBound_highLight_side.Count > 2)
 		{
 			Main.graphics.graphicsDevice.Textures[0] = ModAsset.KingJellyBall_Color.Value;
@@ -763,13 +762,11 @@ public class KingJellyBall : ModNPC
 			Main.graphics.graphicsDevice.Textures[0] = Commons.ModAsset.Noise_Flame_1.Value;
 			Main.graphics.graphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, jellyBallBodyBound_highLight_side.ToArray(), 0, jellyBallBodyBound_highLight_side.Count - 2);
 		}
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
 		Effect effect = ModAsset.KingJellyBall_ShallowReflection.Value;
 		var projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, 0, 1);
-		var model = Matrix.CreateTranslation(new Vector3(0)) * Main.GameViewMatrix.TransformationMatrix;
-		effect.Parameters["uTransform"].SetValue(model * projection);
+		Matrix transform = bodyState.TransformMatrix * projection;
+		effect.Parameters["uTransform"].SetValue(transform);
 		effect.Parameters["uTime"].SetValue(timeValue * 0.21f);
 		effect.Parameters["uSize"].SetValue(0.002f);
 		effect.Parameters["uThredshold"].SetValue(0.2f);
@@ -782,16 +779,14 @@ public class KingJellyBall : ModNPC
 		}
 
 		// Draw crystal that over surface while scale descend.
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
 		Effect crystalOverBody = ModAsset.KingJellyBall_CoreCrystalOverSurface.Value;
-		crystalOverBody.Parameters["uTransform"].SetValue(model * projection);
+		crystalOverBody.Parameters["uTransform"].SetValue(transform);
 		crystalOverBody.Parameters["uHeatMap"].SetValue(ModAsset.King_Jelly_Ball_Zaxis.Value);
 		crystalOverBody.CurrentTechnique.Passes["Test"].Apply();
 		float sizeX = texture.Size().X * 0.5f;
 		float sizeY = texture.Size().Y * 0.5f;
-		float scaleZ = NPC.scale + 0.3f + 0.05f * MathF.Sin(timeValue * 0.6f);
+		float scaleZ = bodyScale + 0.3f + 0.05f * MathF.Sin(timeValue * 0.6f);
 		Color crystalColor = drawColor * 1.6f;
 		List<Vertex2D> bars = new List<Vertex2D>()
 		{
@@ -807,8 +802,6 @@ public class KingJellyBall : ModNPC
 			Main.graphics.graphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars.ToArray(), 0, bars.Count - 2);
 		}
 
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(sBS);
 		return false;
 	}
 

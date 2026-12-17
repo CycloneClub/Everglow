@@ -127,18 +127,8 @@ public class EucaLeafy : ModNPC
 	{
 		if (Flying)
 		{
-			NPC.frameCounter++;
-			NPC.frame.X = 0;
-			NPC.frame.Width = 48;
-			NPC.frame.Height = 48;
-		}
-		if (NPC.frameCounter > 4)
-		{
-			NPC.frame.Y += frameHeight;
-			if (NPC.frame.Y >= 3 * frameHeight)
-			{
-				NPC.frame.Y = 0;
-			}
+			NPC.frameCounter = (NPC.frameCounter + 1) % (5 * Main.npcFrameCount[Type]);
+			NPC.frame = new Rectangle(0, (int)(NPC.frameCounter / 5) * frameHeight, 48, frameHeight);
 		}
 	}
 

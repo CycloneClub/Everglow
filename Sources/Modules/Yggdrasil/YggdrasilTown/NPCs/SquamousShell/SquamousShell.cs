@@ -90,17 +90,23 @@ public class SquamousShell : ModNPC
 	{
 		NPC.velocity.Y = 2f;
 		_coroutineManager.StartCoroutine(new Coroutine(Landing()));
-		var data = Mod.GetFileBytes(ModAsset.monsterj_Path);
 		if (!Main.dedServ)
 		{
-			if (SquamousShellSkeleton == null)
-			{
-				var json = Mod.GetFileBytes(ModAsset.monsterj_Path);
-				var atlas = Mod.GetFileBytes(ModAsset.monstera_Path);
-				SquamousShellSkeleton = Skeleton2DReader.ReadSkeleton(atlas, json, ModAsset.monster.Value);
-				SquamousShellSkeleton.AnimationState.SetAnimation(0, "walk4", true);
-			}
+			EnsureSkeleton();
 		}
+	}
+
+	private void EnsureSkeleton()
+	{
+		if (SquamousShellSkeleton != null)
+		{
+			return;
+		}
+
+		var json = Mod.GetFileBytes(ModAsset.monsterj_Path);
+		var atlas = Mod.GetFileBytes(ModAsset.monstera_Path);
+		SquamousShellSkeleton = Skeleton2DReader.ReadSkeleton(atlas, json, ModAsset.monster.Value);
+		SquamousShellSkeleton.AnimationState.SetAnimation(0, "walk4", true);
 	}
 
 	public override bool CheckActive() => false;
@@ -1744,21 +1750,13 @@ public class SquamousShell : ModNPC
 			Main.spriteBatch.Begin(sBS);
 		}
 
-		if (SquamousShellSkeleton == null)
-		{
-			var json = Mod.GetFileBytes(ModAsset.monsterj_Path);
-			var atlas = Mod.GetFileBytes(ModAsset.monstera_Path);
-			SquamousShellSkeleton = Skeleton2DReader.ReadSkeleton(atlas, json, ModAsset.monster.Value);
-			SquamousShellSkeleton.AnimationState.SetAnimation(0, "walk4", true);
-		}
-
+		EnsureSkeleton();
 		skeletonDebugRenderer.DisableAll();
 		skeletonDebugRenderer.DrawBones = true;
-
 		SquamousShellSkeleton.Skeleton.UpdateWorldTransform();
 
 		skeletonRenderer.UseEnvironmentLight = true;
-		skeletonRenderer.DrawOffset = -Main.screenPosition;
+		skeletonRenderer.DrawOffset = -screenPos;
 		if (NPC.hide)
 		{
 			return false;
@@ -1770,7 +1768,7 @@ public class SquamousShell : ModNPC
 		{
 			cmdList.AddRange(skeletonDebugRenderer.Draw(SquamousShellSkeleton));
 		}
-		NaiveExecuter executer = new NaiveExecuter();
+		var executer = new NaiveExecuter();
 		executer.Execute(cmdList, Main.graphics.graphicsDevice);
 		if (SmashValue > 0)
 		{

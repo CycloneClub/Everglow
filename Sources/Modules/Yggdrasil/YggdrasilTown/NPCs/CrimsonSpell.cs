@@ -188,9 +188,9 @@ public class CrimsonSpell : ModNPC
 		Vector2 offset = new Vector2(0, -10f);
 		float alphaValue = NPC.alpha / 255f;
 		drawColor = Color.Lerp(drawColor, new Color(alphaValue, alphaValue * 0.05f, alphaValue * 0.05f, 0), alphaValue);
-		spriteBatch.Draw(texture, NPC.Center + offset - Main.screenPosition, NPC.frame, drawColor, 0, NPC.frame.Size() * 0.5f, 1f, NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+		spriteBatch.Draw(texture, NPC.Center + offset - screenPos, NPC.frame, drawColor, 0, NPC.frame.Size() * 0.5f, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
 		Texture2D textureglow = ModAsset.CrimsonSpell_Glow.Value;
-		spriteBatch.Draw(textureglow, NPC.Center + offset - Main.screenPosition, NPC.frame, Color.White * alphaValue, 0, NPC.frame.Size() * 0.5f, 1f, NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+		spriteBatch.Draw(textureglow, NPC.Center + offset - screenPos, NPC.frame, Color.White * alphaValue, 0, NPC.frame.Size() * 0.5f, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
 		return false;
 	}
 

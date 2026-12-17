@@ -164,7 +164,7 @@ public class Guard_Slimy : ModNPC
 		{
 			spriteEffect = SpriteEffects.FlipHorizontally;
 		}
-		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, spriteEffect, 0);
+		spriteBatch.Draw(texture, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, spriteEffect, 0);
 		return false;
 	}
 }

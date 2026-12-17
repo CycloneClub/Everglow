@@ -817,13 +817,13 @@ public class RockElemental : ModNPC
 				float value = MathF.Sin((NPC.ai[0] - 260 / 120f) * MathHelper.Pi) * 2;
 				for (int k = 0; k < 8; k++)
 				{
-					spriteBatch.Draw(hiteffect, NPC.Center - Main.screenPosition + new Vector2(0, 8).RotatedBy(k / 8d * MathHelper.TwoPi), null, new Color(0.4f, 0.2f, 1f, 0f) * value * 0.4f, NPC.rotation, size * 0.5f, NPC.scale * 1.05f, spriteEffect, 0);
+					spriteBatch.Draw(hiteffect, NPC.Center - screenPos + new Vector2(0, 8).RotatedBy(k / 8d * MathHelper.TwoPi), null, new Color(0.4f, 0.2f, 1f, 0f) * value * 0.4f, NPC.rotation, size * 0.5f, NPC.scale * 1.05f, spriteEffect, 0);
 				}
-				spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
-				spriteBatch.Draw(glow, NPC.Center - Main.screenPosition, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f) * ((value + 0.2f) * 5f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+				spriteBatch.Draw(texture, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+				spriteBatch.Draw(glow, NPC.Center - screenPos, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f) * ((value + 0.2f) * 5f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 				if (OpenEyes)
 				{
-					spriteBatch.Draw(eyes, NPC.Center - Main.screenPosition, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+					spriteBatch.Draw(eyes, NPC.Center - screenPos, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 				}
 				return false;
 			}
@@ -835,13 +835,13 @@ public class RockElemental : ModNPC
 				float value = (NPC.ai[0] % 120f - 90f) / 30f;
 				for (int k = 0; k < 8; k++)
 				{
-					spriteBatch.Draw(hiteffect, NPC.Center - Main.screenPosition + new Vector2(0, 8).RotatedBy(k / 8d * MathHelper.TwoPi), null, new Color(0.4f, 0.2f, 1f, 0f) * value * 0.4f, NPC.rotation, size * 0.5f, NPC.scale * 1.05f, spriteEffect, 0);
+					spriteBatch.Draw(hiteffect, NPC.Center - screenPos + new Vector2(0, 8).RotatedBy(k / 8d * MathHelper.TwoPi), null, new Color(0.4f, 0.2f, 1f, 0f) * value * 0.4f, NPC.rotation, size * 0.5f, NPC.scale * 1.05f, spriteEffect, 0);
 				}
-				spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
-				spriteBatch.Draw(glow, NPC.Center - Main.screenPosition, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f) * ((value + 0.2f) * 5f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+				spriteBatch.Draw(texture, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+				spriteBatch.Draw(glow, NPC.Center - screenPos, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f) * ((value + 0.2f) * 5f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 				if (OpenEyes)
 				{
-					spriteBatch.Draw(eyes, NPC.Center - Main.screenPosition, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+					spriteBatch.Draw(eyes, NPC.Center - screenPos, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 				}
 				return false;
 			}
@@ -853,22 +853,22 @@ public class RockElemental : ModNPC
 				float value = 1 - NPC.ai[0] / 60f;
 				for (int k = 0; k < 8; k++)
 				{
-					spriteBatch.Draw(hiteffect, NPC.Center - Main.screenPosition + new Vector2(0, 8).RotatedBy(k / 8d * MathHelper.TwoPi), null, new Color(0.4f, 0.2f, 1f, 0f) * value * 0.4f, NPC.rotation, size * 0.5f, NPC.scale * 1.05f, spriteEffect, 0);
+					spriteBatch.Draw(hiteffect, NPC.Center - screenPos + new Vector2(0, 8).RotatedBy(k / 8d * MathHelper.TwoPi), null, new Color(0.4f, 0.2f, 1f, 0f) * value * 0.4f, NPC.rotation, size * 0.5f, NPC.scale * 1.05f, spriteEffect, 0);
 				}
-				spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
-				spriteBatch.Draw(glow, NPC.Center - Main.screenPosition, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f) * ((value + 0.2f) * 5f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+				spriteBatch.Draw(texture, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+				spriteBatch.Draw(glow, NPC.Center - screenPos, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f) * ((value + 0.2f) * 5f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 				if (OpenEyes)
 				{
-					spriteBatch.Draw(eyes, NPC.Center - Main.screenPosition, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+					spriteBatch.Draw(eyes, NPC.Center - screenPos, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 				}
 				return false;
 			}
 		}
-		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
-		spriteBatch.Draw(glow, NPC.Center - Main.screenPosition, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+		spriteBatch.Draw(texture, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+		spriteBatch.Draw(glow, NPC.Center - screenPos, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 		if (OpenEyes)
 		{
-			spriteBatch.Draw(eyes, NPC.Center - Main.screenPosition, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+			spriteBatch.Draw(eyes, NPC.Center - screenPos, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 		}
 		if (NPC.ai[1] > 0)
 		{
@@ -878,7 +878,7 @@ public class RockElemental : ModNPC
 
 			Effect dissolve = Commons.ModAsset.DissolveWithLight.Value;
 			var projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, 0, 1);
-			var model = Matrix.CreateTranslation(new Vector3(-Main.screenPosition, 0)) * Main.GameViewMatrix.TransformationMatrix;
+			var model = Matrix.CreateTranslation(new Vector3(-screenPos, 0)) * Main.GameViewMatrix.TransformationMatrix;
 			float dissolveDuration = NPC.ai[1] / 15f * 1.2f - 0.2f;
 
 			dissolve.Parameters["uTransform"].SetValue(model * projection);

@@ -274,27 +274,25 @@ public class UmbrellaTailThief : ModNPC
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		// Update rotation
+		float drawOffsetY = NPC.gfxOffY;
+		float rotation = NPC.rotation;
 		Vector2 checkFront = NPC.Bottom + new Vector2(40, 0);
 		Vector2 checkBack = NPC.Bottom + new Vector2(-40, 0);
 		int y0 = CheckSpaceDown_CanBeNeg(checkFront);
 		int y1 = CheckSpaceDown_CanBeNeg(checkBack);
 		checkFront.Y += y0;
 		checkBack.Y += y1;
-		if (!Main.gamePaused)
-		{
-			NPC.gfxOffY += (y0 + y1) * 0.25f;
-		}
-		NPC.rotation = (checkFront - checkBack).ToRotationSafe();
-		Vector2 drawPos = NPC.Bottom + new Vector2(0, NPC.gfxOffY) - screenPos;
+		drawOffsetY += (y0 + y1) * 0.25f;
+		rotation = (checkFront - checkBack).ToRotationSafe();
+		Vector2 drawPos = NPC.Bottom + new Vector2(0, drawOffsetY) - screenPos;
 		if (FlyTimer <= 0)
 		{
-			spriteBatch.Draw(ModAsset.UmbrellaTailThief.Value, drawPos, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+			spriteBatch.Draw(ModAsset.UmbrellaTailThief.Value, drawPos, NPC.frame, drawColor, rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
 		}
 		else
 		{
-			spriteBatch.Draw(ModAsset.UmbrellaTailThief_Fly.Value, drawPos, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
-			spriteBatch.Draw(ModAsset.UmbrellaTailThief_Fly_Glow.Value, drawPos, NPC.frame, new Color(1f, 1f, 1f, 0), NPC.rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+			spriteBatch.Draw(ModAsset.UmbrellaTailThief_Fly.Value, drawPos, NPC.frame, drawColor, rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+			spriteBatch.Draw(ModAsset.UmbrellaTailThief_Fly_Glow.Value, drawPos, NPC.frame, new Color(1f, 1f, 1f, 0), rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
 		}
 
 		return false;

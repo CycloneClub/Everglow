@@ -20,7 +20,7 @@ public class Howard_Warden : TownNPC_LiveInYggdrasil
 	public override void SetDefaults()
 	{
 		StandFrame = new Rectangle(0, 0, 42, 60);
-		SitFrame = new Rectangle(0, 600, 42, 60);
+		SitFrame = new Rectangle(0, 660, 42, 60);
 		NPC.frame = StandFrame;
 		FrameHeight = 60;
 
@@ -170,7 +170,7 @@ public class Howard_Warden : TownNPC_LiveInYggdrasil
 			NPC.frame.Y += FrameHeight;
 			NPC.frameCounter = 0;
 		}
-		if (NPC.frame.Y > 10 * FrameHeight)
+		if (NPC.frame.Y >= SitFrame.Y || NPC.frame.Y == 0)
 		{
 			NPC.frame.Y = FrameHeight;
 		}

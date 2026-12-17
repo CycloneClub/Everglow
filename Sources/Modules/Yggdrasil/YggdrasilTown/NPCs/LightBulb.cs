@@ -581,7 +581,7 @@ public class LightBulb : ModNPC
 		if (RootPos != Vector2.zeroVector)
 		{
 			Texture2D root = ModAsset.LightBulb_Root.Value;
-			spriteBatch.Draw(root, RootPos - Main.screenPosition, null, drawColor, RootToward.ToRotation() + MathHelper.PiOver2, root.Size() * new Vector2(0.5f, 1f), NPC.scale, SpriteEffects.None, 0);
+			spriteBatch.Draw(root, RootPos - screenPos, null, drawColor, RootToward.ToRotation() + MathHelper.PiOver2, root.Size() * new Vector2(0.5f, 1f), NPC.scale, SpriteEffects.None, 0);
 			Texture2D stem = ModAsset.LightBulb_Stem.Value;
 			Vector2 stemStart = RootPos;
 			Vector2 stemEnd = NPC.Bottom;
@@ -604,16 +604,16 @@ public class LightBulb : ModNPC
 					+ 6f * inverseT * t * (controlPoint2 - controlPoint1)
 					+ 3f * t * t * (stemEnd - controlPoint2);
 				Rectangle frame = new Rectangle(0, (k % 2) * 19, 16, 19);
-				spriteBatch.Draw(stem, stemPos - Main.screenPosition, frame, drawColor, stemTangent.ToRotationSafe() + MathHelper.PiOver2, frame.Size() * new Vector2(0.5f, 1f), NPC.scale, SpriteEffects.None, 0);
+				spriteBatch.Draw(stem, stemPos - screenPos, frame, drawColor, stemTangent.ToRotationSafe() + MathHelper.PiOver2, frame.Size() * new Vector2(0.5f, 1f), NPC.scale, SpriteEffects.None, 0);
 			}
 		}
-		spriteBatch.Draw(tex, NPC.Bottom - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, SpriteEffects.None, 0);
+		spriteBatch.Draw(tex, NPC.Bottom - screenPos, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, SpriteEffects.None, 0);
 		return false;
 	}
 
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D glow = ModAsset.LightBulb_Glow.Value;
-		spriteBatch.Draw(glow, NPC.Bottom - Main.screenPosition, NPC.frame, new Color(1f, 1f, 1f, 0) * 0.5f, NPC.rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, SpriteEffects.None, 0);
+		spriteBatch.Draw(glow, NPC.Bottom - screenPos, NPC.frame, new Color(1f, 1f, 1f, 0) * 0.5f, NPC.rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, SpriteEffects.None, 0);
 	}
 }

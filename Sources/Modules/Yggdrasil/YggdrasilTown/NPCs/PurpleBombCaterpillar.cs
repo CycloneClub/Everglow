@@ -391,23 +391,27 @@ public class PurpleBombCaterpillar : ModNPC
 		Texture2D body_glow = ModAsset.PurpleBombCaterpillar_Body_Glow.Value;
 		SpriteEffects flip = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-		float squzzeValue = 1f;
-		float originX = 0.5f;
-		if (MoveTimer % 60 is >= 15 and < 30)
+		Vector2 bottom = NPC.Bottom - screenPos;
+		Color glow = new Color(1f, 0.65f, 0.25f, 0) * GlowValue;
+		if (BottomPoints_Current.Count < 2)
 		{
-			squzzeValue = (MoveTimer % 60 - 15f) / 15f * 0.3f * MoveScale;
-			originX -= squzzeValue * 0.5f * NPC.spriteDirection;
-			squzzeValue = 1 - squzzeValue;
+			Vector2 bodyOrigin = body.Size() * new Vector2(0.5f, 0.95f);
+			spriteBatch.Draw(body, bottom, null, drawColor, NPC.rotation, bodyOrigin, NPC.scale, flip, 0f);
+			spriteBatch.Draw(body_glow, bottom, null, glow, NPC.rotation, bodyOrigin, NPC.scale, flip, 0f);
 		}
-		if (MoveTimer % 60 is >= 30 and <= 45)
+		else
 		{
-			float value = MoveTimer % 60 - 30f;
-			squzzeValue = MathF.Sin(value * 0.5f - MathHelper.PiOver2) / (value + 3f) * 1f * MoveScale;
-			originX -= squzzeValue * 0.5f * NPC.spriteDirection;
-			squzzeValue = 1 - squzzeValue;
-		}
-		if (BottomPoints_Current.Count > 0)
-		{
+			float squzzeValue = 1f;
+			if (MoveTimer % 60 is >= 15 and < 30)
+			{
+				squzzeValue = 1f - (MoveTimer % 60 - 15f) / 15f * 0.3f * MoveScale;
+			}
+			if (MoveTimer % 60 is >= 30 and <= 45)
+			{
+				float value = MoveTimer % 60 - 30f;
+				squzzeValue = 1f - MathF.Sin(value * 0.5f - MathHelper.PiOver2) / (value + 3f) * MoveScale;
+			}
+
 			List<Vertex2D> body_bars = new List<Vertex2D>();
 			List<Vertex2D> body_glow_bars = new List<Vertex2D>();
 			for (int i = 0; i < BottomPoints_Current.Count; i++)
@@ -419,11 +423,11 @@ public class PurpleBombCaterpillar : ModNPC
 				{
 					value = 1 - value;
 				}
-				body_bars.Add(foot - Main.screenPosition, drawColor, new Vector3(value, 1f, 0f));
-				body_bars.Add(top - Main.screenPosition, drawColor, new Vector3(value, 0f, 0f));
+				body_bars.Add(foot - screenPos, drawColor, new Vector3(value, 1f, 0f));
+				body_bars.Add(top - screenPos, drawColor, new Vector3(value, 0f, 0f));
 
-				body_glow_bars.Add(foot - Main.screenPosition, new Color(1f, 0.65f, 0.25f, 0) * GlowValue, new Vector3(value, 1f, 0f));
-				body_glow_bars.Add(top - Main.screenPosition, new Color(1f, 0.65f, 0.25f, 0) * GlowValue, new Vector3(value, 0f, 0f));
+				body_glow_bars.Add(foot - screenPos, glow, new Vector3(value, 1f, 0f));
+				body_glow_bars.Add(top - screenPos, glow, new Vector3(value, 0f, 0f));
 			}
 			if (body_bars.Count > 0)
 			{
@@ -435,20 +439,18 @@ public class PurpleBombCaterpillar : ModNPC
 				Main.graphics.GraphicsDevice.Textures[0] = body_glow;
 				Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, body_glow_bars.ToArray(), 0, body_glow_bars.Count - 2);
 			}
-
-			SpriteBatchUtils.SpriteBatch_Draw_To_Vertex_Draw(eyeStalks, NPC.Bottom - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * new Vector2(0.5f, 0.95f), NPC.scale, flip);
-			SpriteBatchUtils.SpriteBatch_Draw_To_Vertex_Draw(eyeStalks_glow, NPC.Bottom - Main.screenPosition, NPC.frame, new Color(1f, 0.65f, 0.25f, 0) * GlowValue, NPC.rotation, NPC.frame.Size() * new Vector2(0.5f, 0.95f), NPC.scale, flip);
 		}
 
-		// spriteBatch.Draw(body, NPC.Bottom - Main.screenPosition, null, drawColor, NPC.rotation, body.Size() * new Vector2(originX, 0.95f), new Vector2(squzzeValue, 2 - squzzeValue) * NPC.scale, flip, 0);
-		// spriteBatch.Draw(body_glow, NPC.Bottom - Main.screenPosition, null, new Color(1f, 0.65f, 0.25f, 0) * GlowValue, NPC.rotation, body.Size() * new Vector2(originX, 0.95f), new Vector2(squzzeValue, 2 - squzzeValue) * NPC.scale, flip, 0);
-
-		// Texture2D star = Commons.ModAsset.LightPoint2.Value;
-		// for (int i = 0; i < BottomPoints_Current.Count; i++)
-		// {
-		// 	Vector2 foot = BottomPoints_Current[i];
-		// 	spriteBatch.Draw(star, foot - Main.screenPosition, null, new Color(1f, 1f, 0f, 0f), NPC.rotation, star.Size() * 0.5f, 0.5f, flip, 0);
-		// }
+		Vector2 eyeOrigin = NPC.frame.Size() * new Vector2(0.5f, 0.95f);
+		Rectangle glowFrame = NPC.frame;
+		glowFrame.Width = eyeStalks_glow.Width;
+		Vector2 glowOrigin = eyeOrigin;
+		if (flip == SpriteEffects.FlipHorizontally)
+		{
+			glowOrigin.X -= NPC.frame.Width - glowFrame.Width;
+		}
+		spriteBatch.Draw(eyeStalks, bottom, NPC.frame, drawColor, NPC.rotation, eyeOrigin, NPC.scale, flip, 0f);
+		spriteBatch.Draw(eyeStalks_glow, bottom, glowFrame, glow, NPC.rotation, glowOrigin, NPC.scale, flip, 0f);
 		return false;
 	}
 }

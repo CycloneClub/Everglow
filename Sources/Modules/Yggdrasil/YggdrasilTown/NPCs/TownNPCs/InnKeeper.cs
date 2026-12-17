@@ -73,7 +73,7 @@ public class InnKeeper : TownNPC_LiveInYggdrasil
 	{
 		base.SetDefaults();
 		StandFrame = new Rectangle(0, 0, 48, 56);
-		SitFrame = new Rectangle(0, 448, 48, 56);
+		SitFrame = new Rectangle(0, 504, 48, 56);
 		NPC.frame = StandFrame;
 		FrameHeight = 56;
 		Attacking0 = false;
@@ -153,7 +153,7 @@ public class InnKeeper : TownNPC_LiveInYggdrasil
 			NPC.frame.Y += FrameHeight;
 			NPC.frameCounter = 0;
 		}
-		if (NPC.frame.Y > 8 * FrameHeight)
+		if (NPC.frame.Y >= SitFrame.Y || NPC.frame.Y == 0)
 		{
 			NPC.frame.Y = FrameHeight;
 		}

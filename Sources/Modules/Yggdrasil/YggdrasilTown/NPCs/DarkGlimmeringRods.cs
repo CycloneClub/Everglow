@@ -2,7 +2,6 @@ using Everglow.Commons.Utilities;
 using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
 using Terraria.GameContent.Bestiary;
-using Everglow.Commons.DataStructures;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Materials;
 using Terraria.DataStructures;
@@ -56,7 +55,6 @@ public class DarkGlimmeringRods : ModNPC
 
 	public override void AI()
 	{
-		NPC.frameCounter++;
 		float timeValue = (float)(Main.time * 0.014f);
 		NPC.TargetClosest();
 		Player player = Main.player[NPC.target];
@@ -90,41 +88,25 @@ public class DarkGlimmeringRods : ModNPC
 		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<RodWing>(), 1, 3, 6));
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		NPC.frameCounter = (NPC.frameCounter + 1) % Main.npcFrameCount[Type];
+	}
+
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		SpriteBatchState sBS = GraphicsUtils.GetState(spriteBatch).Value;
-		spriteBatch.End();
-		spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-		Texture2D mainTex = (Texture2D)ModContent.Request<Texture2D>(Texture);
-		float timeValue = (float)NPC.frameCounter;
-		List<Vertex2D> bars = new List<Vertex2D>();
-		Vector2 drawCenter = NPC.Center - Main.screenPosition + new Vector2(BodyLength * 5f * 0.75f, 0).RotatedBy(NPC.rotation) * NPC.scale;
+		Texture2D wings = ModAsset.DarkGlimmeringRods.Value;
+		Vector2 axis = NPC.rotation.ToRotationVector2();
+		Vector2 joint = NPC.Center - screenPos + axis * (BodyLength * 3.75f * NPC.scale);
+		int rows = Main.npcFrameCount[Type];
 		for (int i = 0; i < BodyLength; i++)
 		{
-			float jointIndex = i / (float)BodyLength;
-			int frameY = (int)(timeValue + i) % Main.npcFrameCount[NPC.type];
-			float frameYValue = frameY / (float)Main.npcFrameCount[NPC.type];
-			float deltaYValue = 1 / (float)Main.npcFrameCount[NPC.type];
-			float jointScale = 0.5f + 0.5f * MathF.Sin(jointIndex * MathHelper.Pi);
-			bars.Add(drawCenter + new Vector2(-20, -20).RotatedBy(NPC.rotation) * jointScale * NPC.scale, drawColor, new Vector3(0, frameYValue, 0));
-			bars.Add(drawCenter + new Vector2(-20, 20).RotatedBy(NPC.rotation) * jointScale * NPC.scale, drawColor, new Vector3(0, frameYValue + deltaYValue, 0));
-			bars.Add(drawCenter + new Vector2(20, -20).RotatedBy(NPC.rotation) * jointScale * NPC.scale, drawColor, new Vector3(1, frameYValue, 0));
-
-			bars.Add(drawCenter + new Vector2(20, -20).RotatedBy(NPC.rotation) * jointScale * NPC.scale, drawColor, new Vector3(1, frameYValue, 0));
-			bars.Add(drawCenter + new Vector2(-20, 20).RotatedBy(NPC.rotation) * jointScale * NPC.scale, drawColor, new Vector3(0, frameYValue + deltaYValue, 0));
-			bars.Add(drawCenter + new Vector2(20, 20).RotatedBy(NPC.rotation) * jointScale * NPC.scale, drawColor, new Vector3(1, frameYValue + deltaYValue, 0));
-			drawCenter -= new Vector2(10, 0).RotatedBy(NPC.rotation) * jointScale * NPC.scale;
+			float scale = NPC.scale * (0.5f + 0.5f * MathF.Sin(i * MathHelper.Pi / BodyLength));
+			int row = ((int)NPC.frameCounter + i) % rows;
+			Rectangle frame = wings.Frame(1, rows, 0, row);
+			spriteBatch.Draw(wings, joint, frame, drawColor, NPC.rotation, frame.Size() * 0.5f, scale * 40f / frame.Width, SpriteEffects.None, 0f);
+			joint -= axis * (10f * scale);
 		}
-		Main.graphics.GraphicsDevice.RasterizerState = RasterizerState.CullNone;
-		Main.graphics.GraphicsDevice.Textures[0] = mainTex;
-		Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
-		if (bars.Count > 3)
-		{
-			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleList, bars.ToArray(), 0, bars.Count / 3);
-		}
-
-		spriteBatch.End();
-		spriteBatch.Begin(sBS);
 		return false;
 	}
 }

@@ -134,8 +134,10 @@ public class WhisperingGhost : ModNPC
 		{
 			spriteEffect = SpriteEffects.FlipHorizontally;
 		}
-		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition + new Vector2(0, 30), NPC.frame, drawColor, 0, NPC.frame.Size() * 0.5f, NPC.scale, spriteEffect, 0);
-		spriteBatch.Draw(glow, NPC.Center - Main.screenPosition + new Vector2(0, 30), NPC.frame, new Color(1f, 1f, 1f, 0) * 0.6f, 0, NPC.frame.Size() * 0.5f, NPC.scale, spriteEffect, 0);
+		Vector2 drawPos = NPC.Center - screenPos + new Vector2(0, 30);
+
+		spriteBatch.Draw(texture, drawPos, NPC.frame, drawColor, 0, NPC.frame.Size() * 0.5f, NPC.scale, spriteEffect, 0);
+		spriteBatch.Draw(glow, drawPos, NPC.frame, new Color(1f, 1f, 1f, 0) * 0.6f, 0, NPC.frame.Size() * 0.5f, NPC.scale, spriteEffect, 0);
 		return false;
 	}
 
