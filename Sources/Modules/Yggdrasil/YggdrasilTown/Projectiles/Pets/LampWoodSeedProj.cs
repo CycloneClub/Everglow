@@ -21,8 +21,8 @@ public class LampWoodSeedProj : ModProjectile
 
 	public override void SetDefaults()
 	{
-		Projectile.width = 28;
-		Projectile.height = 50;
+		Projectile.width = 22;
+		Projectile.height = 42;
 		Projectile.friendly = true;
 		Projectile.netImportant = true;
 		Projectile.penetrate = -1;

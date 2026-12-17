@@ -26,7 +26,7 @@ public class BadrProj : ModProjectile
 
 	public override void SetDefaults()
 	{
-		Projectile.width = Projectile.height = 24;
+		Projectile.width = Projectile.height = 48;
 		Projectile.friendly = true;
 		Projectile.netImportant = true;
 		Projectile.penetrate = -1;
@@ -118,7 +118,7 @@ public class BadrProj : ModProjectile
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Texture2D tex = ModAsset.BadrProj.Value;
-		Texture2D glow = ModAsset.BadrProj_glow.Value;
+		Texture2D glow = ModAsset.BadrProj_Glow.Value;
 		SpriteEffects spdDir = Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 		Rectangle frame = new Rectangle(0, 48 * Projectile.frame, 48, 48);
 		Main.spriteBatch.Draw(tex, Projectile.Center - Main.screenPosition, frame, lightColor, Projectile.rotation, frame.Size() / 2f, Projectile.scale, spdDir, 0f);
