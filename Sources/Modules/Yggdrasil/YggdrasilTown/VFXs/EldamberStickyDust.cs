@@ -6,7 +6,7 @@ namespace Everglow.Yggdrasil.YggdrasilTown.VFXs;
 [Pipeline(typeof(WCSPipeline))]
 public class EldamberStickyDust : Visual
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawNPCs;
+	public override CodeLayer DrawLayer => CodeLayer.PostDrawDusts;
 
 	public Vector2 Position;
 	public Vector2 Velocity;

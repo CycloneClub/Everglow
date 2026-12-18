@@ -101,18 +101,6 @@ public class BadrProj : ModProjectile
 
 		Vector2 approachDestination = (destination - Projectile.Center - Projectile.velocity) * 0.05f;
 		Projectile.velocity = Projectile.velocity * 0.85f + approachDestination * 0.15f;
-
-		//Projectile.Center = Vector2.Lerp(Projectile.Center, destination, 0.125f);
-		//if (Projectile.WithinRange(destination, 10f))
-		//{
-		//	Projectile.Center = destination;
-		//}
-		//else
-		//{
-		//	Projectile.Center += Projectile.DirectionTo(destination) * 4f;
-		//}
-
-		//Projectile.Center = destination;
 	}
 
 	public override bool PreDraw(ref Color lightColor)

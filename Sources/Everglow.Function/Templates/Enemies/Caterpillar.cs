@@ -876,6 +876,10 @@ public abstract class Caterpillar : ModNPC
 	{
 		Vector2 center = NPC.Center - screenPos;
 		int bodyStyle = BestiaryBodyStyle;
+		if (previewPositions is null)
+		{
+			return;
+		}
 		for (int i = 1; i < SegmentCount; i++)
 		{
 			int style = i == SegmentCount - 1 ? bodyStyle + 1 : Math.Min(i, bodyStyle);

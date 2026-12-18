@@ -351,7 +351,7 @@ public class SquamousShell : ModNPC
 				NPC.velocity *= 0.98f;
 			}
 
-			NPC.rotation = (float)GetVector2Rot(GetRotationVec());
+			NPC.rotation = (NPC.spriteDirection - 1) * MathHelper.PiOver2;
 			yield return new SkipThisFrame();
 		}
 		foreach (Projectile projectile in Main.projectile)

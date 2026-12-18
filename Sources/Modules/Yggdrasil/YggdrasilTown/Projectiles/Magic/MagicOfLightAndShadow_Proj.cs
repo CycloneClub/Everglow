@@ -80,6 +80,13 @@ public class MagicOfLightAndShadow_Proj : ModProjectile
 
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
+		if (MiddlePoint0 != default)
+		{
+			if (CollisionUtils.Intersect(target.Hitbox.Left(), target.Hitbox.Right(), target.Hitbox.Height, Projectile.Center, MiddlePoint0, 30) && Projectile.timeLeft > 30)
+			{
+				return;
+			}
+		}
 		if (MiddlePoint1 != default)
 		{
 			if (CollisionUtils.Intersect(target.Hitbox.Left(), target.Hitbox.Right(), target.Hitbox.Height, MiddlePoint0, MiddlePoint1, 30) && Projectile.timeLeft > 30)

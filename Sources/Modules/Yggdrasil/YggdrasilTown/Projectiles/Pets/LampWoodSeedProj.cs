@@ -79,16 +79,7 @@ public class LampWoodSeedProj : ModProjectile
 		// Hover in the air a little bit over time so that the pet doesn't seem static.
 		destination.Y += (float)Math.Sin(MathHelper.TwoPi * Time / 100f) * 5f;
 
-		Projectile.Center = Vector2.Lerp(Projectile.Center, destination, 0.125f);
-		if (Projectile.WithinRange(destination, 10f))
-		{
-			Projectile.Center = destination;
-		}
-		else
-		{
-			Projectile.Center += Projectile.DirectionTo(destination) * 4f;
-		}
-
-		Projectile.Center = destination;
+		Vector2 approachDestination = (destination - Projectile.Center - Projectile.velocity) * 0.05f;
+		Projectile.velocity = Projectile.velocity * 0.85f + approachDestination * 0.15f;
 	}
 }
