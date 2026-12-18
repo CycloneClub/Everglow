@@ -66,6 +66,7 @@ public class SquamousShell : ModNPC
 			if (everglow != null)
 			{
 				Music = MusicLoader.GetMusicSlot(everglow, ModAsset.SquamousShellBGM_Path);
+				SceneEffectPriority = SceneEffectPriority.BossMedium;
 			}
 		}
 		NPCID.Sets.MustAlwaysDraw[Type] = true;

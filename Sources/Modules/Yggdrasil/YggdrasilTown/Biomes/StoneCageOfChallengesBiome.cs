@@ -8,7 +8,7 @@ public class StoneCageOfChallenges : ModBiome
 {
 	public override int Music => YggdrasilContent.QuickMusic(ModAsset.NewYggdrasilTownBGM_Path);
 
-	public override SceneEffectPriority Priority => SceneEffectPriority.BossMedium;
+	public override SceneEffectPriority Priority => SceneEffectPriority.BossLow;
 
 	public override string BestiaryIcon => ModAsset.YggdrasilTownIcon_Mod;
 
