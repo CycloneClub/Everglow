@@ -10,7 +10,6 @@ Common: {
 	All: "全部"
 	Unknown: "未知"
 	None: "无"
-	SystemSource: "Everglow 系统"
 	ListSeparator: "、"
 }
 
@@ -101,4 +100,9 @@ Objectives: {
 	GiveAny: "向{0}提交{1}合计{2}个 {3}"
 	Explore: "探索{0}"
 	ExploreDistance: "在{0}中探索 ({2}/{1})"
+}
+
+Sources: {
+	SystemSource: "Everglow 系统"
+	AdventurersGuild: "攀升工会"
 }

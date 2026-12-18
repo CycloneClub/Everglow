@@ -8,8 +8,10 @@ public class UIQuestWidget : BaseElement
 	private QuestSourceBase _source;
 	private Vector2 _portraitSize;
 	private readonly List<Rectangle> _portraitStrips = [];
+	private Texture2D _hitTestFrame;
+	private Color[] _framePixels;
 
-	internal bool Circular { get; init; }
+	internal bool IsSubSource { get; init; }
 
 	public override bool ContainsPoint(Point point)
 	{
@@ -18,8 +20,27 @@ public class UIQuestWidget : BaseElement
 			return false;
 		}
 
-		float radius = HitBox.Width / 2f;
-		return !Circular || Vector2.DistanceSquared(point.ToVector2(), HitBox.Center()) <= radius * radius;
+		if (!IsSubSource)
+		{
+			return true;
+		}
+
+		if (_source.SubSourceFrame is not { } frame)
+		{
+			float radius = HitBox.Width / 2f;
+			return Vector2.DistanceSquared(point.ToVector2(), HitBox.Center()) <= radius * radius;
+		}
+
+		// 只在首次悬停时读取异形框，透明区域仍可命中下方的主来源。
+		if (_hitTestFrame != frame)
+		{
+			_framePixels = new Color[frame.Width * frame.Height];
+			frame.GetData(_framePixels);
+			_hitTestFrame = frame;
+		}
+		var local = (point.ToVector2() + new Vector2(0.5f) - HitBox.Center()) / FrameScale(frame) + frame.Size() / 2f;
+		var pixel = new Point((int)MathF.Floor(local.X), (int)MathF.Floor(local.Y));
+		return frame.Bounds.Contains(pixel) && _framePixels[pixel.Y * frame.Width + pixel.X].A != 0;
 	}
 
 	public void SetSource(QuestSourceBase source)
@@ -36,9 +57,19 @@ public class UIQuestWidget : BaseElement
 
 	protected override void DrawSelf(SpriteBatch spriteBatch)
 	{
-		if (Circular)
+		if (IsSubSource)
 		{
-			DrawCircularSource(spriteBatch, _source.Texture);
+			if (_source.SubSourceFrame is { } frame)
+			{
+				var icon = _source.Texture;
+				float scale = FrameScale(frame);
+				spriteBatch.Draw(frame, HitBox.Center(), null, Color.White, 0f, frame.Size() / 2f, scale, SpriteEffects.None, 0f);
+				spriteBatch.Draw(icon, HitBox.Center(), null, Color.White, 0f, icon.Size() / 2f, scale, SpriteEffects.None, 0f);
+			}
+			else
+			{
+				DrawCircularSource(spriteBatch, _source.Texture);
+			}
 			return;
 		}
 
@@ -55,6 +86,8 @@ public class UIQuestWidget : BaseElement
 
 		spriteBatch.Draw(sourceTexture, HitBox.Center(), null, Color.White, 0, sourceOrigin, sourceScale, SpriteEffects.None, 0);
 	}
+
+	private float FrameScale(Texture2D frame) => HitBox.Width / (float)Math.Max(frame.Width, frame.Height);
 
 	private void DrawCircularSource(SpriteBatch spriteBatch, Texture2D portrait)
 	{

@@ -29,6 +29,10 @@ public sealed class Herm_Quest : WorldQuestBase
 
 	public override QuestType Type => QuestType.SideStory;
 
+	public override QuestSourceBase Source => YggdrasilQuestSources.Herm;
+
+	public override QuestSourceBase SubSource => YggdrasilQuestSources.AdventurersGuild;
+
 	private WorldTalkObjective introduction;
 	private WorldTalkObjective farewell;
 	private WorldTalkObjective takeExtinguishedLamp;

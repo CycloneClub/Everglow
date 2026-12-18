@@ -8,7 +8,7 @@ public class UIQuestSource : BaseElement
 	internal static float TopPadding => 60f * QuestContainer.Scale;
 
 	private readonly UIQuestWidget _primary = new();
-	private readonly UIQuestWidget _secondary = new() { Circular = true };
+	private readonly UIQuestWidget _secondary = new() { IsSubSource = true };
 
 	public override void OnInitialization()
 	{

@@ -10,7 +10,6 @@ Common: {
 	All: "All"
 	Unknown: "Unknown"
 	None: "None"
-	SystemSource: "Everglow System"
 	ListSeparator: ", "
 }
 
@@ -101,4 +100,9 @@ Objectives: {
 	GiveAny: "Give {0} a total of {2} from: {1} {3}"
 	Explore: "Explore {0}"
 	ExploreDistance: "Explore {0} ({2}/{1})"
+}
+
+Sources: {
+	SystemSource: "Everglow System"
+	AdventurersGuild: "Climbing Guild"
 }
