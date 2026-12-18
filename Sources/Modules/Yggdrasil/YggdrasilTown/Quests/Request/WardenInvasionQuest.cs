@@ -32,6 +32,8 @@ public abstract class WardenInvasionQuest : WorldQuestBase
 
 	public override QuestSourceBase Source => YggdrasilQuestSources.Warden;
 
+	public override QuestSourceBase SubSource => YggdrasilQuestSources.AdventurersGuild;
+
 	protected abstract int Stage { get; }
 
 	internal static void RecordInvasionProgress(int stage, int primary, int secondary)
