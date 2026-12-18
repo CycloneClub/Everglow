@@ -17,7 +17,6 @@ public class UIQuestTextVerticalScrollbar : UIVerticalScrollbar
 	{
 		Info.Width.SetValue(2f, 0f);
 		_innerScale = new Vector2(22f, 50f);
-		AlwaysOnLight = true;
 	}
 
 	public override bool ContainsPoint(Point point)
@@ -34,12 +33,6 @@ public class UIQuestTextVerticalScrollbar : UIVerticalScrollbar
 		sb.Draw(trackTexture, new Rectangle(Info.TotalHitBox.Left - 6, Info.TotalHitBox.Top + 4, 14, Info.TotalHitBox.Height - 10), new Rectangle(0, 7, 7, 6), Color.White);
 		sb.Draw(trackTexture, Info.TotalHitBox.Top() + new Vector2(0, Info.TotalHitBox.Height - 6), new Rectangle(0, 14, 7, 7), Color.White, 0, new Vector2(3.5f, 0), 2, SpriteEffects.None, 0);
 
-		var thumbTexture = ModAsset.QuestSideRollingBlock.Value;
-		var thumbFrame = new Rectangle(0, 0, 11, 25);
-		if (Thumb.Dragging || ContainsPoint(Main.MouseScreen))
-		{
-			thumbFrame = new Rectangle(11, 0, 11, 25);
-		}
-		Thumb.Draw(sb, thumbTexture, ThumbBounds, thumbFrame);
+		Thumb.Draw(sb, ModAsset.QuestSideRollingBlock.Value, ThumbBounds, new Rectangle(0, 0, 11, 25));
 	}
 }

@@ -19,7 +19,6 @@ public class UIQuestRewardHorizontalScrollbar : UIHorizontalScrollbar
 		Info.Height.SetValue(20);
 		Info.Left.SetValue(14f);
 		Info.Top.SetValue(-60, 1f);
-		AlwaysOnLight = true;
 	}
 
 	public override bool ContainsPoint(Point point) => base.ContainsPoint(point) || ThumbBounds.Contains(point);
@@ -35,12 +34,6 @@ public class UIQuestRewardHorizontalScrollbar : UIHorizontalScrollbar
 
 		sb.Draw(trackTexture, Info.TotalHitBox.Right(), new Rectangle(11, 0, 6, 7), Color.White, 0, new Vector2(0f, 3.5f), 2, SpriteEffects.None, 0);
 
-		var thumbTexture = ModAsset.QuestSideRollingBlock_H.Value;
-		var thumbFrame = new Rectangle(0, 0, 29, 11);
-		if (Thumb.Dragging || ContainsPoint(Main.MouseScreen))
-		{
-			thumbFrame = new Rectangle(0, 11, 29, 11);
-		}
-		Thumb.Draw(sb, thumbTexture, ThumbBounds, thumbFrame);
+		Thumb.Draw(sb, ModAsset.QuestSideRollingBlock_H.Value, ThumbBounds, new Rectangle(0, 0, 29, 11));
 	}
 }

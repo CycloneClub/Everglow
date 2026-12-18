@@ -54,7 +54,6 @@ public class QuestContainer : UIContainerElement
 	private UIBlock _containerMiddle;
 	private bool _isMaximized;
 	private bool _isDraggingMiddle;
-	private bool _isMouseOverMiddle;
 	private float _middleDragStartX;
 	private int _restorePanelWidth;
 	private int _restorePanelHeight;
@@ -236,6 +235,7 @@ public class QuestContainer : UIContainerElement
 		_containerMiddle.Info.Top.SetValue(0);
 		_containerMiddle.Info.Width.SetValue(50);
 		_containerMiddle.Info.Height.SetValue(0, 1);
+		_containerMiddle.Events.OnMouseHover += _ => UISystem.Instance.RightResizing = true;
 		_containerMiddle.Events.OnLeftDown += _ =>
 		{
 			_isDraggingMiddle = true;
@@ -245,14 +245,6 @@ public class QuestContainer : UIContainerElement
 		_containerMiddle.Events.OnLeftUp += _ =>
 		{
 			_isDraggingMiddle = false;
-		};
-		_containerMiddle.Events.OnMouseHover += _ =>
-		{
-			_isMouseOverMiddle = true;
-		};
-		_containerMiddle.Events.OnMouseOut += _ =>
-		{
-			_isMouseOverMiddle = false;
 		};
 		_panel.Register(_containerMiddle);
 	}
@@ -447,6 +439,10 @@ public class QuestContainer : UIContainerElement
 		}
 		base.Update(gt);
 		Calculation();
+		if (_isDraggingMiddle && Main.mouseLeft)
+		{
+			UISystem.Instance.RightResizing = true;
+		}
 	}
 
 	private void RefreshEntries()
@@ -647,20 +643,6 @@ public class QuestContainer : UIContainerElement
 	{
 		base.Draw(sb);
 		// Draw tooltip
-		if (_isMouseOverMiddle)
-		{
-			Rectangle frame = _containerMiddle.Info.HitBox;
-			Rectangle rightBound = frame;
-			rightBound.X += frame.Width;
-			rightBound.Width = 2;
-			Rectangle leftBound = frame;
-			leftBound.X -= 2;
-			leftBound.Width = 2;
-			leftBound.Y += leftBound.Height - (int)_questList.Info.Height.Pixel + 4;
-			leftBound.Height = (int)_questList.Info.Height.Pixel - 4;
-			sb.Draw(ModAsset.White.Value, rightBound, Color.White);
-			sb.Draw(ModAsset.White.Value, leftBound, Color.White);
-		}
 		if (!string.IsNullOrEmpty(MouseText))
 		{
 			var pos = Main.MouseScreen + new Vector2(10f, 18f);

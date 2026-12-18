@@ -13,15 +13,15 @@ internal sealed class QuestScrollThumb
 	private float _fraction = 1f;
 	private int? _grabOffset;
 
-	private int TrackLength => Math.Max(0, _horizontal ? _bar.HitBox.Width : _bar.HitBox.Height);
+	private Rectangle Track => _bar.Info.HitBox;
 
-	private int MouseOffset => _horizontal ? Main.mouseX - _bar.HitBox.X : Main.mouseY - _bar.HitBox.Y;
+	private int TrackLength => Math.Max(0, _horizontal ? Track.Width : Track.Height);
+
+	private int MouseOffset => _horizontal ? Main.mouseX - Track.X : Main.mouseY - Track.Y;
 
 	internal int Length => Math.Min(TrackLength, Math.Max(1, (int)MathF.Round(TrackLength * _fraction)));
 
 	internal int Offset => (int)MathF.Round((TrackLength - Length) * _scroll.WheelValue);
-
-	internal bool Dragging => _grabOffset.HasValue;
 
 	internal static QuestScrollThumb Attach<T>(T bar, Func<float> target, Action reset, bool horizontal = false)
 		where T : BaseElement, IScrollbar => new(bar, bar, target, reset, horizontal);
@@ -71,7 +71,7 @@ internal sealed class QuestScrollThumb
 			return;
 		}
 
-		// Extend the central pixel strip so the marble border and gem tips retain their shape.
+		// Extend the central pixel strip so the gem tips retain their shape.
 		int middle = frameLength / 2;
 		int start = (int)MathF.Round(middle * scale);
 		int end = (int)MathF.Round((frameLength - middle - 1) * scale);
