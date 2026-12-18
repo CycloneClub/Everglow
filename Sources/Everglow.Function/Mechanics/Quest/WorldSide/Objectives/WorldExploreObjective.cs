@@ -1,6 +1,5 @@
 using Everglow.Commons.Mechanics.Quest.WorldSide;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Everglow.Commons.Utilities;
 using Terraria.ModLoader.IO;
 
@@ -31,10 +30,6 @@ public class WorldExploreObjective : WorldObjectiveBase
 	public override bool NeedDeltaSync => _localDistance > 0;
 
 	public override bool CheckCompletion() => CurrentDistance >= Distance;
-
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-	{
-	}
 
 	public override string GetObjectiveText() => $"{base.GetObjectiveText()} ({Math.Round(CurrentDistance)}/{Distance})";
 

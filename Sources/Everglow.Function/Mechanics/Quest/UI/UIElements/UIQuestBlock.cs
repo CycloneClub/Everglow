@@ -1,4 +1,3 @@
-using Everglow.Commons.Mechanics.Quest.UI.UIElements.QuestDetail;
 using Everglow.Commons.UI.UIElements;
 
 namespace Everglow.Commons.Mechanics.Quest.UI.UIElements;
@@ -8,6 +7,8 @@ namespace Everglow.Commons.Mechanics.Quest.UI.UIElements;
 /// </summary>
 public class UIQuestBlock : UIBlock
 {
+	internal const int DividerOffset = 180;
+
 	/// <summary>
 	/// 0: 描述(description)
 	/// 1: 目标(objective)
@@ -15,74 +16,6 @@ public class UIQuestBlock : UIBlock
 	/// 3: 奖励(reward)
 	/// </summary>
 	public int QuestBlockStyle = 0;
-
-	public override void Draw(SpriteBatch sb)
-	{
-		// 声明光栅化状态，剔除状态为不剔除，开启剪切测试
-		var overflowHiddenRasterizerState = new RasterizerState
-		{
-			CullMode = CullMode.None,
-			ScissorTestEnable = true,
-		};
-
-		// 如果不隐藏UI部件
-		if (!Info.IsHidden && IsVisible)
-		{
-			// 关闭画笔
-			sb.End();
-
-			// 启用画笔，传参：延迟绘制（纹理合批优化），alpha颜色混合模式，点采样，不启用深度模式，UI大小矩阵
-			sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap,
-				DepthStencilState.None, overflowHiddenRasterizerState, null, Main.UIScaleMatrix);
-
-			// 绘制自己
-			DrawSelf(sb);
-		}
-
-		// 设定gd是画笔绑定的图像设备
-		var gd = sb.GraphicsDevice;
-
-		// 储存绘制原剪切矩形
-		var scissorRectangle = gd.ScissorRectangle;
-
-		// 如果启用溢出隐藏
-		if (Info.HiddenOverflow)
-		{
-			// 关闭画笔以便修改绘制参数
-			sb.End();
-
-			// 修改光栅化状态
-			sb.GraphicsDevice.RasterizerState = overflowHiddenRasterizerState;
-
-			// 修改GD剪切矩形为原剪切矩形与现剪切矩形的交集
-			gd.ScissorRectangle = Rectangle.Intersect(gd.ScissorRectangle, TransformedHiddenOverflowRectangle);
-
-			// 启用画笔，传参：延迟绘制（纹理合批优化），alpha颜色混合模式，点采样，不启用深度模式，UI大小矩阵
-			sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap,
-				DepthStencilState.None, overflowHiddenRasterizerState, null, Main.UIScaleMatrix);
-		}
-
-		// 绘制子元素
-		DrawChildren(sb);
-
-		// 如果启用溢出隐藏
-		if (Info.HiddenOverflow)
-		{
-			// 关闭画笔
-			sb.End();
-
-			// 修改光栅化状态
-			gd.RasterizerState = overflowHiddenRasterizerState;
-
-			// 将剪切矩形换回原剪切矩形
-			gd.ScissorRectangle = scissorRectangle;
-
-			// 启用画笔
-			sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend,
-				SamplerState.PointWrap, DepthStencilState.None,
-				overflowHiddenRasterizerState, null, Main.UIScaleMatrix);
-		}
-	}
 
 	protected override void DrawSelf(SpriteBatch sb)
 	{
@@ -94,22 +27,13 @@ public class UIQuestBlock : UIBlock
 		Texture2D tex_side = ModAsset.QuestMessageBoard_Bottom_Side.Value;
 		sb.Draw(tex_side, new Rectangle(x + (w - 177) / 2, y + h - 13, 177, 13), null, Color.White);
 		Texture2D tex_icon = ModAsset.QuestDescription_Icon.Value;
-		if(QuestBlockStyle == 1)
+		if (QuestBlockStyle == 1)
 		{
 			tex_icon = ModAsset.QuestObjective_Icon.Value;
 			Texture2D divider = ModAsset.QuestDetailPanelDivider.Value;
-			if (HasOverflow())
-			{
-				int halfWidth = Info.HitBox.Width / 2 - 20;
-				sb.Draw(divider, new Rectangle(x + 10, y + h - 180, halfWidth, 15), new Rectangle(0, 0, halfWidth, 15), Color.White);
-				sb.Draw(divider, new Rectangle(x + w - 35, y + h - 180, -halfWidth, 15), new Rectangle(0, 0, halfWidth, 15), Color.White);
-			}
-			else
-			{
-				int halfWidth = Info.HitBox.Width / 2 - 8;
-				sb.Draw(divider, new Rectangle(x + 10, y + h - 180, halfWidth, 15), new Rectangle(0, 0, halfWidth, 15), Color.White);
-				sb.Draw(divider, new Rectangle(x + w - 10, y + h - 180, -halfWidth, 15), new Rectangle(0, 0, halfWidth, 15), Color.White);
-			}
+			int halfWidth = Info.HitBox.Width / 2 - 8;
+			sb.Draw(divider, new Rectangle(x + 10, y + h - DividerOffset, halfWidth, 15), new Rectangle(0, 0, halfWidth, 15), Color.White);
+			sb.Draw(divider, new Rectangle(x + w - 10, y + h - DividerOffset, -halfWidth, 15), new Rectangle(0, 0, halfWidth, 15), Color.White);
 		}
 		if (QuestBlockStyle == 2)
 		{
@@ -120,18 +44,6 @@ public class UIQuestBlock : UIBlock
 			tex_icon = ModAsset.QuestReward_Icon.Value;
 		}
 		sb.Draw(tex_icon, new Rectangle(x + 5, y + 6, 35, 35), null, Color.White);
-	}
-
-	private bool HasOverflow()
-	{
-		foreach (var item in ChildrenElements)
-		{
-			if (item is UIContainerPanel container)
-			{
-				return container.HasVerticalOverflow;
-			}
-		}
-		return false;
 	}
 
 	public static void DrawQuestPanel(SpriteBatch sb, Rectangle hitbox, Color panelColor)

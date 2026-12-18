@@ -3,7 +3,6 @@ using Everglow.Commons.Mechanics.Quest.Hooks;
 using Everglow.Commons.Mechanics.Quest.PlayerSide;
 using Everglow.Commons.Mechanics.Quest.PlayerSide.Abstractions;
 using Everglow.Commons.Mechanics.Quest.PlayerSide.Objectives;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader.IO;
@@ -47,10 +46,6 @@ public class PlayerObjectiveRetryTest
 		{
 			base.ResetProgress();
 			ProgressValue = 0;
-		}
-
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-		{
 		}
 
 		public override string GetObjectiveText() => string.Empty;

@@ -40,19 +40,15 @@ public class WorldGiveObjective : WorldObjectiveBase, IQuestDialogueObjective
 
 	public override bool CheckCompletion() => Given;
 
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup)
+	public override IEnumerable<QuestIconBase> GetObjectiveIcons()
 	{
-		var npc = new NPC();
-		npc.SetDefaults(NPCType);
-		iconGroup.Add(NPCQuestIcon.Create(NPCType, npc.TypeName));
-		iconGroup.Add(ItemQuestIcon.Create(ItemType, new Item(ItemType).Name));
+		yield return NPCQuestIcon.Create(NPCType);
+		yield return ItemQuestIcon.Create(ItemType);
 	}
 
 	public override string GetObjectiveText()
 	{
-		var npc = new NPC();
-		npc.SetDefaults(NPCType);
-		return QuestText.Get("Objectives.GiveItem", npc.TypeName, ItemDrawer.Create(ItemType, ItemCount), string.Empty).TrimEnd();
+		return QuestText.Get("Objectives.GiveItem", QuestText.NPCTypeName(NPCType), ItemDrawer.Create(ItemType, ItemCount), string.Empty).TrimEnd();
 	}
 
 	public override void Update()

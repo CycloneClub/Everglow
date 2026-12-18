@@ -1,5 +1,4 @@
 using Everglow.Commons.Mechanics.Quest.PlayerSide.Abstractions;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Terraria.ModLoader.IO;
 
 namespace Everglow.Commons.Mechanics.Quest.PlayerSide.Structure.Nodes;
@@ -136,13 +135,5 @@ public class PlayerBranchNode : PlayerObjectiveNodeBase
 
 		return selected >= 0 && selected < _branches.Count
 			&& indexInBranch >= 1 && indexInBranch <= _branches[selected].Count;
-	}
-
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-	{
-		foreach (var objective in _branches.SelectMany(branch => branch))
-		{
-			objective.GetObjectivesIcon(iconGroup);
-		}
 	}
 }

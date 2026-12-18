@@ -2,7 +2,6 @@ using Everglow.Commons.Mechanics.Quest.Presentation.Adapters;
 using Everglow.Commons.Mechanics.Quest.Core;
 using Everglow.Commons.Mechanics.Quest.WorldSide;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Terraria;
 using Terraria.ID;
 
@@ -37,10 +36,6 @@ public class WorldQuestActionTest
 		public override bool CheckCompletion() => false;
 
 		public override string GetObjectiveText() => string.Empty;
-
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-		{
-		}
 	}
 
 	private sealed class StubGameStateProvider : IGameStateProvider

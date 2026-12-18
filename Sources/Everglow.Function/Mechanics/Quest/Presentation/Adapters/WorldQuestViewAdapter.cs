@@ -24,20 +24,18 @@ public static class WorldQuestViewAdapter
 		ObjectiveNodeView[] objectiveNodes = CreateObjectiveNodes(quest);
 		RewardView[] rewards = CreateRewards(quest);
 
-		QuestIconBase[] icons = CreateIcons(quest, objectiveNodes);
-
 		return new QuestView
 		{
 			Identity = new QuestIdentity(QuestSide.World, definitionId, definitionId),
 			Source = quest.Source ?? QuestSourceBase.Default,
-			SubSource = null,
+			SubSource = quest.SubSource,
 			Type = quest.Type,
 			DisplayName = quest.DisplayName ?? string.Empty,
 			Description = quest.Description ?? string.Empty,
 			Hint = hint,
 			HintClues = quest.HintClues,
 			HideMode = quest.HideMode,
-			Icons = icons,
+			Icons = CreateIcons(quest, objectiveNodes),
 			State = MapState(quest.State),
 			Progress = progress,
 			ElapsedTime = elapsedTime,
@@ -47,18 +45,17 @@ public static class WorldQuestViewAdapter
 		};
 	}
 
-	private static QuestIconBase[] CreateIcons(WorldQuestBase quest, IReadOnlyList<ObjectiveNodeView> nodes)
+	private static IReadOnlyList<QuestIconBase> CreateIcons(WorldQuestBase quest, IReadOnlyList<ObjectiveNodeView> nodes)
 	{
-		var iconGroup = new QuestIconGroup();
+		var icons = new List<QuestIconBase>();
 		foreach (ObjectiveView objective in QuestObjectiveDisplay.GetObjectives(MapState(quest.State), nodes))
 		{
-			quest.Objectives.AllObjectives[objective.Id].GetObjectivesIcon(iconGroup);
+			icons.AddRange(quest.Objectives.AllObjectives[objective.Id].GetObjectiveIcons());
 		}
 
-		QuestIconBase[] icons = iconGroup.Icons.ToArray();
 		if (quest.QuestIcon is QuestIconBase questIcon)
 		{
-			if (icons.Length == 0)
+			if (icons.Count == 0)
 			{
 				return [questIcon];
 			}

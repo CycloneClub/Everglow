@@ -79,11 +79,11 @@ public partial class PlayerQuestViewAdapterTest
 
 		public override bool CheckCompletion() => Ready;
 
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
+		public override IEnumerable<QuestIconBase> GetObjectiveIcons()
 		{
 			if (Icon is not null)
 			{
-				iconGroup.Add(Icon);
+				yield return Icon;
 			}
 		}
 

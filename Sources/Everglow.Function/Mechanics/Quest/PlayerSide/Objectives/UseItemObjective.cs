@@ -35,11 +35,11 @@ public class UseItemObjective : PlayerObjectiveBase
 
 	public override bool CheckCompletion() => UsedCount >= ItemCount;
 
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup)
+	public override IEnumerable<QuestIconBase> GetObjectiveIcons()
 	{
 		foreach (var item in ItemTypes)
 		{
-			iconGroup.Add(ItemQuestIcon.Create(item, new Item(item).Name));
+			yield return ItemQuestIcon.Create(item);
 		}
 	}
 

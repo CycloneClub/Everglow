@@ -108,31 +108,27 @@ public class GiveItemObjective : PlayerObjectiveBase, IQuestDialogueObjective
 		dialogueSubmitted = tag.GetBool("DialogueSubmitted");
 	}
 
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup)
+	public override IEnumerable<QuestIconBase> GetObjectiveIcons()
 	{
-		var npc = new NPC();
-		npc.SetDefaults(NPCType);
-		iconGroup.Add(NPCQuestIcon.Create(NPCType, npc.TypeName));
+		yield return NPCQuestIcon.Create(NPCType);
 
 		foreach (var item in ItemTypes)
 		{
-			iconGroup.Add(ItemQuestIcon.Create(item, new Item(item).Name));
+			yield return ItemQuestIcon.Create(item);
 		}
 	}
 
 	public override string GetObjectiveText()
 	{
-		var npc = new NPC();
-		npc.SetDefaults(NPCType);
-
+		var npcName = QuestText.NPCTypeName(NPCType);
 		var progress = $"({Main.LocalPlayer.inventory.Where(i => ItemTypes.Contains(i.type)).Sum(i => i.stack)}/{ItemCount})";
 		if (ItemTypes.Count > 1)
 		{
 			var itemString = string.Join(' ', ItemTypes.ConvertAll(i => ItemDrawer.Create(i)));
-			return QuestText.Get("Objectives.GiveAny", npc.TypeName, itemString, ItemCount, progress);
+			return QuestText.Get("Objectives.GiveAny", npcName, itemString, ItemCount, progress);
 		}
 
-		return QuestText.Get("Objectives.GiveItem", npc.TypeName, ItemDrawer.Create(ItemTypes.First(), ItemCount), progress);
+		return QuestText.Get("Objectives.GiveItem", npcName, ItemDrawer.Create(ItemTypes.First(), ItemCount), progress);
 	}
 
 	private float GetInventoryProgress(IEnumerable<Item> inventory) => Math.Clamp(inventory.Where(x => ItemTypes.Contains(x.type)).Sum(x => x.stack) / (float)ItemCount, 0f, 1f);

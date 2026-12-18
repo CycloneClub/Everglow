@@ -1,6 +1,5 @@
 using System.Reflection;
 using Everglow.Commons.Mechanics.Quest.Core;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Everglow.Commons.Mechanics.Quest.WorldSide;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
 using Everglow.Commons.Utilities;
@@ -55,10 +54,6 @@ public class WorldObjectiveRetryNetworkTest
 			base.ResetProgress();
 			ProgressValue = 0;
 			ResetCalls++;
-		}
-
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-		{
 		}
 
 		public override string GetObjectiveText() => string.Empty;

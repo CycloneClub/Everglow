@@ -8,11 +8,9 @@ using Everglow.Yggdrasil.YggdrasilTown.NPCs.TownNPCs;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Quests.Request;
 
-public sealed class CanteenMaid_Quest2 : YggdrasilRequestQuestBase
+public sealed class CanteenMaid_Quest2 : WorldQuestBase
 {
 	public override QuestType Type => QuestType.Request;
-
-	protected override Texture2D PortraitTexture => ModAsset.CanteenMaid_Portrait.Value;
 
 	public override void Initialize()
 	{

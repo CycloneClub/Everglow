@@ -1,6 +1,5 @@
 using System.Reflection;
 using Everglow.Commons.Mechanics.Quest.Core;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Everglow.Commons.Mechanics.Quest.WorldSide;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
 using Everglow.Yggdrasil;
@@ -143,9 +142,5 @@ public class WorldQuestUnlockAuthorityTest
 		public override bool CheckCompletion() => false;
 
 		public override string GetObjectiveText() => string.Empty;
-
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-		{
-		}
 	}
 }

@@ -12,22 +12,11 @@ public class ItemQuestIcon : QuestIconBase
 	private int itemType;
 	private string tooltip;
 
-	public override string Tooltip
-	{
-		get
-		{
-			if (string.IsNullOrWhiteSpace(tooltip))
-			{
-				var item = new Item();
-				item.SetDefaults(itemType);
-				return item.Name;
-			}
-			else
-			{
-				return tooltip;
-			}
-		}
-	}
+	public int ItemType => itemType;
+
+	public override string Tooltip => !string.IsNullOrWhiteSpace(tooltip)
+		? tooltip
+		: ContentSamples.ItemsByType.TryGetValue(itemType, out var sample) ? sample.Name : Lang.GetItemNameValue(itemType);
 
 	public override void Draw(SpriteBatch spriteBatch, Rectangle destinationRectangle, Color color, float baseScale)
 	{
@@ -35,11 +24,7 @@ public class ItemQuestIcon : QuestIconBase
 			destinationRectangle.X + destinationRectangle.Width / 2,
 			destinationRectangle.Y + destinationRectangle.Height / 2);
 
-		if (itemType >= TextureAssets.Item.Length)
-		{
-			throw new InvalidDataException();
-		}
-
+		AssetUtils.LoadVanillaItemTexture(itemType);
 		var texture = TextureAssets.Item[itemType].Value;
 
 		var frameRect = new Rectangle(0, 0, texture.Width, texture.Height);
@@ -56,11 +41,10 @@ public class ItemQuestIcon : QuestIconBase
 
 	public static ItemQuestIcon Create(int itemType, string tooltip = null)
 	{
-		if (itemType >= TextureAssets.Item.Length)
+		if ((uint)itemType >= TextureAssets.Item.Length)
 		{
 			throw new InvalidDataException();
 		}
-		AssetUtils.LoadVanillaItemTexture(itemType);
 
 		return new ItemQuestIcon()
 		{

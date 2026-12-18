@@ -43,13 +43,11 @@ public class WorldKillNPCObjective : WorldObjectiveBase
 
 	public override bool CheckCompletion() => KilledCount >= NPCCount;
 
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup)
+	public override IEnumerable<QuestIconBase> GetObjectiveIcons()
 	{
 		foreach (var npcType in NPCTypes)
 		{
-			var npc = new NPC();
-			npc.SetDefaults(npcType);
-			iconGroup.Add(NPCQuestIcon.Create(npcType, npc.TypeName));
+			yield return NPCQuestIcon.Create(npcType);
 		}
 	}
 
@@ -59,18 +57,11 @@ public class WorldKillNPCObjective : WorldObjectiveBase
 
 		if (NPCTypes.Count > 1)
 		{
-			var npcString = string.Join(QuestText.Get("Common.ListSeparator"), NPCTypes.ConvertAll(npcType =>
-			{
-				var npc = new NPC();
-				npc.SetDefaults(npcType);
-				return npc.TypeName;
-			}));
+			var npcString = string.Join(QuestText.Get("Common.ListSeparator"), NPCTypes.ConvertAll(QuestText.NPCTypeName));
 			return QuestText.Get("Objectives.KillAny", npcString, NPCCount, progress);
 		}
 
-		var single = new NPC();
-		single.SetDefaults(NPCTypes.First());
-		return QuestText.Get("Objectives.Kill", single.TypeName, NPCCount, progress);
+		return QuestText.Get("Objectives.Kill", QuestText.NPCTypeName(NPCTypes.First()), NPCCount, progress);
 	}
 
 	public override void Activate(WorldQuestBase sourceQuest)

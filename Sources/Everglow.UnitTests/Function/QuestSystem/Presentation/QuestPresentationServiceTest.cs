@@ -3,7 +3,6 @@ using Everglow.Commons.Mechanics.Quest.PlayerSide;
 using Everglow.Commons.Mechanics.Quest.PlayerSide.Abstractions;
 using Everglow.Commons.Mechanics.Quest.Presentation;
 using Everglow.Commons.Mechanics.Quest.Presentation.Adapters;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Everglow.Commons.Mechanics.Quest.Presentation.Views;
 using Everglow.Commons.Mechanics.Quest.WorldSide;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
@@ -72,10 +71,6 @@ public class QuestPresentationServiceTest
 	private sealed class TimedWorldObjective : WorldObjectiveBase
 	{
 		public override bool CheckCompletion() => false;
-
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-		{
-		}
 
 		public override string GetObjectiveText() => string.Empty;
 	}

@@ -1,5 +1,4 @@
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Terraria.ModLoader.IO;
 
 namespace Everglow.Commons.Mechanics.Quest.WorldSide.Structure.Nodes;
@@ -41,8 +40,6 @@ public class WorldLeafNode : WorldObjectiveNodeBase
 	public override void Complete() => Objective.Complete();
 
 	public override void ResetProgress() => Objective.ResetProgress();
-
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup) => Objective.GetObjectivesIcon(iconGroup);
 
 	public override void SaveData(TagCompound tag) => Objective.SaveData(tag);
 

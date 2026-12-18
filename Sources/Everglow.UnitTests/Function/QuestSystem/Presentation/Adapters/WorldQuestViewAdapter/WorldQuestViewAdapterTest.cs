@@ -27,6 +27,8 @@ public partial class WorldQuestViewAdapterTest
 
 		public QuestSourceBase SourceValue { get; set; } = QuestSourceBase.Default;
 
+		public QuestSourceBase? SubSourceValue { get; set; }
+
 		public QuestIconBase? QuestIconValue { get; set; }
 
 		public QuestType TypeValue { get; set; } = QuestType.None;
@@ -55,6 +57,8 @@ public partial class WorldQuestViewAdapterTest
 		}
 
 		public override QuestSourceBase Source => SourceValue;
+
+		public override QuestSourceBase SubSource => SubSourceValue!;
 
 		public override QuestIconBase? QuestIcon => QuestIconValue;
 
@@ -115,11 +119,11 @@ public partial class WorldQuestViewAdapterTest
 
 		public override string GetObjectiveText() => ObjectiveTextValue;
 
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
+		public override IEnumerable<QuestIconBase> GetObjectiveIcons()
 		{
 			if (Icon is not null)
 			{
-				iconGroup.Add(Icon);
+				yield return Icon;
 			}
 		}
 

@@ -31,18 +31,11 @@ public class WorldTalkObjective : WorldObjectiveBase, IQuestDialogueObjective
 
 	public override bool CheckCompletion() => Talked;
 
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-	{
-		var npc = new NPC();
-		npc.SetDefaults(NPCType);
-		iconGroup.Add(NPCQuestIcon.Create(NPCType, npc.TypeName));
-	}
+	public override IEnumerable<QuestIconBase> GetObjectiveIcons() => [NPCQuestIcon.Create(NPCType)];
 
 	public override string GetObjectiveText()
 	{
-		var npc = new NPC();
-		npc.SetDefaults(NPCType);
-		return QuestText.Get("Objectives.Talk", npc.TypeName);
+		return QuestText.Get("Objectives.Talk", QuestText.NPCTypeName(NPCType));
 	}
 
 	public virtual string GetChat() => QuestText.Get("Objectives.Talk", Lang.GetNPCNameValue(NPCType));

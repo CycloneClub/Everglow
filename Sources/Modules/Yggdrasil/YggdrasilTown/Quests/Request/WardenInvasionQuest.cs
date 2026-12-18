@@ -14,11 +14,9 @@ using Terraria.ModLoader.IO;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Quests.Request;
 
-public abstract class WardenInvasionQuest : YggdrasilRequestQuestBase
+public abstract class WardenInvasionQuest : WorldQuestBase
 {
 	public override QuestType Type => QuestType.Request;
-
-	protected override Texture2D PortraitTexture => ModAsset.Howard_Warden_Portrait.Value;
 
 	public override void Initialize()
 	{
@@ -133,13 +131,13 @@ public abstract class WardenInvasionQuest : YggdrasilRequestQuestBase
 			NeedDeltaSync = false;
 		}
 
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
+		public override IEnumerable<QuestIconBase> GetObjectiveIcons()
 		{
 			var definition = Definition;
-			iconGroup.Add(NPCQuestIcon.Create(definition.PrimaryType));
+			yield return NPCQuestIcon.Create(definition.PrimaryType);
 			if (definition.SecondaryCount > 0)
 			{
-				iconGroup.Add(NPCQuestIcon.Create(definition.SecondaryType));
+				yield return NPCQuestIcon.Create(definition.SecondaryType);
 			}
 		}
 

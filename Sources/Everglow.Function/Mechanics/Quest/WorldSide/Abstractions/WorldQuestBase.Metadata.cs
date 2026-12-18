@@ -24,6 +24,8 @@ public abstract partial class WorldQuestBase
 
 	public virtual QuestSourceBase Source => QuestSourceBase.Default;
 
+	public virtual QuestSourceBase SubSource => null;
+
 	public virtual QuestIconBase? QuestIcon => null;
 
 	public List<Item> RewardItems { get; protected set; } = [];

@@ -1,6 +1,5 @@
 using Everglow.Commons.Coroutines;
 using Everglow.Yggdrasil.YggdrasilTown.Biomes;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Everglow.Food.Items.ModDrink;
 using Everglow.Food.Items.ModFood;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs;
@@ -12,7 +11,7 @@ namespace Everglow.Yggdrasil.YggdrasilTown.NPCs.TownNPCs;
 [AutoloadHead]
 
 // Schorl, The Teahouse Lady
-public class TeahouseLady : TownNPC_LiveInYggdrasil, INPCQuestIconFrameProvider
+public class TeahouseLady : TownNPC_LiveInYggdrasil
 {
 	private bool showingDialogueActions;
 
@@ -21,9 +20,6 @@ public class TeahouseLady : TownNPC_LiveInYggdrasil, INPCQuestIconFrameProvider
 	public int Attack1Target = -1;
 
 	public override string HeadTexture => ModAsset.TeahouseLady_Head_Mod;
-
-	// The sheet also contains sitting/attack frames and separate arms; the icon loops only walking frames.
-	public Rectangle GetQuestIconFrame(int animationFrame) => new(0, animationFrame % 10 * 56, 48, 56);
 
 	public override void AddShops()
 	{

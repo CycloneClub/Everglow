@@ -34,8 +34,7 @@ public class WorldConsumeItemObjective : WorldObjectiveBase
 
 	public override bool CheckCompletion() => ConsumedCount >= ItemCount;
 
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup) =>
-		iconGroup.Add(ItemQuestIcon.Create(ItemType, new Item(ItemType).Name));
+	public override IEnumerable<QuestIconBase> GetObjectiveIcons() => [ItemQuestIcon.Create(ItemType)];
 
 	public override string GetObjectiveText() => QuestText.Get("Objectives.Consume", ItemDrawer.Create(ItemType, ItemCount), $"({ConsumedCount}/{ItemCount})");
 

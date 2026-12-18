@@ -59,18 +59,10 @@ public class TalkNPCObjective : PlayerObjectiveBase, IQuestDialogueObjective
 		dialogueSubmitted = tag.GetBool("DialogueSubmitted");
 	}
 
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-	{
-		var npc = new NPC();
-		npc.SetDefaults(NPCType);
-		iconGroup.Add(NPCQuestIcon.Create(NPCType, npc.TypeName));
-	}
+	public override IEnumerable<QuestIconBase> GetObjectiveIcons() => [NPCQuestIcon.Create(NPCType)];
 
 	public override string GetObjectiveText()
 	{
-		var npc = new NPC();
-		npc.SetDefaults(NPCType);
-
-		return QuestText.Get("Objectives.Talk", npc.TypeName);
+		return QuestText.Get("Objectives.Talk", QuestText.NPCTypeName(NPCType));
 	}
 }

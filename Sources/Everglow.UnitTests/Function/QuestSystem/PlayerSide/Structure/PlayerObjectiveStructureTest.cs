@@ -1,7 +1,6 @@
 using Everglow.Commons.Mechanics.Quest.PlayerSide;
 using Everglow.Commons.Mechanics.Quest.PlayerSide.Abstractions;
 using Everglow.Commons.Mechanics.Quest.PlayerSide.Structure;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Terraria.ModLoader.IO;
 
 namespace Everglow.UnitTests.Function.QuestSystem;
@@ -39,10 +38,6 @@ public class PlayerObjectiveStructureTest
 		public override void Activate(PlayerQuestBase sourceQuest) => Activations++;
 
 		public override void Deactivate() => Deactivations++;
-
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-		{
-		}
 
 		public override string GetObjectiveText() => "Test";
 

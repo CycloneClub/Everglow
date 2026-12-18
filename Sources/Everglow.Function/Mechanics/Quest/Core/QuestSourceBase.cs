@@ -1,5 +1,3 @@
-using Terraria.DataStructures;
-
 namespace Everglow.Commons.Mechanics.Quest.Core;
 
 public abstract class QuestSourceBase
@@ -16,8 +14,6 @@ public abstract class QuestSourceBase
 	public abstract Texture2D Texture { get; }
 
 	public abstract string Name { get; }
-
-	public virtual DrawAnimation Animation => null;
 
 	public override bool Equals(object obj) => obj.GetType() == GetType();
 

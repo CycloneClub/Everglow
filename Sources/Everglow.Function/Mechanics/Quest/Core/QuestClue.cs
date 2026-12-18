@@ -1,4 +1,3 @@
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Everglow.Commons.Utilities;
 using ReLogic.Content;
 using Terraria.GameContent;
@@ -79,11 +78,6 @@ public sealed class QuestClue
 		if (npcType is not int type)
 		{
 			return Source is Rectangle source ? Rectangle.Intersect(source, texture.Bounds) : texture.Bounds;
-		}
-
-		if (NPCLoader.GetNPC(type) is INPCQuestIconFrameProvider provider)
-		{
-			return Rectangle.Intersect(provider.GetQuestIconFrame(frame), texture.Bounds);
 		}
 
 		int count = Main.npcFrameCount[type];

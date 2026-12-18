@@ -1,6 +1,5 @@
 using Everglow.Commons.Mechanics.Quest.PlayerSide.Abstractions;
 using Everglow.Commons.Mechanics.Quest.PlayerSide.Structure.Nodes;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Terraria.ModLoader.IO;
 
 namespace Everglow.Commons.Mechanics.Quest.PlayerSide.Structure;
@@ -210,18 +209,6 @@ public class PlayerObjectiveContainer
 		{
 			objective.Activate(quest);
 			_activeObjectives.Add(objective);
-		}
-	}
-
-	#endregion
-
-	#region Presentation
-
-	public void GetObjectivesIcon(QuestIconGroup iconGroup)
-	{
-		foreach (var node in _nodes)
-		{
-			node.GetObjectivesIcon(iconGroup);
 		}
 	}
 

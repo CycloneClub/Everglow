@@ -1,7 +1,6 @@
 using Everglow.Commons.Mechanics.Quest.Core;
 using Everglow.Commons.Mechanics.Quest.WorldSide;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Terraria;
 
 namespace Everglow.UnitTests.Function.QuestSystem;
@@ -56,10 +55,6 @@ public class WorldQuestManagerTest
 		public override bool CheckCompletion() => false;
 
 		public override string GetObjectiveText() => string.Empty;
-
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-		{
-		}
 	}
 
 	[TestMethod]

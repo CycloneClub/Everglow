@@ -10,11 +10,9 @@ using MathNet.Numerics.Differentiation;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Quests.Request;
 
-public sealed class InnKeeper_Quest1 : YggdrasilRequestQuestBase
+public sealed class InnKeeper_Quest1 : WorldQuestBase
 {
 	public override QuestType Type => QuestType.Request;
-
-	protected override Texture2D PortraitTexture => ModAsset.Innkeeper_Portrait.Value;
 
 	public override void Initialize()
 	{

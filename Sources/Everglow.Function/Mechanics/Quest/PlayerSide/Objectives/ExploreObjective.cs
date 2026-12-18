@@ -1,7 +1,6 @@
 using Everglow.Commons.Mechanics.Quest.Core;
 using Everglow.Commons.Mechanics.Quest.PlayerSide;
 using Everglow.Commons.Mechanics.Quest.PlayerSide.Abstractions;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Terraria.GameContent.Personalities;
 using Terraria.ModLoader.IO;
 
@@ -41,10 +40,6 @@ public class ExploreObjective : PlayerObjectiveBase
 		{
 			distanceMoved += Main.LocalPlayer.velocity.Length() * PlayerQuestManager.UpdateInterval;
 		}
-	}
-
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-	{
 	}
 
 	public override string GetObjectiveText()
