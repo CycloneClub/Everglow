@@ -12,6 +12,7 @@ public static class YggdrasilQuestSources
 	public static readonly QuestSourceBase TeahouseLady = new TeahouseLadySource();
 	public static readonly QuestSourceBase InnKeeper = new InnKeeperSource();
 	public static readonly QuestSourceBase Herm = new HermSource();
+	public static readonly QuestSourceBase GuildReceptionist = new GuildReceptionistSource();
 	public static readonly QuestSourceBase AdventurersGuild = new AdventurersGuildSource();
 
 	private sealed class GuardSource : QuestSourceBase
@@ -61,6 +62,13 @@ public static class YggdrasilQuestSources
 		public override Texture2D Texture => ModAsset.Herm_Portrait.Value;
 
 		public override string Name => Lang.GetNPCNameValue(ModContent.NPCType<Herm>());
+	}
+
+	private sealed class GuildReceptionistSource : QuestSourceBase
+	{
+		public override Texture2D Texture => ModAsset.QuestCounter_Consultant.Value;
+
+		public override string Name => Lang.GetNPCNameValue(ModContent.NPCType<QuestCounter_Consultant>());
 	}
 
 	private sealed class AdventurersGuildSource : QuestSourceBase

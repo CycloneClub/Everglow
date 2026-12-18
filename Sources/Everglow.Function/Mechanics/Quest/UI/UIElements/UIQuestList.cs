@@ -212,9 +212,10 @@ public class UIQuestList : UIBlock
 		}
 
 		// 筛选来源NPC
-		quests = questSource is not null
-			? quests.Where(entry => entry.View.Source == questSource || entry.View.SubSource == questSource)
-			: quests.Where(entry => !(entry.View.State is QuestViewState.Available && entry.View.Source is not null && entry.View.Source != QuestSourceBase.Default));
+		if (questSource is not null)
+		{
+			quests = quests.Where(entry => entry.View.Source == questSource || entry.View.SubSource == questSource);
+		}
 
 		// 筛选任务类型
 		if (questType.HasValue)

@@ -11,6 +11,10 @@ public class TownAccessCard_Quest : PlayerQuestBase
 {
 	public override QuestType Type => QuestType.MainStory;
 
+	public override QuestSourceBase Source => YggdrasilQuestSources.GuildReceptionist;
+
+	public override QuestSourceBase SubSource => YggdrasilQuestSources.AdventurersGuild;
+
 	public TownAccessCard_Quest()
 	{
 		Objectives
