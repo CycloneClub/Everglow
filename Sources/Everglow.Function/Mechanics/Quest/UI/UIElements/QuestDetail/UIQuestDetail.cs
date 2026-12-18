@@ -133,14 +133,15 @@ public class UIQuestDetail : UIBlock, IDrawable_InRt2D
 		_objective.Info.Top.SetValue(60);
 
 		float objectiveWidth = _objective.Info.Width.Pixel;
-		float iconHeight = _objectiveIcons.IsVisible ? 80f * Scale : 0f;
+		float iconScale = _objectiveIcons.IsVisible ? Scale : 0f;
+		float iconRowHeight = (UIWidgetGroup.IconSize + UIWidgetGroup.TrimOverhang) * iconScale;
 		_objectiveIcons.Info.Width.SetValue(Math.Max(0f, objectiveWidth - 40f * Scale));
-		_objectiveIcons.Info.Height.SetValue(iconHeight);
+		_objectiveIcons.Info.Height.SetValue(UIWidgetGroup.IconSize * iconScale);
 		_objectiveIcons.Info.Left.SetValue(-_objectiveIcons.Info.Width.Pixel / 2f, 0.5f);
-		_objectiveIcons.Info.Top.SetValue(-UIQuestBlock.DividerOffset - 8f - iconHeight, 1f);
+		_objectiveIcons.Info.Top.SetValue(-UIQuestBlock.DividerOffset - 8f - iconRowHeight, 1f);
 
 		_objectiveContainer.Info.Width.SetValue(_objectiveContainer.HasVerticalOverflow ? -54f : -34f);
-		_objectiveContainer.Info.Height.SetValue(-UIQuestBlock.DividerOffset - 45f - iconHeight, 1f);
+		_objectiveContainer.Info.Height.SetValue(-UIQuestBlock.DividerOffset - 45f - iconRowHeight, 1f);
 		_objectiveContainer.Info.Left.SetValue(30);
 		_objectiveContainer.Info.Top.SetValue(25f);
 

@@ -8,6 +8,9 @@ namespace Everglow.Commons.Mechanics.Quest.UI.UIElements;
 /// <summary>目标提示等大排列，仅在可用宽度不足时显示左右箭头。</summary>
 public class UIWidgetGroup : BaseElement
 {
+	internal const int IconSize = 80;
+	internal const int TrimOverhang = 6;
+
 	private UIImage _previous;
 	private UIImage _next;
 	private readonly List<IconWidget> _icons = [];
@@ -133,18 +136,9 @@ public class UIWidgetGroup : BaseElement
 		{
 			get
 			{
-				// NPC 与前框共用完整的 80×80 外沿，其他提示仍裁切到金框内沿。
-				var topLeft = HitBox.TopLeft();
-				var bottomRight = HitBox.BottomRight();
-				if (_preview is null)
-				{
-					var scale = HitBox.Size() / 80f;
-					topLeft += new Vector2(5, 7) * scale;
-					bottomRight -= new Vector2(5, 13) * scale;
-				}
-
-				topLeft = Vector2.Transform(topLeft, Main.UIScaleMatrix);
-				bottomRight = Vector2.Transform(bottomRight, Main.UIScaleMatrix);
+				// 裁切只跟随正方形框体，不包含框下的装饰。
+				var topLeft = Vector2.Transform(HitBox.TopLeft(), Main.UIScaleMatrix);
+				var bottomRight = Vector2.Transform(HitBox.BottomRight(), Main.UIScaleMatrix);
 				int left = PixelEdge(topLeft.X);
 				int top = PixelEdge(topLeft.Y);
 				return new Rectangle(left, top, PixelEdge(bottomRight.X) - left, PixelEdge(bottomRight.Y) - top);
@@ -155,14 +149,31 @@ public class UIWidgetGroup : BaseElement
 
 		public override void Draw(SpriteBatch sb)
 		{
-			// 底层绘制完毕并恢复父级裁切后，再覆盖完整前框和宝石。
 			base.Draw(sb);
-			sb.Draw(ModAsset.QuestObjectiveIcon_Frame.Value, HitBox, Color.White);
+
+			// 原框第 73 行起已含宝石。上下沿共用顶部金边，中段只取两侧和内金线。
+			var frame = ModAsset.QuestObjectiveIcon_Frame.Value;
+			var rim = new Rectangle(0, 0, IconSize, 3);
+			float scale = HitBox.Width / (float)IconSize;
+			int edge = (int)MathF.Round(rim.Height * scale);
+			var top = new Rectangle(HitBox.X, HitBox.Y, HitBox.Width, edge);
+			var middle = new Rectangle(HitBox.X, top.Bottom, HitBox.Width, HitBox.Height - 2 * edge);
+			var bottom = new Rectangle(HitBox.X, middle.Bottom, HitBox.Width, edge);
+			sb.Draw(frame, top, rim, Color.White);
+			sb.Draw(frame, middle, new Rectangle(0, 5, IconSize, 64), Color.White);
+			sb.Draw(frame, bottom, rim, Color.White, 0f, Vector2.Zero, SpriteEffects.FlipVertically, 0f);
+
+			// 装饰首行压住框底，余下六行在框外，不占用图标视口。
+			var trim = ModAsset.QuestTopicFrame_Bottom_Side.Value;
+			int width = (int)MathF.Round(trim.Width * scale);
+			int height = (int)MathF.Round(trim.Height * scale);
+			int y = HitBox.Bottom + (int)MathF.Round(TrimOverhang * scale) - height;
+			sb.Draw(trim, new Rectangle(HitBox.X + (HitBox.Width - width) / 2, y, width, height), Color.White);
 		}
 
 		protected override void DrawChildren(SpriteBatch sb)
 		{
-			sb.Draw(ModAsset.QuestObjectiveIcon_Background.Value, HitBox, Color.White);
+			sb.Draw(ModAsset.QuestObjectiveIcon_Background.Value, HitBox, new Rectangle(5, 7, 70, 60), Color.White);
 			var content = HitBox;
 			if (_preview is null)
 			{
