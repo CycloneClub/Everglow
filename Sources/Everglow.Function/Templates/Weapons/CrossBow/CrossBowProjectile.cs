@@ -11,6 +11,7 @@ public abstract class CrossBowProjectile : ModProjectile
 	public Vector2 HeldPoint;
 	public Vector2 HeldProjectileOffset;
 	public int ShootProjType = -1;
+	internal float ShootSpeed;
 	public Item Weapon;
 
 	public override void SetDefaults()
@@ -100,7 +101,7 @@ public abstract class CrossBowProjectile : ModProjectile
 			return;
 		}
 		Player player = Main.player[Projectile.owner];
-		Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center + HeldPoint, Projectile.velocity.SafeNormalize(Vector2.zeroVector) * Weapon.shootSpeed, ShootProjType, Weapon.damage, Weapon.knockBack, player.whoAmI);
+		Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center + HeldPoint, Projectile.velocity.SafeNormalize(Vector2.zeroVector) * ShootSpeed, ShootProjType, Projectile.damage, Projectile.knockBack, player.whoAmI);
 		SoundEngine.PlaySound(SoundID.Item5, Projectile.Center);
 		Projectile.Kill();
 	}

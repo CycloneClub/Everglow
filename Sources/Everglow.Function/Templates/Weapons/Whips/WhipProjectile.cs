@@ -63,17 +63,14 @@ public abstract class WhipProjectile : ModProjectile
 		Projectile.extraUpdates = 1;
 		Projectile.usesLocalNPCImmunity = true;
 		Projectile.localNPCHitCooldown = -1;
-		Projectile.DamageType = DamageClass.Summon;
+		Projectile.DamageType = DamageClass.SummonMeleeSpeed;
 	}
 
 	public override void OnSpawn(IEntitySource source)
 	{
 		Player player = Main.player[Projectile.owner];
-		player.itemAnimationMax = (int)(player.itemAnimationMax / player.meleeSpeed);
-		player.itemAnimation = player.itemAnimationMax;
-		player.itemTimeMax = player.itemAnimationMax;
-		player.itemTime = player.itemAnimationMax;
-		TimeToFlyOut = player.itemAnimationMax * Projectile.MaxUpdates;
+		// SummonMeleeSpeed already includes melee speed in the weapon animation.
+		TimeToFlyOut = Math.Max(1, player.itemAnimationMax) * Projectile.MaxUpdates;
 	}
 
 	public override void CutTiles()
@@ -93,22 +90,23 @@ public abstract class WhipProjectile : ModProjectile
 
 	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
 	{
-		float lineSpeedMax = WhipLength / TimeToFlyOut / 3f;
-		if (lineSpeedMax >= 1)
+		if (TimeToFlyOut <= 0)
 		{
-			for (int t = 0; t < lineSpeedMax; t++)
+			return false;
+		}
+		float lineSpeedMax = WhipLength / TimeToFlyOut / 3f;
+		for (int t = 0; t < lineSpeedMax; t++)
+		{
+			var list0 = new List<Vector2>();
+			float fade = 1 - t / MathF.Floor(lineSpeedMax + 1);
+			FillWhipControlPoints(list0, (1 - fade) * 3);
+			for (int i = 0; i < list0.Count; i++)
 			{
-				var list0 = new List<Vector2>();
-				float fade = 1 - t / MathF.Floor(lineSpeedMax + 1);
-				FillWhipControlPoints(list0, (1 - fade) * 3);
-				for (int i = 0; i < list0.Count; i++)
+				var point = list0[i].ToPoint();
+				projHitbox.Location = new Point(point.X - projHitbox.Width / 2, point.Y - projHitbox.Height / 2);
+				if (projHitbox.Intersects(targetHitbox))
 				{
-					var point = list0[i].ToPoint();
-					projHitbox.Location = new Point(point.X - projHitbox.Width / 2, point.Y - projHitbox.Height / 2);
-					if (projHitbox.Intersects(targetHitbox))
-					{
-						return true;
-					}
+					return true;
 				}
 			}
 		}
@@ -143,7 +141,7 @@ public abstract class WhipProjectile : ModProjectile
 			return;
 		}
 		player.heldProj = Projectile.whoAmI;
-		if (Projectile.ai[0] == (int)(TimeToFlyOut / 2f))
+		if (Projectile.ai[0] == (int)(TimeToFlyOut / 2f) && WhipPointsForCollision.Count > 0)
 		{
 			Vector2 position = WhipPointsForCollision[WhipPointsForCollision.Count - 1];
 			SoundEngine.PlaySound(SoundID.Item153, position);

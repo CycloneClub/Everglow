@@ -136,7 +136,8 @@ public abstract class StabbingProjectile : ModProjectile, IWarpProjectile
 	public override void AI()
 	{
 		UpdateTimer++;
-		Projectile.extraUpdates = (int)(NormalExtraUpdates * Owner.meleeSpeed);
+		float meleeSpeed = Owner.GetTotalAttackSpeed(DamageClass.Melee);
+		Projectile.extraUpdates = Math.Max(1, (int)(NormalExtraUpdates * meleeSpeed));
 		int animation = 9;
 		float rotationRange = Main.rand.NextFloatDirection() * (MathF.PI * 2f) * 0.05f;
 		Projectile.ai[0] += 1f / 20f;
@@ -150,7 +151,7 @@ public abstract class StabbingProjectile : ModProjectile, IWarpProjectile
 		{
 			Projectile.soundDelay = SoundTimer * (1 + NormalExtraUpdates);
 			SoundStyle ss = SoundID.Item1;
-			SoundEngine.PlaySound(ss.WithPitchOffset(Owner.meleeSpeed - 1), Projectile.Center);
+			SoundEngine.PlaySound(ss.WithPitchOffset(meleeSpeed - 1), Projectile.Center);
 		}
 		if (Main.myPlayer == Projectile.owner)
 		{

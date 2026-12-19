@@ -194,7 +194,7 @@ public abstract class MeleeProj : ModProjectile, IWarpProjectile, IBloomProjecti
 
 	public float GetMeleeSpeed(Player player, float max = 100)
 	{
-		return Math.Min((player.GetAttackSpeed(DamageClass.Melee) - 1) * 100, max);
+		return Math.Min((player.GetTotalAttackSpeed(DamageClass.Melee) - 1) * 100, max);
 	}
 
 	public override void AI()
