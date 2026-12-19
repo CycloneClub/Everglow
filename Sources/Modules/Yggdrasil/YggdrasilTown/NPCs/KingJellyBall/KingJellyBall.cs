@@ -64,6 +64,7 @@ public class KingJellyBall : ModNPC
 		NPC.knockBackResist = 0.02f;
 		NPC.value = 10960;
 		NPC.boss = true;
+		NPC.hide = true;
 		if (!Main.dedServ)
 		{
 			Mod everglow = ModLoader.GetMod("Everglow");
@@ -80,6 +81,14 @@ public class KingJellyBall : ModNPC
 		BloomLightColor = new Vector3(0f, 0.5f, 1f);
 		State = (int)NPCState.Sleep;
 
+		if (!Main.dedServ && Ins.VisualQuality.High)
+		{
+			AddReflection();
+		}
+	}
+
+	private void AddReflection()
+	{
 		var reflection = new KingJellyBall_Reflection
 		{
 			Active = true,
@@ -117,19 +126,9 @@ public class KingJellyBall : ModNPC
 			AbsorbCooldown--;
 		}
 
-		NoReflectionTime++;
-		if (NoReflectionTime > 15)
+		if (!Main.dedServ && Ins.VisualQuality.High && ++NoReflectionTime > 15)
 		{
-			var reflection = new KingJellyBall_Reflection
-			{
-				Active = true,
-				Visible = true,
-				MyKingJellyBallOwner = NPC,
-				Position = NPC.Center,
-				Rotation = NPC.rotation,
-				Scale = NPC.scale,
-			};
-			Ins.VFXManager.Add(reflection);
+			AddReflection();
 		}
 		Lighting.AddLight(NPC.Center, BloomLightColor);
 
@@ -669,6 +668,18 @@ public class KingJellyBall : ModNPC
 		}
 	}
 
+	// 缓存批次不会像原版 DrawNPCs 那样临时应用联机位置修正。
+	internal Vector2 BodyCenter => NPC.Center + NPC.netOffset + new Vector2(0, -120 * (NPC.scale - 0.3f));
+
+	public override void DrawBehind(int index)
+	{
+		// 普通 NPC 画完后再画所有球冻王，给反光留出不含本体的取样时机。
+		if (VFXManager.InScreen(BodyCenter, 800))
+		{
+			Main.instance.DrawCacheNPCProjectiles.Add(index);
+		}
+	}
+
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Vector2 center = NPC.Center - screenPos;
@@ -700,7 +711,7 @@ public class KingJellyBall : ModNPC
 		{
 			timeValue = (float)Main.time * 0.03f;
 			bodyScale = NPC.scale;
-			drawCenter = center + new Vector2(0, -120 * (bodyScale - 0.3f));
+			drawCenter = BodyCenter - screenPos;
 			bodyState.TransformMatrix = Main.GameViewMatrix.TransformationMatrix;
 			bodyState.DepthStencilState = DepthStencilState.Default;
 			reflectionCenter = drawCenter + shellOffset;
