@@ -141,7 +141,7 @@ internal class BoneFeatherMagicArray : VisualProjectile
 			WingPower -= 21;
 			Vector2 pos = Projectile.Center + new Vector2(Main.rand.NextFloat(-600, 600), -1600);
 			Vector2 vel = Vector2.Normalize(Main.MouseWorld - pos) * 60;
-			Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), pos, vel, ModContent.ProjectileType<GiantBoneFeather>(), player.HeldItem.damage * 5, 10, Projectile.owner);
+			Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), pos, vel, ModContent.ProjectileType<GiantBoneFeather>(), player.GetWeaponDamage(player.HeldItem) * 5, player.GetWeaponKnockback(player.HeldItem, 10f), Projectile.owner);
 			timer = 30;
 		}
 	}

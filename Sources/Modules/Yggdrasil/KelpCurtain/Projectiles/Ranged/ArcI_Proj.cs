@@ -125,7 +125,7 @@ public class ArcI_Proj : ModProjectile
 					arc.CurrencyCount = 3;
 				}
 			}
-			var p = Projectile.NewProjectileDirect(
+			Projectile.NewProjectileDirect(
 				shootSource,
 				Projectile.Center + toMuzzle,
 				velocity * speed,
@@ -133,7 +133,6 @@ public class ArcI_Proj : ModProjectile
 				overridedamage == -1 ? item.damage : overridedamage,
 				kb,
 				player.whoAmI);
-			p.CritChance = (int)(item.crit + player.GetCritChance(DamageClass.Generic));
 			if (arc.CurrencyCount > 0)
 			{
 				int target = FindTarget();

@@ -95,7 +95,7 @@ internal class LilyHarpProj : ModProjectile// , IWarpProjectile
 				Vector2 v0 = new Vector2(0, -10).RotatedBy(Rot * player.direction);
 				v0.Y *= player.gravDir;
 
-				Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, v0, ModContent.ProjectileType<LilyHarpNote>(), player.HeldItem.damage, player.HeldItem.knockBack, player.whoAmI, Main.rand.Next(4), -1);
+				Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, v0, ModContent.ProjectileType<LilyHarpNote>(), player.GetWeaponDamage(player.HeldItem), player.GetWeaponKnockback(player.HeldItem), player.whoAmI, Main.rand.Next(4), -1);
 			}
 		}
 	}
