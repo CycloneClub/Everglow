@@ -418,19 +418,11 @@ public class KingJellyBall : ModNPC
 	{
 		Player player = Main.player[NPC.target];
 		Vector2 toPlayer = player.Center - NPC.Center;
-		float speedLimit = 4f;
-		if (NPC.life < NPC.lifeMax * 0.5f)
-		{
-			speedLimit = 15f;
-		}
 		if (toPlayer.Length() > 240)
 		{
-			NPC.velocity += Vector2.Normalize(player.Center - NPC.Center) * 0.03f / NPC.scale;
-			if (NPC.velocity.Length() > speedLimit / NPC.scale)
-			{
-				NPC.velocity = Vector2.Normalize(NPC.velocity) * speedLimit / NPC.scale;
-			}
-			NPC.velocity *= 0.96f;
+			float lifeRatio = Math.Max(NPC.life / (float)NPC.lifeMax, 0.5f);
+			float chaseSpeed = 1.5f / lifeRatio;
+			NPC.velocity = Vector2.Lerp(NPC.velocity, Vector2.Normalize(toPlayer) * chaseSpeed, 0.04f);
 		}
 		else if (toPlayer.Length() > 90)
 		{

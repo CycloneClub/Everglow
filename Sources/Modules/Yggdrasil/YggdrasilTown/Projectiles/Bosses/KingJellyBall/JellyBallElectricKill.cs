@@ -52,10 +52,10 @@ public class JellyBallElectricKill : ModProjectile
 			{
 				power = 10f;
 			}
-			int damage = (int)(Projectile.damage / 1.1f * 1.8f);
+			int damage = (int)(Projectile.damage / 1.1f * 1.4f);
 			if (power >= 10f)
 			{
-				damage = (int)(Projectile.damage / 1.1f * 2.5f);
+				damage = (int)(Projectile.damage / 1.1f * 1.8f);
 			}
 			Killee.StrikeNPC(Main.rand.Next(350, 450), 0, 0);
 			Projectile.NewProjectile(Projectile.GetSource_FromAI(), Killee.Center, Vector2.zeroVector, ModContent.ProjectileType<JellyBall_Electric_Explosion>(), damage, 5, Projectile.owner, power);
