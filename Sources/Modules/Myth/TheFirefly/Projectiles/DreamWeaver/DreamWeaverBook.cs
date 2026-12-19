@@ -38,7 +38,7 @@ internal class DreamWeaverBook : MagicBookProjectile
 				Projectile.Kill();
 			}
 		}
-		if (Projectile.owner == Main.myPlayer && player.itemTime == 2 && player.HeldItem.type == ItemType)
+		if (Projectile.owner == Main.myPlayer && player.itemTime == Math.Min(2, player.itemTimeMax) && player.itemTime > 0 && player.HeldItem.type == ItemType)
 		{
 			Vector2 velocity = (Main.MouseWorld - Projectile.Center).SafeNormalize(Vector2.Zero) * player.HeldItem.shootSpeed * 3.3f;
 			UseCount++;

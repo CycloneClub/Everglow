@@ -58,7 +58,7 @@ internal class FireFeatherMagicBook : MagicBookProjectile
 			return;
 		}
 
-		if (Projectile.owner == Main.myPlayer && player.itemTime == player.itemTimeMax - 2 && player.HeldItem.type == ItemType)
+		if (Projectile.owner == Main.myPlayer && player.itemTime == Math.Max(1, player.itemTimeMax - 2) && player.HeldItem.type == ItemType)
 		{
 			int damage = (int)(player.GetWeaponDamage(player.HeldItem) * MulDamage);
 			float knockback = player.GetWeaponKnockback(player.HeldItem);

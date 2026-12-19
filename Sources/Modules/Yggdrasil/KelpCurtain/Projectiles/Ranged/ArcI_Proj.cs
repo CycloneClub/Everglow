@@ -23,6 +23,7 @@ public class ArcI_Proj : ModProjectile
 		Projectile.aiStyle = -1;
 		Projectile.penetrate = -1;
 		Projectile.friendly = false;
+		Projectile.DamageType = DamageClass.Ranged;
 		Projectile.width = 30;
 		Projectile.height = 30;
 		Projectile.tileCollide = false;

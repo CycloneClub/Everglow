@@ -57,7 +57,7 @@ public class TsunamiShark : ModProjectile
 			Gsplayer.FlyCamPosition = new Vector2(0, 2).RotatedByRandom(6.283);
 			SoundEngine.PlaySound(new SoundStyle(ModAsset.WaterGun_Mod).WithVolumeScale(0.8f), Projectile.Center);
 
-			Projectile p = Projectile.NewProjectileDirect(
+			Projectile.NewProjectileDirect(
 				shootSource,
 				Projectile.Center + toMuzzle + random,
 				velocity,
@@ -65,7 +65,6 @@ public class TsunamiShark : ModProjectile
 				overridedamage == -1 ? item.damage : overridedamage,
 				item.knockBack,
 				player.whoAmI);
-			p.CritChance = (int)(item.crit + player.GetCritChance(DamageClass.Generic));
 
 			float rot = velocity.ToRotation();
 			// TODO:子弹伤害校正，要求和被消耗的弹药种类挂钩
@@ -98,6 +97,7 @@ public class TsunamiShark : ModProjectile
 		if (tsunamiS == null)
 		{
 			Projectile.Kill();
+			return;
 		}
 
 		Vector2 toMouse = Main.MouseWorld - player.MountedCenter;

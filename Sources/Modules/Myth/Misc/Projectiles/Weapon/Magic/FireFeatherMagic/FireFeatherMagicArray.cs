@@ -65,7 +65,8 @@ internal class FireFeatherMagicArray : VisualProjectile
 		Projectile.Center = Projectile.Center * 0.7f + (player.Center + new Vector2(-player.direction * 22, -12 * player.gravDir * (float)(0.2 + Math.Sin(Main.timeForVisualEffects / 18d) / 2d))) * 0.3f;
 		Projectile.spriteDirection = player.direction;
 		Projectile.velocity *= 0;
-		if (player.HeldItem.type == ModContent.ItemType<Items.Weapons.FireFeatherMagic>() && player.GetModPlayer<MagicBookPlayer>().MagicBookLevel == 1 && player.active && !player.dead)
+		bool holdingBook = player.HeldItem.type == ModContent.ItemType<Items.Weapons.FireFeatherMagic>() && player.GetModPlayer<MagicBookPlayer>().MagicBookLevel == 1 && player.active && !player.dead;
+		if (holdingBook)
 		{
 			Projectile.timeLeft = player.itemTime + 60;
 			if (player.itemTime > 0)
@@ -133,7 +134,7 @@ internal class FireFeatherMagicArray : VisualProjectile
 			WingPower = 210;
 		}
 		OldControlUp = player.controlUp && player.velocity.Y != 0;
-		if (Projectile.owner == Main.myPlayer && Main.mouseRight && Main.mouseRightRelease)
+		if (holdingBook && Projectile.owner == Main.myPlayer && Main.mouseRight && Main.mouseRightRelease)
 		{
 			// _coroutineManager.StartCoroutine(new Coroutine(RightClick((int)(WingPower / 21))));
 			if (WingPower < 21)
@@ -143,7 +144,7 @@ internal class FireFeatherMagicArray : VisualProjectile
 			WingPower -= 21;
 			Vector2 pos = Projectile.Center + new Vector2(Main.rand.NextFloat(-600, 600), -1600);
 			Vector2 vel = Vector2.Normalize(Main.MouseWorld - pos) * 60;
-			Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), pos, vel, ModContent.ProjectileType<GiantFireFeather>(), player.GetWeaponDamage(player.HeldItem) * 5, player.GetWeaponKnockback(player.HeldItem, 10f), Projectile.owner);
+			Projectile.NewProjectileDirect(player.GetSource_ItemUse(player.HeldItem), pos, vel, ModContent.ProjectileType<GiantFireFeather>(), player.GetWeaponDamage(player.HeldItem) * 5, player.GetWeaponKnockback(player.HeldItem, 10f), Projectile.owner);
 			timer = 30;
 		}
 	}

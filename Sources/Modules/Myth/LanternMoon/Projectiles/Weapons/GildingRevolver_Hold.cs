@@ -33,6 +33,7 @@ public class GildingRevolver_Hold : HandheldProjectile
 		Projectile.width = 64;
 		Projectile.height = 64;
 		Projectile.friendly = false;
+		Projectile.DamageType = DamageClass.Ranged;
 		TextureRotation = 0;
 		MaxRotationSpeed = 0.05f;
 		DepartLength = 20;

@@ -61,7 +61,7 @@ public class TerraViewerHowitzer_Proj : ModProjectile
 			ScreenShaker Gsplayer = player.GetModPlayer<ScreenShaker>();
 			Gsplayer.FlyCamPosition = new Vector2(0, 2).RotatedByRandom(6.283);
 			var tVH = item.ModItem as TerraViewerHowitzer;
-			var p = Projectile.NewProjectileDirect(
+			Projectile.NewProjectileDirect(
 				shootSource,
 				Projectile.Center + offset + toMuzzle + random,
 				velocity,
@@ -69,7 +69,6 @@ public class TerraViewerHowitzer_Proj : ModProjectile
 				(int)((overridedamage == -1 ? item.damage : overridedamage) * 0.1f),
 				item.knockBack,
 				player.whoAmI);
-			p.CritChance = (int)(item.crit + player.GetCritChance(DamageClass.Generic));
 
 			float rot = velocity.ToRotation();
 
@@ -155,17 +154,18 @@ public class TerraViewerHowitzer_Proj : ModProjectile
 				Item item = player.HeldItem;
 				if (item.ModItem is TerraViewerHowitzer)
 				{
+					int damage = player.GetWeaponDamage(item);
+					float knockback = player.GetWeaponKnockback(item);
 					SoundEngine.PlaySound(SoundID.Item61, Projectile.Center);
-					var p = Projectile.NewProjectileDirect(
+					Projectile.NewProjectileDirect(
 					shootSource,
 					Projectile.Center + offset + toMuzzle,
 					velocity,
 					ModContent.ProjectileType<TerraViewerHowitzer_Shoot>(),
-					(int)((overridedamage == -1 ? item.damage : overridedamage) * 7.2f),
-					item.knockBack,
+					(int)(damage * 7.2f),
+					knockback,
 					player.whoAmI,
 					10);
-					p.CritChance = (int)(item.crit + player.GetCritChance(DamageClass.Generic));
 					float rot = velocity.ToRotation();
 
 					// TODO:子弹伤害校正，要求和被消耗的弹药种类挂钩
@@ -174,8 +174,8 @@ public class TerraViewerHowitzer_Proj : ModProjectile
 					Projectile.Center + offset + toMuzzle + velocity * 2.2f,
 					Vector2.Zero,
 					ModContent.ProjectileType<TerraViewerHowitzer_Proj_Flame_Blue>(),
-					overridedamage == -1 ? item.damage : overridedamage,
-					item.knockBack,
+					damage,
+					knockback,
 					player.whoAmI,
 					0.36f,
 					rot);

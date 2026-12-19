@@ -14,13 +14,15 @@ public class LilyHarpNote : ModProjectile
 		Projectile.width = 24;
 		Projectile.height = 24;
 		Projectile.hostile = false;
-		Projectile.friendly = false;
+		Projectile.friendly = true;
 		Projectile.ignoreWater = true;
 		Projectile.tileCollide = true;
 		Projectile.penetrate = 1;
 		Projectile.timeLeft = 300;
 		Projectile.aiStyle = -1;
 	}
+
+	public override bool? CanDamage() => Projectile.timeLeft < 220 ? null : false;
 
 	public override void AI()
 	{
@@ -52,7 +54,6 @@ public class LilyHarpNote : ModProjectile
                 {
                     CheckEmemies();
                 }*/
-			Projectile.friendly = true;
 			if (Main.mouseLeft)
 			{
 				Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.DirectionTo(Main.MouseWorld) * 15, 0.05f);
