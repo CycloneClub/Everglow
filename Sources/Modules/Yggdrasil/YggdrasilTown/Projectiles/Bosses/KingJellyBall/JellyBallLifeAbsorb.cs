@@ -52,24 +52,13 @@ public class JellyBallLifeAbsorb : ModProjectile
 		}
 		if (Projectile.timeLeft == 30)
 		{
-			if (Absorbee.type == ModContent.NPCType<JellyBall>())
-			{
-				OwnerBoss.HealEffect(60);
-				OwnerBoss.life += 60;
-				if (OwnerBoss.life > OwnerBoss.lifeMax)
-				{
-					OwnerBoss.life = OwnerBoss.lifeMax;
-				}
-			}
+			int healAmount = Main.masterMode ? 110 : Main.expertMode ? 100 : 90;
 			if (Absorbee.type == ModContent.NPCType<GiantJellyBall>())
 			{
-				OwnerBoss.HealEffect(160);
-				OwnerBoss.life += 160;
-				if (OwnerBoss.life > OwnerBoss.lifeMax)
-				{
-					OwnerBoss.life = OwnerBoss.lifeMax;
-				}
+				healAmount *= 2;
 			}
+			OwnerBoss.HealEffect(healAmount);
+			OwnerBoss.life = Math.Min(OwnerBoss.life + healAmount, OwnerBoss.lifeMax);
 			if (Main.expertMode)
 			{
 				var largeJelly = NPC.NewNPCDirect(Projectile.GetSource_FromAI(), OwnerBoss.Center, ModContent.NPCType<GiantJellyBall>(), default, default, 127);

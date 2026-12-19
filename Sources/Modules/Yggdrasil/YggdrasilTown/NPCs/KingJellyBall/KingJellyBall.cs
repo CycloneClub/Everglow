@@ -108,8 +108,15 @@ public class KingJellyBall : ModNPC
 		KillJellyBall,
 	}
 
+	private ref float AbsorbCooldown => ref NPC.ai[0];
+
 	public override void AI()
 	{
+		if (AbsorbCooldown > 0)
+		{
+			AbsorbCooldown--;
+		}
+
 		NoReflectionTime++;
 		if (NoReflectionTime > 15)
 		{
@@ -133,7 +140,7 @@ public class KingJellyBall : ModNPC
 		{
 			ApproachTarget();
 			Vector2 toPlayer = player.Center - NPC.Center;
-			if (GetInteractableTargetCount(300, 1200) > 2 && Main.rand.NextBool((int)Math.Max(NPC.life / (float)NPC.lifeMax * 120, 10)) && NPC.life < NPC.lifeMax * 0.8f)
+			if (AbsorbCooldown <= 0 && GetInteractableTargetCount(300, 1200) > 2 && Main.rand.NextBool((int)Math.Max(NPC.life / (float)NPC.lifeMax * 120, 10)) && NPC.life < NPC.lifeMax * 0.8f)
 			{
 				State = (int)NPCState.AbsorbJellyBall;
 				NPC.localAI[0] = 0;
@@ -180,7 +187,7 @@ public class KingJellyBall : ModNPC
 			maxTime += 60;
 			if (NPC.localAI[0] >= maxTime)
 			{
-				State = (int)NPCState.Approach;
+				EndAbsorption();
 			}
 		}
 
@@ -311,9 +318,16 @@ public class KingJellyBall : ModNPC
 		{
 			if (AbsorbProjCount() <= 0)
 			{
-				State = (int)NPCState.Approach;
+				EndAbsorption();
 			}
 		}
+	}
+
+	private void EndAbsorption()
+	{
+		State = (int)NPCState.Approach;
+		AbsorbCooldown = 15 * 60;
+		NPC.netUpdate = true;
 	}
 
 	public int AbsorbProjCount()
