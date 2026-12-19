@@ -82,7 +82,7 @@ public class TrueDeathSickle_RightClick : ModProjectile
 			v1 = Vector3.Normalize(v1);
 			RotatedAxis = Vector3.Lerp(RotatedAxis, v1, 0.01f);
 		}
-		else if (Projectile.timeLeft < 120 - 20f / player.meleeSpeed)
+		else if (Projectile.timeLeft < 120 - 20f / player.GetTotalAttackSpeed(DamageClass.Melee))
 		{
 			Projectile.NewProjectile(Projectile.GetSource_FromAI(), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_Blade>(), (int)(Projectile.damage * 3.6), Projectile.knockBack, player.whoAmI, 250f, 0, Projectile.ai[2]);
 			Vector2 vel = (Main.MouseWorld - player.MountedCenter).SafeNormalize(Vector2.One) * 15f;

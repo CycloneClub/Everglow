@@ -33,14 +33,14 @@ public class TrueDeathSickle : ModItem
 			{
 				if (player.altFunctionUse != 2)
 				{
-					player.itemTime = (int)(Item.useTime / player.meleeSpeed);
-					player.itemAnimation = (int)(Item.useAnimation / player.meleeSpeed);
+					player.itemTime = (int)(Item.useTime / player.GetWeaponAttackSpeed(Item));
+					player.itemAnimation = (int)(Item.useAnimation / player.GetWeaponAttackSpeed(Item));
 					Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickleManager>(), player.GetWeaponDamage(Item), player.GetWeaponKnockback(Item), player.whoAmI);
 				}
 				else// 右键
 				{
-					player.itemTime = (int)(Item.useTime / player.meleeSpeed);
-					player.itemAnimation = (int)(Item.useAnimation / player.meleeSpeed);
+					player.itemTime = (int)(Item.useTime / player.GetWeaponAttackSpeed(Item));
+					player.itemAnimation = (int)(Item.useAnimation / player.GetWeaponAttackSpeed(Item));
 					if (Main.MouseWorld.X > player.Center.X)
 					{
 						player.direction = 1;

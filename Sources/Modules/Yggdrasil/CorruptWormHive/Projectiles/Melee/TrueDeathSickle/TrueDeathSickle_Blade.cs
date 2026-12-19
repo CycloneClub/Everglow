@@ -70,9 +70,10 @@ public class TrueDeathSickle_Blade : ModProjectile, IWarpProjectile_WarpStyle2, 
 		Projectile.Center = player.MountedCenter + Offset;
 		Projectile.friendly = true;
 		OldPosSpace.Add(SpacePos);
+		float meleeSpeed = player.GetTotalAttackSpeed(DamageClass.Melee);
 		Vector3 delta0 = SpacePos;
-		SpacePos = RodriguesRotate(SpacePos, RotatedAxis, Omega * (MathF.Log(player.meleeSpeed * MathF.E) + 1));
-		Projectile.ai[1] += Omega * (MathF.Log(player.meleeSpeed * MathF.E) + 1);
+		SpacePos = RodriguesRotate(SpacePos, RotatedAxis, Omega * (MathF.Log(meleeSpeed * MathF.E) + 1));
+		Projectile.ai[1] += Omega * (MathF.Log(meleeSpeed * MathF.E) + 1);
 		delta0 = SpacePos - delta0;
 		Omega *= 0.9f;
 		if (Projectile.timeLeft == 114)
@@ -85,7 +86,7 @@ public class TrueDeathSickle_Blade : ModProjectile, IWarpProjectile_WarpStyle2, 
 		{
 			player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, Projection2D(SpacePos, Vector2.zeroVector, 500, out size).ToRotation() - MathHelper.PiOver2);
 		}
-		TimeCounter += player.meleeSpeed - 1;
+		TimeCounter += meleeSpeed - 1;
 		if (TimeCounter > 1)
 		{
 			TimeCounter -= 1;

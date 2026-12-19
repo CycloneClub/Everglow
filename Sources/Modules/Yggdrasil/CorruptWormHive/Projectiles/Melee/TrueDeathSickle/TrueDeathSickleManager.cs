@@ -24,8 +24,13 @@ public class TrueDeathSickleManager : ModProjectile
 	public override void AI()
 	{
 		Player player = Main.player[Projectile.owner];
-		Projectile.ai[0] += player.meleeSpeed;
 		Item item = player.HeldItem;
+		if (item.type != ModContent.ItemType<Items.Weapons.TrueDeathSickle>())
+		{
+			Projectile.Kill();
+			return;
+		}
+		Projectile.ai[0] += player.GetWeaponAttackSpeed(item);
 		if (Projectile.ai[0] >= 0 && !AttackState[0])
 		{
 			SetPlayerDirection(player);
@@ -73,10 +78,6 @@ public class TrueDeathSickleManager : ModProjectile
 		if (Projectile.ai[0] > 120)
 		{
 			Reset();
-		}
-		if (player.HeldItem.type != ModContent.ItemType<Items.Weapons.TrueDeathSickle>())
-		{
-			Projectile.Kill();
 		}
 	}
 
