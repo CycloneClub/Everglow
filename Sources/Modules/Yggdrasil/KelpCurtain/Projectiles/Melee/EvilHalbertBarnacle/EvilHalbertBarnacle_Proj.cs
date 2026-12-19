@@ -126,7 +126,7 @@ public class EvilHalbertBarnacle_Proj : MeleeProj
 		Player player = Main.player[Projectile.owner];
 
 		// Melee time parameter, the faster, the smaller.
-		float meleeTime = 1f / player.meleeSpeed;
+		float meleeTime = 1f / player.GetTotalAttackSpeed(DamageClass.Melee);
 		if (currantAttackType == 0)
 		{
 			NoWeapon = false;

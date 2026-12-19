@@ -44,7 +44,7 @@ public class EvilHalbertBarnacle : ModItem
 					if (player.ownedProjectileCounts[ModContent.ProjectileType<EvilHalbertBarnacle_Proj_Shuttle>()] <= 0)
 					{
 						State = 1;
-						Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<EvilHalbertBarnacle_ShootShuttle>(), player.GetWeaponDamage(Item), Item.knockBack, player.whoAmI);
+						Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<EvilHalbertBarnacle_ShootShuttle>(), player.GetWeaponDamage(Item), player.GetWeaponKnockback(Item, 2.4f), player.whoAmI);
 					}
 				}
 			}

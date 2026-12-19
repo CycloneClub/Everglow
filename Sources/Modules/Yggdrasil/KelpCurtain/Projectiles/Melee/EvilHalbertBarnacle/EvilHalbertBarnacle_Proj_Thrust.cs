@@ -39,7 +39,7 @@ public class EvilHalbertBarnacle_Proj_Thrust : ModProjectile
 			Projectile.rotation -= MathHelper.PiOver2;
 		}
 		Player player = Main.player[Projectile.owner];
-		int duration = (int)(14 / player.meleeSpeed);
+		int duration = (int)(14 / player.GetTotalAttackSpeed(DamageClass.Melee));
 
 		player.heldProj = Projectile.whoAmI;
 
@@ -117,7 +117,7 @@ public class EvilHalbertBarnacle_Proj_Thrust : ModProjectile
 		float timeEffectValue = (float)(Main.timeForVisualEffects * 0.06f) + Projectile.whoAmI * 0.27f;
 
 		Player player = Main.player[Projectile.owner];
-		int duration = (int)(14 / player.meleeSpeed);
+		int duration = (int)(14 / player.GetTotalAttackSpeed(DamageClass.Melee));
 		float progress2;
 		float halfDuration = duration * 0.5f;
 		if (Projectile.timeLeft < halfDuration)
