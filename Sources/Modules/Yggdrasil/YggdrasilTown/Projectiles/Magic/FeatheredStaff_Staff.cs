@@ -25,6 +25,12 @@ public class FeatheredStaff_Staff : ModProjectile
 
 	public override void AI()
 	{
+		if (!Owner.active || Owner.dead || Owner.HeldItem.type != ModContent.ItemType<Items.Weapons.Auburn.FeatheredStaff>())
+		{
+			Projectile.Kill();
+			return;
+		}
+
 		Owner.heldProj = Projectile.whoAmI;
 		Owner.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, Projectile.rotation - MathF.PI * 0.75f);
 
@@ -37,7 +43,7 @@ public class FeatheredStaff_Staff : ModProjectile
 			Projectile.rotation = (float)(Math.Atan2(MouseToPlayer.Y, MouseToPlayer.X) + Math.PI * 0.25);
 			Projectile.Center = Owner.MountedCenter + Vector2.Normalize(MouseToPlayer) * 28f + new Vector2(0, 0);
 			Projectile.velocity *= 0;
-			if (Owner.itemTime == Owner.itemTimeMax - 1)
+			if (Projectile.owner == Main.myPlayer && Owner.itemTime == Owner.itemTimeMax - 1)
 			{
 				Shoot();
 			}
@@ -45,7 +51,7 @@ public class FeatheredStaff_Staff : ModProjectile
 			{
 				if (Owner.ItemCheck_PayMana(Owner.HeldItem, true))
 				{
-					Owner.itemTime = Owner.itemTimeMax;
+					Owner.SetItemTime(CombinedHooks.TotalUseTime(Owner.HeldItem.useTime, Owner, Owner.HeldItem));
 				}
 				else
 				{
@@ -72,7 +78,7 @@ public class FeatheredStaff_Staff : ModProjectile
 		float knockback = Owner.GetWeaponKnockback(item);
 		for (int i = 0; i < projectileNumber; i++)
 		{
-			Vector2 shootDirection = Vector2.Normalize(Main.MouseWorld - Owner.position) * item.shootSpeed;
+			Vector2 shootDirection = Vector2.Normalize(OwnerMouseWorld - Owner.position) * item.shootSpeed;
 			Projectile.NewProjectile(
 				Owner.GetSource_ItemUse(item),
 				Owner.Center + shootDirection * 3 * Projectile.scale,

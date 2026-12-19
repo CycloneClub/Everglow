@@ -59,11 +59,15 @@ public class VitalizedRocksProj : ModProjectile
 			Projectile.ai[1] -= 0.66f;
 		}
 		Projectile.Center = Vector2.Lerp(Projectile.Center, player.Center + new Vector2(player.direction * 2, MathF.Sin((float)Main.timeForVisualEffects / 20)) * 20, 0.2f);
-		if (timer <= 0 && player.controlUseItem && player.HeldItem.type == ModContent.ItemType<Items.Weapons.RockElemental.VitalizedRocks>() && player.CheckMana(player.HeldItem.mana, true))
+		if (Projectile.owner == Main.myPlayer && timer <= 0 && player.controlUseItem && player.HeldItem.type == ModContent.ItemType<Items.Weapons.RockElemental.VitalizedRocks>() && player.CheckMana(player.HeldItem, pay: true))
 		{
-			timer = 36;
-			player.itemTime = 39;
-			player.itemAnimation = 39;
+			Item item = player.HeldItem;
+			int damage = player.GetWeaponDamage(item);
+			float knockback = player.GetWeaponKnockback(item);
+			timer = CombinedHooks.TotalUseTime(36, player, item);
+			player.SetItemTime(CombinedHooks.TotalUseTime(39, player, item));
+			player.itemAnimation = player.itemTime;
+			player.ItemCheck_ApplyManaRegenDelay(item);
 			if (Main.MouseWorld.X > player.Center.X)
 			{
 				player.direction = 1;
@@ -122,7 +126,7 @@ public class VitalizedRocksProj : ModProjectile
 						}
 					}
 				}
-				Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Pos, toMouse * speed, type, (int)(Projectile.damage * damageScale), Projectile.knockBack, player.whoAmI);
+				Projectile.NewProjectileDirect(player.GetSource_ItemUse(item), Pos, toMouse * speed, type, (int)(damage * damageScale), knockback, player.whoAmI);
 				switch (Main.rand.Next(4))
 				{
 					case 0:
