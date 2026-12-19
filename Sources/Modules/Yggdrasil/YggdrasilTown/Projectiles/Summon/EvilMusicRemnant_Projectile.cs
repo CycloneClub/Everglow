@@ -235,7 +235,8 @@ public class EvilMusicRemnant_Projectile : ModProjectile
 			}
 		}
 
-		var index = Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.Zero, minionProjType, Projectile.damage / 2, Projectile.knockBack, Projectile.owner, owner.ownedProjectileCounts[minionProjType] + 1);
+		// The note deals half weapon damage and the minion deals half of that. tML applies minion bonuses each tick.
+		Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.Zero, minionProjType, Projectile.originalDamage / 4, Projectile.knockBack, Projectile.owner, owner.ownedProjectileCounts[minionProjType] + 1);
 		owner.AddBuff(ModContent.BuffType<Buffs.EvilMusicRemnant>(), 30);
 	}
 

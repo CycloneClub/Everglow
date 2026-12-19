@@ -105,7 +105,7 @@ public class VortexVanquisher : MeleeProj, IBloomProjectile
 			if (addHeadRotation >= 0.57f)
 				addHeadRotation = 0.57f;
 		}*/
-		float timeMul = 1f / player.meleeSpeed;
+		float timeMul = 1f / player.GetTotalAttackSpeed(DamageClass.Melee);
 
 		if (currantAttackType == 0)
 		{

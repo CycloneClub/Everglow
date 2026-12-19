@@ -27,7 +27,7 @@ public class MothBuffTarget : GlobalNPC
 	{
 		if (npc.HasBuff(ModContent.BuffType<OnMoth>()))
 		{
-			if (projectile.DamageType == DamageClass.Summon)
+			if (projectile.DamageType == DamageClass.Summon || projectile.DamageType == DamageClass.SummonMeleeSpeed)
 			{
 				float velocityValue = MathF.Log(npc.velocity.Length() + 1) / 10f;
 				if (!npc.collideX && !npc.collideY)

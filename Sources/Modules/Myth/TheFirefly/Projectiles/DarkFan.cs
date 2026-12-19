@@ -73,9 +73,9 @@ internal class DarkFan : ModProjectile
 			dir = true;
 		}
 		Vector2 v0 = v_1.RotatedBy(1.6 / 170d * Math.PI * (200 - Projectile.timeLeft));
-		if (Projectile.timeLeft < 30)
+		bool finalSwing = Projectile.timeLeft < 30;
+		if (finalSwing)
 		{
-			Projectile.Kill();
 			v0 = v_1.RotatedBy(1.6 * Math.PI);
 		}
 		Projectile.spriteDirection = pdir;
@@ -114,9 +114,14 @@ internal class DarkFan : ModProjectile
 			Projectile.timeLeft = 70;
 		}
 		int frequency = 270 / (2 + player.maxMinions);
-		if (Projectile.timeLeft % frequency == 0)
+		// Spawn the last butterfly before Kill frees the fan's slot and its inherited stats.
+		if (finalSwing || Projectile.timeLeft % frequency == 0)
 		{
 			Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), player.Center, (v1 + new Vector2(29, 29)) / 8f, ModContent.ProjectileType<GlowingButterfly>(), Projectile.damage / 3 * 2, Projectile.knockBack, player.whoAmI, Main.rand.Next(2), 0f);
+		}
+		if (finalSwing)
+		{
+			Projectile.Kill();
 		}
 	}
 

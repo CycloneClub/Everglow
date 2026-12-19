@@ -38,7 +38,7 @@ public class VortexVanquisherThump : ModProjectile
 	public override void AI()
 	{
 		Player player = Main.player[Projectile.owner];
-		Projectile.extraUpdates = (int)(10 * player.meleeSpeed);
+		Projectile.extraUpdates = (int)(10 * player.GetTotalAttackSpeed(DamageClass.Melee));
 		if (Projectile.timeLeft % 40 == 0)
 		{
 			StrikeDown();

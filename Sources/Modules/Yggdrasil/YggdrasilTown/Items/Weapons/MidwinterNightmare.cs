@@ -53,8 +53,7 @@ public class MidwinterNightmare : ModItem
 		}
 
 		Vector2 pos = new Vector2(Main.mouseX + Main.screenPosition.X, tileY * 16 + 8);
-		int p = Projectile.NewProjectile(source, pos, Vector2.Zero, type, damage, knockback, player.whoAmI);
-		Main.projectile[p].originalDamage = damage;
+		Projectile.NewProjectile(source, pos, Vector2.Zero, type, damage, knockback, player.whoAmI);
 		player.UpdateMaxTurrets();
 
 		return false;

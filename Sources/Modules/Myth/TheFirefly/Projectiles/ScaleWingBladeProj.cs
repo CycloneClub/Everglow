@@ -88,7 +88,7 @@ public class ScaleWingBladeProj : MeleeProj
 		TestPlayerDrawer Tplayer = player.GetModPlayer<TestPlayerDrawer>();
 		Tplayer.HideLeg = true;
 		useSlash = true;
-		float timeMul = 1f / player.meleeSpeed;
+		float timeMul = 1f / player.GetTotalAttackSpeed(DamageClass.Melee);
 
 		Vector2 vToMouse = Main.MouseWorld - player.Top;
 		float AddHeadRotation = (float)Math.Atan2(vToMouse.Y, vToMouse.X) + (1 - player.direction) * 1.57f;
