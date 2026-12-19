@@ -117,6 +117,7 @@ public class MothMiddleBullet : TrailingProjectile
 
 	public override void DestroyEntityEffect()
 	{
-		Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<MothBulletExplosion>(), 18, 3, Projectile.owner, 10f);
+		int explosionDamage = Main.masterMode ? 13 : Main.expertMode ? 15 : 18;
+		Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<MothBulletExplosion>(), explosionDamage, 3, Projectile.owner, 10f);
 	}
 }

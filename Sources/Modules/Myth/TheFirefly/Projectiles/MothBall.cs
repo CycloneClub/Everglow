@@ -101,7 +101,8 @@ public class MothBall : ModProjectile
 
 	public override void OnKill(int timeLeft)
 	{
-		Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<MothBallExplosion>(), 22, 3, Projectile.owner, 60f);
+		int explosionDamage = Main.masterMode ? 16 : Main.expertMode ? 18 : 22;
+		Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<MothBallExplosion>(), explosionDamage, 3, Projectile.owner, 60f);
 		if (Main.masterMode)
 		{
 			for (int h = 0; h < 6; h++)

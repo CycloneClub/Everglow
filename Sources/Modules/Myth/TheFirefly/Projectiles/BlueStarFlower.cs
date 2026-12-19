@@ -122,6 +122,7 @@ public class BlueStarFlower : ModProjectile
 		GenerateSmog(12);
 		GenerateFire(20);
 		GenerateSpark(12);
+		int rainDamage = Main.expertMode ? 8 : 9;
 		int style = Main.rand.Next(3);
 		float r = Main.rand.NextFloat() * 10;
 		if (style == 0)
@@ -132,7 +133,7 @@ public class BlueStarFlower : ModProjectile
 				for (int j = -3; j <= 3; j++)
 				{
 					Vector2 v = new Vector2(0.1f + j * 0.11f, 0).RotatedBy(j * 0.15f + i * MathHelper.TwoPi / c + r);
-					Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, v, ModContent.ProjectileType<BlackCorruptRain3>(), Projectile.damage / 2, 0f, Projectile.owner, Main.rand.NextFloat(MathF.PI * 2)); // Originally: NPC.damage / 5
+					Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, v, ModContent.ProjectileType<BlackCorruptRain3>(), rainDamage, 0f, Projectile.owner, Main.rand.NextFloat(MathF.PI * 2));
 				}
 			}
 		}
@@ -143,7 +144,7 @@ public class BlueStarFlower : ModProjectile
 				for (int i = 0; i < 40; i++)
 				{
 					Vector2 v = new Vector2(0.1f + i % 5 / 16f, 0).RotatedBy(i * MathHelper.TwoPi / 40 + r);
-					Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, v, ModContent.ProjectileType<BlackCorruptRain3>(), Projectile.damage / 2, 0f, Projectile.owner, Main.rand.NextFloat(MathF.PI * 2));
+					Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, v, ModContent.ProjectileType<BlackCorruptRain3>(), rainDamage, 0f, Projectile.owner, Main.rand.NextFloat(MathF.PI * 2));
 				}
 			}
 			else
@@ -151,7 +152,7 @@ public class BlueStarFlower : ModProjectile
 				for (int i = 0; i < 30; i++)
 				{
 					Vector2 v = new Vector2(0.1f + i % 5 / 16f, 0).RotatedBy(i * MathHelper.TwoPi / 30 + r);
-					Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, v, ModContent.ProjectileType<BlackCorruptRain3>(), Projectile.damage / 2, 0f, Projectile.owner, Main.rand.NextFloat(MathF.PI * 2));
+					Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, v, ModContent.ProjectileType<BlackCorruptRain3>(), rainDamage, 0f, Projectile.owner, Main.rand.NextFloat(MathF.PI * 2));
 				}
 			}
 		}
@@ -161,7 +162,7 @@ public class BlueStarFlower : ModProjectile
 			for (int i = 0; i < c; i++)
 			{
 				Vector2 v = new Vector2(0.18f + (float)Math.Sin(i * MathHelper.TwoPi / 10) * 0.17f, 0).RotatedBy(i * MathHelper.TwoPi / c + r);
-				Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, v, ModContent.ProjectileType<BlackCorruptRain3>(), Projectile.damage / 2, 0f, Projectile.owner, Main.rand.NextFloat(MathF.PI * 2));
+				Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, v, ModContent.ProjectileType<BlackCorruptRain3>(), rainDamage, 0f, Projectile.owner, Main.rand.NextFloat(MathF.PI * 2));
 			}
 		}
 		if (Main.masterMode)
