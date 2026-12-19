@@ -12,17 +12,11 @@ public class JellyBallLifeAbsorb : ModProjectile
 	public NPC OwnerBoss;
 	public NPC Absorbee;
 
+	internal static int DurationTicks => (Main.masterMode ? 12 : Main.expertMode ? 13 : 15) * 60;
+
 	public override void SetDefaults()
 	{
-		Projectile.timeLeft = 1440;
-		if (Main.expertMode)
-		{
-			Projectile.timeLeft = 1230;
-		}
-		if (Main.masterMode)
-		{
-			Projectile.timeLeft = 1200;
-		}
+		Projectile.timeLeft = DurationTicks;
 		Projectile.aiStyle = -1;
 		Projectile.friendly = false;
 		Projectile.hostile = true;
@@ -52,7 +46,7 @@ public class JellyBallLifeAbsorb : ModProjectile
 		}
 		if (Projectile.timeLeft == 30)
 		{
-			int healAmount = Main.masterMode ? 110 : Main.expertMode ? 100 : 90;
+			int healAmount = Main.masterMode ? 220 : Main.expertMode ? 200 : 180;
 			if (Absorbee.type == ModContent.NPCType<GiantJellyBall>())
 			{
 				healAmount *= 2;

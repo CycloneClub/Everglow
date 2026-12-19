@@ -175,17 +175,7 @@ public class KingJellyBall : ModNPC
 		{
 			AbsorbJellyBall();
 			NPC.localAI[0]++;
-			int maxTime = 1440;
-			if (Main.expertMode)
-			{
-				maxTime = 1230;
-			}
-			if (Main.masterMode)
-			{
-				maxTime = 1200;
-			}
-			maxTime += 60;
-			if (NPC.localAI[0] >= maxTime)
+			if (NPC.localAI[0] >= JellyBallLifeAbsorb.DurationTicks + 60)
 			{
 				EndAbsorption();
 			}
