@@ -771,11 +771,11 @@ public class BloodTusk : ModNPC
 		NPC.defense = 16;
 		if (Main.expertMode)
 		{
-			NPC.defense = 20;
+			NPC.defense = 18;
 		}
 		if (Main.masterMode)
 		{
-			NPC.defense = 24;
+			NPC.defense = 20;
 		}
 		ShaderDrawPieceSequence = [.. DrawPieceSequence];
 		DrawPieceSequence = [.. Phase2Pieces];
@@ -812,7 +812,7 @@ public class BloodTusk : ModNPC
 		}
 		if (Main.masterMode)
 		{
-			cowerTime = 10;
+			cowerTime = 15;
 		}
 		for (int i = 0; i <= cowerTime; i++)
 		{
@@ -1270,13 +1270,13 @@ public class BloodTusk : ModNPC
 	public uint GetWatingTime(int time_orig)
 	{
 		uint waitTime = (uint)time_orig;
-		if (Main.expertMode)
-		{
-			waitTime = (uint)(waitTime * 0.8f);
-		}
 		if (Main.masterMode)
 		{
-			waitTime = (uint)(waitTime * 0.5f);
+			waitTime = (uint)(waitTime * 0.6f);
+		}
+		else if (Main.expertMode)
+		{
+			waitTime = (uint)(waitTime * 0.8f);
 		}
 		return waitTime;
 	}
