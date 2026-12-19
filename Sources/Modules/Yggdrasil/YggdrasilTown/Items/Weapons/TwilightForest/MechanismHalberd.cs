@@ -40,7 +40,7 @@ public class MechanismHalberd : ModItem
 						player.Center, Vector2.Zero,
 						ModContent.ProjectileType<MechanismHalberd_Proj>(),
 						player.GetWeaponDamage(Item),
-						Item.knockBack, player.whoAmI);
+						player.GetWeaponKnockback(Item), player.whoAmI);
 				}
 			}
 			return false;

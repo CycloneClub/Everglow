@@ -33,7 +33,7 @@ internal class EvilChrysalis : ModProjectile
 		if (Projectile.timeLeft == 75)
 		{
 			player.AddBuff(ModContent.BuffType<GlowMothBuff>(), 18000);
-			var p = Projectile.NewProjectileDirect(Terraria.Entity.InheritSource(Projectile), player.Bottom + new Vector2(Main.rand.NextFloat(-60, 60), -5), new Vector2(0, Main.rand.NextFloat(-8, -2)), ModContent.ProjectileType<GlowMoth>(), Projectile.damage, Projectile.knockBack, player.whoAmI, Main.rand.NextFloat(0, 200f), Main.rand.NextFloat(0, 200f));
+			var p = Projectile.NewProjectileDirect(Terraria.Entity.InheritSource(Projectile), player.Bottom + new Vector2(Main.rand.NextFloat(-60, 60), -5), new Vector2(0, Main.rand.NextFloat(-8, -2)), ModContent.ProjectileType<GlowMoth>(), Projectile.originalDamage, Projectile.knockBack, player.whoAmI, Main.rand.NextFloat(0, 200f), Main.rand.NextFloat(0, 200f));
 			p.damage /= 400;
 
 			for (int f = 0; f < 12; f++)

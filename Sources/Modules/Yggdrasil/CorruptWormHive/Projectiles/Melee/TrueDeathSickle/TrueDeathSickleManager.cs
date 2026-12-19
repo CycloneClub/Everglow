@@ -29,19 +29,19 @@ public class TrueDeathSickleManager : ModProjectile
 		if (Projectile.ai[0] >= 0 && !AttackState[0])
 		{
 			SetPlayerDirection(player);
-			Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_Blade>(), (int)(player.GetWeaponDamage(item) * 2.6f), item.knockBack, player.whoAmI, 240f, 0, -Main.rand.NextFloat(0.0f, 0.3f));
+			Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_Blade>(), (int)(player.GetWeaponDamage(item) * 2.6f), player.GetWeaponKnockback(item), player.whoAmI, 240f, 0, -Main.rand.NextFloat(0.0f, 0.3f));
 			AttackState[0] = true;
 		}
 		if (Projectile.ai[0] >= 30 && !AttackState[1])
 		{
 			SetPlayerDirection(player);
-			Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_Blade>(), (int)(player.GetWeaponDamage(item) * 2.9f), item.knockBack, player.whoAmI, 240f, 0, -Main.rand.NextFloat(0.4f, 0.5f));
+			Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_Blade>(), (int)(player.GetWeaponDamage(item) * 2.9f), player.GetWeaponKnockback(item), player.whoAmI, 240f, 0, -Main.rand.NextFloat(0.4f, 0.5f));
 			AttackState[1] = true;
 		}
 		if (Projectile.ai[0] >= 48 && !AttackState[2])
 		{
 			SetPlayerDirection(player);
-			var proj = Projectile.NewProjectileDirect(player.GetSource_ItemUse(item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_Blade>(), (int)(player.GetWeaponDamage(item) * 1.4f), item.knockBack, player.whoAmI, 240f, 0, -Main.rand.NextFloat(0f, 0.05f));
+			var proj = Projectile.NewProjectileDirect(player.GetSource_ItemUse(item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_Blade>(), (int)(player.GetWeaponDamage(item) * 1.4f), player.GetWeaponKnockback(item), player.whoAmI, 240f, 0, -Main.rand.NextFloat(0f, 0.05f));
 			var tDSB = proj.ModProjectile as TrueDeathSickle_Blade;
 			tDSB.NoSickleSelf = true;
 			AttackState[2] = true;
@@ -49,7 +49,7 @@ public class TrueDeathSickleManager : ModProjectile
 		if (Projectile.ai[0] >= 54 && !AttackState[3])
 		{
 			SetPlayerDirection(player);
-			var proj = Projectile.NewProjectileDirect(player.GetSource_ItemUse(item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_Blade>(), (int)(player.GetWeaponDamage(item) * 1.1f), item.knockBack, player.whoAmI, 240f, 0.7f, -Main.rand.NextFloat(0.1f, 0.2f));
+			var proj = Projectile.NewProjectileDirect(player.GetSource_ItemUse(item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_Blade>(), (int)(player.GetWeaponDamage(item) * 1.1f), player.GetWeaponKnockback(item), player.whoAmI, 240f, 0.7f, -Main.rand.NextFloat(0.1f, 0.2f));
 			var tDSB = proj.ModProjectile as TrueDeathSickle_Blade;
 			tDSB.NoSickleSelf = true;
 			AttackState[3] = true;
@@ -57,13 +57,13 @@ public class TrueDeathSickleManager : ModProjectile
 		if (Projectile.ai[0] >= 60 && !AttackState[4])
 		{
 			SetPlayerDirection(player);
-			Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_Blade>(), (int)(player.GetWeaponDamage(item) * 1.1f), item.knockBack, player.whoAmI, 240f, -0.7f, -Main.rand.NextFloat(0.1f, 0.2f));
+			Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_Blade>(), (int)(player.GetWeaponDamage(item) * 1.1f), player.GetWeaponKnockback(item), player.whoAmI, 240f, -0.7f, -Main.rand.NextFloat(0.1f, 0.2f));
 			AttackState[4] = true;
 		}
 		if (Projectile.ai[0] >= 95 && !AttackState[5])
 		{
 			SetPlayerDirection(player);
-			var proj = Projectile.NewProjectileDirect(player.GetSource_ItemUse(item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_Blade>(), (int)(player.GetWeaponDamage(item) * 3.4f), item.knockBack, player.whoAmI, 240f, 0, -5);
+			var proj = Projectile.NewProjectileDirect(player.GetSource_ItemUse(item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_Blade>(), (int)(player.GetWeaponDamage(item) * 3.4f), player.GetWeaponKnockback(item), player.whoAmI, 240f, 0, -5);
 			AttackState[5] = true;
 		}
 		if (player.controlUseItem)

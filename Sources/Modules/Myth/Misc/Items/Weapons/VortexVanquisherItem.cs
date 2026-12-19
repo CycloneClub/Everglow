@@ -93,13 +93,13 @@ public class VortexVanquisherItem : ModItem
 					{
 						coolTimeForQ = 10;
 					}
-					Projectile PlanetBeFall = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), /*Main.MouseWorld*/new Vector2(player.Center.X, Main.MouseWorld.Y - 1500), Vector2.Zero, ModContent.ProjectileType<PlanetBeFall_Proj>(), Item.damage * 27, Item.knockBack * 10, player.whoAmI);
+					Projectile PlanetBeFall = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), /*Main.MouseWorld*/new Vector2(player.Center.X, Main.MouseWorld.Y - 1500), Vector2.Zero, ModContent.ProjectileType<PlanetBeFall_Proj>(), player.GetWeaponDamage(Item) * 27, player.GetWeaponKnockback(Item) * 10, player.whoAmI);
 				}
 				if (player.altFunctionUse != 2)
 				{
 					if (LeftClick && !Main.mouseLeft)
 					{
-						Projectile proj = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<VortexVanquisher>(), player.GetWeaponDamage(Item), Item.knockBack, player.whoAmI);
+						Projectile proj = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<VortexVanquisher>(), player.GetWeaponDamage(Item), player.GetWeaponKnockback(Item), player.whoAmI);
 						proj.scale *= Item.scale;
 					}
 				}
@@ -130,7 +130,7 @@ public class VortexVanquisherItem : ModItem
 					}
 					if (!HasProj)
 					{
-						Projectile proj2 = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<GoldShield>(), player.GetWeaponDamage(Item), Item.knockBack, player.whoAmI);
+						Projectile proj2 = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<GoldShield>(), player.GetWeaponDamage(Item), player.GetWeaponKnockback(Item), player.whoAmI);
 						proj2.ai[1] = player.statLifeMax * 0.6f; // 盾量
 						Projectile subProj = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.zeroVector, ModContent.ProjectileType<GoldShield_BackTextureSubProj>(), 0, 0, player.whoAmI);
 						if (subProj != null)
@@ -189,7 +189,7 @@ public class VortexVanquisherItem : ModItem
 						return;
 					}
 
-					Projectile p0 = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), CheckPoint, Vector2.Zero, ModContent.ProjectileType<StonePost>(), Item.damage / 3, 0, player.whoAmI, 1);
+					Projectile p0 = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), CheckPoint, Vector2.Zero, ModContent.ProjectileType<StonePost>(), player.GetWeaponDamage(Item) / 3, 0, player.whoAmI, 1);
 					float Angle = (float)Math.Atan2(TotalVector.Y, TotalVector.X);
 					p0.rotation = (float)(Angle - Math.PI * 1.5);
 				}
@@ -201,7 +201,7 @@ public class VortexVanquisherItem : ModItem
 				{
 					int playerdir = Main.MouseWorld.X > player.Center.X ? 1 : -1;
 					player.direction = playerdir;
-					Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, new Vector2(Math.Sign(Main.MouseWorld.X - player.Center.X), 0), ModContent.ProjectileType<VortexVanquisherThump>(), Item.damage, 0, player.whoAmI); // Original: Item.damage * 6
+					Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, new Vector2(Math.Sign(Main.MouseWorld.X - player.Center.X), 0), ModContent.ProjectileType<VortexVanquisherThump>(), player.GetWeaponDamage(Item), 0, player.whoAmI);
 					clickTime = 0;
 				}
 			}

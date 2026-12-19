@@ -31,7 +31,7 @@ public class HandheldCircularSaw : ModItem
 		{
 			if (Main.myPlayer == player.whoAmI)
 			{
-				var p0 = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<HandheldCircularSaw_Proj>(), player.GetWeaponDamage(Item), Item.knockBack, player.whoAmI);
+				var p0 = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<HandheldCircularSaw_Proj>(), player.GetWeaponDamage(Item), player.GetWeaponKnockback(Item), player.whoAmI);
 				Vector2 mouseToPlayer = Main.MouseWorld - player.MountedCenter;
 				mouseToPlayer = Vector2.Normalize(mouseToPlayer);
 				p0.rotation = mouseToPlayer.ToRotation() + MathHelper.PiOver4;

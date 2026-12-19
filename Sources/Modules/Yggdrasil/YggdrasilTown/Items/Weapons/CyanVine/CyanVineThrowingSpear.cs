@@ -70,7 +70,7 @@ public class CyanVineThrowingSpear : ModItem
 		}
 		if (!hasTarget && !player.controlUseItem)
 		{
-			Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.zeroVector, ModContent.ProjectileType<CyanVineThrowingSpear_Proj>(), Item.damage, Item.knockBack, player.whoAmI);
+			Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.zeroVector, ModContent.ProjectileType<CyanVineThrowingSpear_Proj>(), player.GetWeaponDamage(Item), player.GetWeaponKnockback(Item), player.whoAmI);
 		}
 	}
 }

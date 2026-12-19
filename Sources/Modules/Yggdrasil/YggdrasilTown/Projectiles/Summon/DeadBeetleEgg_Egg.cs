@@ -49,7 +49,7 @@ public class DeadBeetleEgg_Egg : ModProjectile
 	{
 		Vector2 addVel = Owner.velocity;
 		Owner.AddBuff(ModContent.BuffType<DeadBeetleEggBuff>(), 1800000);
-		Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, new Vector2(Owner.direction * 4, -6) + addVel, ModContent.ProjectileType<DeadBeetleEgg_Beetle>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+		Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, new Vector2(Owner.direction * 4, -6) + addVel, ModContent.ProjectileType<DeadBeetleEgg_Beetle>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
 		for (int i = 0; i < 10; i++)
 		{
 			var dust = Dust.NewDustDirect(Projectile.Center - new Vector2(4), 16, 8, ModContent.DustType<DeadBeetleEgg_FragileShell>());

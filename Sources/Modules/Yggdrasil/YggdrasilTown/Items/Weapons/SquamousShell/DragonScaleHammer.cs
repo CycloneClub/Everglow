@@ -42,7 +42,7 @@ public class DragonScaleHammer : ModItem
 					Item.noUseGraphic = true;
 					Item.autoReuse = false;
 					Item.hammer = 0;
-					var proj = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<DragonScaleHammerProj>(), player.GetWeaponDamage(Item), Item.knockBack, player.whoAmI);
+					var proj = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<DragonScaleHammerProj>(), player.GetWeaponDamage(Item), player.GetWeaponKnockback(Item), player.whoAmI);
 					proj.netUpdate2 = true;
 				}
 			}

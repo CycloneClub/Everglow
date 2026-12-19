@@ -46,7 +46,7 @@ internal class DreamWeaverBook : MagicBookProjectile
 			{
 				UseCount = 0;
 			}
-			Projectile.NewProjectileDirect(player.GetSource_ItemUse(player.HeldItem), Projectile.Center + velocity * -2 + new Vector2(0, -10), velocity, ModContent.ProjectileType<DreamWeaverII>(), player.GetWeaponDamage(player.HeldItem) * 3 / 2, player.HeldItem.knockBack, player.whoAmI);
+			Projectile.NewProjectileDirect(player.GetSource_ItemUse(player.HeldItem), Projectile.Center + velocity * -2 + new Vector2(0, -10), velocity, ModContent.ProjectileType<DreamWeaverII>(), player.GetWeaponDamage(player.HeldItem) * 3 / 2, player.GetWeaponKnockback(player.HeldItem), player.whoAmI);
 		}
 	}
 }

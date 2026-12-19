@@ -162,10 +162,12 @@ public class EyeOfAnabiosis_Weapon : ModProjectile
 			if (manaCostPaid)
 			{
 				Vector2 projVelocity = Vector2.Normalize(OwnerMouseWorld - HangingItemPos) * HeldItem.shootSpeed;
+				int damage = Owner.GetWeaponDamage(HeldItem);
+				float knockback = Owner.GetWeaponKnockback(HeldItem);
 
 				for (int i = 0; i < MaxTargetCount; i++)
 				{
-					var proj = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse(HeldItem), HangingItemPos, projVelocity.RotatedBy(Main.rand.NextFloat(-ProjectileRandomRotation, ProjectileRandomRotation)), ModContent.ProjectileType<EyeOfAnabiosis_Projectile>(), HeldItem.damage, HeldItem.knockBack, Projectile.owner);
+					var proj = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse(HeldItem), HangingItemPos, projVelocity.RotatedBy(Main.rand.NextFloat(-ProjectileRandomRotation, ProjectileRandomRotation)), ModContent.ProjectileType<EyeOfAnabiosis_Projectile>(), damage, knockback, Projectile.owner);
 					proj.frame = Main.rand.Next(4);
 				}
 

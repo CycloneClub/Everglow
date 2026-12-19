@@ -68,6 +68,8 @@ public class FeatheredStaff_Staff : ModProjectile
 		SoundEngine.PlaySound(SoundID.Item20, Projectile.Center);
 		int projectileNumber = 2;
 		Item item = Owner.HeldItem;
+		int damage = Owner.GetWeaponDamage(item);
+		float knockback = Owner.GetWeaponKnockback(item);
 		for (int i = 0; i < projectileNumber; i++)
 		{
 			Vector2 shootDirection = Vector2.Normalize(Main.MouseWorld - Owner.position) * item.shootSpeed;
@@ -76,8 +78,8 @@ public class FeatheredStaff_Staff : ModProjectile
 				Owner.Center + shootDirection * 3 * Projectile.scale,
 				shootDirection.RotatedByRandom(MathHelper.ToRadians(15)),
 				ModContent.ProjectileType<FeatheredStaff>(),
-				item.damage,
-				item.knockBack,
+				damage,
+				knockback,
 				Owner.whoAmI,
 				0,
 				Main.rand.Next(20));

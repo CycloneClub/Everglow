@@ -35,7 +35,7 @@ public class TrueDeathSickle : ModItem
 				{
 					player.itemTime = (int)(Item.useTime / player.meleeSpeed);
 					player.itemAnimation = (int)(Item.useAnimation / player.meleeSpeed);
-					Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickleManager>(), player.GetWeaponDamage(Item), Item.knockBack, player.whoAmI);
+					Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickleManager>(), player.GetWeaponDamage(Item), player.GetWeaponKnockback(Item), player.whoAmI);
 				}
 				else// 右键
 				{
@@ -49,7 +49,7 @@ public class TrueDeathSickle : ModItem
 					{
 						player.direction = -1;
 					}
-					Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_RightClick>(), player.GetWeaponDamage(Item), Item.knockBack, player.whoAmI, 250, 0, 0.5f * player.direction);
+					Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_RightClick>(), player.GetWeaponDamage(Item), player.GetWeaponKnockback(Item), player.whoAmI, 250, 0, 0.5f * player.direction);
 				}
 			}
 			return false;

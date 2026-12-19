@@ -31,7 +31,7 @@ public class ShadowEulogist : ModItem
 	{
 		if (Main.myPlayer == player.whoAmI)
 		{
-			Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<ShadowEulogistProj>(), player.GetWeaponDamage(Item), Item.knockBack, player.whoAmI);
+			Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<ShadowEulogistProj>(), player.GetWeaponDamage(Item), player.GetWeaponKnockback(Item), player.whoAmI);
 		}
 		return base.CanUseItem(player);
 	}
