@@ -43,7 +43,7 @@ public class MossySpellBook : MagicBookProjectile
 				Projectile.Kill();
 			}
 		}
-		if (player.itemTime == 2 && player.HeldItem.type == ItemType)
+		if (Projectile.owner == Main.myPlayer && player.itemTime == 2 && player.HeldItem.type == ItemType)
 		{
 			Projectile.NewProjectileDirect(player.GetSource_ItemUse(player.HeldItem), Main.MouseWorld, new Vector2(0, 1), ModContent.ProjectileType<MossySpell_Proj>(), player.GetWeaponDamage(player.HeldItem) * 2, player.GetWeaponKnockback(player.HeldItem), player.whoAmI);
 

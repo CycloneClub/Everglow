@@ -134,7 +134,7 @@ internal class FreezeFeatherMagicArray : VisualProjectile
 			WingPower = 210;
 		}
 		OldControlUp = player.controlUp && player.velocity.Y != 0;
-		if (Main.mouseRight && Main.mouseRightRelease)
+		if (Projectile.owner == Main.myPlayer && Main.mouseRight && Main.mouseRightRelease)
 		{
 			if (WingPower < 21)
 			{

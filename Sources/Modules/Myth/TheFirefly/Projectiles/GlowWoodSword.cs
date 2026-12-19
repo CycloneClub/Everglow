@@ -32,9 +32,9 @@ public class GlowWoodSword : ModProjectile
 		float k0 = Projectile.timeLeft / 60f;
 		Vector2 v0 = new Vector2(Main.rand.NextFloat(0, 0.06f), 0).RotatedByRandom(6.283) * k0;
 		var d = Dust.NewDustDirect(Projectile.Center - new Vector2(4), 0, 0, ModContent.DustType<BlueGlowAppear>(), v0.X, v0.Y, 100, default, Main.rand.NextFloat(0.6f, 1.8f) * Projectile.scale * 0.2f * k0);
-		if (MothEye.LocalOwner != null && MothEye.LocalOwner.TryGetModPlayer(out MothEyePlayer mothEyePlayer))
+		if (Projectile.TryGetOwner(out Player owner) && owner.TryGetModPlayer(out MothEyePlayer mothEyePlayer))
 		{
-			if (mothEyePlayer.MothEyeEquipped && fireflyBiome.IsBiomeActive(Main.LocalPlayer) && Main.hardMode)
+			if (mothEyePlayer.MothEyeEquipped && fireflyBiome.IsBiomeActive(owner) && Main.hardMode)
 			{
 				d.velocity = v0 * (int)1.5;
 				Projectile.scale = k0 * 3;

@@ -38,7 +38,10 @@ public class LanternFlameBullet : ModProjectile
 
 	public override void OnKill(int timeLeft)
 	{
-		Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<LanternFlameBullet_Explosion>(), Projectile.damage, 2, Projectile.owner, 3);
+		if (Projectile.owner == Main.myPlayer)
+		{
+			Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<LanternFlameBullet_Explosion>(), Projectile.damage, 2, Projectile.owner, 3);
+		}
 	}
 
 	public override bool PreDraw(ref Color lightColor)

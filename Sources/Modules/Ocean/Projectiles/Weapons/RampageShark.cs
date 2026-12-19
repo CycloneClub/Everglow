@@ -124,12 +124,12 @@ public class RampageShark : ModProjectile
 			{
 			}
 			Projectile.velocity *= 0;
-			if (Projectile.timeLeft % player.HeldItem.useTime == 0)
+			if (Projectile.owner == Main.myPlayer && Projectile.timeLeft % player.HeldItem.useTime == 0)
 			{
 				Shoot();
 			}
 
-			if (Projectile.timeLeft % player.HeldItem.useTime == player.HeldItem.useTime / 2 && Power == 16)
+			if (Projectile.owner == Main.myPlayer && Projectile.timeLeft % player.HeldItem.useTime == player.HeldItem.useTime / 2 && Power == 16)
 			{
 				Shoot();
 			}

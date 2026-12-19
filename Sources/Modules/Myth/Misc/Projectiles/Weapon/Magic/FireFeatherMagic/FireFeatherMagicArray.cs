@@ -133,7 +133,7 @@ internal class FireFeatherMagicArray : VisualProjectile
 			WingPower = 210;
 		}
 		OldControlUp = player.controlUp && player.velocity.Y != 0;
-		if (Main.mouseRight && Main.mouseRightRelease)
+		if (Projectile.owner == Main.myPlayer && Main.mouseRight && Main.mouseRightRelease)
 		{
 			// _coroutineManager.StartCoroutine(new Coroutine(RightClick((int)(WingPower / 21))));
 			if (WingPower < 21)

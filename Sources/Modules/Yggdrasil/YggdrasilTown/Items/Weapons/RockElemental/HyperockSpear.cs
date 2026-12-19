@@ -59,7 +59,7 @@ public class HyperockSpear : ModItem
 				}
 			}
 		}
-		if (!hasTarget && !player.controlUseItem)
+		if (player.whoAmI == Main.myPlayer && !hasTarget && !player.controlUseItem)
 		{
 			Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.zeroVector, ModContent.ProjectileType<HyperockSpearProj>(), player.GetWeaponDamage(Item), player.GetWeaponKnockback(Item), player.whoAmI);
 		}

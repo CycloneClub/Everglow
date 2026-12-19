@@ -124,11 +124,11 @@ public class TerraViewerHowitzer_Proj : ModProjectile
 			{
 				NextFramw();
 			}
-			if (Projectile.timeLeft % player.HeldItem.useTime == 0)
+			if (Projectile.owner == Main.myPlayer && Projectile.timeLeft % player.HeldItem.useTime == 0)
 			{
 				Shoot();
 			}
-			if (Projectile.timeLeft % player.HeldItem.useTime == player.HeldItem.useTime / 2)
+			if (Projectile.owner == Main.myPlayer && Projectile.timeLeft % player.HeldItem.useTime == player.HeldItem.useTime / 2)
 			{
 				Shoot(MathHelper.Pi);
 			}
@@ -144,7 +144,7 @@ public class TerraViewerHowitzer_Proj : ModProjectile
 			{
 				NextFramw();
 			}
-			if (tsunamiS.RightClickCooling <= 0)
+			if (Projectile.owner == Main.myPlayer && tsunamiS.RightClickCooling <= 0)
 			{
 				tsunamiS.RightClickCooling = 180;
 				var toMuzzle = new Vector2(5, -10);

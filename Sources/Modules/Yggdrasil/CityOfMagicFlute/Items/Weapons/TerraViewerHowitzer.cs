@@ -45,7 +45,10 @@ public class TerraViewerHowitzer : ModItem
 	{
 		if (player.altFunctionUse == 2)
 		{
-			Projectile.NewProjectile(player.GetSource_ItemUse(Item), Main.MouseWorld, Vector2.Zero, ModContent.ProjectileType<TerraViewerHowitzer_Proj>(), 0, Item.knockBack, player.whoAmI);
+			if (player.whoAmI == Main.myPlayer)
+			{
+				Projectile.NewProjectile(player.GetSource_ItemUse(Item), Main.MouseWorld, Vector2.Zero, ModContent.ProjectileType<TerraViewerHowitzer_Proj>(), 0, Item.knockBack, player.whoAmI);
+			}
 			return false;
 		}
 		return true;

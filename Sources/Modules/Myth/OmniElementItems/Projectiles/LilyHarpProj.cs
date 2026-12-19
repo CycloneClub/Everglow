@@ -87,7 +87,7 @@ internal class LilyHarpProj : ModProjectile// , IWarpProjectile
 
 		player.SetCompositeArmFront(true, PCAS, -player.direction + player.itemTime / 90f * -player.direction);
 
-		if (player.itemTime is >= 25 and <= 65)
+		if (Projectile.owner == Main.myPlayer && player.itemTime is >= 25 and <= 65)
 		{
 			if (player.itemTime % 4 == 0)
 			{
