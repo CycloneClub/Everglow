@@ -1523,5 +1523,5 @@ JumpPotionBuff: {
 
 ScalePotionBuff: {
 	DisplayName: "鳞片"
-	Description: "受到敌人的接触伤害降低5%"
+	Description: "受到敌人的接触伤害降低15%"
 }

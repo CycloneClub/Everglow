@@ -22,7 +22,7 @@ public class ScalePotionBuff : ModBuff
 		{
 			if (ScalePotionActive)
 			{
-				modifiers.FinalDamage *= 0.95f;
+				modifiers.FinalDamage *= 0.85f;
 			}
 		}
 	}

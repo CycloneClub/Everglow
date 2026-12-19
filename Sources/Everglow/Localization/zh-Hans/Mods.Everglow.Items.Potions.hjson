@@ -29,5 +29,5 @@ JumpPotion: {
 
 ScalePotion: {
 	DisplayName: "鳞片药水"
-	Tooltip: "受到敌人的接触伤害降低5%"
+	Tooltip: "受到敌人的接触伤害降低15%"
 }

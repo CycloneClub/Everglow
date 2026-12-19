@@ -29,5 +29,5 @@ JumpPotion: {
 
 ScalePotion: {
 	DisplayName: "Scale Potion"
-	Tooltip: "Reduces contact damage from enemies by 5%"
+	Tooltip: "Reduces contact damage from enemies by 15%"
 }

@@ -1205,5 +1205,5 @@ JumpPotionBuff: {
 
 ScalePotionBuff: {
 	DisplayName: "Scales"
-	Description: "Reduces contact damage from enemies by 5%"
+	Description: "Reduces contact damage from enemies by 15%"
 }
