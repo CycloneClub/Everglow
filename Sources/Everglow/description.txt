@@ -1,78 +1,3 @@
-! This is a demonstration !
-! 此为演示版 !
-
-Everglow is a comprehensive content mod, dedicated to add rich and interesting playable content to Terraria
-These contents will cover all aspects of the game: from the Terraria Continent to the wider world, weapons, equipment, bosses, biomes, new worlds, and new mechanics
-With a unique module system, players can selectively load some modules to customize the mod content to a certain extent, and find their favorite way to play
-The content of the two mods, Eternal Resolve and MythMod, will each be partially migrated as a module, and may be linked to other mods in the future
-The mod will support multiplayer
-
-Developed by Dream Chaser Group
-
-Developers (in no particular order): 
-
-- Codes
-	- Onmielement
-	- Ye_you
-	- Mr. Skirt
-	- Cyril
-	- ju_zhang
-	- JDSALing
-	- yiyang233
-	- Plantare
-	- Silver Moon
-	- Felixyang
-	- Uin
-	- Colin Weiss
-	- Setnour6
-	- Lacewing
-- Artworks
-	- slime1024
-	- Onmielement
-	- 红茶
-	- Doggo-go!!
-	- Felixyang
-	- Nomis
-	- Domesticfoxcy
-	- Setnour6
-	- 迷途のこいし
-	- 吞某
-	- Redusty
-	- 锈铁
-- Musics
-	- 東の明るさ
-	- Dirty Octopus
-	- Setnour6
-- Sound Effects
-	- Setnour6
-	- Omnielement
-- Buildings
-	- 青枫
-- Lores
-	- Lacewing
-- Localizations
-	- Lacewing
-	- NooN iS oN
-	- Zero Project
-- Publicity & Moderation
-	- 绮逾依
-	- Colin Weiss
-	- Lacewing
-	- 夜鸽
-	- Redusty
-	- Dirty Octopus
-	- 笙箫
-	- Setnour6
-	- Windbecalm
-	
-Special thanks to (in no particular order): 
-Publicity: Starlight River, Endless Escapade, Blood Soul, Ryuusei (BabeElena), Lastprismer, Cataclysmic Armageddon, Murasama
-Sprites: flowey, Verycd, 余墨, 仙阁, and some anonymous spriters
-Composition: Shiryuu and windclimb
-Wiki: Moonseer
-
---------------------------------------
-
 流光无际是一个综合内容性模组, 致力于向泰拉中加入丰富有趣的可玩内容
 这些内容将会涵盖各个方面：从第一天到月后，从泰拉大陆到更广阔的世界，武器、装备、boss、地形、新世界、新机制应有尽有
 具有独特的模块系统，玩家可以选择性地加载部分模块，在一定程度上自定义mod内容，找到自己喜爱的游玩方式
@@ -98,6 +23,8 @@ Mod将支持联机
 	- 科林维斯
 	- Setnour6
 	- Lacewing
+	- 絵
+	- 古祠
 - 美术
 	- 凝胶
 	- 万象元素
@@ -111,10 +38,13 @@ Mod将支持联机
 	- 吞某
 	- 红尘
 	- 锈铁
+	- 絵
 - 音乐
 	- 東の明るさ
 	- 脏渔歌
 	- Setnour6
+	- SquidSine
+	- als2336
 - 音效
 	- Setnour6
 	- 万象元素
@@ -126,6 +56,7 @@ Mod将支持联机
 	- Lacewing
 	- NooN iS oN
 	- Zero Project
+	- 絵
 - 宣传&社区管理
 	- 绮逾依
 	- 科林维斯
@@ -142,3 +73,81 @@ Mod将支持联机
 贴图: 小花, 心动游戏, 余墨, Moonseer, 仙阁, 以及一些匿名画师
 音乐: Shiryuu 和 windclimb
 维基: Moonseer
+
+--------------------------------------
+
+Everglow is a comprehensive content mod, dedicated to add rich and interesting playable content to Terraria
+These contents will cover all aspects of the game: from the Terraria Continent to the wider world, weapons, equipment, bosses, biomes, new worlds, and new mechanics
+With a unique module system, players can selectively load some modules to customize the mod content to a certain extent, and find their favorite way to play
+The content of the two mods, Eternal Resolve and MythMod, will each be partially migrated as a module, and may be linked to other mods in the future
+The mod will support multiplayer
+
+Developed by Dream Chaser Group
+
+Developers (in no particular order): 
+
+- Codes
+	- Omnielement
+	- Ye_you
+	- Mr. Skirt
+	- Cyril
+	- ju_zhang
+	- JDSALing
+	- yiyang233
+	- Plantare
+	- Silver Moon
+	- Felixyang
+	- Uin
+	- Colin Weiss
+	- Setnour6
+	- Lacewing
+	- Drawn_Lemon
+	- 古祠
+- Artworks
+	- slime1024
+	- Omnielement
+	- 红茶
+	- Doggo-go!!
+	- Felixyang
+	- Nomis
+	- Domesticfoxcy
+	- Setnour6
+	- 迷途のこいし
+	- 吞某
+	- Redusty
+	- 锈铁
+	- Drawn_Lemon
+- Musics
+	- 東の明るさ
+	- Dirty Octopus
+	- Setnour6
+	- SquidSine
+	- als2336
+- Sound Effects
+	- Setnour6
+	- Omnielement
+- Buildings
+	- 青枫
+- Lores
+	- Lacewing
+- Localizations
+	- Lacewing
+	- NooN iS oN
+	- Zero Project
+	- Drawn_Lemon
+- Publicity & Moderation
+	- 绮逾依
+	- Colin Weiss
+	- Lacewing
+	- 夜鸽
+	- Redusty
+	- Dirty Octopus
+	- 笙箫
+	- Setnour6
+	- Windbecalm
+	
+Special thanks to (in no particular order): 
+Publicity: Starlight River, Endless Escapade, Blood Soul, Ryuusei (BabeElena), Lastprismer, Cataclysmic Armageddon, Murasama
+Sprites: flowey, Verycd, 余墨, Moonseer, 仙阁, and some anonymous spriters
+Composition: Shiryuu and windclimb
+Wiki: Moonseer
