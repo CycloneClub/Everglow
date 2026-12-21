@@ -6,19 +6,8 @@
 	</PropertyGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\Everglow.Core\Everglow.Core.csproj" />
-		<ProjectReference Include="..\Everglow.Function\Everglow.Function.csproj" />
+		<ProjectReference Include="..\Everglow.Function\Everglow.Function.csproj" PackModResources="true" />
 		<ModuleReference Include="$(Modules.Split(';'))" />
-		<ProjectReference Include="@(ModuleReference->'..\Modules\%(Filename)\Everglow.%(Filename).csproj')" />
+		<ProjectReference Include="@(ModuleReference->'..\Modules\%(Filename)\Everglow.%(Filename).csproj')" PackModResources="true" />
 	</ItemGroup>
-	<Target Name="ReadResource"
-			BeforeTargets="Build">
-		<ItemGroup>
-			<Lists Include="@(ModuleReference->'$(EverglowIntermediateOutput)%(Filename).resource')"/>
-			<Lists Include="$(EverglowIntermediateOutput)Commons.resource" />
-		</ItemGroup>
-		<ReadResource Lists="@(Lists)">
-			<Output TaskParameter="Resources"
-					ItemName="AdditionalFiles" />
-		</ReadResource>
-	</Target>
 </Project>

@@ -46,12 +46,32 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		Sources\Directory.Build.targets = Sources\Directory.Build.targets
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Build Tools", "Build Tools", "{9A8794F0-7230-4C94-A529-BDF1FBC51D21}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ModBuilder", "Tools\ModBuilder\ModBuilder\ModBuilder.csproj", "{5A489117-A15E-4C42-AF8E-626BA6933BE1}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ModGenerator", "Tools\ModBuilder\ModGenerator\ModGenerator.csproj", "{2FCC91D9-25AC-441D-BBDB-3551BA7BBED5}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ShaderBuilder", "Tools\ModBuilder\ShaderBuilder\ShaderBuilder.csproj", "{D16F706A-04EF-46E5-B639-A7D96B37D1C6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5A489117-A15E-4C42-AF8E-626BA6933BE1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A489117-A15E-4C42-AF8E-626BA6933BE1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A489117-A15E-4C42-AF8E-626BA6933BE1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A489117-A15E-4C42-AF8E-626BA6933BE1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2FCC91D9-25AC-441D-BBDB-3551BA7BBED5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2FCC91D9-25AC-441D-BBDB-3551BA7BBED5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2FCC91D9-25AC-441D-BBDB-3551BA7BBED5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2FCC91D9-25AC-441D-BBDB-3551BA7BBED5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D16F706A-04EF-46E5-B639-A7D96B37D1C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D16F706A-04EF-46E5-B639-A7D96B37D1C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D16F706A-04EF-46E5-B639-A7D96B37D1C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D16F706A-04EF-46E5-B639-A7D96B37D1C6}.Release|Any CPU.Build.0 = Release|Any CPU
 		{B04A95DB-25CE-45C4-B40B-BE8A795586B7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{B04A95DB-25CE-45C4-B40B-BE8A795586B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B04A95DB-25CE-45C4-B40B-BE8A795586B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -125,6 +145,9 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{5A489117-A15E-4C42-AF8E-626BA6933BE1} = {9A8794F0-7230-4C94-A529-BDF1FBC51D21}
+		{2FCC91D9-25AC-441D-BBDB-3551BA7BBED5} = {9A8794F0-7230-4C94-A529-BDF1FBC51D21}
+		{D16F706A-04EF-46E5-B639-A7D96B37D1C6} = {9A8794F0-7230-4C94-A529-BDF1FBC51D21}
 		{3537398A-34CA-4BE8-89BB-AD9EE6B873B2} = {EC36C512-7234-45E6-ADFD-0D3D26F4FFBA}
 		{40BCB52F-5626-4F8F-8CA2-C6AC24143182} = {EC36C512-7234-45E6-ADFD-0D3D26F4FFBA}
 		{851FE00D-EB8C-4CDA-8A04-AC9DECC5C093} = {EC36C512-7234-45E6-ADFD-0D3D26F4FFBA}

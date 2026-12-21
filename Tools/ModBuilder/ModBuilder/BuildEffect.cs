@@ -82,7 +82,7 @@ public class BuildEffect : Task
 				RedirectStandardError = true,
 				CreateNoWindow = true,
 			};
-			using var proc = Process.Start(info);
+			using var proc = new Process { StartInfo = info };
 
 			var outputCloseEvent = new TaskCompletionSource<bool>();
 			bool hasError = false;

@@ -17,20 +17,4 @@
 		<Reference Include="Libraries\*.dll" />
 		<Publicize Include="Microsoft.Xna.Framework.Content.Pipeline" />
 	</ItemGroup>
-
-	<Target Name="CopyOutput"
-			AfterTargets="Build">
-		<ItemGroup>
-			<OutputFiles Include="$(OutputPath)*" />
-		</ItemGroup>
-		<Copy SourceFiles="@(OutputFiles)"
-			  DestinationFolder="../ModBuilder/tools" />
-	</Target>
-
-	<Target Name="CleanCopy" BeforeTargets="Clean">
-		<ItemGroup>
-			<OutputFiles Include="../ModBuilder/tools/*" />
-		</ItemGroup>
-		<Delete Files="@(OutputFiles)" />
-	</Target>
 </Project>

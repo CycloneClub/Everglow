@@ -4,6 +4,13 @@ namespace Solaestas.tModLoader.ModBuilder.ModLoader;
 
 public class BuildProperties
 {
+	// 与 Terraria 1.4.5 GameCulture.KnownCultures 一致，无需在 MSBuild 中加载游戏程序集。
+	private static readonly string[] SupportedCultures =
+	[
+		"en-US", "de-DE", "it-IT", "fr-FR", "es-ES", "ru-RU",
+		"zh-Hans", "pt-BR", "pl-PL", "ja-JP", "ko-KR", "zh-Hant",
+	];
+
 	public string Author = string.Empty;
 
 	// This .tmod was built against a beta release, preventing publishing.
@@ -16,6 +23,8 @@ public class BuildProperties
 	public string Description = string.Empty;
 
 	public string DisplayName = string.Empty;
+
+	public readonly Dictionary<string, string> LocalizedDisplayNames = new(StringComparer.OrdinalIgnoreCase);
 
 	public string[] DllReferences = Array.Empty<string>();
 
@@ -30,6 +39,8 @@ public class BuildProperties
 	public bool IncludeSource = false;
 
 	public ModReference[] ModReferences = [];
+
+	public string ModSource = string.Empty;
 
 	public bool NoCompile = false;
 
@@ -73,10 +84,28 @@ public class BuildProperties
 			}
 
 			int split = line.IndexOf('=');
+			if (split < 0)
+			{
+				continue;
+			}
+
 			string property = line[..split].Trim();
 			string value = line[(split + 1)..].Trim();
 			if (value.Length == 0)
 			{
+				continue;
+			}
+
+			const string displayNamePrefix = "displayName.";
+			if (info.SupportsLocalizedDisplayNames && property.StartsWith(displayNamePrefix, StringComparison.OrdinalIgnoreCase))
+			{
+				string suffix = property[displayNamePrefix.Length..].Trim();
+				string? culture = SupportedCultures.FirstOrDefault(name => name.Equals(suffix, StringComparison.OrdinalIgnoreCase));
+				if (culture != null)
+				{
+					properties.LocalizedDisplayNames[culture] = value;
+				}
+
 				continue;
 			}
 
@@ -112,6 +141,11 @@ public class BuildProperties
 
 				case "displayName":
 					properties.DisplayName = value;
+					if (info.SupportsLocalizedDisplayNames)
+					{
+						properties.LocalizedDisplayNames["en-US"] = value;
+					}
+
 					break;
 
 				case "homepage":
@@ -225,7 +259,15 @@ public class BuildProperties
 
 				writer.Write("version");
 				writer.Write(Version.ToString());
-				if (DisplayName.Length > 0)
+				if (LocalizedDisplayNames.Count > 0)
+				{
+					foreach (var entry in LocalizedDisplayNames.OrderBy(pair => pair.Key, StringComparer.Ordinal))
+					{
+						writer.Write($"displayName.{entry.Key}");
+						writer.Write(entry.Value);
+					}
+				}
+				else if (DisplayName.Length > 0)
 				{
 					writer.Write("displayName");
 					writer.Write(DisplayName);
@@ -278,6 +320,12 @@ public class BuildProperties
 				{
 					writer.Write("side");
 					writer.Write((byte)Side);
+				}
+
+				if (ModSource.Length > 0)
+				{
+					writer.Write("modSource");
+					writer.Write(ModSource);
 				}
 
 				writer.Write("buildVersion");

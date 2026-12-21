@@ -40,9 +40,22 @@ public class BuildInfo
 
 	public string VersionedNameDevFriendly;
 
+	public bool SupportsLocalizedDisplayNames { get; }
+
+	public TmlVersoin Channel => Purpose switch
+	{
+		BuildPurpose.Stable => TmlVersoin.Stable,
+		BuildPurpose.Preview => TmlVersoin.Preview,
+		BuildPurpose.Dev => TmlVersoin.Developer,
+		_ => TmlVersoin.Legacy,
+	};
+
 	public BuildInfo(string buildIdentifier, TmlVersoin version)
 	{
 		BuildIdentifier = buildIdentifier;
+		// 加号前是 Terraria 版本，后面的 tML 版本不决定元数据格式。
+		int separator = buildIdentifier.IndexOf('+');
+		SupportsLocalizedDisplayNames = separator > 0 && new Version(buildIdentifier[..separator]) >= new Version(1, 4, 5);
 		if (version == TmlVersoin.Legacy)
 		{
 			string[] array = BuildIdentifier[(BuildIdentifier.IndexOf('+') + 1)..].Split('|');
