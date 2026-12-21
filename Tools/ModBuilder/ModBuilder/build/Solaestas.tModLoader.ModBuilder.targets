@@ -1,0 +1,157 @@
+<Project>
+	<UsingTask TaskName="GeneratePath"
+			   AssemblyFile="$(Solaestas-TaskPath)" />
+	<UsingTask TaskName="GenerateConfig"
+			   AssemblyFile="$(Solaestas-TaskPath)" />
+	<UsingTask TaskName="BuildEffect"
+			   AssemblyFile="$(Solaestas-TaskPath)" />
+	<UsingTask TaskName="BuildMod"
+			   AssemblyFile="$(Solaestas-TaskPath)" />
+	<UsingTask TaskName="PackAsset"
+			   AssemblyFile="$(Solaestas-TaskPath)" />
+	<UsingTask TaskName="EnableMod"
+			   AssemblyFile="$(Solaestas-TaskPath)" />
+	<UsingTask TaskName="ReadConfig"
+			   AssemblyFile="$(Solaestas-TaskPath)" />
+
+	<PropertyGroup Condition="$(EnableModBuilder)">
+		<!--Similar to https://github.com/dotnet/project-system/issues/9421-->
+		<DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+	</PropertyGroup>
+	<ItemGroup Condition="$(CompileEffect)">
+		<UpToDateCheckInput Include="@(ModEffect)"
+							Set="Effects" />
+		<UpToDateCheckOutput Include="@(ModEffect->'$(OutputPath)Assets\%(RelativeDir)%(Filename).xnb')"
+							 Set="Effects" />
+	</ItemGroup>
+
+	<Target Name="CheckImport"
+			BeforeTargets="InitModBuilder">
+		<Error Condition="'$(tMLPath)' == ''"
+			   Text="Missing tModLoader.targets. Please check its parent directory"
+			   ContinueOnError="false" />
+	</Target>
+
+	<Target Name="InitModBuilder"
+			BeforeTargets="ResolveLockFileReferences">
+		<!--读取配置文件-->
+		<ReadConfig ConfigPath="$(Solaestas-ConfigPath)">
+			<Output TaskParameter="ModDirectory"
+					PropertyName="ModDirectory" />
+			<Output TaskParameter="TmlVersion"
+					PropertyName="TmlVersion" />
+			<Output TaskParameter="BuildIdentifier"
+					PropertyName="BuildIdentifier" />
+		</ReadConfig>
+		<!--阻止tML程序集复制到输出目录-->
+		<ItemGroup Condition="$(NotCopyLocal)">
+			<Reference Update="$(tMLLibraryPath)/**/*.dll;$(tMLSteamPath)$(tMLPath)"
+					   Private="false" />
+		</ItemGroup>
+		<PropertyGroup Condition="$(EnableModBuilder)">
+			<ModOutput>$(ModDirectory)$(AssemblyName).tmod</ModOutput>
+			<AssetPack>$(BaseIntermediateOutputPath)asset.cache</AssetPack>
+		</PropertyGroup>
+		<ItemGroup Condition="$(CompileEffect)">
+			<EffectOutputs Include="@(ModEffect->'$(OutputPath)Assets\%(RelativeDir)%(Filename).xnb')"
+						   ModPath="$([System.IO.Path]::ChangeExtension(%(ModPath), '.xnb'))" />
+			<AdditionalFiles Include="@(EffectOutputs)"
+							 ModPath="%(ModPath)"
+							 Pack="true" />
+		</ItemGroup>
+		<PropertyGroup>
+			<ModName Condition="$(ModName) == ''">$(AssemblyName)</ModName>
+			<PathNamespace Condition="$(PathNamespace) == ''">$(RootNamespace)</PathNamespace>
+		</PropertyGroup>
+	</Target>
+
+	<Target Name="GenerateConfig"
+			BeforeTargets="InitModBuilder"
+			Inputs="$(tMLSteamPath)$(tMLPath)"
+			Outputs="$(Solaestas-ConfigPath)">
+		<!--生成tML版本信息-->
+		<GenerateConfig DllPath="$(tMLSteamPath)$(tMLPath)"
+						ConfigPath="$(Solaestas-ConfigPath)">
+		</GenerateConfig>
+	</Target>
+
+	<Target Name="BuildEffect"
+			Condition="$(CompileEffect)"
+			BeforeTargets="Build"
+			Inputs="@(ModEffect)"
+			Outputs="@(EffectOutputs)">
+		<BuildEffect BuilderDirectory="$(Solaestas-ShaderBuilderDirectory)"
+					 InputFiles="@(ModEffect)"
+					 TargetPlatform="Windows"
+					 TargetProfile="HiDef"
+					 BuildConfiguration="Debug"
+					 IntermediateDirectory="$(BaseIntermediateOutputPath)"
+					 OutputDirectory="$(OutputPath)Assets\">
+		</BuildEffect>
+	</Target>
+
+	<Target Name="ModHash" AfterTargets="Build" BeforeTargets="PackAsset">
+		<ItemGroup>
+			<ModReference Include="@(FileWritesShareable)"
+						  Exclude="**\*.pdb" />
+		</ItemGroup>
+		<Hash ItemsToHash="@(AdditionalFiles)">
+			<Output TaskParameter="HashResult"
+					PropertyName="AssetHash" />
+		</Hash>
+		<WriteLinesToFile File="$(BaseIntermediateOutputPath)AssetInputs.cache"
+						  Lines="$(AssetHash)"
+						  Overwrite="true"
+						  WriteOnlyWhenDifferent="true"/>
+		<Hash ItemsToHash="@(ModInfo);@(ModReference)">
+			<Output TaskParameter="HashResult"
+					PropertyName="ModHash" />
+		</Hash>
+		<WriteLinesToFile File="$(BaseIntermediateOutputPath)ModInputs.cache"
+						  Lines="$(ModHash)"
+						  Overwrite="true"
+						  WriteOnlyWhenDifferent="true"/>
+	</Target>
+
+	<Target Name="PackAsset"
+			Condition="$(EnableModBuilder)"
+			BeforeTargets="BuildMod"
+			AfterTargets="Build"
+			Inputs="@(AdditionalFiles);$(BaseIntermediateOutputPath)AssetInputs.cache"
+			Outputs="$(AssetPack)">
+		<PackAsset Assets="@(AdditionalFiles)"
+				   OutputPath="$(AssetPack)" />
+	</Target>
+
+	<!--覆盖tML编译-->
+	<Target Name="BuildMod"
+			Condition="$(EnableModBuilder)"
+			AfterTargets="Build;CopyFilesToOutputDirectory"
+			Inputs="$(AssetPack);@(ModInfo);@(ModReference);@(MainAssembly);@(_DebugSymbolsOutputPath);$(BaseIntermediateOutputPath)ModInputs.cache"
+			Outputs="$(ModOutput)">
+		<BuildMod ModSourceDirectory="$(MSBuildProjectDirectory)\"
+				  ModName="$(ModName)"
+				  Asset="$(AssetPack)"
+				  ModDirectory="$(ModDirectory)"
+				  ModAssembly="@(MainAssembly)"
+				  DebugSymbol="@(_DebugSymbolsOutputPath)"
+				  ModReference="@(ModReference)"
+				  BuildIdentifier="$(BuildIdentifier)"
+				  TmlVersion="$(TmlVersion)" />
+	</Target>
+
+	<Target Name="Solaestas-EnableMod"
+			Condition="$(EnableModBuilder)"
+			AfterTargets="Build">
+		<EnableMod BuildingMod="$(ModName)"
+				   ModDirectory="$(ModDirectory)"
+				   AutoDisable="$(AutoDisableMod)"
+				   DebugMod="$(DebugMod)" />
+	</Target>
+
+	<Target Name="CleanModBuilder"
+			BeforeTargets="Clean">
+		<Delete Files="$(Solaestas-ConfigPath);$(AssetPack)" />
+		<Delete Files="@(EffectOutputs)" />
+	</Target>
+</Project>

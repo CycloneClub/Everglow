@@ -1,0 +1,72 @@
+<Project>
+	<Import Condition="Exists('$(MSBuildProjectDirectory)../tModLoader.targets') And $(tMLPath) == ''"
+			Project="$(MSBuildProjectDirectory)../tModLoader.targets" />
+	<Import Condition="Exists('$(MSBuildProjectDirectory)../../tModLoader.targets') And $(tMLPath) == ''"
+			Project="$(MSBuildProjectDirectory)../../tModLoader.targets" />
+	<Import Condition="Exists('$(MSBuildProjectDirectory)../../../tModLoader.targets') And $(tMLPath) == ''"
+			Project="$(MSBuildProjectDirectory)../../../tModLoader.targets" />
+	<Import Condition="Exists('$(MSBuildProjectDirectory)../../../../tModLoader.targets') And $(tMLPath) == ''"
+			Project="$(MSBuildProjectDirectory)../../../../tModLoader.targets" />
+	<Import Condition="Exists('$(MSBuildProjectDirectory)../../../../../tModLoader.targets') And $(tMLPath) == ''"
+			Project="$(MSBuildProjectDirectory)../../../../../tModLoader.targets" />
+
+	<PropertyGroup>
+		<!--消除警告-->
+		<ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+		<NoWarn>$(NoWarn);CS0436</NoWarn>
+		<!--复制包里面的程序集到输出目录-->
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+		<!--相关路径-->
+		<Solaestas-ConfigPath>$(BaseIntermediateOutputPath)BuildConfig.json</Solaestas-ConfigPath>
+		<Solaestas-TaskPath>$(MSBuildThisFileDirectory)Solaestas.tModLoader.ModBuilder.dll</Solaestas-TaskPath>
+		<Solaestas-ShaderBuilderDirectory>$(MSBuildThisFileDirectory)../tools/</Solaestas-ShaderBuilderDirectory>
+		<!--附加功能开关-->
+		<EnablePathGenerator Condition="$(EnablePathGenerator) == ''">true</EnablePathGenerator>
+		<AutoDisableMod Condition="$(AutoDisableMod) == ''">false</AutoDisableMod>
+		<!--附加功能配置-->
+		<DebugMod Condition="$(DebugMod) == ''">HEROsMod;CheatSheet;DragonLens</DebugMod>
+		<!--是否启用-->
+		<EnableModBuilder Condition="$(EnableModBuilder) == ''">true</EnableModBuilder>
+		<CompileEffect Condition="$(CompileEffect) == ''">$(EnableModBuilder)</CompileEffect>
+		<NotCopyLocal Condition="$(NotCopyLocal) == ''">$(EnableModBuilder)</NotCopyLocal>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!--Source Generator-->
+		<CompilerVisibleProperty Include="EnablePathGenerator" />
+		<CompilerVisibleProperty Include="PathTypeName" />
+		<CompilerVisibleProperty Include="PathNamespace" />
+		<CompilerVisibleProperty Include="PathPrefix" />
+		<CompilerVisibleProperty Include="ModName" />
+		<CompilerVisibleItemMetadata Include="AdditionalFiles"
+									 MetadataName="Pack" />
+		<CompilerVisibleItemMetadata Include="AdditionalFiles"
+									 MetadataName="ModPath" />
+		<!--Shader代码-->
+		<ModEffect Include="**/*.fx"
+				   Exclude="bin/**/*;obj/**/*" />
+		<!--Mod信息-->
+		<ModInfo Condition="Exists('build.txt')"
+				 Include="build.txt" />
+		<ModInfo Condition="Exists('description.txt')"
+				 Include="description.txt" />
+		<!--资源文件，hjson, txt, png, fx在tMLMod里面包含-->
+		<AdditionalFiles Update="**/*.hjson;**/*.txt;**/*.png"
+						 Pack="true" />
+		<AdditionalFiles Include="**/*.ogg;**/*.wav;**/*.mp3;"
+						 Pack="true"
+						 Exclude="bin/**/*;obj/**/*" />
+		<AdditionalFiles Include="@(ModInfo)" />
+		<!--默认Publicizer-->
+		<Publicize Include="tModLoader;FNA" />
+	</ItemGroup>
+	<ItemDefinitionGroup>
+		<AdditionalFiles>
+			<ModPath>%(Identity)</ModPath>
+			<Pack>false</Pack>
+		</AdditionalFiles>
+		<ModEffect>
+			<ModPath>%(Identity)</ModPath>
+		</ModEffect>
+	</ItemDefinitionGroup>
+</Project>
