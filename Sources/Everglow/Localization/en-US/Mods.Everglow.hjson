@@ -9,8 +9,15 @@ Common.FoodSystem.Khan: Khan, take me on one more charge
 Common.FoodSystem.Satiety: " satiety"
 Common.NotActivated: Not activated
 Common.PylonSystem.ShabbyPylonRepairedTip: Pylon reconnected
-Common.WorldSystem.BuildMothCave: Generating the Firefly Cocoon
 PylonSystem.FireflyPylonLimit: A Firefly Pylon can only teleport you to another Firefly Pylon
+
+WorldGen: {
+	MothCave: Generating the Firefly Cocoon
+	TuskTable: Generating the Tusk Tableland
+	Yggdrasil: Generating Yggdrasil
+}
+
+Status.Death.DarkSludge: "{0} was swallowed by the dark sludge."
 
 // Existing NPC entries still use these legacy bestiary keys.
 Bestiary.Acytaea: ""

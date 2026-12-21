@@ -28,7 +28,7 @@ public class YggdrasilWorldGeneration : ModSystem
 
 		public override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
 		{
-			Main.statusText = Terraria.Localization.Language.GetTextValue("Mods.Everglow.Common.WorldSystem.BuildtheTreeWorld");
+			Main.statusText = Terraria.Localization.Language.GetTextValue("Mods.Everglow.WorldGen.Yggdrasil");
 			TotalInitialize();
 			Main.spawnTileX = 1475;
 			Main.spawnTileY = 20560;

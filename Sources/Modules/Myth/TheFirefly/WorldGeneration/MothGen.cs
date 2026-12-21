@@ -69,7 +69,7 @@ public class MothLand : ModSystem
 
 		public override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
 		{
-			Main.statusText = Terraria.Localization.Language.GetTextValue("Mods.Everglow.Common.WorldSystem.BuildMothCave");
+			Main.statusText = Terraria.Localization.Language.GetTextValue("Mods.Everglow.WorldGen.MothCave");
 			BuildMothCave();
 			Main.spawnTileX = 723;
 			Main.spawnTileY = 226;
@@ -85,7 +85,7 @@ public class MothLand : ModSystem
 
 		public override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
 		{
-			Main.statusText = Terraria.Localization.Language.GetTextValue("Mods.Everglow.Common.WorldSystem.BuildWorldMothCave");
+			progress.Message = Terraria.Localization.Language.GetTextValue("Mods.Everglow.WorldGen.MothCave");
 			BuildWorldMothCave();
 			BuildShabbyCastle();
 		}
@@ -262,16 +262,11 @@ public class MothLand : ModSystem
 		MothLand mothLand = ModContent.GetInstance<MothLand>();
 		mothLand.fireflyCenterX = a + 140;
 		mothLand.fireflyCenterY = b + 140;
-		Main.statusText = "CocoonStart";
 		ShapeTile("CocoonWorld.bmp", 0, 0, 1);
 		ShapeTile("CocoonWorldWall.bmp", 0, 0, 2);
-		Main.statusText = "CocoonKillStart";
 		ShapeTile("CocoonSubKill.bmp", a, b, 0);
-		Main.statusText = "CocoonStart";
 		ShapeTile("CocoonSub.bmp", a, b, 1);
-		Main.statusText = "CocoonWallStart";
 		ShapeTile("CocoonSubWall.bmp", a, b, 2);
-		Main.statusText = "CocoonAnotherStart";
 		ShapeTile("CocoonSub.bmp", a, b, 3);
 		SmoothMothTile(a, b);
 		for (int x = 20; x < Main.maxTilesX - 20; x++)
@@ -304,13 +299,9 @@ public class MothLand : ModSystem
 		MothLand mothLand = ModContent.GetInstance<MothLand>();
 		mothLand.fireflyCenterX = a;
 		mothLand.fireflyCenterY = b;
-		Main.statusText = "CocoonKillStart";
 		ShapeTile("WorldCocoonKill.bmp", a, b, 0);
-		Main.statusText = "CocoonStart";
 		ShapeTile("WorldCocoon.bmp", a, b, 1);
-		Main.statusText = "CocoonWallStart";
 		ShapeTile("WorldCocoonWall.bmp", a, b, 2);
-		Main.statusText = "CocoonAnotherStart";
 		ShapeTile("WorldCocoon.bmp", a, b, 3);
 		SmoothMothTile(a, b);
 

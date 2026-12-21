@@ -92,7 +92,7 @@ public class TuskGen : ModSystem
 
 		public override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
 		{
-			Main.statusText = Terraria.Localization.Language.GetTextValue("Mods.Everglow.Common.WorldSystem.BuildWorldTuskTable");
+			progress.Message = Terraria.Localization.Language.GetTextValue("Mods.Everglow.WorldGen.TuskTable");
 			Point point = GetFlattenPoint();
 			BuildTuskArray(point.X, point.Y);
 		}
@@ -107,7 +107,7 @@ public class TuskGen : ModSystem
 
 		public override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
 		{
-			Main.statusText = Terraria.Localization.Language.GetTextValue("Mods.Everglow.Common.WorldSystem.BuildWorldTuskTable");
+			Main.statusText = Terraria.Localization.Language.GetTextValue("Mods.Everglow.WorldGen.TuskTable");
 			BuildTuskLand();
 			Main.spawnTileX = 150;
 			Main.spawnTileY = 220;
@@ -244,9 +244,7 @@ public class TuskGen : ModSystem
 	{
 		int a = 130;
 		int b = 200;
-		Main.statusText = "CocoonStart";
 		ShapeTile("BloodPlat.bmp", a, b, 1);
-		Main.statusText = "TuskWallStart";
 		ShapeTile("BloodPlatWall.bmp", a, b, 2);
 		SmoothTuskTile(a, b, 160, 80);
 		TuskGen tuskGen = ModContent.GetInstance<TuskGen>();

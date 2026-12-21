@@ -58,7 +58,8 @@ public class DarkSludgeLiquid : ModLiquid
 			Tile tile = Main.tile[topPos.ToPoint()];
 			if (tile.LiquidType == LiquidLoader.LiquidType<DarkSludgeLiquid>() && tile.LiquidAmount > 100)
 			{
-				player.KillMe(PlayerDeathReason.ByCustomReason(NetworkText.FromKey("KilledBySludge")), 1000f, 0);
+				var reason = NetworkText.FromKey("Mods.Everglow.Status.Death.DarkSludge", player.name);
+				player.KillMe(PlayerDeathReason.ByCustomReason(reason), 1000f, 0);
 			}
 		}
 		return true;
