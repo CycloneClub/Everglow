@@ -1,15 +1,3 @@
-[i:75] [c/86E9FF:流光无际（预览版）]
-流光无际(Everglow)是一个大型综合性内容Mod，由孤舟逐梦制作组开发，致力于向泰拉中加入丰富有趣的可玩内容。
-这些内容将会涵盖各个方面：从第一天到月后，从泰拉大陆到更广阔的世界，武器、装备、Boss、地形、新世界、新机制应有尽有。
-具有独特的模块系统，玩家可以选择性地加载部分模块，在一定程度上自定义mod内容，找到自己喜爱的游玩方式。
-
-[i:27] [c/86E9FF:天穹树]提供一个平行于原版主线的全新世界，当前提供第一层（天穹镇）的内容，该层结束时与原版肉山对齐，后续将推出更多层内容。
-永恒意志和神话这两个Mod的内容将各作为一个模块迁移到流光无际下，未来可能与其他mod推出联动内容。
-[i:357] [c/86E9FF:食物模块]加入了一个类胡闹厨房小游戏以及各式食物。
-还有一些未提及的模块，可自行在游戏内查看。
-
-[c/FFDC95:额外说明：]创建新世界以获得更佳体验。当前版本不支持联机，预计将在正式版发布后半年内逐步完善。
-
 [i:75] [c/86E9FF:Everglow (Preview)]
 Everglow is a large content mod by Dream Chaser Group that brings new adventures to Terraria.
 From your first day to the adventures that follow the Moon Lord, you'll find new weapons, equipment, bosses, biomes and mechanics in Terraria and beyond.
@@ -22,48 +10,44 @@ You can explore the other modules in game.
 
 [c/FFDC95:Please note]  We recommend starting a new world for the best experience. This version does not support multiplayer. We expect to roll out multiplayer support gradually over the first six months after the full release.
 
-[i:149] [c/86E9FF:制作人员]  Credits
-排名不分先后 / In no particular order
+[i:149] [c/86E9FF:Credits]
+In no particular order
 
-[c/C9C1FF:程序]  Programming
-万象元素 (Omnielement) · 夜谷紫幽 (Ye_you) · 小裙子 (Mr. Skirt)
-Cyril · 局长 (ju_zhang) · JDSALing · yiyang233
-世纪小花 (Plantare) · 月霞玉桥听红雨 (Silver Moon)
-菲利克斯·杨 (Felixyang) · 幽银 (Uin) · 科林维斯 (Colin Weiss)
-Setnour6 · Lacewing · 絵 (Drawn_Lemon) · 古祠
+[c/C9C1FF:Programming]
+Omnielement · Ye_you · Mr. Skirt · Cyril · ju_zhang · JDSALing · yiyang233
+Plantare · Silver Moon · Felixyang · Uin · Colin Weiss
+Setnour6 · Lacewing · Drawn_Lemon · 古祠
 
-[c/C9C1FF:美术]  Art
-凝胶 (slime1024) · 万象元素 (Omnielement) · 红茶 · 杜格 (Doggo-go!!)
-菲利克斯·杨 (Felixyang) · Nomis · Domesticfoxcy · Setnour6
-迷途のこいし · 吞某 · 红尘 (Redusty) · 锈铁 · 絵 (Drawn_Lemon)
+[c/C9C1FF:Art]
+slime1024 · Omnielement · 红茶 · Doggo-go!!
+Felixyang · Nomis · Domesticfoxcy · Setnour6
+迷途のこいし · 吞某 · Redusty · 锈铁 · Drawn_Lemon
 
-[c/C9C1FF:音乐]  Music
-東の明るさ · 脏渔歌 (Dirty Octopus) · Setnour6 · SquidSine · als2336
-[c/C9C1FF:音效]  Sound Effects
-Setnour6 · 万象元素 (Omnielement)
-[c/C9C1FF:建筑]  Building
+[c/C9C1FF:Music]
+東の明るさ · Dirty Octopus · Setnour6 · SquidSine · als2336
+[c/C9C1FF:Sound Effects]
+Setnour6 · Omnielement
+[c/C9C1FF:Building]
 青枫
-[c/C9C1FF:文案]  Writing
+[c/C9C1FF:Writing]
 Lacewing
-[c/C9C1FF:本地化]  Localization
-Lacewing · NooN iS oN · Zero Project · 絵 (Drawn_Lemon)
+[c/C9C1FF:Localization]
+Lacewing · NooN iS oN · Zero Project · Drawn_Lemon
 
-[c/C9C1FF:宣传与社区管理]  Publicity & Moderation
-绮逾依 · 科林维斯 (Colin Weiss) · Lacewing · 夜鸽 · 红尘 (Redusty)
-脏渔歌 (Dirty Octopus) · 笙箫 · Setnour6 · Windbecalm
+[c/C9C1FF:Publicity & Moderation]
+绮逾依 · Colin Weiss · Lacewing · 夜鸽 · Redusty
+Dirty Octopus · 笙箫 · Setnour6 · Windbecalm
 
-[i:29] [c/86E9FF:特别感谢]  Special Thanks
-排名不分先后 / In no particular order
+[i:29] [c/86E9FF:Special Thanks]
+In no particular order
 
-[c/C9C1FF:宣传]  Publicity
-Starlight River (星光之河) · Endless Escapade (无尽逃脱)
-血魂 (Blood Soul) · Ryuusei (BabeElena) · 棱镜 (Lastprismer)
-Cataclysmic Armageddon · Murasama
+[c/C9C1FF:Publicity]
+Starlight River · Endless Escapade · Blood Soul
+Ryuusei (BabeElena) · Lastprismer · Cataclysmic Armageddon · Murasama
 
-[c/C9C1FF:贴图]  Sprites
-小花 · 心动游戏 · 余墨 · Moonseer · 仙阁，以及匿名画师
+[c/C9C1FF:Sprites]
 flowey · Verycd · 余墨 · Moonseer · 仙阁 and anonymous spriters
-[c/C9C1FF:音乐]  Composition
+[c/C9C1FF:Composition]
 Shiryuu · windclimb
-[c/C9C1FF:维基]  Wiki
+[c/C9C1FF:Wiki]
 Moonseer
