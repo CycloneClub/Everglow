@@ -1178,8 +1178,33 @@ JellyballNerveCable_Item: {
 	Tooltip: ""
 }
 
+JellyBallNerve_Item: {
+	DisplayName: 球冻神经
+	Tooltip: ""
+}
+
+JellyBallNerve_Thin_Item: {
+	DisplayName: 球冻末梢神经
+	Tooltip: ""
+}
+
 JellyBallSecretionWall_Item: {
 	DisplayName: 球冻分泌物墙
+	Tooltip: ""
+}
+
+JellyBallSecretion_Fresh_Item: {
+	DisplayName: 新鲜球冻分泌物
+	Tooltip: ""
+}
+
+JellyBallStemCells_Item: {
+	DisplayName: 球冻干细胞
+	Tooltip: ""
+}
+
+JellyballTorch_Item: {
+	DisplayName: 球冻火把
 	Tooltip: ""
 }
 
@@ -1521,6 +1546,11 @@ NormalEscalator_Item: {
 	Tooltip: ""
 }
 
+NylonRope_Item: {
+	DisplayName: 尼龙绳
+	Tooltip: ""
+}
+
 ObsidianElevator_Indicator_Lamp_Item: {
 	DisplayName: 黑曜石电梯指示灯
 	Tooltip: ""
@@ -1754,6 +1784,16 @@ SideHangingLantern_White: {
 	Tooltip: ""
 }
 
+SkyScrapingRope_Alpha_Item: {
+	DisplayName: 通天绳α
+	Tooltip: ""
+}
+
+SkyScrapingRope_Beta_Item: {
+	DisplayName: 通天绳β
+	Tooltip: ""
+}
+
 SkywareElevator_Indicator_Lamp_Item: {
 	DisplayName: 天域电梯指示灯
 	Tooltip: ""
@@ -1916,6 +1956,16 @@ StreetLantern: {
 
 SungloChandelier: {
 	DisplayName: 松萝吊灯
+	Tooltip: ""
+}
+
+TemporaryCombatPlatform_Alpha_Item: {
+	DisplayName: 临时战斗平台α
+	Tooltip: ""
+}
+
+TemporaryCombatPlatform_Beta_Item: {
+	DisplayName: 临时战斗平台β
 	Tooltip: ""
 }
 
@@ -2121,6 +2171,11 @@ TwilightEucalyptusWoodWall_Item: {
 
 TwilightEucalyptusWorkBench: {
 	DisplayName: 暮光桉工作台
+	Tooltip: ""
+}
+
+UltimateConvenientRackTree_Item: {
+	DisplayName: 终极树形脚手架
 	Tooltip: ""
 }
 

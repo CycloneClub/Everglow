@@ -1176,8 +1176,33 @@ JellyballNerveCable_Item: {
 	Tooltip: ""
 }
 
+JellyBallNerve_Item: {
+	DisplayName: Jelly Ball Nerve
+	Tooltip: ""
+}
+
+JellyBallNerve_Thin_Item: {
+	DisplayName: Thin Jelly Ball Nerve
+	Tooltip: ""
+}
+
 JellyBallSecretionWall_Item: {
 	DisplayName: Jelly Ball Secretion Wall
+	Tooltip: ""
+}
+
+JellyBallSecretion_Fresh_Item: {
+	DisplayName: Fresh Jelly Ball Secretion
+	Tooltip: ""
+}
+
+JellyBallStemCells_Item: {
+	DisplayName: Jelly Ball Stem Cells
+	Tooltip: ""
+}
+
+JellyballTorch_Item: {
+	DisplayName: Jelly Ball Torch
 	Tooltip: ""
 }
 
@@ -1518,6 +1543,11 @@ NormalEscalator_Item: {
 	Tooltip: ""
 }
 
+NylonRope_Item: {
+	DisplayName: Nylon Rope
+	Tooltip: ""
+}
+
 ObsidianElevator_Indicator_Lamp_Item: {
 	DisplayName: Obsidian Elevator Indicator Lamp
 	Tooltip: ""
@@ -1750,6 +1780,16 @@ SideHangingLantern_White: {
 	Tooltip: ""
 }
 
+SkyScrapingRope_Alpha_Item: {
+	DisplayName: Skyward Rope Alpha
+	Tooltip: ""
+}
+
+SkyScrapingRope_Beta_Item: {
+	DisplayName: Skyward Rope Beta
+	Tooltip: ""
+}
+
 SkywareElevator_Indicator_Lamp_Item: {
 	DisplayName: Skyware Elevator Indicator Lamp
 	Tooltip: ""
@@ -1912,6 +1952,16 @@ StreetLantern: {
 
 SungloChandelier: {
 	DisplayName: Sunglo Chandelier
+	Tooltip: ""
+}
+
+TemporaryCombatPlatform_Alpha_Item: {
+	DisplayName: Temporary Combat Platform Alpha
+	Tooltip: ""
+}
+
+TemporaryCombatPlatform_Beta_Item: {
+	DisplayName: Temporary Combat Platform Beta
 	Tooltip: ""
 }
 
@@ -2117,6 +2167,11 @@ TwilightEucalyptusWoodWall_Item: {
 
 TwilightEucalyptusWorkBench: {
 	DisplayName: Twilight Eucalyptus Work Bench
+	Tooltip: ""
+}
+
+UltimateConvenientRackTree_Item: {
+	DisplayName: Ultimate Tree Scaffold
 	Tooltip: ""
 }
 

@@ -2,7 +2,7 @@ using Everglow.Yggdrasil.YggdrasilTown.Tiles;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Items.Placeables;
 
-public class JellyBallSection_Fresh_Item : ModItem
+public class JellyBallSecretion_Fresh_Item : ModItem
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.Placeables;
 

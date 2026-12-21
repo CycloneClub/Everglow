@@ -138,6 +138,11 @@ StrongCorticalMembrane: {
 	Tooltip: ""
 }
 
+TwilightCastleKey: {
+	DisplayName: 暮光遗迹钥匙
+	Tooltip: ""
+}
+
 YggdrasilPlayerRoomDoorKey: {
 	DisplayName: 天穹镇分配房之钥
 	Tooltip: ""

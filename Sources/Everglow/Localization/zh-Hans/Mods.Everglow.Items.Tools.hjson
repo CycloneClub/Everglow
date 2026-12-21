@@ -97,6 +97,11 @@ HarvestingClaw: {
 	Tooltip: ""
 }
 
+JellyBallNutritionBucket: {
+	DisplayName: 球冻营养液桶
+	Tooltip: ""
+}
+
 LampWoodHammer: {
 	DisplayName: 灯木槌
 	Tooltip: “在这里，照亮你前路的第一道光”
@@ -183,6 +188,11 @@ TuskMirror: {
 
 UnderWaterDungeon: {
 	DisplayName: Under Water Dungeon
+	Tooltip: ""
+}
+
+UnderwaterFlareLauncher: {
+	DisplayName: 水下照明弹发射器
 	Tooltip: ""
 }
 

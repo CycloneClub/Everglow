@@ -198,6 +198,11 @@ HotPinkTulip: {
 	Tooltip: ""
 }
 
+JellyBallNerveCrystal_Item: {
+	DisplayName: 球冻神经结晶
+	Tooltip: ""
+}
+
 LampFruit: {
 	DisplayName: 灯果
 	Tooltip: ""

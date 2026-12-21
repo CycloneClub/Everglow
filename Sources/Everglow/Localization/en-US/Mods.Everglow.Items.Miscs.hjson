@@ -138,6 +138,11 @@ StrongCorticalMembrane: {
 	Tooltip: ""
 }
 
+TwilightCastleKey: {
+	DisplayName: Twilight Castle Key
+	Tooltip: ""
+}
+
 YggdrasilPlayerRoomDoorKey: {
 	DisplayName: Yggdrasil Player Room Door Key
 	Tooltip: ""

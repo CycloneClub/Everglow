@@ -198,6 +198,11 @@ HotPinkTulip: {
 	Tooltip: ""
 }
 
+JellyBallNerveCrystal_Item: {
+	DisplayName: Jelly Ball Nerve Crystal
+	Tooltip: ""
+}
+
 LampFruit: {
 	DisplayName: Lamp Fruit
 	Tooltip: ""

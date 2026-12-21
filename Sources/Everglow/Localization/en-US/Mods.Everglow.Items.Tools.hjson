@@ -97,6 +97,11 @@ HarvestingClaw: {
 	Tooltip: ""
 }
 
+JellyBallNutritionBucket: {
+	DisplayName: Jelly Ball Nutrient Solution Bucket
+	Tooltip: ""
+}
+
 LampWoodHammer: {
 	DisplayName: Lampwood Hammer
 	Tooltip: "'The first light to guide your way here'"
@@ -183,6 +188,11 @@ TuskMirror: {
 
 UnderWaterDungeon: {
 	DisplayName: Under Water Dungeon
+	Tooltip: ""
+}
+
+UnderwaterFlareLauncher: {
+	DisplayName: Underwater Flare Launcher
 	Tooltip: ""
 }
 
