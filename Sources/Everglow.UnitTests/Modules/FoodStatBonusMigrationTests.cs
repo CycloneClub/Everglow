@@ -23,8 +23,6 @@ public class FoodStatBonusMigrationTests
 	private FoodBuffModPlayer foodBuffs = null!;
 	private bool dontStarveWorld;
 	private bool raining;
-	private float criticalDamage;
-	private float addCritDamage;
 	private float jumpSpeed;
 	private int jumpHeight;
 
@@ -36,8 +34,6 @@ public class FoodStatBonusMigrationTests
 		jumpHeight = Player.jumpHeight;
 		dontStarveWorld = Main.dontStarveWorld;
 		raining = Main.raining;
-		criticalDamage = FoodBuffModPlayer.CriticalDamage;
-		addCritDamage = FoodBuffModPlayer.AddCritDamage;
 		context = new CooldownTestContext();
 		bonuses = context.Attach<StatBonusPlayer>();
 		foodBuffs = context.Attach<FoodBuffModPlayer>();
@@ -50,8 +46,6 @@ public class FoodStatBonusMigrationTests
 	{
 		Main.dontStarveWorld = dontStarveWorld;
 		Main.raining = raining;
-		FoodBuffModPlayer.CriticalDamage = criticalDamage;
-		FoodBuffModPlayer.AddCritDamage = addCritDamage;
 		Player.jumpSpeed = jumpSpeed;
 		Player.jumpHeight = jumpHeight;
 		context.Dispose();

@@ -19,15 +19,11 @@ public class FoodAdditiveBonusTests
 	private CooldownTestContext context = null!;
 	private StatBonusPlayer bonuses = null!;
 	private FoodBuffModPlayer food = null!;
-	private float criticalDamage;
-	private float addCritDamage;
 
 	[TestInitialize]
 	public void Initialize()
 	{
 		Program.SavePath = string.Empty;
-		criticalDamage = FoodBuffModPlayer.CriticalDamage;
-		addCritDamage = FoodBuffModPlayer.AddCritDamage;
 		context = new CooldownTestContext();
 		bonuses = context.Attach<StatBonusPlayer>();
 		food = context.Attach<FoodBuffModPlayer>();
@@ -36,8 +32,6 @@ public class FoodAdditiveBonusTests
 	[TestCleanup]
 	public void Cleanup()
 	{
-		FoodBuffModPlayer.CriticalDamage = criticalDamage;
-		FoodBuffModPlayer.AddCritDamage = addCritDamage;
 		context.Dispose();
 	}
 

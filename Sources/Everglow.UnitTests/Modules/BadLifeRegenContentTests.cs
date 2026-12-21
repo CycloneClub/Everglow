@@ -25,15 +25,11 @@ public class BadLifeRegenContentTests
 	private StatBonusPlayer bonuses = null!;
 	private bool originalStarvation;
 	private UnifiedRandom originalRandom = null!;
-	private float criticalDamage;
-	private float addCritDamage;
 
 	[TestInitialize]
 	public void Initialize()
 	{
 		Program.SavePath = string.Empty;
-		criticalDamage = FoodBuffModPlayer.CriticalDamage;
-		addCritDamage = FoodBuffModPlayer.AddCritDamage;
 		originalStarvation = Main.dontStarveWorld;
 		originalRandom = Main.rand;
 		Main.rand = new NoDustRandom();
@@ -47,8 +43,6 @@ public class BadLifeRegenContentTests
 	{
 		Main.dontStarveWorld = originalStarvation;
 		Main.rand = originalRandom;
-		FoodBuffModPlayer.CriticalDamage = criticalDamage;
-		FoodBuffModPlayer.AddCritDamage = addCritDamage;
 		context.Dispose();
 	}
 

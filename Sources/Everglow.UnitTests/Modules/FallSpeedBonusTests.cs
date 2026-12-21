@@ -19,15 +19,11 @@ public class FallSpeedBonusTests
 	private Player[] previousPlayers = null!;
 	private Projectile[] previousProjectiles = null!;
 	private readonly List<Action> restoreContent = [];
-	private float criticalDamage;
-	private float addCritDamage;
 
 	[TestInitialize]
 	public void Initialize()
 	{
 		Program.SavePath = string.Empty;
-		criticalDamage = FoodBuffModPlayer.CriticalDamage;
-		addCritDamage = FoodBuffModPlayer.AddCritDamage;
 		previousPlayers = Main.player;
 		previousProjectiles = Main.projectile;
 		context = new CooldownTestContext();
@@ -49,8 +45,6 @@ public class FallSpeedBonusTests
 		{
 			restoreContent[i]();
 		}
-		FoodBuffModPlayer.CriticalDamage = criticalDamage;
-		FoodBuffModPlayer.AddCritDamage = addCritDamage;
 		context.Dispose();
 	}
 

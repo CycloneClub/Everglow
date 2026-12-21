@@ -21,15 +21,11 @@ public class OrdinaryMovementBonusTests
 	private CooldownTestContext context = null!;
 	private StatBonusPlayer bonuses = null!;
 	private bool raining;
-	private float criticalDamage;
-	private float addCritDamage;
 
 	[TestInitialize]
 	public void Initialize()
 	{
 		Program.SavePath = string.Empty;
-		criticalDamage = FoodBuffModPlayer.CriticalDamage;
-		addCritDamage = FoodBuffModPlayer.AddCritDamage;
 		raining = Main.raining;
 		Main.raining = false;
 		context = new CooldownTestContext();
@@ -45,8 +41,6 @@ public class OrdinaryMovementBonusTests
 	public void Cleanup()
 	{
 		Main.raining = raining;
-		FoodBuffModPlayer.CriticalDamage = criticalDamage;
-		FoodBuffModPlayer.AddCritDamage = addCritDamage;
 		context.Dispose();
 	}
 

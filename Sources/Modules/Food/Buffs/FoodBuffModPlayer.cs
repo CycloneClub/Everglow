@@ -1,3 +1,4 @@
+using Everglow.Commons.Utilities;
 using Terraria.DataStructures;
 using Terraria.Audio;
 using Terraria.Localization;
@@ -11,7 +12,6 @@ public class FoodBuffModPlayer : ModPlayer
 	public bool BananaDaiquiriBuff;
 	public bool BananaSplitBuff;
 	public bool DragonfruitBuff;
-	public bool GoldenDelightBuff;
 	public bool SmoothieofDarknessBuff;
 	public bool EscargotBuff;
 	public bool StarfruitBuff;
@@ -33,7 +33,6 @@ public class FoodBuffModPlayer : ModPlayer
 	public bool KiwiJuiceBuff;
 	public bool KiwiFruitBuff;
 	public bool KiwiIceCreamBuff;
-	public bool MangosteenBuff;
 	public bool DurianBuff;
 	public bool StinkyTofuBuff;
 	public bool StrawberryBuff;
@@ -42,57 +41,26 @@ public class FoodBuffModPlayer : ModPlayer
 	public bool CantaloupeJellyBuff;
 	public bool GreenStormBuff;
 
-	public static float CriticalDamage;
-	public static float AddCritDamage;
+	internal float BonusCritDamage;
 
 	public override void UpdateDead()
 	{
-		BananaBuff = false;
-		BananaDaiquiriBuff = false;
-		BananaSplitBuff = false;
-		DragonfruitBuff = false;
-		GoldenDelightBuff = false;
-		SmoothieofDarknessBuff = false;
-		EscargotBuff = false;
-		StarfruitBuff = false;
-		NachosBuff = false;
-		RoastedBirdBuff = false;
-		RoastedDuckBuff = false;
-		BloodyMoscatoBuff = false;
+		ResetFoodEffects();
 		BloodyMoscatoHealCount = 0;
-		FriedEggBuff = false;
-		CherryBuff = false;
-		PiercoldWindBuff = false;
-		PurpleHooterBuff = false;
-		QuinceMarryBuff = false;
-		RedWineBuff = false;
-		SunriseBuff = false;
-		TricolourBuff = false;
-		BlueHawaiiBuff = false;
-		DreamYearningBuff = false;
-		KiwiJuiceBuff = false;
-		KiwiFruitBuff = false;
-		KiwiIceCreamBuff = false;
-		MangosteenBuff = false;
-		DurianBuff = false;
-		StinkyTofuBuff = false;
-		StrawberryBuff = false;
-		StrawberryIcecreamBuff = false;
-		CaramelPuddingBuff = false;
-		CantaloupeJellyBuff = false;
-		GreenStormBuff = false;
-
-		CriticalDamage = 1f;
-		AddCritDamage = 0;
 	}
 
 	public override void ResetEffects()
 	{
+		ResetFoodEffects();
+		BloodyMoscatoHealCount = Math.Max(BloodyMoscatoHealCount - 1, 0);
+	}
+
+	private void ResetFoodEffects()
+	{
 		BananaBuff = false;
 		BananaDaiquiriBuff = false;
 		BananaSplitBuff = false;
 		DragonfruitBuff = false;
-		GoldenDelightBuff = false;
 		SmoothieofDarknessBuff = false;
 		EscargotBuff = false;
 		StarfruitBuff = false;
@@ -100,7 +68,6 @@ public class FoodBuffModPlayer : ModPlayer
 		RoastedBirdBuff = false;
 		RoastedDuckBuff = false;
 		BloodyMoscatoBuff = false;
-		BloodyMoscatoHealCount = Math.Max(--BloodyMoscatoHealCount, 0);
 		FriedEggBuff = false;
 		CherryBuff = false;
 		PiercoldWindBuff = false;
@@ -114,7 +81,6 @@ public class FoodBuffModPlayer : ModPlayer
 		KiwiJuiceBuff = false;
 		KiwiFruitBuff = false;
 		KiwiIceCreamBuff = false;
-		MangosteenBuff = false;
 		DurianBuff = false;
 		StinkyTofuBuff = false;
 		StrawberryBuff = false;
@@ -122,9 +88,7 @@ public class FoodBuffModPlayer : ModPlayer
 		CaramelPuddingBuff = false;
 		CantaloupeJellyBuff = false;
 		GreenStormBuff = false;
-
-		CriticalDamage = 1f;
-		AddCritDamage = 0;
+		BonusCritDamage = 0f;
 	}
 
 	public override void PostUpdateEquips()
@@ -183,9 +147,32 @@ public class FoodBuffModPlayer : ModPlayer
 		}
 	}
 
-	public override void PostUpdate()
+	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
-		CriticalDamage += AddCritDamage;
+		modifiers.CritDamage += BonusCritDamage;
+
+		// An event enemy can also be a boss servant. Apply the special multiplier only once.
+		if ((PurpleHooterBuff && Main.bloodMoon && NPCUtils.VanillaBloodMoonNPCs.Contains(target.type))
+			|| (RedWineBuff && Main.snowMoon && NPCUtils.VanillaFrostMoonNPCs.Contains(target.type))
+			|| (QuinceMarryBuff && Main.pumpkinMoon && NPCUtils.VanillaPumpkinMoonNPCs.Contains(target.type))
+			|| (SunriseBuff && Main.eclipse && NPCUtils.VanillaEclipseNPCs.Contains(target.type))
+			|| (TricolourBuff && target.GetGlobalNPC<FoodBuffGlobalNPC>().IsBossServant))
+		{
+			modifiers.FinalDamage *= 5f;
+		}
+
+		if (StrawberryBuff || StrawberryIcecreamBuff)
+		{
+			float distance = Math.Max(1f, Player.Distance(target.Center));
+			if (StrawberryBuff)
+			{
+				modifiers.FinalDamage += Math.Clamp(MathF.Log10(10f + 1000f / distance) - 1f, 0f, 0.25f);
+			}
+			if (StrawberryIcecreamBuff)
+			{
+				modifiers.FinalDamage += Math.Clamp(MathF.Log(2.5f + 100f / distance) - 1f, 0f, 0.33f);
+			}
+		}
 	}
 
 	public override bool FreeDodge(Player.HurtInfo info)

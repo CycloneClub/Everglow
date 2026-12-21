@@ -16,8 +16,6 @@ public class EscargotJumpTests
 	private FoodBuffModPlayer foodBuffs = null!;
 	private float originalJumpSpeed;
 	private int originalJumpHeight;
-	private float originalCriticalDamage;
-	private float originalAddCritDamage;
 
 	[TestInitialize]
 	public void Initialize()
@@ -25,8 +23,6 @@ public class EscargotJumpTests
 		Program.SavePath = string.Empty;
 		originalJumpSpeed = Player.jumpSpeed;
 		originalJumpHeight = Player.jumpHeight;
-		originalCriticalDamage = FoodBuffModPlayer.CriticalDamage;
-		originalAddCritDamage = FoodBuffModPlayer.AddCritDamage;
 		context = new CooldownTestContext();
 		bonuses = context.Attach<StatBonusPlayer>();
 		foodBuffs = context.Attach<FoodBuffModPlayer>();
@@ -39,8 +35,6 @@ public class EscargotJumpTests
 	{
 		Player.jumpSpeed = originalJumpSpeed;
 		Player.jumpHeight = originalJumpHeight;
-		FoodBuffModPlayer.CriticalDamage = originalCriticalDamage;
-		FoodBuffModPlayer.AddCritDamage = originalAddCritDamage;
 		context.Dispose();
 	}
 

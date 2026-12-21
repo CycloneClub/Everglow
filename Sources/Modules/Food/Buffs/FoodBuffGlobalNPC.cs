@@ -1,56 +1,29 @@
 using Everglow.Food.Buffs.VanillaFoodBuffs;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.Localization;
+using Terraria.ModLoader.IO;
 
 namespace Everglow.Food.Buffs;
 
 public class FoodBuffGlobalNPC : GlobalNPC
 {
-	public bool isservant = false;
+	public bool IsBossServant { get; private set; }
 
 	public override bool InstancePerEntity => true;
 
-	// TODO 144
-	// public override bool StrikeNPC(NPC npc, ref double damage, int defense, ref float knockback, int hitDirection, ref bool crit)
-	// {
-	// Player player = Main.LocalPlayer;
-	// if (crit)
-	// damage *= (FoodBuffModPlayer.CriticalDamage + 1) / 2f;
-	// if (player != null && player.active && !player.dead)
-	// {
-	// if (Main.bloodMoon && BloodMoonNPCs.vanillaBloodMoonNPCs.Contains(npc.type) && player.GetModPlayer<FoodBuffModPlayer>().PurpleHooterBuff)
-	// damage *= 5;
-	// if (Main.snowMoon && FrostMoonNPCs.vanillaFrostMoonNPCs.Contains(npc.type) && player.GetModPlayer<FoodBuffModPlayer>().RedWineBuff)
-	// damage *= 5;
-	// if (Main.pumpkinMoon && PumpkinMoonNPCs.vanillaPumpkinMoonNPCs.Contains(npc.type) && player.GetModPlayer<FoodBuffModPlayer>().QuinceMarryBuff)
-	// damage *= 5;
-	// if (Main.eclipse && EclipseNPCs.vanillaEclipseNPCs.Contains(npc.type) && player.GetModPlayer<FoodBuffModPlayer>().SunriseBuff)
-	// damage *= 5;
-	// if (npc.GetGlobalNPC<FoodBuffGlobalNPC>().isservant && player.GetModPlayer<FoodBuffModPlayer>().TricolourBuff)
-	// damage *= 5;
-	// if (player.GetModPlayer<FoodBuffModPlayer>().StrawberryBuff)
-	// damage = Math.Clamp(Math.Log10((double)1 / ((npc.Center - player.Center).Length() / 1000) + 10), 1, 1.25f) * damage;
-	// if (player.GetModPlayer<FoodBuffModPlayer>().StrawberryIcecreamBuff)
-	// damage = Math.Clamp(Math.Log((double)1 / ((npc.Center - player.Center).Length() / 100) + 2.5), 1, 1.33f) * damage;
-	// /*if (灯笼月 && PiercoldWindBuff)
-	//            {
-	//                damage *= 5;
-	//            }*/
-	// }
-
-	// return base.StrikeNPC(npc, ref damage, defense, ref knockback, hitDirection, ref crit);
-	// }
 	public override void OnSpawn(NPC npc, IEntitySource source)
 	{
-		if (source is EntitySource_Parent)
-		{
-			var parentSource = source as EntitySource_Parent;
-			if (parentSource.Entity is NPC && (parentSource.Entity as NPC).boss && !npc.boss)
-			{
-				isservant = true;
-			}
-		}
+		IsBossServant = !npc.boss && source is EntitySource_Parent { Entity: NPC { boss: true } };
+	}
+
+	public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
+	{
+		bitWriter.WriteBit(IsBossServant);
+	}
+
+	public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+	{
+		IsBossServant = bitReader.ReadBit();
 	}
 
 	public override void OnKill(NPC npc)

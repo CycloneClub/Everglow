@@ -18,7 +18,6 @@ namespace Everglow.UnitTests.Modules;
 public class NativeManaRegenTests
 {
 	private CooldownTestContext context = null!;
-	private float addCritDamage;
 	private StatBonusPlayer bonuses = null!;
 
 	[TestInitialize]
@@ -27,13 +26,12 @@ public class NativeManaRegenTests
 		Program.SavePath = string.Empty;
 		context = new CooldownTestContext();
 		bonuses = context.Attach<StatBonusPlayer>();
-		addCritDamage = FoodBuffModPlayer.AddCritDamage;
+		context.Attach<FoodBuffModPlayer>();
 	}
 
 	[TestCleanup]
 	public void Cleanup()
 	{
-		FoodBuffModPlayer.AddCritDamage = addCritDamage;
 		context.Dispose();
 	}
 

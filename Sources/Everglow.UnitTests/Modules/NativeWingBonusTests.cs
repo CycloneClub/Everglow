@@ -14,15 +14,11 @@ public class NativeWingBonusTests
 {
 	private CooldownTestContext context = null!;
 	private FoodBuffModPlayer food = null!;
-	private float previousCriticalDamage;
-	private float previousAddCritDamage;
 
 	[TestInitialize]
 	public void Initialize()
 	{
 		Program.SavePath = string.Empty;
-		previousCriticalDamage = FoodBuffModPlayer.CriticalDamage;
-		previousAddCritDamage = FoodBuffModPlayer.AddCritDamage;
 		context = new CooldownTestContext();
 		context.Attach<StatBonusPlayer>();
 		food = context.Attach<FoodBuffModPlayer>();
@@ -31,8 +27,6 @@ public class NativeWingBonusTests
 	[TestCleanup]
 	public void Cleanup()
 	{
-		FoodBuffModPlayer.CriticalDamage = previousCriticalDamage;
-		FoodBuffModPlayer.AddCritDamage = previousAddCritDamage;
 		context.Dispose();
 	}
 
