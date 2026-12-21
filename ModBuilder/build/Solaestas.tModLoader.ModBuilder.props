@@ -1,14 +1,10 @@
 <Project>
-	<Import Condition="Exists('$(MSBuildProjectDirectory)../tModLoader.targets') And $(tMLPath) == ''"
-			Project="$(MSBuildProjectDirectory)../tModLoader.targets" />
-	<Import Condition="Exists('$(MSBuildProjectDirectory)../../tModLoader.targets') And $(tMLPath) == ''"
-			Project="$(MSBuildProjectDirectory)../../tModLoader.targets" />
-	<Import Condition="Exists('$(MSBuildProjectDirectory)../../../tModLoader.targets') And $(tMLPath) == ''"
-			Project="$(MSBuildProjectDirectory)../../../tModLoader.targets" />
-	<Import Condition="Exists('$(MSBuildProjectDirectory)../../../../tModLoader.targets') And $(tMLPath) == ''"
-			Project="$(MSBuildProjectDirectory)../../../../tModLoader.targets" />
-	<Import Condition="Exists('$(MSBuildProjectDirectory)../../../../../tModLoader.targets') And $(tMLPath) == ''"
-			Project="$(MSBuildProjectDirectory)../../../../../tModLoader.targets" />
+	<PropertyGroup>
+		<!-- CI 在安装 tML 前还原依赖，正式构建的框架由 tMLMod.targets 指定。 -->
+		<TargetFramework Condition="'$(TargetFramework)' == ''">net8.0</TargetFramework>
+		<TmlTargetsFile>$([MSBuild]::GetPathOfFileAbove('tModLoader.targets', '$(MSBuildProjectDirectory)'))</TmlTargetsFile>
+	</PropertyGroup>
+	<Import Project="$(TmlTargetsFile)" Condition="'$(tMLPath)' == '' and '$(TmlTargetsFile)' != ''" />
 
 	<PropertyGroup>
 		<!--消除警告-->
@@ -17,9 +13,8 @@
 		<!--复制包里面的程序集到输出目录-->
 		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 		<!--相关路径-->
-		<Solaestas-ConfigPath>$(BaseIntermediateOutputPath)BuildConfig.json</Solaestas-ConfigPath>
-		<Solaestas-TaskPath>$(MSBuildThisFileDirectory)Solaestas.tModLoader.ModBuilder.dll</Solaestas-TaskPath>
-		<Solaestas-ShaderBuilderDirectory>$(MSBuildThisFileDirectory)../tools/</Solaestas-ShaderBuilderDirectory>
+		<ModBuilderRoot>$(MSBuildThisFileDirectory)..\..\</ModBuilderRoot>
+		<IncludeModSource Condition="'$(IncludeModSource)' == ''">false</IncludeModSource>
 		<!--附加功能开关-->
 		<EnablePathGenerator Condition="$(EnablePathGenerator) == ''">true</EnablePathGenerator>
 		<AutoDisableMod Condition="$(AutoDisableMod) == ''">false</AutoDisableMod>
@@ -56,8 +51,9 @@
 		<AdditionalFiles Include="**/*.ogg;**/*.wav;**/*.mp3;"
 						 Pack="true"
 						 Exclude="bin/**/*;obj/**/*" />
-		<AdditionalFiles Include="@(ModInfo)" />
 		<!--默认Publicizer-->
+		<PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1" PrivateAssets="all"
+						  IncludeAssets="build;native;contentFiles;analyzers;buildTransitive" />
 		<Publicize Include="tModLoader;FNA" />
 	</ItemGroup>
 	<ItemDefinitionGroup>

@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using Microsoft.Build.Framework;
-using Newtonsoft.Json;
 using Solaestas.tModLoader.ModBuilder.ModLoader;
 
 namespace Solaestas.tModLoader.ModBuilder;
@@ -24,6 +23,11 @@ public class BuildMod : Microsoft.Build.Utilities.Task
 	/// </summary>
 	[Required]
 	public string ModSourceDirectory { get; set; } = default!;
+
+	/// <summary>
+	/// 仅在本机发布时将工坊所需的源码目录写入模组信息。
+	/// </summary>
+	public bool IncludeModSource { get; set; }
 
 	[Required]
 	public ITaskItem Asset { get; set; } = default!;
@@ -49,6 +53,12 @@ public class BuildMod : Microsoft.Build.Utilities.Task
 		var sw = Stopwatch.StartNew();
 
 		var property = BuildProperties.ReadBuildFile(ModSourceDirectory, info);
+		if (IncludeModSource)
+		{
+			// tML 用 Path.GetFileName(modSource) 查找已构建模组，路径末尾不能保留分隔符。
+			property.ModSource = ModSourceDirectory;
+		}
+
 		var tmod = new TmodFile(modPath, ModName, property.Version);
 
 		Log.LogMessage(MessageImportance.Normal, LogText.Source, ModSourceDirectory);

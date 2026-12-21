@@ -1,8 +1,6 @@
 # Solaestas' ModBuilder
 
-这是一个用于 tModLoader 模组制作者的 NuGet 包，用于修改和自动化模组构建过程。
-
-文档尚未完善
+本分支从源码构建 Solaestas 的 ModBuilder，供 Everglow 直接引用。参阅 [Everglow 构建与成品校验](docs/Everglow.md)。
 
 ## 功能
 
