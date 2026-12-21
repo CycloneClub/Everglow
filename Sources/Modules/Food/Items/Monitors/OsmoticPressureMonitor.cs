@@ -8,7 +8,7 @@ public class OsmoticPressureMonitor : ModItem
 
 	public override void SetDefaults()
 	{
-		Item.value = Item.buyPrice(50000);
+		Item.value = Item.buyPrice(gold: 5);
 		Item.rare = ItemRarityID.Green;
 		Item.accessory = true;
 	}
