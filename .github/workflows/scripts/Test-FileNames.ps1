@@ -21,7 +21,7 @@ foreach ($candidate in ($Paths | Sort-Object -Unique -CaseSensitive)) {
 		$path -match '^Sources/Everglow\.Scripts/' -or
 		$path -match '^Sources/Everglow\.Function/Skeleton2D/Spine/') { continue }
 	# Publishing tools require these names; similarly named gameplay assets are still checked.
-	if ($path -cin @('Sources/Everglow/icon_small.png', 'Sources/Everglow/workshop_icon_512x.png')) { continue }
+	if ($path -cin @('Sources/Everglow/icon_small.png', 'Sources/Everglow/icon_workshop.png')) { continue }
 
 	$checked++
 	$name = [IO.Path]::GetFileNameWithoutExtension($path)

@@ -1,153 +1,69 @@
-流光无际是一个综合内容性模组, 致力于向泰拉中加入丰富有趣的可玩内容
-这些内容将会涵盖各个方面：从第一天到月后，从泰拉大陆到更广阔的世界，武器、装备、boss、地形、新世界、新机制应有尽有
-具有独特的模块系统，玩家可以选择性地加载部分模块，在一定程度上自定义mod内容，找到自己喜爱的游玩方式
-永恒意志和神话这两个mod的内容将会各作为一个模块部分迁移到流光无际下，未来可能与其他mod推出联动内容
-Mod将支持联机
+[i:75] [c/86E9FF:流光无际（预览版）]
+流光无际(Everglow)是一个大型综合性内容Mod，由孤舟逐梦团队开发，致力于向泰拉中加入丰富有趣的可玩内容。
+这些内容将会涵盖各个方面：从第一天到月后，从泰拉大陆到更广阔的世界，武器、装备、Boss、地形、新世界、新机制应有尽有。
+具有独特的模块系统，玩家可以选择性地加载部分模块，在一定程度上自定义mod内容，找到自己喜爱的游玩方式。
 
-由【孤舟逐梦团队】开发
+[i:27] [c/86E9FF:天穹树]提供一个平行于原版主线的全新世界，当前提供第一层（天穹镇）的内容，该层结束时与原版肉山对齐，后续将推出更多层内容。
+永恒意志和神话这两个Mod的内容将各作为一个模块迁移到流光无际下，未来可能与其他mod推出联动内容。
+[i:357] [c/86E9FF:食物模块]加入了一个类胡闹厨房小游戏以及各式食物。
+还有一些未提及的模块，可自行在游戏内查看。
 
-制作人员名单 (排名不分先后): 
+[c/FFDC95:额外说明：]创建新世界以获得更佳体验。当前版本不支持联机，预计将在正式版发布后半年内逐步完善。
 
-- 程序
-	- 万象元素
-	- 夜谷紫幽
-	- 小裙子
-	- Cyril
-	- 局长
-	- JDSALing
-	- yiyang233
-	- 世纪小花
-	- 月霞玉桥听红雨
-	- 菲利克斯·杨
-	- 幽银
-	- 科林维斯
-	- Setnour6
-	- Lacewing
-	- 絵
-	- 古祠
-- 美术
-	- 凝胶
-	- 万象元素
-	- 红茶
-	- 杜格
-	- 菲利克斯·杨
-	- Nomis
-	- Domesticfoxcy
-	- Setnour6
-	- 迷途のこいし
-	- 吞某
-	- 红尘
-	- 锈铁
-	- 絵
-- 音乐
-	- 東の明るさ
-	- 脏渔歌
-	- Setnour6
-	- SquidSine
-	- als2336
-- 音效
-	- Setnour6
-	- 万象元素
-- 建筑
-	- 青枫
-- 文案
-	- Lacewing
-- 本地化
-	- Lacewing
-	- NooN iS oN
-	- Zero Project
-	- 絵
-- 宣传&社区管理
-	- 绮逾依
-	- 科林维斯
-	- Lacewing
-	- 夜鸽
-	- 红尘
-	- 脏渔歌
-	- 笙箫
-	- Setnour6
-	- Windbecalm
-	
-特别感谢(无先后顺序)：
-宣传: Starlight River (星光之河), Endless Escapade (无尽逃脱), 血魂 (Blood Soul), Ryuusei (BabeElena)，棱镜 (Lastprismer), Cataclysmic Armageddon, Murasama
-贴图: 小花, 心动游戏, 余墨, Moonseer, 仙阁, 以及一些匿名画师
-音乐: Shiryuu 和 windclimb
-维基: Moonseer
+[i:75] [c/86E9FF:Everglow (Preview)]
+Everglow is a large content mod by Dream Chaser Group that brings new adventures to Terraria.
+From your first day to the adventures that follow the Moon Lord, you'll find new weapons, equipment, bosses, biomes and mechanics in Terraria and beyond.
+The module system lets you choose which parts of the mod to load and tailor the game to your playstyle.
 
---------------------------------------
+[i:27] [c/86E9FF:Yggdrasil] is a new world with its own progression alongside Terraria's main quest. The preview includes the first layer, Yggdrasil Town. Completing it is equivalent to defeating the Wall of Flesh in the base game. More layers are planned.
+Eternal Resolve and MythMod will each become a separate module in Everglow. We may also collaborate with other mods in the future.
+[i:357] [c/86E9FF:The Food module] adds an Overcooked-style minigame and a variety of foods.
+You can explore the other modules in game.
 
-Everglow is a comprehensive content mod, dedicated to add rich and interesting playable content to Terraria
-These contents will cover all aspects of the game: from the Terraria Continent to the wider world, weapons, equipment, bosses, biomes, new worlds, and new mechanics
-With a unique module system, players can selectively load some modules to customize the mod content to a certain extent, and find their favorite way to play
-The content of the two mods, Eternal Resolve and MythMod, will each be partially migrated as a module, and may be linked to other mods in the future
-The mod will support multiplayer
+[c/FFDC95:Please note]  We recommend starting a new world for the best experience. This version does not support multiplayer. We expect to roll out multiplayer support gradually over the first six months after the full release.
 
-Developed by Dream Chaser Group
+[i:149] [c/86E9FF:制作人员]  Credits
+排名不分先后 / In no particular order
 
-Developers (in no particular order): 
+[c/C9C1FF:程序]  Programming
+万象元素 (Omnielement) · 夜谷紫幽 (Ye_you) · 小裙子 (Mr. Skirt)
+Cyril · 局长 (ju_zhang) · JDSALing · yiyang233
+世纪小花 (Plantare) · 月霞玉桥听红雨 (Silver Moon)
+菲利克斯·杨 (Felixyang) · 幽银 (Uin) · 科林维斯 (Colin Weiss)
+Setnour6 · Lacewing · 絵 (Drawn_Lemon) · 古祠
 
-- Codes
-	- Omnielement
-	- Ye_you
-	- Mr. Skirt
-	- Cyril
-	- ju_zhang
-	- JDSALing
-	- yiyang233
-	- Plantare
-	- Silver Moon
-	- Felixyang
-	- Uin
-	- Colin Weiss
-	- Setnour6
-	- Lacewing
-	- Drawn_Lemon
-	- 古祠
-- Artworks
-	- slime1024
-	- Omnielement
-	- 红茶
-	- Doggo-go!!
-	- Felixyang
-	- Nomis
-	- Domesticfoxcy
-	- Setnour6
-	- 迷途のこいし
-	- 吞某
-	- Redusty
-	- 锈铁
-	- Drawn_Lemon
-- Musics
-	- 東の明るさ
-	- Dirty Octopus
-	- Setnour6
-	- SquidSine
-	- als2336
-- Sound Effects
-	- Setnour6
-	- Omnielement
-- Buildings
-	- 青枫
-- Lores
-	- Lacewing
-- Localizations
-	- Lacewing
-	- NooN iS oN
-	- Zero Project
-	- Drawn_Lemon
-- Publicity & Moderation
-	- 绮逾依
-	- Colin Weiss
-	- Lacewing
-	- 夜鸽
-	- Redusty
-	- Dirty Octopus
-	- 笙箫
-	- Setnour6
-	- Windbecalm
-	
-Special thanks to (in no particular order): 
-Publicity: Starlight River, Endless Escapade, Blood Soul, Ryuusei (BabeElena), Lastprismer, Cataclysmic Armageddon, Murasama
-Sprites: flowey, Verycd, 余墨, Moonseer, 仙阁, and some anonymous spriters
-Composition: Shiryuu and windclimb
-Wiki: Moonseer
+[c/C9C1FF:美术]  Art
+凝胶 (slime1024) · 万象元素 (Omnielement) · 红茶 · 杜格 (Doggo-go!!)
+菲利克斯·杨 (Felixyang) · Nomis · Domesticfoxcy · Setnour6
+迷途のこいし · 吞某 · 红尘 (Redusty) · 锈铁 · 絵 (Drawn_Lemon)
+
+[c/C9C1FF:音乐]  Music
+東の明るさ · 脏渔歌 (Dirty Octopus) · Setnour6 · SquidSine · als2336
+[c/C9C1FF:音效]  Sound Effects
+Setnour6 · 万象元素 (Omnielement)
+[c/C9C1FF:建筑]  Building
+青枫
+[c/C9C1FF:文案]  Writing
+Lacewing
+[c/C9C1FF:本地化]  Localization
+Lacewing · NooN iS oN · Zero Project · 絵 (Drawn_Lemon)
+
+[c/C9C1FF:宣传与社区管理]  Publicity & Moderation
+绮逾依 · 科林维斯 (Colin Weiss) · Lacewing · 夜鸽 · 红尘 (Redusty)
+脏渔歌 (Dirty Octopus) · 笙箫 · Setnour6 · Windbecalm
+
+[i:29] [c/86E9FF:特别感谢]  Special Thanks
+排名不分先后 / In no particular order
+
+[c/C9C1FF:宣传]  Publicity
+Starlight River (星光之河) · Endless Escapade (无尽逃脱)
+血魂 (Blood Soul) · Ryuusei (BabeElena) · 棱镜 (Lastprismer)
+Cataclysmic Armageddon · Murasama
+
+[c/C9C1FF:贴图]  Sprites
+小花 · 心动游戏 · 余墨 · Moonseer · 仙阁，以及匿名画师
+flowey · Verycd · 余墨 · Moonseer · 仙阁 and anonymous spriters
+[c/C9C1FF:音乐]  Composition
+Shiryuu · windclimb
+[c/C9C1FF:维基]  Wiki
+Moonseer

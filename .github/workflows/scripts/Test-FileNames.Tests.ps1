@@ -29,7 +29,7 @@ $cases = @(
 	@{ Name = 'Art source'; Path = 'Sources/Modules/Food/Foo_paint.pdn'; Valid = $true },
 	@{ Name = 'External atlas'; Path = 'Sources/Modules/Food/Foo_data.atlas'; Valid = $true },
 	@{ Name = 'Publishing small icon'; Path = 'Sources/Everglow/icon_small.png'; Valid = $true },
-	@{ Name = 'Publishing workshop icon'; Path = 'Sources/Everglow/workshop_icon_512x.png'; Valid = $true },
+	@{ Name = 'Publishing workshop icon'; Path = 'Sources/Everglow/icon_workshop.png'; Valid = $true },
 	@{ Name = 'Publishing exception is not global'; Path = 'Sources/Modules/Food/icon_small.png'; Valid = $false },
 	@{ Name = 'Other repository tools'; Path = 'Tools/Imported/Foo_small.cs'; Valid = $true }
 )
