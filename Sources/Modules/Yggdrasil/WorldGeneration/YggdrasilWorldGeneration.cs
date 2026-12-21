@@ -10,6 +10,7 @@ using Everglow.Yggdrasil.YggdrasilTown.Walls;
 using ModLiquidLib.ModLoader;
 using ReLogic.Utilities;
 using Terraria.IO;
+using Terraria.Localization;
 using Terraria.WorldBuilding;
 using static Everglow.Commons.Utilities.TileUtils;
 using static Everglow.Yggdrasil.WorldGeneration.KelpCurtainGeneration;
@@ -28,7 +29,7 @@ public class YggdrasilWorldGeneration : ModSystem
 
 		public override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
 		{
-			Main.statusText = Terraria.Localization.Language.GetTextValue("Mods.Everglow.WorldGen.Yggdrasil");
+			Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.Yggdrasil");
 			TotalInitialize();
 			Main.spawnTileX = 1475;
 			Main.spawnTileY = 20560;
@@ -49,7 +50,7 @@ public class YggdrasilWorldGeneration : ModSystem
 
 		public override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
 		{
-			progress.Message = "Inserting Yggdrasil Relic...";
+			progress.Message = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilPylonRelic");
 			MainWorldGeneration_Yggdrasil.BuildYggdrasilPylonRelic();
 		}
 	}
@@ -165,7 +166,7 @@ public class YggdrasilWorldGeneration : ModSystem
 
 	public static void EndGenPass()
 	{
-		Main.statusText = "Finished";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.Finished");
 	}
 
 	/// <summary>

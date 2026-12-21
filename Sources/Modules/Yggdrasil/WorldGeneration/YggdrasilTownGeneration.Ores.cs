@@ -4,6 +4,7 @@ using Everglow.Yggdrasil.YggdrasilTown.Tiles.CyanVine;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles.LampWood;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles.TwilightForest;
 using Everglow.Yggdrasil.YggdrasilTown.Walls;
+using Terraria.Localization;
 using Terraria.Utilities;
 using static Everglow.Commons.Utilities.TileUtils;
 using static Everglow.Yggdrasil.WorldGeneration.YggdrasilWorldGeneration;
@@ -1072,7 +1073,7 @@ public partial class YggdrasilTownGeneration
 		const int TargetOreCount = 480;
 		var random = WorldGen.genRand;
 		Point[] neighbors = [new(-1, 0), new(1, 0), new(0, -1), new(0, 1)];
-		Main.statusText = "Scattering Mana Spring Ore...";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.ManaSpringOre");
 		var bounds = new Rectangle(20, (int)(Main.maxTilesY * 0.9f), Main.maxTilesX - 40, Main.maxTilesY - (int)(Main.maxTilesY * 0.9f) - 20);
 		var protectedAreas = new List<Rectangle>();
 		foreach (Rectangle area in ShouldNotSmoothAreas)

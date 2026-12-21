@@ -5,6 +5,7 @@ using Everglow.Minortopography.GiantPinetree.TilesAndWalls;
 using Everglow.Minortopography.GiantPinetree.TilesAndWalls.Elevator;
 using Terraria.DataStructures;
 using Terraria.IO;
+using Terraria.Localization;
 using Terraria.WorldBuilding;
 
 namespace Everglow.Minortopography.GiantPinetree;
@@ -20,6 +21,7 @@ public class GiantPinetree : ModSystem
 
 		public override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
 		{
+			progress.Message = Language.GetTextValue("Mods.Everglow.WorldGen.GiantPinetree");
 			BuildGiantPinetree();
 			HasBeenLootChest = new List<int>();
 		}

@@ -15,6 +15,34 @@ WorldGen: {
 	MothCave: Generating the Firefly Cocoon
 	TuskTable: Generating the Tusk Tableland
 	Yggdrasil: Generating Yggdrasil
+	GreatTombLand: Carving eerie tombs in the jungle...
+	GiantPinetree: Growing a giant pine in the snow
+	Room: Preparing the room
+	YggdrasilPylonRelic: Placing the ruins of the Yggdrasil World Pylon
+	Finished: World generation complete
+
+	YggdrasilTown: {
+		BarkCliffs: Shaping the bark cliffs of Yggdrasil Town
+		MidnightBayou: Filling the Midnight Marsh with mud
+		GiantPillars: Raising giant stone pillars in the cavern
+		TwilightRelic: Building Twilight Castle
+		LampWoodMesa: Shaping the Lampwood Forest mesa
+		TwilightForest: Growing the Twilight Crystal Forest
+		HeavenlyPortal: Carving the Heavenly Arch
+		MainTown: Building Yggdrasil Town
+		TangledSubmine: Excavating the Tangled Submine
+		AccessoryStructures: Building outbuildings in Yggdrasil Town
+		StoneCage: Carving the Stone Cage of Challenges
+		JellyBallHotbed: Growing the Jellyball Hotbed
+		ManaSpringOre: Scattering Mana Spring Ore
+		SmoothTerrain: Smoothing the terrain of Yggdrasil Town
+	}
+
+	KelpCurtain: {
+		BarkCliffs: Shaping the bark cliffs of the Kelp Curtain
+		PeachTreeDistance: "The nearest peach tree is {0} pixels away."
+		WaterDeliveryHoleNotFound: Could not find the center of the water delivery hole.
+	}
 }
 
 Status.Death.DarkSludge: "{0} was swallowed by the dark sludge."

@@ -15,6 +15,34 @@ WorldGen: {
 	MothCave: 正在生成流萤之茧
 	TuskTable: 正在生成颌骨台地
 	Yggdrasil: 正在生成天穹树
+	GreatTombLand: 正在生成丛林的阴森墓穴集群……
+	GiantPinetree: 正在雪地中培育巨松
+	Room: 正在准备房间
+	YggdrasilPylonRelic: 正在放置原初晶塔遗迹
+	Finished: 世界生成完成
+
+	YggdrasilTown: {
+		BarkCliffs: 正在塑造天穹镇的树皮峭壁
+		MidnightBayou: 正在向黑沉沼泽填入淤泥
+		GiantPillars: 正在竖起巨型天穹石柱
+		TwilightRelic: 正在建造暮光遗迹
+		LampWoodMesa: 正在塑造灯木森林的台地
+		TwilightForest: 正在培育暮光水晶林
+		HeavenlyPortal: 正在雕琢登天石拱
+		MainTown: 正在建造天穹镇
+		TangledSubmine: 正在开凿千回矿道
+		AccessoryStructures: 正在修建天穹镇的附属建筑
+		StoneCage: 正在雕刻挑战者石牢
+		JellyBallHotbed: 正在培育球冻温床
+		ManaSpringOre: 正在埋藏魔泉矿
+		SmoothTerrain: 正在平整天穹镇的地形
+	}
+
+	KelpCurtain: {
+		BarkCliffs: 正在塑造苍苔帘幕的树皮峭壁
+		PeachTreeDistance: "距最近的桃树 {0} 像素"
+		WaterDeliveryHoleNotFound: 无法定位水流穿梭口的中心
+	}
 }
 
 Status.Death.DarkSludge: "{0} 被黑沼吞没了。"

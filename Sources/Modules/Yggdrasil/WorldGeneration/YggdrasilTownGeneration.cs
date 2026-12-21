@@ -27,6 +27,7 @@ using Everglow.Yggdrasil.YggdrasilTown.Walls;
 using Everglow.Yggdrasil.YggdrasilTown.Walls.TwilightForest;
 using ModLiquidLib.ModLoader;
 using ReLogic.Utilities;
+using Terraria.Localization;
 using static Everglow.Commons.Utilities.TileUtils;
 using static Everglow.Yggdrasil.WorldGeneration.YggdrasilWorldGeneration;
 using EldamberItem = Everglow.Yggdrasil.YggdrasilTown.Items.Materials.Eldamber;
@@ -43,7 +44,7 @@ public partial class YggdrasilTownGeneration
 	public static void BuildYggdrasilTown()
 	{
 		Initialize();
-		Main.statusText = "Yggdrasil Town Bark Cliff...";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.BarkCliffs");
 
 		PlaceRectangleAreaOfBlock(20, Main.maxTilesY - 350, 155, Main.maxTilesY, ModContent.TileType<StoneScaleWood>());
 		PlaceRectangleAreaOfBlock(Main.maxTilesX - 155, Main.maxTilesY - 350, Main.maxTilesX - 20, Main.maxTilesY, ModContent.TileType<StoneScaleWood>());
@@ -53,44 +54,44 @@ public partial class YggdrasilTownGeneration
 		PlaceRectangleAreaOfWall(Main.maxTilesX - 155, Main.maxTilesY - 350, Main.maxTilesX - 20, Main.maxTilesY, ModContent.WallType<StoneDragonScaleWoodWall_Unsafe>());
 		PlaceRectangleAreaOfWall(0, Main.maxTilesY - 300, Main.maxTilesX, Main.maxTilesY, ModContent.WallType<StoneDragonScaleWoodWall_Unsafe>());
 
-		Main.statusText = "Filling Midnight Bayou With Mud...";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.MidnightBayou");
 		BuildMidnightBayou();
 
-		Main.statusText = "Giant Cavenours Pillars...";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.GiantPillars");
 
 		BuildGiantYggdrasilPosts();
-		Main.statusText = "Building Twilight Castle...";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.TwilightRelic");
 
 		BuildTwilightRelic();
-		Main.statusText = "Constructing LampWood Forest Mesa...";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.LampWoodMesa");
 
 		BuildLampWoodLand();
-		Main.statusText = "Planting Twilight Crystal Forest...";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.TwilightForest");
 
 		BuildTwilightLand();
-		Main.statusText = "Carving the Heavenly Portal...";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.HeavenlyPortal");
 		BuildHeavenlyPortal();
 
-		Main.statusText = "Constructing the Yggdrasil Town...";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.MainTown");
 		BuildMainTown();
 
-		Main.statusText = "Mineralizing...";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.TangledSubmine");
 		BuildTangledSubmine();
 
-		Main.statusText = "Town Accessory Structures...";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.AccessoryStructures");
 		BuildMainTown_AccessoryStructure();
 
-		Main.statusText = "Engraving Cage of Challengers...";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.StoneCage");
 		BuildStoneCageOfChallenges();
 
-		Main.statusText = "Growing Jelly Ball Hotbed...";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.JellyBallHotbed");
 		BuildJellyBallHotbed();
 
 		// Scatter ore after structures have registered their protected footprints.
 		GenerateAmberVeins();
 		GenerateTownManaSpringDeposits();
 
-		Main.statusText = "Smoothing Yggdrasil Town...";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.SmoothTerrain");
 
 		SmoothYggdrasilTown();
 

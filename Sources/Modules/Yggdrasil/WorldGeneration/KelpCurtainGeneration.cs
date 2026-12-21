@@ -15,6 +15,7 @@ using Everglow.Yggdrasil.KelpCurtain.Tiles.GeyserAirBuds;
 using Everglow.Yggdrasil.KelpCurtain.Tiles.IsleOfBloom;
 using Everglow.Yggdrasil.KelpCurtain.Walls;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles;
+using Terraria.Localization;
 using Terraria.ObjectData;
 using static Everglow.Commons.Utilities.TileUtils;
 using static Everglow.Yggdrasil.WorldGeneration.YggdrasilWorldGeneration;
@@ -41,7 +42,7 @@ public class KelpCurtainGeneration
 	public static void BuildKelpCurtain()
 	{
 		Initialize();
-		Main.statusText = "Kelp Curtain Bark Cliff...";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.KelpCurtain.BarkCliffs");
 
 		// UnforcablePlaceAreaOfTile(20, 9600, 155, 10650, ModContent.TileType<DragonScaleWood>());
 		//
@@ -794,7 +795,7 @@ public class KelpCurtainGeneration
 				{
 					if (toSidePeach < 130)
 					{
-						Main.NewText(toSidePeach);
+						Main.NewText(Language.GetTextValue("Mods.Everglow.WorldGen.KelpCurtain.PeachTreeDistance", toSidePeach));
 					}
 					tile.TileType = (ushort)ModContent.TileType<IslePeachTree_Wall_Large>();
 					tile.HasTile = true;
@@ -829,7 +830,7 @@ public class KelpCurtainGeneration
 				{
 					if (toSidePeach < 130)
 					{
-						Main.NewText(toSidePeach);
+						Main.NewText(Language.GetTextValue("Mods.Everglow.WorldGen.KelpCurtain.PeachTreeDistance", toSidePeach));
 					}
 					tile.TileType = (ushort)ModContent.TileType<IslePeachTree_Wall_Medium>();
 					tile.HasTile = true;
@@ -864,7 +865,7 @@ public class KelpCurtainGeneration
 				{
 					if (toSidePeach < 130)
 					{
-						Main.NewText(toSidePeach);
+						Main.NewText(Language.GetTextValue("Mods.Everglow.WorldGen.KelpCurtain.PeachTreeDistance", toSidePeach));
 					}
 					tile.TileType = (ushort)ModContent.TileType<IslePeachTree_Wall_Small>();
 					tile.HasTile = true;
@@ -2513,7 +2514,7 @@ public class KelpCurtainGeneration
 		}
 		if (fail)
 		{
-			Main.NewText("Fail to access target", Color.Red);
+			Main.NewText(Language.GetTextValue("Mods.Everglow.WorldGen.KelpCurtain.WaterDeliveryHoleNotFound"), Color.Red);
 		}
 		return SafeGetTile(i + currentOffsetX, j + currentOffsetY);
 	}
