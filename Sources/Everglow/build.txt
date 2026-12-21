@@ -1,4 +1,4 @@
-displayName = Everglow | 流光无际 [Demonstration]
+displayName = Everglow | 流光无际 [Preview]
 author = Dream Chaser Group | 孤舟逐梦团队
 version = 0.9.0
 modReferences = SubworldLibrary,ModLiquidLib
