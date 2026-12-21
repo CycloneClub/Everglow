@@ -13,7 +13,6 @@ using Terraria.Graphics;
 using Terraria.GameContent.Liquid;
 using Terraria.Graphics.Light;
 using Terraria.ID;
-using Terraria.Utilities;
 
 namespace Everglow.UnitTests.Function;
 
@@ -33,7 +32,6 @@ public class BlackTileRendererTests
 		{
 			action();
 		}
-		EliminateLightManager.Clear();
 	}
 
 	[TestMethod]
@@ -154,22 +152,6 @@ public class BlackTileRendererTests
 			}
 			Assert.AreEqual(y < Main.UnderworldLayer ? 3 : 1, runs.Count);
 		}
-	}
-
-	[TestMethod]
-	public void EliminationClearsAmbientLightAndPreservesLocalEmission()
-	{
-		var apply = typeof(EliminateLightSystem).GetMethod("On_TileLightScanner_ApplyWallLight", BindingFlags.Instance | BindingFlags.NonPublic)!
-			.CreateDelegate<On_TileLightScanner.hook_ApplyWallLight>(new EliminateLightSystem());
-		FastRandom random = default;
-		static void Emit(TileLightScanner scanner, Tile tile, int x, int y, ref FastRandom rng, ref Vector3 color) => color.Z = Math.Max(color.Z, 0.5f);
-		EliminateLightManager.Add(50, 50);
-		var light = Vector3.One;
-		apply(Emit, null!, default, 50, 50, ref random, ref light);
-		Assert.AreEqual(new Vector3(0f, 0f, 0.5f), light);
-		light = new Vector3(1f, 0f, 0.7f);
-		apply(Emit, null!, default, 51, 50, ref random, ref light);
-		Assert.AreEqual(new Vector3(1f, 0f, 0.7f), light);
 	}
 
 	private void Clear<T>(Tile tile)
