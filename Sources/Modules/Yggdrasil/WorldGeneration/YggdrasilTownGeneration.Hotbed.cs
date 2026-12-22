@@ -25,12 +25,23 @@ public partial class YggdrasilTownGeneration
 		ushort wood = (ushort)ModContent.TileType<StoneScaleWood>();
 		ushort soil = (ushort)ModContent.TileType<DarkForestSoil>();
 		ushort grass = (ushort)ModContent.TileType<DarkForestGrass>();
+		int sludgeType = LiquidLoader.LiquidType<DarkSludgeLiquid>();
 		var source = new byte[bounds.Width, bounds.Height];
 		for (int x = 0; x < bounds.Width; x++)
 		{
 			for (int y = 0; y < bounds.Height; y++)
 			{
 				Tile tile = Main.tile[bounds.X + x, bounds.Y + y];
+				// 清掉沼泽遗留的黑泥，在温床左沿封住会回流的缺口。
+				if (tile.LiquidAmount > 0 && tile.LiquidType == sludgeType)
+				{
+					tile.LiquidAmount = 0;
+					if (x == 0 && !tile.HasTile)
+					{
+						tile.ResetToType(wood);
+					}
+				}
+
 				source[x, y] = tile.HasTile ? (tile.TileType == jelly ? JellyBallHotbedLayout.Jelly : JellyBallHotbedLayout.Terrain) : JellyBallHotbedLayout.Air;
 				if (observatory.Contains(bounds.X + x, bounds.Y + y) || (tile.HasTile && tile.TileType != jelly && tile.TileType != wood && tile.TileType != soil && tile.TileType != grass))
 				{
