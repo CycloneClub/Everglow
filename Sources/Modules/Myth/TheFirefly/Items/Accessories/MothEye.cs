@@ -39,9 +39,8 @@ public class MothEye : ModItem
 		// In the Firefly biome during Hardmode:
 		if (HasBiomeBonus(player))
 		{
-			// +4 Mana Sickness penalty
-			// TODO: Confirm intended effect
-			player.manaSickReduction += 4;
+			// -20% Mana Sickness penalty
+			player.manaSickReduction *= 0.8f;
 			// -5% mana cost
 			player.manaCost -= 0.05f;
 		}
