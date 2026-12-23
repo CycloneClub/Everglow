@@ -41,9 +41,19 @@ public partial class YggdrasilTownGeneration
 	private const int MineRoofWidth = 1100;
 	private const int MineRoofHeight = 490;
 
+	private static int DomeTop => (int)(Main.maxTilesY * 0.9f);
+
+	// The next layer builds into the first 50 rows of the dome, including its lake bed.
+	internal static int TownTop => DomeTop + 50;
+
+	private static int DomeBottom => Main.maxTilesY - 1800;
+
 	public static void BuildYggdrasilTown()
 	{
+		var pillars = new List<Point>();
+		var mines = new List<Point>();
 		Initialize();
+		EnsureDomeRoof();
 		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.BarkCliffs");
 
 		PlaceRectangleAreaOfBlock(20, Main.maxTilesY - 350, 155, Main.maxTilesY, ModContent.TileType<StoneScaleWood>());
@@ -59,7 +69,8 @@ public partial class YggdrasilTownGeneration
 
 		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.GiantPillars");
 
-		BuildGiantYggdrasilPosts();
+		BuildGiantYggdrasilPosts(pillars);
+
 		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.TwilightRelic");
 
 		BuildTwilightRelic();
@@ -76,7 +87,7 @@ public partial class YggdrasilTownGeneration
 		BuildMainTown();
 
 		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.TangledSubmine");
-		BuildTangledSubmine();
+		BuildTangledSubmine(mines);
 
 		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.AccessoryStructures");
 		BuildMainTown_AccessoryStructure();
@@ -105,6 +116,9 @@ public partial class YggdrasilTownGeneration
 		PrepareCombatTestArena(
 			new Rectangle(cageX + 120, cageY - 64, 240, 52),
 			new Rectangle(cageX + 236, cageY - 3, 20, 12));
+		ClearTownWater();
+		SettleLiquids();
+		FillTownPools(pillars, mines);
 	}
 
 	// public static int AzureGrottoCenterX;
@@ -264,12 +278,13 @@ public partial class YggdrasilTownGeneration
 	/// <summary>
 	/// 巨型天穹石柱
 	/// </summary>
-	public static void BuildGiantYggdrasilPosts()
+	private static void BuildGiantYggdrasilPosts(List<Point> candidates)
 	{
 		var pillarSamples = new List<(Vector2 Center, int Radius)>();
 		int x0CoordPerlin = GenRand.Next(1024);
 		int y0CoordPerlin = GenRand.Next(1024);
-		int upBound = Main.maxTilesY - 2080;
+		// Leave room for the pillar tip (18), surface search (4) and grass (12).
+		int upBound = TownTop + 40;
 
 		// 7次循环
 		for (int i = 2; i < 9; i++)
@@ -303,14 +318,21 @@ public partial class YggdrasilTownGeneration
 			{
 				point.X += 100;
 			}
+			// Keep the vein and pot searches, including their reach beyond the sampled
+			// circle, inside this layer.
+			const int SearchMargin = 32;
+			int firstSampleY = TownTop + radious + SearchMargin;
 			List<Vector2> oldPoints = new List<Vector2>();
 			for (int step = 0; step < 400; step++)
 			{
 				point += velocity;
-				oldPoints.Add(point);
-				if (step % 8 == 0)
+				if (point.Y >= firstSampleY)
 				{
-					pillarSamples.Add((point, radious));
+					oldPoints.Add(point);
+					if (step % 8 == 0)
+					{
+						pillarSamples.Add((point, radious));
+					}
 				}
 				if (SafeGetTile((int)(point + velocity * 30).X, (int)(point + velocity).Y).HasTile)
 				{
@@ -333,11 +355,11 @@ public partial class YggdrasilTownGeneration
 				if (step > 50)
 				{
 					Vector2 point2 = point - velocity * 24 + velocity.RotatedBy(GenRand.NextFloat(MathHelper.TwoPi)) * 16;
-					DigTunnel(point2.X, point2.Y, GenRand.NextFloat(-1, 1), GenRand.NextFloat(0, 1), GenRand.Next(27, (int)(radious * 1.1f)), GenRand.Next(3, (int)(radious * 0.14f)));
+					DigPillarTunnel(point2, 1.1f);
 					if (radious < 60)
 					{
 						point2 = point - velocity * 24 + velocity.RotatedBy(GenRand.NextFloat(MathHelper.TwoPi)) * 6;
-						DigTunnel(point2.X, point2.Y, GenRand.NextFloat(-1, 1), GenRand.NextFloat(0, 1), GenRand.Next(27, (int)(radious * 2.4f)), GenRand.Next(3, (int)(radious * 0.14f)));
+						DigPillarTunnel(point2, 2.4f);
 					}
 				}
 
@@ -368,19 +390,23 @@ public partial class YggdrasilTownGeneration
 					}
 				}
 			}
-			GeneratePillarCyanVineOre(oldPoints, radious);
-			for (int a = 0; a < oldPoints.Count; a++)
+			void DigPillarTunnel(Vector2 start, float length)
 			{
-				if (a % 10 == 0)
-				{
-					int leftX = (int)(oldPoints[a].X - radious);
-					int rightX = (int)(oldPoints[a].X + radious);
-					int upY = (int)(oldPoints[a].Y - radious);
-					int downY = (int)(oldPoints[a].Y + radious);
+				float dx = GenRand.NextFloat(-1, 1);
+				float dy = GenRand.NextFloat(0, 1);
+				int steps = GenRand.Next(27, (int)(radious * length));
+				int size = GenRand.Next(3, (int)(radious * 0.14f));
+				// DigTunnel can drift up by 0.6 per step and double its radius.
+				double minY = TownTop + Math.Ceiling(steps * 0.6) + size * 2 + 1;
+				DigTunnel(start.X, Math.Max(start.Y, minY), dx, dy, steps, size);
+			}
 
-					// SmoothTile_XXYY(leftX, upY, rightX, downY);
-				}
-				FillLiquid(oldPoints[a] * 16 + new Vector2(0, MathF.Sqrt(Main.rand.NextFloat(16))).RotatedByRandom(MathHelper.TwoPi) * radious);
+			GeneratePillarCyanVineOre(oldPoints, radious);
+			// Sample pool positions now, after placing ore in this pillar.
+			foreach (var center in oldPoints)
+			{
+				Vector2 offset = new Vector2(0, MathF.Sqrt(Main.rand.NextFloat(16))).RotatedByRandom(MathHelper.TwoPi) * radious;
+				candidates.Add((center * 16 + offset).ToTileCoordinates());
 			}
 		}
 
@@ -422,7 +448,7 @@ public partial class YggdrasilTownGeneration
 	/// <summary>
 	/// 千回矿道
 	/// </summary>
-	public static void BuildTangledSubmine()
+	private static void BuildTangledSubmine(List<Point> candidates)
 	{
 		ushort wall = (ushort)ModContent.WallType<StoneDragonScaleWoodWall>();
 		for (int x = YggdrasilTownTopLeft.X + 517; x < YggdrasilTownTopLeft.X + 706; x++)
@@ -452,12 +478,17 @@ public partial class YggdrasilTownGeneration
 		}
 
 		Rectangle mineBounds = GetMineBounds(Main.maxTilesX, Main.maxTilesY);
-		BuildTangledSubmineTerrain(mineBounds.Left, mineBounds.Top, mineBounds.Right, mineBounds.Bottom);
+		var huts = BuildTangledSubmineTerrain(mineBounds.Left, mineBounds.Top, mineBounds.Right, mineBounds.Bottom);
 		GenerateCyanVineOre(mineBounds.Left, mineBounds.Top, mineBounds.Right, mineBounds.Bottom);
+		foreach (Point hut in huts)
+		{
+			PlaceSubmineChest(hut, GenRand.Next(hut.X - 7, hut.X + 7));
+		}
+
 		for (int i = 0; i < 200; i++)
 		{
 			Point pos = new Point(Main.rand.Next(40, Main.maxTilesX / 2 + 50), Main.rand.Next(Main.maxTilesY - 700, Main.maxTilesY - 20));
-			FillLiquid(pos);
+			candidates.Add(pos);
 		}
 
 		Rectangle town = GetMineTownBounds();
@@ -497,7 +528,7 @@ public partial class YggdrasilTownGeneration
 	}
 
 	/// <summary>挖掘千回矿道并布置矿道小屋。</summary>
-	private static void BuildTangledSubmineTerrain(int leftX, int upY, int rightX, int downY)
+	private static List<Point> BuildTangledSubmineTerrain(int leftX, int upY, int rightX, int downY)
 	{
 		float area = (downY - upY) * (rightX - leftX) / 180000f;
 		Rectangle townArea = GetMineTownBounds();
@@ -513,48 +544,67 @@ public partial class YggdrasilTownGeneration
 		{
 			DigTangledSubmineTunnel(GenRand.NextFloat(leftX, rightX), GenRand.NextFloat(upY, downY), GenRand.NextFloat(-1, 1), GenRand.NextFloat(-1, 1), GenRand.Next(81, 144), GenRand.Next(8, 12), ModContent.TileType<StoneScaleWood>(), false, ModContent.WallType<StoneDragonScaleWoodWall_Unsafe>());
 		}
-		int constructuresCount = 0;
-		for (int k = 0; k < 1000; k++)
+		var huts = new List<Point>();
+		for (int k = 0; k < 1000 && huts.Count < 16; k++)
 		{
 			var point = new Point(GenRand.Next(leftX, rightX), GenRand.Next(upY, downY));
 			int spaceWidth = CheckSpaceLeft(point) + CheckSpaceRight(point);
 			if (spaceWidth > 10 && spaceWidth < 30 && !townArea.Contains(point))
 			{
+				// 避开已建小屋和暮光房间的容器，保留每间小屋的地板和门。
+				if (huts.Any(hut => Math.Abs(hut.X - point.X) <= 16 && Math.Abs(hut.Y - point.Y) <= 6)
+					|| !ChestSafeArea(point.X - 8, point.Y - 6, 16, 6))
+				{
+					continue;
+				}
+
 				PlaceRectangleAreaOfBlock(point.X - 8, point.Y - 6, point.X + 8, point.Y, ModContent.TileType<GreyTownBrick>());
 				PlaceRectangleAreaOfBlock(point.X - 7, point.Y - 5, point.X + 7, point.Y - 1, -1);
 				PlaceRectangleAreaOfBlock(point.X - 8, point.Y - 3, point.X + 8, point.Y - 1, -1);
-				PlaceFrameImportantTilesAbove(point.X - 8, point.Y, 1, 3, ModContent.TileType<LampWoodDoorClosed>());
-				PlaceFrameImportantTilesAbove(point.X + 8, point.Y, 1, 3, ModContent.TileType<LampWoodDoorClosed>());
-				PlaceRectangleAreaOfWall(point.X - 7, point.Y - 5, point.X + 7, point.Y - 1, ModContent.WallType<GreenCourtWall_Unsafe>());
-				WorldGen.PlaceChest(GenRand.Next(point.X - 7, point.X + 6), point.Y - 1, (ushort)ModContent.TileType<WoodenChest_ForestCastle>());
-				for (int i = point.X - 7; i <= point.X + 7; i++)
+				for (int doorX = point.X - 8; doorX <= point.X + 8; doorX += 16)
 				{
-					for (int j = point.Y - 5; j <= point.Y - 1; j++)
+					PlaceFrameImportantTilesAbove(doorX, point.Y, 1, 3, ModContent.TileType<LampWoodDoorClosed>());
+				}
+				PlaceRectangleAreaOfWall(point.X - 7, point.Y - 5, point.X + 7, point.Y - 1, ModContent.WallType<GreenCourtWall_Unsafe>());
+				huts.Add(point);
+				for (int i = point.X - 6; i <= point.X + 6; i += 4)
+				{
+					for (int j = point.Y + 1; j <= point.Y + 1000; j++)
 					{
-						WorldGenMisc.TryFillChest(i, j, SubmineChestContents());
-					}
-					if ((i - point.X + 8) % 4 == 2)
-					{
-						for (int j = point.Y + 1; j <= point.Y + 1000; j++)
+						var tile = SafeGetTile(i, j);
+						if (tile.HasTile)
 						{
-							var tile = SafeGetTile(i, j);
-							if (tile.HasTile)
-							{
-								break;
-							}
-							else
-							{
-								tile.TileType = TileID.WoodenBeam;
-								tile.HasTile = true;
-							}
+							break;
 						}
+						tile.TileType = TileID.WoodenBeam;
+						tile.HasTile = true;
 					}
 				}
-				constructuresCount++;
 			}
-			if (constructuresCount > 15)
+		}
+		return huts;
+	}
+
+	private static void PlaceSubmineChest(Point hut, int preferredX)
+	{
+		// 15 格宽的室内有 14 个双格箱位。矿簇占位时只在本屋内顺延。
+		for (int offset = 0; offset < 14; offset++)
+		{
+			int x = preferredX + offset;
+			if (x > hut.X + 6)
 			{
-				break;
+				x -= 14;
+			}
+			if (!CanPlaceMultiAtTopTowardsUpRight(x, hut.Y, 2, 2) || !WorldGen.SolidTile(x, hut.Y) || !WorldGen.SolidTile(x + 1, hut.Y))
+			{
+				continue;
+			}
+
+			int index = WorldGen.PlaceChest(x, hut.Y - 1, (ushort)ModContent.TileType<WoodenChest_ForestCastle>());
+			if (index >= 0)
+			{
+				SubmineChestContents().CopyTo(Main.chest[index].item);
+				return;
 			}
 		}
 	}
@@ -709,7 +759,7 @@ public partial class YggdrasilTownGeneration
 				Tile tile = SafeGetTile(pos);
 				float noiseValueUp = GetLargeSmokeTexturePixelG(i + x0CoordPerlin, j + y0CoordPerlin) * 0.5f;
 
-				if (ChestSafe(pos.X, pos.Y))
+				if (ChestSafeArea(pos.X, pos.Y, 0, 0))
 				{
 					if (j > roofOffset + noiseValueUp * 15)
 					{
@@ -734,7 +784,7 @@ public partial class YggdrasilTownGeneration
 				Point pos = new Point(i, j) + topLeft;
 				Tile tile = SafeGetTile(pos);
 				float noiseValue = GetLargeSmokeTexturePixelG(i + x0CoordPerlin, j + y0CoordPerlin) * 0.5f;
-				if (j >= height - value + noiseValue * 25)
+				if (j >= height - value + noiseValue * 25 && ChestSafeArea(pos.X, pos.Y, 0, 0))
 				{
 					tile.TileType = (ushort)ModContent.TileType<StoneScaleWood>();
 					tile.HasTile = true;
@@ -1525,7 +1575,7 @@ public partial class YggdrasilTownGeneration
 	/// <summary>
 	/// 挑战者石牢
 	/// </summary>
-	public static void BuildStoneCageOfChallenges()
+	private static void BuildStoneCageOfChallenges()
 	{
 		int buildX = Main.maxTilesX / 2 - 300;
 		int buildY = Main.maxTilesY - 1960;
@@ -1542,10 +1592,10 @@ public partial class YggdrasilTownGeneration
 		// 第一层与第二层交界处的穹顶
 		for (int x = 0; x <= Main.maxTilesX - 1; x += 1)
 		{
-			for (int y = Main.maxTilesY - 2400; y <= Main.maxTilesY - 1800; y += 1)
+			for (int y = TownTop; y <= DomeBottom; y += 1)
 			{
 				float aValue = GetLargeSmokeTexturePixelR(Math.Abs(x * 4.3f + x0CoordPerlin), Math.Abs(y * 4.3f + y0CoordPerlin));
-				float bValue = MathF.Abs((y - Main.maxTilesY + 2100) / 100f);
+				float bValue = MathF.Abs((y - DomeTop) / 100f);
 				float cValue = (x - Main.maxTilesX / 2f) / (Main.maxTilesX / 2f);
 				cValue *= cValue;
 				bValue = bValue > cValue ? -1 + (bValue - cValue) * 4 : -1;
@@ -1572,7 +1622,7 @@ public partial class YggdrasilTownGeneration
 		// 上半部分石壁
 		for (int x = step2X; x <= step2X + 480; x += 1)
 		{
-			for (int y = Main.maxTilesY - 2100; y <= step2Y; y += 1)
+			for (int y = TownTop; y <= step2Y; y += 1)
 			{
 				float aValue = GetLargeSmokeTexturePixelR(Math.Abs(x * 4.3f + x0CoordPerlin), Math.Abs(y * 4.3f + y0CoordPerlin));
 				float bValue = MathF.Abs((y - step2Y) / 100f);
@@ -1591,7 +1641,7 @@ public partial class YggdrasilTownGeneration
 		// 上半部分挖空
 		for (int x = step2X; x <= step2X + 480; x += 1)
 		{
-			for (int y = Main.maxTilesY - 2200; y <= step2Y + 1; y += 1)
+			for (int y = TownTop; y <= step2Y + 1; y += 1)
 			{
 				float aValue = GetLargeSmokeTexturePixelR(Math.Abs(x * 4.3f + x0CoordPerlin), Math.Abs(y * 4.3f + y0CoordPerlin));
 				float bValue = MathF.Abs((y - step2Y) / 70f);
@@ -1665,12 +1715,32 @@ public partial class YggdrasilTownGeneration
 		PlaceFrameImportantTiles(step2X + 236, step2Y - 3, 20, 10, ModContent.TileType<SquamousShellSeal>());
 	}
 
+	// Establish the lake bed before vegetation can grow into it. Never fill an
+	// existing roof again, including its carved passages and submerged rooms.
+	private static void EnsureDomeRoof()
+	{
+		for (int y = DomeTop; y < TownTop; y++)
+		{
+			for (int x = 0; x < Main.maxTilesX; x++)
+			{
+				var tile = Main.tile[x, y];
+				if (tile.HasTile || tile.WallType != WallID.None || tile.LiquidAmount != 0)
+				{
+					return;
+				}
+			}
+		}
+
+		PlaceRectangleAreaOfBlock(0, DomeTop, Main.maxTilesX - 1, TownTop - 1, ModContent.TileType<StoneScaleWood>());
+		PlaceRectangleAreaOfWall(0, DomeTop, Main.maxTilesX - 1, TownTop - 1, ModContent.WallType<StoneDragonScaleWoodWall_Unsafe>());
+	}
+
 	/// <summary>
 	/// 暮光之地
 	/// </summary>
 	public static void BuildTwilightLand()
 	{
-		int upBound = Main.maxTilesY - 1800;
+		int upBound = DomeBottom;
 		int bottomBound = Main.maxTilesY - 760;
 		int count = 0;
 		List<Vector2> twilightCellPoses = new List<Vector2>();
@@ -1949,34 +2019,28 @@ public partial class YggdrasilTownGeneration
 		int centerX = (int)TwilightRelicCenter.X;
 		int centerY = (int)TwilightRelicCenter.Y;
 
-		// 中心建筑遗迹 150 * 300
 		// 风化外壳
-		for (int x = centerX - 80; x <= centerX + 80; x += 1)
+		void BuildWeatheredShell(int left, int top, int right, int bottom)
 		{
-			for (int y = centerY - 103; y <= centerY + 200; y += 1)
+			ushort brick = (ushort)ModContent.TileType<GreenRelicBrick>();
+			for (int x = left; x <= right; x++)
 			{
-				float aValue = GetLargeSmokeTexturePixelR(Math.Abs(x * 4.3f + x0CoordPerlin), Math.Abs(y * 4.3f + y0CoordPerlin));
-				if (aValue < 0.4f)
+				for (int y = top; y <= bottom; y++)
 				{
-					Tile tile = SafeGetTile(x, y);
-					tile.TileType = (ushort)ModContent.TileType<GreenRelicBrick>();
-					tile.HasTile = true;
+					float noise = GetLargeSmokeTexturePixelR(Math.Abs(x * 4.3f + x0CoordPerlin), Math.Abs(y * 4.3f + y0CoordPerlin));
+					if (noise < 0.4f)
+					{
+						Tile tile = SafeGetTile(x, y);
+						tile.TileType = brick;
+						tile.HasTile = true;
+					}
 				}
 			}
 		}
-		for (int x = centerX - 120; x <= centerX + 120; x += 1)
-		{
-			for (int y = centerY + 160; y <= centerY + 260; y += 1)
-			{
-				float aValue = GetLargeSmokeTexturePixelR(Math.Abs(x * 4.3f + x0CoordPerlin), Math.Abs(y * 4.3f + y0CoordPerlin));
-				if (aValue < 0.4f)
-				{
-					Tile tile = SafeGetTile(x, y);
-					tile.TileType = (ushort)ModContent.TileType<GreenRelicBrick>();
-					tile.HasTile = true;
-				}
-			}
-		}
+
+		// 主塔外壳先于房间和宝箱生成。
+		BuildWeatheredShell(centerX - 80, centerY - 103, centerX + 80, centerY + 200);
+		BuildWeatheredShell(centerX - 120, centerY + 160, centerX + 120, centerY + 260);
 		PlaceRectangleAreaOfBlock(centerX - 75, centerY - 100, centerX + 75, centerY + 230, ModContent.TileType<GreenRelicBrick>());
 		PlaceRectangleAreaOfBlock(centerX - 105, centerY + 160, centerX + 105, centerY + 250, ModContent.TileType<GreenRelicBrick>());
 		PlaceRectangleAreaOfWall(centerX - 78, centerY - 98, centerX - 24, centerY + 244, ModContent.WallType<GreenRelicWall_Unsafe>());
@@ -2193,20 +2257,8 @@ public partial class YggdrasilTownGeneration
 		int subTowerCenterX = centerX + directionSubTower * 150;
 		int subTowerCenterY = centerY + GenRand.Next(-30, 10);
 
-		// 风化外壳
-		for (int x = subTowerCenterX - 35; x <= subTowerCenterX + 35; x += 1)
-		{
-			for (int y = subTowerCenterY - 63; y <= subTowerCenterY + 63; y += 1)
-			{
-				float aValue = GetLargeSmokeTexturePixelR(Math.Abs(x * 4.3f + x0CoordPerlin), Math.Abs(y * 4.3f + y0CoordPerlin));
-				if (aValue < 0.4f)
-				{
-					Tile tile = SafeGetTile(x, y);
-					tile.TileType = (ushort)ModContent.TileType<GreenRelicBrick>();
-					tile.HasTile = true;
-				}
-			}
-		}
+		// 暮光遗迹风化外壳
+		BuildWeatheredShell(subTowerCenterX - 35, subTowerCenterY - 63, subTowerCenterX + 35, subTowerCenterY + 63);
 		PlaceRectangleAreaOfBlock(subTowerCenterX - 30, subTowerCenterY - 60, subTowerCenterX + 30, subTowerCenterY + 60, ModContent.TileType<GreenRelicBrick>());
 		PlaceRectangleAreaOfWall(subTowerCenterX - 28, subTowerCenterY - 58, subTowerCenterX + 28, subTowerCenterY + 58, ModContent.WallType<GreenRelicWall_Unsafe>());
 		for (int x = -30; x < 30; x += 20)
@@ -2393,7 +2445,7 @@ public partial class YggdrasilTownGeneration
 		// SmoothTile_XXYY(0, (int)(Main.maxTilesY * 0.9), Main.maxTilesX, Main.maxTilesY);
 		for (int x = 0; x < Main.tile.Width - 20; x++)
 		{
-			for (int y = 18950; y < Main.tile.Height - 20; y++)
+			for (int y = TownTop; y < Main.tile.Height - 20; y++)
 			{
 				var tile = SafeGetTile(x, y);
 				if (tile.HasTile && tile.TileType == ModContent.TileType<StoneScaleWood>())
@@ -2403,7 +2455,10 @@ public partial class YggdrasilTownGeneration
 					{
 						foreach (var pos in points)
 						{
-							SafeGetTile(pos).HasTile = false;
+							if (pos.Y >= TownTop)
+							{
+								SafeGetTile(pos).HasTile = false;
+							}
 						}
 					}
 				}

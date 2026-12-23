@@ -1074,7 +1074,7 @@ public partial class YggdrasilTownGeneration
 		var random = WorldGen.genRand;
 		Point[] neighbors = [new(-1, 0), new(1, 0), new(0, -1), new(0, 1)];
 		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.ManaSpringOre");
-		var bounds = new Rectangle(20, (int)(Main.maxTilesY * 0.9f), Main.maxTilesX - 40, Main.maxTilesY - (int)(Main.maxTilesY * 0.9f) - 20);
+		var bounds = new Rectangle(20, TownTop + 1, Main.maxTilesX - 40, Main.maxTilesY - TownTop - 21);
 		var protectedAreas = new List<Rectangle>();
 		foreach (Rectangle area in ShouldNotSmoothAreas)
 		{

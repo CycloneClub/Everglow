@@ -21,6 +21,7 @@ public class LampWoodDresser : ModTile
 		TileID.Sets.HasOutlines[Type] = true;
 		TileID.Sets.DisableSmartCursor[Type] = true;
 		TileID.Sets.BasicDresser[Type] = true;
+		TileID.Sets.CanBeClearedDuringGeneration[Type] = false;
 		TileID.Sets.AvoidedByNPCs[Type] = true;
 		TileID.Sets.InteractibleByNPCs[Type] = true;
 		TileID.Sets.IsAContainer[Type] = true;

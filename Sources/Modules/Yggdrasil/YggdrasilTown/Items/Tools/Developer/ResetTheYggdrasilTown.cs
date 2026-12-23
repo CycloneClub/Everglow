@@ -19,7 +19,31 @@ public class ResetTheYggdrasilTown : ModItem
 
 	public override bool CanUseItem(Player player)
 	{
-		TileUtils.PlaceRectangleAreaOfBlock(20, Main.maxTilesY - 2100, Main.maxTilesX - 20, Main.maxTilesY, -2);
+		if (!YggdrasilWorld.InYggdrasil)
+		{
+			return false;
+		}
+
+		// A full reset replaces the loot too. Leaving chest fragments behind can
+		// make tile framing recurse while the new structures are being placed.
+		int top = YggdrasilTownGeneration.TownTop;
+		for (int i = 0; i < Main.chest.Length; i++)
+		{
+			var chest = Main.chest[i];
+			if (chest != null && chest.y >= top)
+			{
+				Chest.DestroyChestDirect(chest.x, chest.y, i);
+			}
+		}
+
+		for (int x = 0; x < Main.maxTilesX; x++)
+		{
+			for (int y = top; y < Main.maxTilesY; y++)
+			{
+				Main.tile[x, y].ClearEverything();
+			}
+		}
+
 		YggdrasilTownGeneration.BuildYggdrasilTown();
 		return false;
 	}

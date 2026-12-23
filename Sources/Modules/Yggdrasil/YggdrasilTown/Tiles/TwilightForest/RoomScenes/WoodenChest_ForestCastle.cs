@@ -18,6 +18,7 @@ public class WoodenChest_ForestCastle : ModTile
 		Main.tileOreFinderPriority[Type] = 500;
 		TileID.Sets.HasOutlines[Type] = true;
 		TileID.Sets.BasicChest[Type] = true;
+		TileID.Sets.CanBeClearedDuringGeneration[Type] = false;
 		TileID.Sets.DisableSmartCursor[Type] = true;
 		TileID.Sets.AvoidedByNPCs[Type] = true;
 		TileID.Sets.InteractibleByNPCs[Type] = true;
