@@ -60,7 +60,9 @@
       SA1300;
       SA1123
     </WarningsAsErrors>
-    <Modules>AssetReplace;CagedDomain;EternalResolve;Example;Food;Minortopography;Myth;Ocean;Plant;PlantAndFarm;SpellAndSkull;SubSpace;Yggdrasil</Modules>
+    <Modules>AssetReplace;CagedDomain;EternalResolve;Food;Minortopography;Myth;Ocean;Plant;PlantAndFarm;SpellAndSkull;SubSpace;Yggdrasil</Modules>
+    <!-- The SDK defaults an unset Configuration to Debug after importing this file. -->
+    <Modules Condition="'$(Configuration)' == '' Or '$(Configuration)' == 'Debug'">$(Modules);Example</Modules>
     <DefineConstants>$(DefineConstants);$(Modules)</DefineConstants>
     <EnableModBuilder>false</EnableModBuilder>
     <EnablePathGenerator>true</EnablePathGenerator>
