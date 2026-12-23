@@ -32,14 +32,10 @@ public partial class YggdrasilTownGeneration
 			for (int y = 0; y < bounds.Height; y++)
 			{
 				Tile tile = Main.tile[bounds.X + x, bounds.Y + y];
-				// 清掉沼泽遗留的黑泥，在温床左沿封住会回流的缺口。
+				// 清除沼泽生成时留在温床内的黑泥
 				if (tile.LiquidAmount > 0 && tile.LiquidType == sludgeType)
 				{
 					tile.LiquidAmount = 0;
-					if (x == 0 && !tile.HasTile)
-					{
-						tile.ResetToType(wood);
-					}
 				}
 
 				source[x, y] = tile.HasTile ? (tile.TileType == jelly ? JellyBallHotbedLayout.Jelly : JellyBallHotbedLayout.Terrain) : JellyBallHotbedLayout.Air;
