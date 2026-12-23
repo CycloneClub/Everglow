@@ -319,7 +319,7 @@ IstafelsSunfireGrasp: {
 }
 
 JellyBallDashBubble: {
-	DisplayName: 球冻泡
+	DisplayName: 球冻冲刺泡
 	Tooltip:
 		'''
 		按 {0} 朝所选方向冲刺
