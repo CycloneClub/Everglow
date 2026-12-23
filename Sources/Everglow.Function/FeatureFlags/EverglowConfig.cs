@@ -16,14 +16,6 @@ public class EverglowConfig : ModConfig
 	[DefaultValue(false)]
 	public bool debugMode;
 
-	/// <summary>
-	/// Prepare boss arenas only when generating new test subworlds.
-	/// </summary>
-	[DefaultValue(false)]
-	public bool combatTestArenas;
-
-	public static bool CombatTestArenas => ModContent.GetInstance<EverglowConfig>().combatTestArenas;
-
 	public static bool DebugMode
 	{
 		get
