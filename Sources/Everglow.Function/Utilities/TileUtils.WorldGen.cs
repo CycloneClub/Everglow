@@ -14,7 +14,8 @@ public partial class TileUtils
 	public static int[,] LargeSmokeTexturePixelG = new int[1024, 1024];
 	public static int[,] LargeSmokeTexturePixelB = new int[1024, 1024];
 
-	public static UnifiedRandom GenRand = new UnifiedRandom();
+	// SubworldLibrary replaces the thread's random instance before each generation pass.
+	public static UnifiedRandom GenRand => WorldGen.genRand;
 
 	/// <summary>
 	/// 0: Forceful<br/>
@@ -125,7 +126,6 @@ public partial class TileUtils
 
 	public static void TotalInitialize()
 	{
-		GenRand = WorldGen.genRand;
 		FillPerlinPixel();
 	}
 

@@ -104,6 +104,10 @@ public class YggdrasilWorldGeneration : ModSystem
 	/// </summary>
 	public static void TotalInitialize()
 	{
+		// Subservers skip the normal world load that sets the seed used by WorldGen.genRand.
+		WorldGen._lastSeed = Main.ActiveWorldFileData.Seed;
+		ShouldNotSmoothAreas.Clear();
+		TileUtils.TotalInitialize();
 		FillPerlinPixel();
 	}
 
