@@ -97,7 +97,7 @@ public class BloodyMossWheelFinished : ModTile
 			zero = Vector2.Zero;
 		}
 
-		Texture2D Tdoor = Commons.ModAsset.Noise_Flame_2.Value;
+		Texture2D Tdoor = ModAsset.CosmicFlame.Value;
 		Texture2D Tdoor2 = ModAsset.CosmicVort.Value;
 		Texture2D Tdoor3 = ModAsset.Cosmic_Perlin.Value;
 
