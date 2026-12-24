@@ -18,23 +18,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Tests run outside tML, so its existing references must be available to the test host. -->
-    <Reference Update="$(tMLLibraryPath)/**/*.dll;$(tMLSteamPath)$(tMLPath)" Private="true" />
-  </ItemGroup>
-
-  <Target Name="CopyTModLoaderFiles" AfterTargets="Build">
-    <ItemGroup>
-      <TModLoaderDlls Include="$(tMLSteamPath)\**\tModLoader.dll" />
-      <TModLoaderDlls Include="$(tMLSteamPath)\**\FNA.dll" />
-      <TModLoaderDlls Include="$(tMLSteamPath)\**\ReLogic.dll" />
-      <EverglowDlls Include="..\..\Libraries\SubworldLibrary.dll" />
-    </ItemGroup>
-    
-    <Copy SourceFiles="@(TModLoaderDlls)" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
-    <Copy SourceFiles="@(EverglowDlls)" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
-    </Target>
-
-  <ItemGroup>
     <ProjectReference Include="..\Everglow.Function\Everglow.Function.csproj" />
     <ProjectReference Include="..\Modules\Yggdrasil\Everglow.Yggdrasil.csproj" />
     <Reference Include="..\..\Libraries\SubworldLibrary.dll" />
