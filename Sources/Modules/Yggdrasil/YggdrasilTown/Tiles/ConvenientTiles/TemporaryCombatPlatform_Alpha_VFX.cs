@@ -29,19 +29,16 @@ public class TemporaryCombatPlatform_Alpha_VFX : TileVFX
 	{
 		Timer++;
 		var tile = Main.tile[OriginTilePos];
+		if (State is 1 or 2)
+		{
+			MaxReachLeft = LimitReach(-1, MaxReachLeft);
+			MaxReachRight = LimitReach(1, MaxReachRight);
+		}
 		if (State == 1)
 		{
 			if (tile.TileFrameY == 18)
 			{
 				State = 2;
-			}
-			if (MaxReachLeft > MaxDistance)
-			{
-				MaxReachLeft = MaxDistance;
-			}
-			if (MaxReachRight > MaxDistance)
-			{
-				MaxReachRight = MaxDistance;
 			}
 			float value = GetDurationValue();
 			if (Duration < MaxDuration && (value * MaxDistance < MaxReachLeft || value * MaxDistance < MaxReachRight))
@@ -81,6 +78,26 @@ public class TemporaryCombatPlatform_Alpha_VFX : TileVFX
 		}
 		Lighting.AddLight(Position, new Vector3(0.6f, 0.4f, 0.3f) * (MathF.Sin(Timer * 0.03f) * 0.5f + 0.5f));
 		base.Update();
+	}
+
+	private int LimitReach(int direction, int reach)
+	{
+		int limit = Math.Min(reach, MaxDistance);
+		int segmentType = ModContent.TileType<TemporaryCombatPlatform_Subtile>();
+		for (int distance = 1; distance <= limit; distance++)
+		{
+			int x = OriginTilePos.X + direction * distance;
+			if (!WorldGen.InWorld(x, OriginTilePos.Y, 1))
+			{
+				return distance - 1;
+			}
+			var tile = Main.tile[x, OriginTilePos.Y];
+			if (tile.HasTile && tile.TileType != segmentType && !WorldGen.CanKillTile(x, OriginTilePos.Y))
+			{
+				return distance - 1;
+			}
+		}
+		return limit;
 	}
 
 	public float GetDurationValue()

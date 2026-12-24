@@ -6,6 +6,8 @@ namespace Everglow.Myth.TheTusk.Tiles;
 
 public class BloodyMossWheel : ModTile
 {
+	private const int PortalOpeningDuration = 60;
+
 	public override void PostSetDefaults()
 	{
 		Main.tileFrameImportant[Type] = true;
@@ -26,12 +28,12 @@ public class BloodyMossWheel : ModTile
 
 	public override bool CanExplode(int i, int j)
 	{
-		return CanK;
+		return false;
 	}
 
 	public override bool CanKillTile(int i, int j, ref bool blockDamaged)
 	{
-		return CanK;
+		return false;
 	}
 
 	private float[] rot = new float[24];
@@ -42,10 +44,9 @@ public class BloodyMossWheel : ModTile
 	public static int Symbol = 1;
 	private int step = 0;
 	private int stepChange = 0;
-	public static int Killing = 0;
+	private static int? portalOpeningTimer;
 	public static float TileI = 0;
 	public static float TileJ = 0;
-	public static bool CanK = false;
 
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
 	{
@@ -145,8 +146,7 @@ public class BloodyMossWheel : ModTile
 			{
 				SoundEngine.PlaySound(SoundID.Chat, new Vector2(i * 16 + 6, j * 16 - 64));
 				step += 1;
-				CanK = true;
-				Killing = 60;
+				portalOpeningTimer = PortalOpeningDuration;
 			}
 		}
 		Vector2 vZoom = Main.GameViewMatrix.Zoom;
@@ -249,9 +249,9 @@ public class BloodyMossWheel : ModTile
 			}
 		}
 
-		if (Killing < -5)
+		if (portalOpeningTimer is < -5)
 		{
-			CanK = false;
+			portalOpeningTimer = null;
 			TuskModPlayer mplayer = Main.player[Main.myPlayer].GetModPlayer<TuskModPlayer>();
 			mplayer.Shake = 6;
 			SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode, new Vector2(i * 16 + 0, j * 16 - 72));
@@ -322,18 +322,19 @@ public class BloodyMossWheel : ModTile
 		Texture2D Tdoor = ModAsset.CosmicFlame.Value;
 		Texture2D Tdoor2 = ModAsset.CosmicVort.Value;
 		Texture2D Tdoor3 = ModAsset.Cosmic_Perlin.Value;
-		if (CanK)
+		if (portalOpeningTimer.HasValue)
 		{
 			if (!Main.gamePaused)
 			{
-				Killing--;
+				portalOpeningTimer--;
 			}
-			sb.Draw(Tdoor, new Vector2(TileI * 16 + 8, TileJ * 16 - 68) - Main.screenPosition + zero, null, new Color(255, 255, 255, 0), (float)Main.timeForVisualEffects / 300f, new Vector2(56), (60 - Killing) / 45f, SpriteEffects.None, 0f);
-			sb.Draw(Tdoor, new Vector2(TileI * 16 + 8, TileJ * 16 - 68) - Main.screenPosition + zero, null, new Color(100, 100, 100, 0), -(float)Main.timeForVisualEffects / 200f, new Vector2(56), (60 - Killing) / 45f, SpriteEffects.None, 0f);
-			sb.Draw(Tdoor, new Vector2(TileI * 16 + 8, TileJ * 16 - 68) - Main.screenPosition + zero, null, new Color(255, 255, 255, 0), (float)Main.timeForVisualEffects / 150f, new Vector2(56), (60 - Killing) / 50f, SpriteEffects.None, 0f);
-			sb.Draw(Tdoor2, new Vector2(TileI * 16 + 8, TileJ * 16 - 68) - Main.screenPosition + zero, null, new Color(255, 255, 255, 0), (float)Main.timeForVisualEffects / 300f, new Vector2(56), (60 - Killing) / 45f, SpriteEffects.None, 0f);
-			sb.Draw(Tdoor3, new Vector2(TileI * 16 + 8, TileJ * 16 - 68) - Main.screenPosition + zero, null, new Color(255, 255, 255, 0), -(float)Main.timeForVisualEffects / 200f, new Vector2(56), (60 - Killing) / 45f, SpriteEffects.None, 0f);
-			sb.Draw(Tdoor3, new Vector2(TileI * 16 + 8, TileJ * 16 - 68) - Main.screenPosition + zero, null, new Color(255, 255, 255, 0), (float)Main.timeForVisualEffects / 150f, new Vector2(56), (60 - Killing) / 45f, SpriteEffects.None, 0f);
+			float elapsed = PortalOpeningDuration - portalOpeningTimer.Value;
+			sb.Draw(Tdoor, new Vector2(TileI * 16 + 8, TileJ * 16 - 68) - Main.screenPosition + zero, null, new Color(255, 255, 255, 0), (float)Main.timeForVisualEffects / 300f, new Vector2(56), elapsed / 45f, SpriteEffects.None, 0f);
+			sb.Draw(Tdoor, new Vector2(TileI * 16 + 8, TileJ * 16 - 68) - Main.screenPosition + zero, null, new Color(100, 100, 100, 0), -(float)Main.timeForVisualEffects / 200f, new Vector2(56), elapsed / 45f, SpriteEffects.None, 0f);
+			sb.Draw(Tdoor, new Vector2(TileI * 16 + 8, TileJ * 16 - 68) - Main.screenPosition + zero, null, new Color(255, 255, 255, 0), (float)Main.timeForVisualEffects / 150f, new Vector2(56), elapsed / 50f, SpriteEffects.None, 0f);
+			sb.Draw(Tdoor2, new Vector2(TileI * 16 + 8, TileJ * 16 - 68) - Main.screenPosition + zero, null, new Color(255, 255, 255, 0), (float)Main.timeForVisualEffects / 300f, new Vector2(56), elapsed / 45f, SpriteEffects.None, 0f);
+			sb.Draw(Tdoor3, new Vector2(TileI * 16 + 8, TileJ * 16 - 68) - Main.screenPosition + zero, null, new Color(255, 255, 255, 0), -(float)Main.timeForVisualEffects / 200f, new Vector2(56), elapsed / 45f, SpriteEffects.None, 0f);
+			sb.Draw(Tdoor3, new Vector2(TileI * 16 + 8, TileJ * 16 - 68) - Main.screenPosition + zero, null, new Color(255, 255, 255, 0), (float)Main.timeForVisualEffects / 150f, new Vector2(56), elapsed / 45f, SpriteEffects.None, 0f);
 
 			Texture2D scene = ModAsset.TuskMiddle_Square.Value;
 			Matrix matrix = sb.transformMatrix;
@@ -343,7 +344,7 @@ public class BloodyMossWheel : ModTile
 
 			Effect dissolve = ModAsset.Dissolve_WithCenter.Value;
 			var projection = Matrix.CreateOrthographicOffCenter(-Main.offScreenRange, Main.screenWidth + Main.offScreenRange, Main.screenHeight + Main.offScreenRange, -Main.offScreenRange, 0, 1);
-			float dissolveDuration = (60 - Killing) / 60f - 0.2f;
+			float dissolveDuration = elapsed / PortalOpeningDuration - 0.2f;
 
 			dissolve.Parameters["uTransform"].SetValue(matrix * projection);
 			dissolve.Parameters["uNoise"].SetValue(Commons.ModAsset.Noise_Spider_Net.Value);

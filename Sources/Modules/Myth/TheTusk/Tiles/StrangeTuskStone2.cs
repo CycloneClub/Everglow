@@ -11,6 +11,7 @@ public class StrangeTuskStone2 : ModTile
 		Main.tileSolid[Type] = false;
 		Main.tileLavaDeath[Type] = false;
 		Main.tileFrameImportant[Type] = true;
+		TileID.Sets.PreventsTileRemovalIfOnTopOfIt[Type] = true;
 		TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
 		TileObjectData.newTile.Height = 7;
 		TileObjectData.newTile.Width = 1;
