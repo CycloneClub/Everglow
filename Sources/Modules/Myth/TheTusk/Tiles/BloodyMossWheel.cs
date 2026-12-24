@@ -159,6 +159,7 @@ public class BloodyMossWheel : ModTile
 		if ((CorrectedMouseWorld - (new Vector2(i * 16 + 6, j * 16 - 64) + new Vector2(0, -50))).Length() < 12)
 		{
 			spriteBatch.Draw(SpL1, new Vector2(i * 16 + 6, j * 16 - 68) - Main.screenPosition + zero, null, new Color(255, 255, 255, 0), 0, origin, 1f, SpriteEffects.None, 0f);
+			Commons.UI.MouseHintSystem.Instance.ShowRightClick(6);
 			if (Main.mouseRight && !Main.gamePaused)
 			{
 				if (cooling[0] <= 0)
@@ -177,6 +178,7 @@ public class BloodyMossWheel : ModTile
 		if ((CorrectedMouseWorld - (new Vector2(i * 16 + 6, j * 16 - 68) + new Vector2(50, 0))).Length() < 12)
 		{
 			spriteBatch.Draw(SpL2, new Vector2(i * 16 + 6, j * 16 - 68) - Main.screenPosition + zero, null, new Color(255, 255, 255, 0), 0, origin, 1f, SpriteEffects.None, 0f);
+			Commons.UI.MouseHintSystem.Instance.ShowRightClick(6);
 			if (Main.mouseRight && !Main.gamePaused)
 			{
 				if (cooling[1] <= 0)
@@ -195,6 +197,7 @@ public class BloodyMossWheel : ModTile
 		if ((CorrectedMouseWorld - (new Vector2(i * 16 + 6, j * 16 - 68) + new Vector2(0, 50))).Length() < 12)
 		{
 			spriteBatch.Draw(SpL3, new Vector2(i * 16 + 6, j * 16 - 68) - Main.screenPosition + zero, null, new Color(255, 255, 255, 0), 0, origin, 1f, SpriteEffects.None, 0f);
+			Commons.UI.MouseHintSystem.Instance.ShowRightClick(6);
 			if (Main.mouseRight && !Main.gamePaused)
 			{
 				if (cooling[2] <= 0)
@@ -213,6 +216,7 @@ public class BloodyMossWheel : ModTile
 		if ((CorrectedMouseWorld - (new Vector2(i * 16 + 6, j * 16 - 68) + new Vector2(-50, 0))).Length() < 12)
 		{
 			spriteBatch.Draw(SpL4, new Vector2(i * 16 + 6, j * 16 - 68) - Main.screenPosition + zero, null, new Color(255, 255, 255, 0), 0, origin, 1f, SpriteEffects.None, 0f);
+			Commons.UI.MouseHintSystem.Instance.ShowRightClick(6);
 			if (Main.mouseRight && !Main.gamePaused)
 			{
 				if (cooling[3] <= 0)
