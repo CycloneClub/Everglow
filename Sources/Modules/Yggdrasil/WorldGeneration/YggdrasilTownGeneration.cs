@@ -41,10 +41,8 @@ public partial class YggdrasilTownGeneration
 	private const int MineRoofWidth = 1100;
 	private const int MineRoofHeight = 490;
 
-	private static int DomeTop => (int)(Main.maxTilesY * 0.9f);
-
 	// The next layer builds into the first 50 rows of the dome, including its lake bed.
-	internal static int TownTop => DomeTop + 50;
+	internal static int TownTop => Layer1To2BoundaryY + 50;
 
 	private static int DomeBottom => Main.maxTilesY - 1800;
 
@@ -1584,7 +1582,7 @@ public partial class YggdrasilTownGeneration
 			for (int y = TownTop; y <= DomeBottom; y += 1)
 			{
 				float aValue = GetLargeSmokeTexturePixelR(Math.Abs(x * 4.3f + x0CoordPerlin), Math.Abs(y * 4.3f + y0CoordPerlin));
-				float bValue = MathF.Abs((y - DomeTop) / 100f);
+				float bValue = MathF.Abs((y - Layer1To2BoundaryY) / 100f);
 				float cValue = (x - Main.maxTilesX / 2f) / (Main.maxTilesX / 2f);
 				cValue *= cValue;
 				bValue = bValue > cValue ? -1 + (bValue - cValue) * 4 : -1;
@@ -1708,7 +1706,7 @@ public partial class YggdrasilTownGeneration
 	// existing roof again, including its carved passages and submerged rooms.
 	private static void EnsureDomeRoof()
 	{
-		for (int y = DomeTop; y < TownTop; y++)
+		for (int y = Layer1To2BoundaryY; y < TownTop; y++)
 		{
 			for (int x = 0; x < Main.maxTilesX; x++)
 			{
@@ -1720,8 +1718,8 @@ public partial class YggdrasilTownGeneration
 			}
 		}
 
-		PlaceRectangleAreaOfBlock(0, DomeTop, Main.maxTilesX - 1, TownTop - 1, ModContent.TileType<StoneScaleWood>());
-		PlaceRectangleAreaOfWall(0, DomeTop, Main.maxTilesX - 1, TownTop - 1, ModContent.WallType<StoneDragonScaleWoodWall_Unsafe>());
+		PlaceRectangleAreaOfBlock(0, Layer1To2BoundaryY, Main.maxTilesX - 1, TownTop - 1, ModContent.TileType<StoneScaleWood>());
+		PlaceRectangleAreaOfWall(0, Layer1To2BoundaryY, Main.maxTilesX - 1, TownTop - 1, ModContent.WallType<StoneDragonScaleWoodWall_Unsafe>());
 	}
 
 	/// <summary>

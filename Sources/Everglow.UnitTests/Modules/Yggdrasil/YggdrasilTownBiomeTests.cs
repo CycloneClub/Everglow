@@ -2,6 +2,8 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using Everglow.Commons.Mechanics.CustomBackground;
 using Everglow.Yggdrasil;
+using Everglow.Yggdrasil.Common.NPCSpawn;
+using Everglow.Yggdrasil.KelpCurtain;
 using Everglow.Yggdrasil.YggdrasilTown.Background;
 using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Microsoft.Xna.Framework;
@@ -15,6 +17,7 @@ namespace Everglow.UnitTests.Modules.Yggdrasil;
 [DoNotParallelize]
 public class YggdrasilTownBiomeTests
 {
+	private const int BoundaryY = 18900 * 16;
 	private static readonly FieldInfo CurrentWorld = typeof(SubworldSystem).GetField("current", BindingFlags.Static | BindingFlags.NonPublic)!;
 	private object? oldWorld;
 	private Vector2 oldCenter;
@@ -22,6 +25,8 @@ public class YggdrasilTownBiomeTests
 	private bool oldCheckedCenter;
 	private bool oldDedServ;
 	private int oldMode;
+	private int oldHeight;
+	private List<Point> oldCurve = [];
 
 	[TestInitialize]
 	public void Initialize()
@@ -33,8 +38,13 @@ public class YggdrasilTownBiomeTests
 		oldScreenPosition = Main.screenPosition;
 		oldDedServ = Main.dedServ;
 		oldMode = Main.netMode;
-		CurrentWorld.SetValue(null, new YggdrasilWorld());
-		YggdrasilTownBiome.BiomeCenter = new Vector2(8000, 320000);
+		oldHeight = Main.maxTilesY;
+		oldCurve = KelpCurtainBiome.StratumBoundCurve;
+		var world = new YggdrasilWorld();
+		CurrentWorld.SetValue(null, world);
+		Main.maxTilesY = world.Height;
+		KelpCurtainBiome.StratumBoundCurve = [new Point(100, BoundaryY / 16)];
+		YggdrasilTownBiome.BiomeCenter = new Point(487, 20591).ToWorldCoordinates();
 		YggdrasilTownBiome.CheckedBiomeCenter = true;
 	}
 
@@ -47,32 +57,51 @@ public class YggdrasilTownBiomeTests
 		Main.screenPosition = oldScreenPosition;
 		Main.dedServ = oldDedServ;
 		Main.netMode = oldMode;
+		Main.maxTilesY = oldHeight;
+		KelpCurtainBiome.StratumBoundCurve = oldCurve;
 	}
 
 	[TestMethod]
 	[DataRow(NetmodeID.SinglePlayer)]
 	[DataRow(NetmodeID.MultiplayerClient)]
 	[DataRow(NetmodeID.Server)]
-	public void BiomeUsesEachPlayersCenterRegardlessOfCamera(int netMode)
+	public void BiomesAndSpawnsSwitchAtPlayerCenter(int netMode)
 	{
 		Main.netMode = netMode;
 		Main.dedServ = netMode == NetmodeID.Server;
-		var biome = new YggdrasilTownBiome();
-		var upperPlayer = (Player)RuntimeHelpers.GetUninitializedObject(typeof(Player));
-		var lowerPlayer = (Player)RuntimeHelpers.GetUninitializedObject(typeof(Player));
-		float boundary = YggdrasilTownBiome.BiomeCenter.Y - 18000;
-		upperPlayer.Center = new Vector2(160, boundary - 1);
-		lowerPlayer.Center = new Vector2(160, boundary + 1);
-		foreach (float cameraY in new[] { 0f, boundary + 1000 })
+		Main.screenPosition = Vector2.Zero;
+		var town = new YggdrasilTownBiome();
+		var kelp = new KelpCurtainBiome();
+		var player = (Player)RuntimeHelpers.GetUninitializedObject(typeof(Player));
+		foreach (var (y, inTown) in new[] { (BoundaryY - 1, false), (BoundaryY, true) })
 		{
-			Main.screenPosition = new Vector2(0, cameraY);
-			Assert.IsFalse(biome.IsBiomeActive(upperPlayer));
-			Assert.IsTrue(biome.IsBiomeActive(lowerPlayer));
-			Assert.IsFalse(YggdrasilTownBiome.IsTownLayer(upperPlayer.Center));
-			Assert.IsTrue(YggdrasilTownBiome.IsTownLayer(lowerPlayer.Center));
+			player.Center = new Vector2(1300 * 16, y);
+			Assert.AreEqual(inTown, town.IsBiomeActive(player));
+			Assert.AreEqual(!inTown, kelp.IsBiomeActive(player));
+			Assert.AreEqual(inTown, YggdrasilSpawnRegistration.InYggdrasilTown(player.Center));
+			Assert.AreEqual(!inTown, YggdrasilSpawnRegistration.InKelpCurtain(player.Center));
 		}
-		lowerPlayer.Center = new Vector2(160, boundary);
-		Assert.IsFalse(biome.IsBiomeActive(lowerPlayer), "The existing strict lower-bound comparison is preserved.");
+	}
+
+	[TestMethod]
+	public void UpperTownLayerDoesNotDependOnCommandBlock()
+	{
+		YggdrasilTownBiome.BiomeCenter = Vector2.Zero;
+		YggdrasilTownBiome.CheckedBiomeCenter = false;
+		Assert.IsTrue(YggdrasilTownBiome.IsTownLayer(new Vector2(600 * 16, BoundaryY)));
+		Assert.IsFalse(YggdrasilTownBiome.CheckedBiomeCenter);
+	}
+
+	[TestMethod]
+	public void SkyAndLightingSwitchAtTheSameCameraCenter()
+	{
+		var sky = new YggdrasilTownBackgroundSky();
+		Main.screenPosition = new Vector2(1300 * 16, BoundaryY) - new Vector2(Main.screenWidth, Main.screenHeight) * 0.5f;
+		Assert.IsTrue(sky.CanActive());
+		Assert.IsTrue(YggdrasilTownBackground.BackgroundStratum1Active());
+		Main.screenPosition -= Vector2.UnitY;
+		Assert.IsFalse(sky.CanActive());
+		Assert.IsFalse(YggdrasilTownBackground.BackgroundStratum1Active());
 	}
 
 	[TestMethod]

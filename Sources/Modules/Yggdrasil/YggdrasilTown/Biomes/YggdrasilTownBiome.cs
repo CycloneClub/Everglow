@@ -1,4 +1,5 @@
 using Everglow.Commons.Mechanics.CustomBackground;
+using Everglow.Yggdrasil.WorldGeneration;
 using Everglow.Yggdrasil.YggdrasilTown.Background;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles.FurnaceTiles;
@@ -102,19 +103,9 @@ public class YggdrasilTownBiome : ModBiome
 		BiomeCenter = Vector2.Zero;
 	}
 
-	/// <summary>按世界坐标判定天穹镇地层，供玩家群落和自然刷怪共用。</summary>
-	public static bool IsTownLayer(Vector2 position)
-	{
-		if (!YggdrasilWorld.InYggdrasil)
-		{
-			return false;
-		}
-		if (BiomeCenter == Vector2.Zero)
-		{
-			BiomeCenter = GetBiomeCenter();
-		}
-		return BiomeCenter != Vector2.Zero && position.Y > BiomeCenter.Y - 18000;
-	}
+	/// <summary>第一层从穹顶起算，城镇命令方块只用于定位城区。</summary>
+	public static bool IsTownLayer(Vector2 position) =>
+		YggdrasilWorld.InYggdrasil && position.Y >= YggdrasilWorldGeneration.Layer1To2BoundaryY * 16;
 
 	public override void OnInBiome(Player player)
 	{

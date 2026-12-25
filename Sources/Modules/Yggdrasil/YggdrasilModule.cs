@@ -1,4 +1,5 @@
 using Everglow.Commons.Modules;
+using Everglow.Yggdrasil.WorldGeneration;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using SubworldLibrary;
@@ -107,12 +108,12 @@ public class YggdrasilModule : EverglowModule
 		{
 			return;
 		}
-		if (y > Main.maxTilesY - 2100)
+		if (y >= YggdrasilWorldGeneration.Layer1To2BoundaryY)
 		{
 			color = new Color(0, 0, 0);
 			return;
 		}
-		else if (y <= Main.maxTilesY - 2100 && y > Main.maxTilesY - 4200)
+		else if (y > Main.maxTilesY - 4200)
 		{
 			color = new Color(73, 99, 62);
 			return;

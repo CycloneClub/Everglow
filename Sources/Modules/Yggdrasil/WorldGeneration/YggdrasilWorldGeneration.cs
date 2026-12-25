@@ -20,6 +20,8 @@ namespace Everglow.Yggdrasil.WorldGeneration;
 
 public class YggdrasilWorldGeneration : ModSystem
 {
+	public static int Layer1To2BoundaryY => (int)(Main.maxTilesY * 0.9f);
+
 	public class YggdrasilWorldGenPass : GenPass
 	{
 		public YggdrasilWorldGenPass()
