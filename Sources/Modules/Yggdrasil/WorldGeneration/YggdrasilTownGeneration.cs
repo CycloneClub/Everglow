@@ -360,7 +360,7 @@ public partial class YggdrasilTownGeneration
 						{
 							Tile tile = SafeGetTile(x, y);
 							tile.TileType = (ushort)ModContent.TileType<StoneScaleWood>();
-							if (v0.Length() < 12)
+							if (Math.Abs(dx) < 12)
 							{
 								tile.TileType = (ushort)ModContent.TileType<DarkForestSoil>();
 							}
