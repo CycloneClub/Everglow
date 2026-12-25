@@ -34,6 +34,50 @@ public class YggdrasilModule : EverglowModule
 			IL_Main.DrawToMap_Section += IL_Main_DrawToMap_Section;
 			On_Main.UpdateTime_StartDay += On_Main_UpdateTime_StartDay;
 			On_Main.UpdateTime_StartNight += On_Main_UpdateTime_StartNight;
+
+			// 保留 DrawBG 对地表背景状态的更新，天穹树由 PostDrawBG 绘制背景。
+			On_Main.DrawSurfaceBG += static (orig, self) =>
+			{
+				if (!YggdrasilWorld.InYggdrasil)
+				{
+					orig(self);
+				}
+			};
+			On_Main.DrawUnderworldBackground += static (orig, self, flat) =>
+			{
+				if (!YggdrasilWorld.InYggdrasil)
+				{
+					orig(self, flat);
+				}
+			};
+			On_Main.DrawBackground += static (orig, self) =>
+			{
+				if (!YggdrasilWorld.InYggdrasil)
+				{
+					orig(self);
+				}
+			};
+			On_Main.DrawSunAndMoon += static (orig, self, sceneArea, moonColor, sunColor, mushroomInfluence) =>
+			{
+				if (!YggdrasilWorld.InYggdrasil)
+				{
+					orig(self, sceneArea, moonColor, sunColor, mushroomInfluence);
+				}
+			};
+			On_Main.DrawStarsInBackground += static (orig, self, sceneArea, artificial) =>
+			{
+				if (!YggdrasilWorld.InYggdrasil)
+				{
+					orig(self, sceneArea, artificial);
+				}
+			};
+			On_Main.DrawStarsInForeground += static (orig, self, sceneArea) =>
+			{
+				if (!YggdrasilWorld.InYggdrasil)
+				{
+					orig(self, sceneArea);
+				}
+			};
 		}
 	}
 
