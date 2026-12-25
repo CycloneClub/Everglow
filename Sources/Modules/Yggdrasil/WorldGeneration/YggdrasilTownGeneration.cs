@@ -273,8 +273,7 @@ public partial class YggdrasilTownGeneration
 		var pillarSamples = new List<(Vector2 Center, int Radius)>();
 		int x0CoordPerlin = GenRand.Next(1024);
 		int y0CoordPerlin = GenRand.Next(1024);
-		// Leave room for the pillar tip (18), surface search (4) and grass (12).
-		int upBound = TownTop + 40;
+		int roofY = TownTop;
 
 		// 7次循环
 		for (int i = 2; i < 9; i++)
@@ -336,13 +335,8 @@ public partial class YggdrasilTownGeneration
 					velocity.X *= -1;
 					point += velocity;
 				}
-				if (point.Y < upBound)
-				{
-					break;
-				}
-
 				// 隧道制造洞穴
-				if (step > 50)
+				if (step > 50 && point.Y >= roofY + 40)
 				{
 					Vector2 point2 = point - velocity * 24 + velocity.RotatedBy(GenRand.NextFloat(MathHelper.TwoPi)) * 16;
 					DigPillarTunnel(point2, 1.1f);
@@ -354,13 +348,14 @@ public partial class YggdrasilTownGeneration
 				}
 
 				// 通过圆面积累加堆砌出柱体
+				int halfHeight = radious / 8;
+				int topY = Math.Max(roofY, (int)point.Y - halfHeight);
 				for (int dx = -radious; dx <= radious; dx++)
 				{
-					for (int dy = -radious / 8; dy <= radious / 8; dy++)
+					for (int y = topY; y <= (int)point.Y + halfHeight; y++)
 					{
-						Vector2 v0 = new Vector2(dx, dy);
+						Vector2 v0 = new Vector2(dx, y - (int)point.Y);
 						int x = (int)point.X + dx;
-						int y = (int)point.Y + dy;
 
 						float aValue = GetLargeSmokeTexturePixelB(x + x0CoordPerlin, y + y0CoordPerlin) * 32f;
 						if (v0.Length() < radious - aValue)
@@ -378,6 +373,10 @@ public partial class YggdrasilTownGeneration
 							tile.HasTile = true;
 						}
 					}
+				}
+				if (topY == roofY)
+				{
+					break;
 				}
 			}
 			void DigPillarTunnel(Vector2 start, float length)
