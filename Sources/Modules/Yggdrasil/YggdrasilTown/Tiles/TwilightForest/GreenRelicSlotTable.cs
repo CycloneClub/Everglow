@@ -39,38 +39,51 @@ public class GreenRelicSlotTable : ModTile
 		{
 			return false;
 		}
-		Player player = Main.LocalPlayer;
-		foreach (var item in player.inventory)
+
+		Tile tile = Main.tile[i, j];
+		if (!tile.HasTile || tile.TileType != Type)
 		{
-			if (item.type == ModContent.ItemType<CelticKeyStone>())
+			return false;
+		}
+
+		Player player = Main.LocalPlayer;
+		int keySlot = player.FindItem(ModContent.ItemType<CelticKeyStone>());
+		if (keySlot < 0)
+		{
+			return false;
+		}
+
+		Point topLeftPoint = new Point(i - tile.TileFrameX / 18, j - tile.TileFrameY / 18);
+		YggdrasilWorldGeneration.KillRectangleAreaOfTile(topLeftPoint.X - 1, topLeftPoint.Y, topLeftPoint.X + 3, topLeftPoint.Y + 42);
+		SmoothTile_XXYY(topLeftPoint.X - 2, topLeftPoint.Y, topLeftPoint.X + 4, topLeftPoint.Y + 42);
+
+		Item key = player.inventory[keySlot];
+		key.stack--;
+		if (key.stack == 0)
+		{
+			key.TurnToAir();
+		}
+		if (Main.netMode == NetmodeID.MultiplayerClient)
+		{
+			NetMessage.SendTileSquare(-1, topLeftPoint.X - 2, topLeftPoint.Y, 7, 43);
+			NetMessage.SendData(MessageID.SyncEquipment, -1, -1, null, player.whoAmI, keySlot);
+		}
+
+		for (int x = -2; x < 3; x++)
+		{
+			for (int y = 0; y < 40; y++)
 			{
-				item.stack--;
-				if (item.stack <= 0)
+				if (Main.rand.NextBool(4))
 				{
-					item.active = false;
-					return false;
+					Vector2 v0 = new Vector2(0, Main.rand.NextFloat(0, 6f)).RotatedByRandom(MathHelper.TwoPi);
+					int type = ModContent.Find<ModGore>("Everglow/CyanBrickGore" + Main.rand.Next(7)).Type;
+					Gore.NewGore(WorldGen.GetProjectileSource_TileBreak(i, j), (topLeftPoint + new Point(x, y)).ToWorldCoordinates(), v0, type, Main.rand.NextFloat(0.75f, 1.25f));
 				}
-				Tile tile = TileUtils.SafeGetTile(i, j);
-				Point topLeftPoint = new Point(i - tile.TileFrameX / 18, j - tile.TileFrameY / 18);
-				YggdrasilWorldGeneration.KillRectangleAreaOfTile(topLeftPoint.X - 1, topLeftPoint.Y, topLeftPoint.X + 3, topLeftPoint.Y + 42);
-				SmoothTile_XXYY(topLeftPoint.X - 2, topLeftPoint.Y, topLeftPoint.X + 4, topLeftPoint.Y + 42);
-				for (int x = -2; x < 3; x++)
-				{
-					for (int y = 0; y < 40; y++)
-					{
-						if (Main.rand.NextBool(4))
-						{
-							Vector2 v0 = new Vector2(0, Main.rand.NextFloat(0, 6f)).RotatedByRandom(MathHelper.TwoPi);
-							int type = ModContent.Find<ModGore>("Everglow/CyanBrickGore" + Main.rand.Next(7)).Type;
-							Gore.NewGore(WorldGen.GetProjectileSource_TileBreak(i, j), (topLeftPoint + new Point(x, y)).ToWorldCoordinates(), v0, type, Main.rand.NextFloat(0.75f, 1.25f));
-						}
-					}
-				}
-				ShakerManager.AddShaker(topLeftPoint.ToWorldCoordinates() + new Vector2(8), Vector2.One.RotatedByRandom(MathHelper.Pi), 120, 20f, 120, 0.9f, 0.8f, 300);
-				SoundEngine.PlaySound(SoundID.DD2_OgreGroundPound, topLeftPoint.ToWorldCoordinates() + new Vector2(8));
 			}
 		}
-		return false;
+		ShakerManager.AddShaker(topLeftPoint.ToWorldCoordinates() + new Vector2(8), Vector2.One.RotatedByRandom(MathHelper.Pi), 120, 20f, 120, 0.9f, 0.8f, 300);
+		SoundEngine.PlaySound(SoundID.DD2_OgreGroundPound, topLeftPoint.ToWorldCoordinates() + new Vector2(8));
+		return true;
 	}
 
 	public override void MouseOver(int i, int j)
