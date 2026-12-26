@@ -22,7 +22,6 @@ public class ResetKelpCurtain : ModItem
 
 	public override bool CanUseItem(Player player)
 	{
-		KelpCurtainBiome.StratumBoundCurve.Clear();
 		ClearRectangleAreaExclude(20, (int)(Main.maxTilesY * 0.75f), Main.maxTilesX - 20, (int)(Main.maxTilesY * 0.9f), ModContent.TileType<StoneScaleWood>());
 
 		KelpCurtainGeneration.BuildKelpCurtain();

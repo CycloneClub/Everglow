@@ -111,7 +111,7 @@ public partial class YggdrasilTownGeneration
 
 	public static Vector2 LifeLampWoodRootPos => new Vector2(Main.maxTilesX - 100, Main.maxTilesY - 560);
 
-	public static Point YggdrasilTownTopLeft;
+	public static Point YggdrasilTownTopLeft => GetMineTownBounds().Location;
 
 	public static List<int> TwilightBonusList;
 	public static List<int> VanillaJuniorGems;
@@ -779,7 +779,6 @@ public partial class YggdrasilTownGeneration
 				}
 			}
 		}
-		YggdrasilTownTopLeft = new Point(230, Main.maxTilesY - 600);
 		QuickBuild(YggdrasilTownTopLeft.X, YggdrasilTownTopLeft.Y, ModAsset.YggdrasilTown_01_517x274_Path);
 		QuickBuild(YggdrasilTownTopLeft.X + 517, YggdrasilTownTopLeft.Y + 57, ModAsset.YggdrasilTown_02_189x218_Path);
 

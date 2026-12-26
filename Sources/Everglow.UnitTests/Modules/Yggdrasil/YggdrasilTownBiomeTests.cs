@@ -26,7 +26,6 @@ public class YggdrasilTownBiomeTests
 	private bool oldDedServ;
 	private int oldMode;
 	private int oldHeight;
-	private List<Point> oldCurve = [];
 
 	[TestInitialize]
 	public void Initialize()
@@ -39,11 +38,9 @@ public class YggdrasilTownBiomeTests
 		oldDedServ = Main.dedServ;
 		oldMode = Main.netMode;
 		oldHeight = Main.maxTilesY;
-		oldCurve = KelpCurtainBiome.StratumBoundCurve;
 		var world = new YggdrasilWorld();
 		CurrentWorld.SetValue(null, world);
 		Main.maxTilesY = world.Height;
-		KelpCurtainBiome.StratumBoundCurve = [new Point(100, BoundaryY / 16)];
 		YggdrasilTownBiome.BiomeCenter = new Point(487, 20591).ToWorldCoordinates();
 		YggdrasilTownBiome.CheckedBiomeCenter = true;
 	}
@@ -58,7 +55,6 @@ public class YggdrasilTownBiomeTests
 		Main.dedServ = oldDedServ;
 		Main.netMode = oldMode;
 		Main.maxTilesY = oldHeight;
-		KelpCurtainBiome.StratumBoundCurve = oldCurve;
 	}
 
 	[TestMethod]
@@ -81,6 +77,20 @@ public class YggdrasilTownBiomeTests
 			Assert.AreEqual(inTown, YggdrasilSpawnRegistration.InYggdrasilTown(player.Center));
 			Assert.AreEqual(!inTown, YggdrasilSpawnRegistration.InKelpCurtain(player.Center));
 		}
+	}
+
+	[TestMethod]
+	[DataRow(16500, 1946)]
+	[DataRow(18500, 102)]
+	public void KelpBiomeAndSpawnsUseTheSameFixedBoundary(int tileY, int boundaryX)
+	{
+		var player = (Player)RuntimeHelpers.GetUninitializedObject(typeof(Player));
+		player.Center = new Vector2(boundaryX * 16, tileY * 16);
+		Assert.IsTrue(KelpCurtainBiome.IsKelpCurtainLayer(player));
+		Assert.IsTrue(YggdrasilSpawnRegistration.InKelpCurtain(player.Center));
+		player.Center -= Vector2.UnitX;
+		Assert.IsFalse(KelpCurtainBiome.IsKelpCurtainLayer(player));
+		Assert.IsFalse(YggdrasilSpawnRegistration.InKelpCurtain(player.Center));
 	}
 
 	[TestMethod]

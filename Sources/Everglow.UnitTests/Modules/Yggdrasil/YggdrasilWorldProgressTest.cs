@@ -8,7 +8,6 @@ using SubworldLibrary;
 using Terraria;
 using Terraria.ID;
 using Microsoft.Xna.Framework;
-using Everglow.Yggdrasil.KelpCurtain;
 using Everglow.Yggdrasil.YggdrasilTown.NPCs.KingJellyBall;
 using Everglow.Commons.Mechanics.Quest.WorldSide;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
@@ -18,7 +17,7 @@ namespace Everglow.UnitTests.Modules.Yggdrasil;
 
 [TestClass]
 [DoNotParallelize]
-public class YggdrasilWorldProgressTest
+public partial class YggdrasilWorldProgressTest
 {
 	private static readonly FieldInfo CurrentWorld = typeof(SubworldSystem).GetField("current", BindingFlags.Static | BindingFlags.NonPublic)!;
 	private static readonly FieldInfo CopiedData = typeof(SubworldSystem).GetField("copiedData", BindingFlags.Static | BindingFlags.NonPublic)!;
@@ -29,6 +28,10 @@ public class YggdrasilWorldProgressTest
 	private bool oldDowned;
 	private bool oldKing;
 	private bool oldKelp;
+	private int oldWidth;
+	private int oldHeight;
+	private double oldSurface;
+	private double oldRockLayer;
 	private bool registeredBoolSerializer;
 	private readonly YggdrasilWorldSystem system = new();
 
@@ -50,6 +53,10 @@ public class YggdrasilWorldProgressTest
 		oldDowned = YggdrasilWorldSystem.DownedSquamousShell;
 		oldKing = YggdrasilWorldSystem.DownedKingJellyBall;
 		oldKelp = YggdrasilWorldSystem.EnteredKelpCurtain;
+		oldWidth = Main.maxTilesX;
+		oldHeight = Main.maxTilesY;
+		oldSurface = Main.worldSurface;
+		oldRockLayer = Main.rockLayer;
 		Main.netMode = NetmodeID.SinglePlayer;
 		Main.dedServ = true;
 		CurrentWorld.SetValue(null, new YggdrasilWorld());
@@ -72,6 +79,10 @@ public class YggdrasilWorldProgressTest
 		CopiedData.SetValue(null, oldCopiedData);
 		Main.netMode = oldMode;
 		Main.dedServ = oldDedServ;
+		Main.maxTilesX = oldWidth;
+		Main.maxTilesY = oldHeight;
+		Main.worldSurface = oldSurface;
+		Main.rockLayer = oldRockLayer;
 		CurrentWorld.SetValue(null, oldWorld);
 	}
 
@@ -243,7 +254,6 @@ public class YggdrasilWorldProgressTest
 	{
 		var oldPlayers = Main.player;
 		int oldMaxTilesY = Main.maxTilesY;
-		var oldBounds = KelpCurtainBiome.StratumBoundCurve;
 		var oldCamera = Main.screenPosition;
 		float oldTimer = YggdrasilWorld.YggdrasilTimer;
 		bool oldBloodMoon = Main.bloodMoon;
@@ -253,9 +263,8 @@ public class YggdrasilWorldProgressTest
 			Main.player = Enumerable.Range(0, Main.maxPlayers + 1).Select(_ => new Player()).ToArray();
 			Main.player[0].active = true;
 			Main.maxTilesY = 21000;
-			KelpCurtainBiome.StratumBoundCurve = [];
 			Main.screenPosition = Vector2.Zero;
-			Main.player[0].Center = new Vector2(1000, 21000 * 0.8f * 16);
+			Main.player[0].Center = new Vector2(1300 * 16, 18500 * 16);
 			Main.netMode = NetmodeID.MultiplayerClient;
 			system.PostUpdateEverything();
 			Assert.IsFalse(YggdrasilWorldSystem.EnteredKelpCurtain);
@@ -274,7 +283,6 @@ public class YggdrasilWorldProgressTest
 		{
 			Main.player = oldPlayers;
 			Main.maxTilesY = oldMaxTilesY;
-			KelpCurtainBiome.StratumBoundCurve = oldBounds;
 			Main.screenPosition = oldCamera;
 			YggdrasilWorld.YggdrasilTimer = oldTimer;
 			Main.bloodMoon = oldBloodMoon;

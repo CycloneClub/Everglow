@@ -8,11 +8,6 @@ namespace Everglow.Yggdrasil.KelpCurtain;
 
 public class KelpCurtainBiome : ModBiome
 {
-	/// <summary>
-	/// The stratumbound of 2nd and 3rd stratum.
-	/// </summary>
-	public static List<Point> StratumBoundCurve = new List<Point>();
-
 	public override int Music => YggdrasilContent.QuickMusic(ModAsset.KelpCurtainBGM_Path);
 
 	public override SceneEffectPriority Priority => SceneEffectPriority.Environment;
@@ -40,50 +35,23 @@ public class KelpCurtainBiome : ModBiome
 		return false;
 	}
 
-	public float FindClosestStratumBoundPointX(Player player)
-	{
-		if (StratumBoundCurve.Count > 0)
-		{
-			float minY = int.MaxValue;
-			float currentX = -1;
-			foreach (var point in StratumBoundCurve)
-			{
-				float deltaY = MathF.Abs((float)point.Y * 16 - player.Center.Y);
-				if (deltaY < minY)
-				{
-					minY = deltaY;
-					currentX = point.X;
-				}
-			}
-			return currentX;
-		}
-		else
-		{
-			return -1;
-		}
-	}
+	public float FindClosestStratumBoundPointX(Player player) => FindClosestStratumBoundPointX(player.Center.Y / 16f);
 
 	public static float FindClosestStratumBoundPointX(float checkTileY)
 	{
-		if (StratumBoundCurve.Count > 0)
+		float minY = float.MaxValue;
+		int currentX = -1;
+		foreach (var position in YggdrasilWorldGeneration.Layer2To3Boundary.Value)
 		{
-			float minY = int.MaxValue;
-			float currentX = -1;
-			foreach (var point in StratumBoundCurve)
+			var point = position.ToPoint();
+			float deltaY = MathF.Abs(point.Y - checkTileY);
+			if (deltaY < minY)
 			{
-				float deltaY = MathF.Abs((float)point.Y - checkTileY);
-				if (deltaY < minY)
-				{
-					minY = deltaY;
-					currentX = point.X;
-				}
+				minY = deltaY;
+				currentX = point.X;
 			}
-			return currentX;
 		}
-		else
-		{
-			return -1;
-		}
+		return currentX;
 	}
 
 	public override void OnInBiome(Player player)

@@ -11,6 +11,7 @@ using SubworldLibrary;
 using Terraria.GameContent.Events;
 using Terraria.Graphics.Effects;
 using Terraria.ModLoader.IO;
+using static Everglow.Yggdrasil.YggdrasilWorld;
 
 namespace Everglow.Yggdrasil;
 
@@ -64,9 +65,21 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 
 	public override void ClearWorld()
 	{
+		ClearSubworldData();
 		DownedSquamousShell = false;
 		DownedKingJellyBall = false;
 		EnteredKelpCurtain = false;
+	}
+
+	public override void OnWorldUnload()
+	{
+		ClearSubworldData();
+	}
+
+	private static void ClearSubworldData()
+	{
+		TwilightBubbles.Clear();
+		KelpCurtain_IsleOfBloom_CaveCenter = default;
 	}
 
 	public override void SaveWorldData(TagCompound tag)
@@ -77,6 +90,20 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 			tag[nameof(DownedKingJellyBall)] = DownedKingJellyBall;
 			tag[nameof(EnteredKelpCurtain)] = EnteredKelpCurtain;
 		}
+
+		if (TwilightBubbles.Count > 0)
+		{
+			tag[nameof(TwilightBubbles)] = TwilightBubbles.ConvertAll(bubble => new TagCompound
+			{
+				["X"] = bubble.Center.X,
+				["Y"] = bubble.Center.Y,
+				["Radius"] = bubble.Radius,
+			});
+		}
+		if (KelpCurtain_IsleOfBloom_CaveCenter != Point.Zero)
+		{
+			tag[nameof(KelpCurtain_IsleOfBloom_CaveCenter)] = new int[] { KelpCurtain_IsleOfBloom_CaveCenter.X, KelpCurtain_IsleOfBloom_CaveCenter.Y };
+		}
 	}
 
 	public override void LoadWorldData(TagCompound tag)
@@ -84,6 +111,19 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 		DownedSquamousShell = tag.GetBool(nameof(DownedSquamousShell));
 		DownedKingJellyBall = tag.GetBool(nameof(DownedKingJellyBall));
 		EnteredKelpCurtain = tag.GetBool(nameof(EnteredKelpCurtain));
+		if (!YggdrasilWorld.InYggdrasil)
+		{
+			return;
+		}
+
+		TwilightBubbles.Clear();
+		foreach (var bubble in tag.GetList<TagCompound>(nameof(TwilightBubbles)))
+		{
+			var center = new Vector2(bubble.GetFloat("X"), bubble.GetFloat("Y"));
+			TwilightBubbles.Add(new(center, bubble.GetFloat("Radius")));
+		}
+		KelpCurtain_IsleOfBloom_CaveCenter = tag.GetIntArray(nameof(KelpCurtain_IsleOfBloom_CaveCenter)) is [var x, var y]
+			? new Point(x, y) : default;
 	}
 
 	public override void NetSend(BinaryWriter writer)

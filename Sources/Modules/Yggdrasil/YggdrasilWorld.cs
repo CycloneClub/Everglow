@@ -11,6 +11,9 @@ namespace Everglow.Yggdrasil;
 
 public class YggdrasilWorld : Subworld
 {
+	internal const int WidthInTiles = 2000;
+	internal const int HeightInTiles = 21000;
+
 	public readonly struct TwilightBubble
 	{
 		public Vector2 Center { get; }
@@ -37,9 +40,9 @@ public class YggdrasilWorld : Subworld
 	/// </summary>
 	public static bool CanEnterTheGiantGhoseClawBarnacle = false;
 
-	public override int Width => 2000;
+	public override int Width => WidthInTiles;
 
-	public override int Height => 21000;
+	public override int Height => HeightInTiles;
 
 	public override bool NormalUpdates => true;
 
@@ -70,7 +73,6 @@ public class YggdrasilWorld : Subworld
 
 	public override void Load()
 	{
-		TwilightBubbles.Clear();
 		On_WorldGen.setWorldSize += WorldGen_setWorldSize;
 		IL_Liquid.Update += SkipUnderworldEvaporation;
 		IL_Projectile.CanExplodeTile += AllowUnderworldExplosions;

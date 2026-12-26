@@ -34,7 +34,6 @@ public sealed class YggdrasilSpawnRegistration : ModSystem
 	}
 
 	public static bool InKelpCurtain(Vector2 position) => YggdrasilWorld.InYggdrasil && !InSafeArea(position) &&
-		KelpCurtainBiome.StratumBoundCurve.Count > 0 &&
 		position.Y > Main.maxTilesY * 0.72f * 16 && position.Y < YggdrasilWorldGeneration.Layer1To2BoundaryY * 16 &&
 		position.X >= KelpCurtainBiome.FindClosestStratumBoundPointX(position.Y / 16f) * 16;
 

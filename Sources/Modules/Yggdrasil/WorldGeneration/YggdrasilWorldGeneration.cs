@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Everglow.Commons.TileHelper;
 using Everglow.Yggdrasil.CorruptWormHive.Tiles;
 using Everglow.Yggdrasil.HurricaneMaze.Tiles;
@@ -21,6 +22,39 @@ namespace Everglow.Yggdrasil.WorldGeneration;
 public class YggdrasilWorldGeneration : ModSystem
 {
 	public static int Layer1To2BoundaryY => (int)(Main.maxTilesY * 0.9f);
+
+	/// <summary>二、三层的固定分界，单位为格。铺设地形使用原始坐标，群系判定按格取整。</summary>
+	public static Lazy<ImmutableArray<Vector2>> Layer2To3Boundary { get; } = new(static () =>
+	{
+		// 首次访问时可能仍在主世界，起点始终使用天穹树自身的尺寸。
+		const int pointCount = 264;
+		var curve = ImmutableArray.CreateBuilder<Vector2>(pointCount);
+		int startY = (int)(YggdrasilWorld.HeightInTiles * 0.75);
+		Vector2 position = new(YggdrasilWorld.WidthInTiles - 20, startY);
+		Vector2 velocity = new(0, 16);
+		float omega = 0f;
+		bool joint = false;
+		for (int step = 0; step < pointCount; step++)
+		{
+			curve.Add(position);
+			position += velocity;
+			velocity = velocity.RotatedBy(omega);
+			if (!joint)
+			{
+				omega += 0.00013f;
+				if (omega > 0.02f)
+				{
+					joint = true;
+				}
+			}
+			else if (omega > -0.018f)
+			{
+				omega -= 0.006f;
+			}
+		}
+
+		return curve.MoveToImmutable();
+	});
 
 	public class YggdrasilWorldGenPass : GenPass
 	{

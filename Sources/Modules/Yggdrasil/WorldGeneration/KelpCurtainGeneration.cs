@@ -37,7 +37,9 @@ public class KelpCurtainGeneration
 
 	public static int UnderwaterTreasury_Bottom_Room_center_Y;
 
-	public static Vector2 VampireMatCaveCenter;
+	private static Point VampireMatCaveTile => new((int)(Main.maxTilesX * 0.3435f), (int)(Main.maxTilesY * 0.894f));
+
+	public static Vector2 VampireMatCaveCenter => VampireMatCaveTile.ToWorldCoordinates();
 
 	public static void BuildKelpCurtain()
 	{
@@ -3713,10 +3715,7 @@ public class KelpCurtainGeneration
 		}
 
 		// Cave of Vampire Mat.
-		int cave_x = (int)(Main.maxTilesX * 0.3435f);
-		int cave_y = (int)(Main.maxTilesY * 0.894f);
-		Point caveCenter = new Point(cave_x, cave_y);
-		VampireMatCaveCenter = caveCenter.ToWorldCoordinates();
+		Point caveCenter = VampireMatCaveTile;
 		List<Point> cave = GetCircleAreaOfTilePosWithRandomNoise(caveCenter, 54, 3);
 		List<Point> cave_bound = GetCircleAreaOfTilePosWithRandomNoise(caveCenter, 60, 3);
 		foreach (var pos in cave_bound)
@@ -4085,35 +4084,12 @@ public class KelpCurtainGeneration
 	/// </summary>
 	public static void BuildBoundOf23Stratum()
 	{
-		int startY = (int)(Main.maxTilesY * 0.75);
-		Vector2 checkPos = new Vector2(Main.maxTilesX - 20, startY);
-		Vector2 checkVel = new Vector2(0, 16);
-		float omega = 0f;
-		bool joint = false;
-		for (int step = 0; step < 264; step++)
+		foreach (var center in Layer2To3Boundary.Value)
 		{
-			if (checkPos.Y <= Main.maxTilesY * 0.91)
+			if (center.Y <= Main.maxTilesY * 0.91)
 			{
-				CircleTile(checkPos, 30, ModContent.TileType<DragonScaleWood>());
-				CircleWall(checkPos, 28, ModContent.WallType<DragonScaleWoodWall_Unsafe>());
-			}
-			KelpCurtainBiome.StratumBoundCurve.Add(checkPos.ToPoint());
-			checkPos += checkVel;
-			checkVel = checkVel.RotatedBy(omega);
-			if (!joint)
-			{
-				omega += 0.00013f;
-				if (omega > 0.02f)
-				{
-					joint = true;
-				}
-			}
-			else
-			{
-				if (omega > -0.018f)
-				{
-					omega -= 0.006f;
-				}
+				CircleTile(center, 30, ModContent.TileType<DragonScaleWood>());
+				CircleWall(center, 28, ModContent.WallType<DragonScaleWoodWall_Unsafe>());
 			}
 		}
 	}
