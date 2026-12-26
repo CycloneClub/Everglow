@@ -40,6 +40,7 @@ public partial class YggdrasilTownGeneration
 	private const int MineRoofBottomOffset = 800;
 	private const int MineRoofWidth = 1100;
 	private const int MineRoofHeight = 490;
+	private const int LampWoodFoundationDepth = 5;
 
 	// The next layer builds into the first 50 rows of the dome, including its lake bed.
 	internal static int TownTop => Layer1To2BoundaryY + 50;
@@ -70,14 +71,10 @@ public partial class YggdrasilTownGeneration
 		BuildGiantYggdrasilPosts(pillars);
 
 		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.TwilightRelic");
-
 		BuildTwilightRelic();
-		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.LampWoodMesa");
 
-		BuildLampWoodLand();
-		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.TwilightForest");
+		BuildForests();
 
-		BuildTwilightLand();
 		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.HeavenlyPortal");
 		BuildHeavenlyPortal();
 
@@ -1104,14 +1101,55 @@ public partial class YggdrasilTownGeneration
 	}
 
 	/// <summary>
-	/// 灯木森林
+	/// 生成灯木森林和暮光森林
 	/// </summary>
-	public static void BuildLampWoodLand()
+	private static void BuildForests()
 	{
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.LampWoodMesa");
+
+		// 生成灯木平台和生命灯木
+		var lampWoodPlatforms = BuildLampWoodTerrain();
+
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilTown.TwilightForest");
+		int top = DomeBottom;
+		int bottom = Main.maxTilesY - 760;
+
+		// 生成暮光草地并记录小屋候选位置
+		var roomCandidates = BuildTwilightGrassland(top, bottom);
+
+		// 生成暮光球泡地形，先挖空再建房
+		BuildTwilightBubbleTerrain(top, bottom);
+
+		// 生成球泡内的遗迹和暮光树
+		BuildTwilightBubbleRooms();
+
+		// 生成灯木平台上的房屋和罐子
+		BuildLampWoodRooms(lampWoodPlatforms);
+
+		// 生成暮光草地上的小屋
+		foreach (var candidate in roomCandidates)
+		{
+			BuildTwilightCellRoom(candidate);
+		}
+
+		// 生成暮光草地上的罐子
+		ScatterStoneBridgePots(
+			20,
+			Main.maxTilesX - 20,
+			top - 400,
+			bottom + 260,
+			72,
+			tile => tile.TileType == ModContent.TileType<TwilightGrassBlock>());
+
+		// 将遗迹钥匙分配到宝箱中
+		PlaceTwilightCastleKeys(top, bottom);
+	}
+
+	private static List<(int Left, int Right, int Y)> BuildLampWoodTerrain()
+	{
+		var platforms = new List<(int Left, int Right, int Y)>();
 		int upBound = Main.maxTilesY - 1660;
 		int bottomBound = Main.maxTilesY - 480;
-		int countLamp = 0;
-		List<Vector2> roomPositions = new List<Vector2>();
 		for (int i = 0; i < 1000; i++)
 		{
 			int x0CoordPerlin = GenRand.Next(1024);
@@ -1124,10 +1162,9 @@ public partial class YggdrasilTownGeneration
 			// 如果上下左右都有大于100的空间且不在中心遗迹区
 			if (CheckSpaceWidth(checkX, checkY) > 100 && CheckSpaceDown(checkX, checkY) > 100 && CheckSpaceUp(checkX, checkY) > 100 && (new Vector2(checkX, checkY) - TwilightRelicCenter).Length() > 400 && checkX < Main.maxTilesX - 200 && checkY < Main.maxTilesY - 620)
 			{
-				// 计入一个森林平台数量
-				countLamp++;
 				int startX = Math.Max(0, checkX - CheckSpaceLeft(checkX, checkY) - 60);
 				int endX = Math.Min(checkX + CheckSpaceRight(checkX, checkY) + 60, Main.maxTilesX);
+				platforms.Add((startX, endX, checkY));
 
 				// 大致铺设一遍地形
 				for (int x = startX; x <= endX; x++)
@@ -1217,163 +1254,8 @@ public partial class YggdrasilTownGeneration
 					}
 				}
 
-				// 平坦化
-				// SmoothTile_XXYY(startX - 10, checkY - 30, endX + 10, checkY - 25);
-				// SmoothTile_XXYY(startX - 10, checkY + 25, endX + 10, checkY + 30);
-
-				// 房子
-				int countCell = 0;
-				int roomCenterX = 0;
-				bool built = false;
-				while (countCell < 100)
-				{
-					countCell++;
-					int minX = startX + 40;
-					int maxX = endX - 40;
-					if (minX > maxX)
-					{
-						(minX, maxX) = (maxX, minX);
-					}
-					int x = GenRand.Next(minX, maxX);
-					roomCenterX = x;
-					for (int y = checkY - 25; y > checkY - 30; y--)
-					{
-						string mapIOPath = string.Empty;
-						switch (Main.rand.Next(8))
-						{
-							case 0:
-								mapIOPath = ModAsset.LampWood_Legacy_1_17x13_Path;
-								break;
-							case 1:
-								mapIOPath = ModAsset.LampWood_Legacy_2_22x14_Path;
-								break;
-							case 2:
-								mapIOPath = ModAsset.LampWood_Legacy_3_18x14_Path;
-								break;
-							case 3:
-								mapIOPath = ModAsset.LampWood_Legacy_4_26x22_Path;
-								break;
-							case 4:
-								mapIOPath = ModAsset.LampWood_Legacy_5_17x8_Path;
-								break;
-							case 5:
-								mapIOPath = ModAsset.LampWood_Legacy_6_16x11_Path;
-								break;
-							case 6:
-								mapIOPath = ModAsset.LampWood_Legacy_7_23x15_Path;
-								break;
-							case 7:
-								mapIOPath = ModAsset.LampWood_Legacy_8_16x16_Path;
-								break;
-						}
-
-						var mapIO = new MapIO(x, y);
-						int roomHeight = mapIO.ReadHeight(ModIns.Mod.GetFileStream(mapIOPath));
-						int roomWidth = mapIO.ReadWidth(ModIns.Mod.GetFileStream(mapIOPath));
-						int halfWidth = roomWidth / 2;
-						if (x - halfWidth < 50 || x + halfWidth > Main.maxTilesX - 50)
-						{
-							continue;
-						}
-						bool canBuild = true;
-						int xj = 0;
-						int yj = 0;
-
-						for (int j = 0; j < 50; j++)
-						{
-							Tile topLeft = SafeGetTile(x + xj - halfWidth, y + yj - roomHeight);
-							Tile topRight = SafeGetTile(x + xj + halfWidth, y + yj - roomHeight);
-							Tile bottomLeft = SafeGetTile(x + xj - halfWidth, y + yj);
-							Tile bottomRight = SafeGetTile(x + xj + halfWidth, y + yj);
-
-							if (!topLeft.HasTile && !topRight.HasTile &&
-								bottomLeft.HasTile && (bottomLeft.TileType == ModContent.TileType<DarkForestGrass>() || bottomLeft.TileType == ModContent.TileType<DarkForestSoil>()) &&
-								bottomRight.HasTile && (bottomRight.TileType == ModContent.TileType<DarkForestGrass>() || bottomRight.TileType == ModContent.TileType<DarkForestSoil>()))
-							{
-								break;
-							}
-							else
-							{
-								yj += 1;
-							}
-							if (j == 49)
-							{
-								canBuild = false;
-								break;
-							}
-						}
-						foreach (Vector2 point in roomPositions)
-						{
-							if ((point - new Vector2(x, y + yj)).Length() < 100)
-							{
-								canBuild = false;
-								break;
-							}
-						}
-						if (canBuild)
-						{
-							built = true;
-							roomPositions.Add(new Vector2(x, y + yj));
-						}
-						else
-						{
-							continue;
-						}
-
-						QuickBuild(x, y + yj - roomHeight, mapIOPath);
-						FillLampWoodChestXYWH(x, y + yj - roomHeight, roomWidth, roomHeight);
-						for (int xi = x; xi < x + roomWidth; xi++)
-						{
-							for (int yi = y + yj; yi < y + yj + 5; yi++)
-							{
-								Tile tileBottomGrass = SafeGetTile(xi, yi);
-								tileBottomGrass.TileType = (ushort)ModContent.TileType<DarkForestGrass>();
-								tileBottomGrass.HasTile = true;
-							}
-						}
-					}
-					if (built)
-					{
-						break;
-					}
-				}
-
-				// 罐子
-				for (int x = startX; x <= endX; x++)
-				{
-					for (int y = checkY - 40; y <= checkY + 10; y++)
-					{
-						float valueG = GetLargeSmokeTexturePixelG(x * 2.24f, y * 2.24f);
-						Tile tile0 = SafeGetTile(x, y);
-						Tile tile1 = SafeGetTile(x + 1, y);
-						Tile tile2 = SafeGetTile(x, y + 1);
-						Tile tile3 = SafeGetTile(x + 1, y + 1);
-						Tile tile4 = SafeGetTile(x, y - 1);
-						Tile tile5 = SafeGetTile(x + 1, y - 1);
-
-						// 罐子
-						if (valueG > 0.4f)
-						{
-							if (!tile0.HasTile && !tile1.HasTile && !tile4.HasTile && !tile5.HasTile && tile2.HasTile && tile3.HasTile && tile2.Slope == SlopeType.Solid && (tile2.TileType == ModContent.TileType<DarkForestGrass>() || tile2.TileType == ModContent.TileType<DarkForestSoil>()) && tile3.Slope == SlopeType.Solid && (tile3.TileType == ModContent.TileType<DarkForestGrass>() || tile3.TileType == ModContent.TileType<DarkForestSoil>()))
-							{
-								if (GenRand.NextBool(3))
-								{
-									if (GenRand.NextBool(2))
-									{
-										PlaceFrameImportantTiles(x, y - 1, 2, 2, ModContent.TileType<LampWoodPot>(), GenRand.Next(6) * 36);
-									}
-									else
-									{
-										PlaceFrameImportantTiles(x, y - 1, 2, 2, TileID.Pots, GenRand.Next(3) * 36, 36);
-									}
-								}
-							}
-						}
-					}
-				}
-
 				// 生命灯木
-				if (countLamp > 12)
+				if (platforms.Count > 12)
 				{
 					Vector2 checkTrunk = new Vector2(Main.maxTilesX - 100, Main.maxTilesY - 560);
 
@@ -1440,6 +1322,179 @@ public partial class YggdrasilTownGeneration
 					break;
 				}
 			}
+		}
+		return platforms;
+	}
+
+	private static (int Width, int Height) ReadForestRoomSize(string path)
+	{
+		var map = new MapIO(0, 0);
+		// ReadWidth 读取模板头时会同时设置宽高。
+		map.ReadWidth(ModIns.Mod.GetFileStream(path));
+		return (map.width, map.height);
+	}
+
+	private static void BuildLampWoodRooms(List<(int Left, int Right, int Y)> platforms)
+	{
+		var roomPositions = new List<Vector2>();
+		foreach (var (startX, endX, checkY) in platforms)
+		{
+			int minX = startX + 40;
+			int maxX = endX - 40;
+			if (minX > maxX)
+			{
+				(minX, maxX) = (maxX, minX);
+			}
+
+			bool built = false;
+			for (int attempt = 0; attempt < 100 && !built; attempt++)
+			{
+				int x = GenRand.Next(minX, maxX);
+				for (int y = checkY - 25; y > checkY - 30; y--)
+				{
+					string mapIOPath = Main.rand.Next(8) switch
+					{
+						0 => ModAsset.LampWood_Legacy_1_17x13_Path,
+						1 => ModAsset.LampWood_Legacy_2_22x14_Path,
+						2 => ModAsset.LampWood_Legacy_3_18x14_Path,
+						3 => ModAsset.LampWood_Legacy_4_26x22_Path,
+						4 => ModAsset.LampWood_Legacy_5_17x8_Path,
+						5 => ModAsset.LampWood_Legacy_6_16x11_Path,
+						6 => ModAsset.LampWood_Legacy_7_23x15_Path,
+						_ => ModAsset.LampWood_Legacy_8_16x16_Path,
+					};
+					var (roomWidth, roomHeight) = ReadForestRoomSize(mapIOPath);
+					if (x < 50 || x + roomWidth > Main.maxTilesX - 50)
+					{
+						continue;
+					}
+					int floorY = y;
+					while (floorY < y + 50 && !CanPlaceLampWoodRoom(x, floorY, roomWidth, roomHeight))
+					{
+						floorY++;
+					}
+					var position = new Vector2(x, floorY);
+					if (floorY == y + 50 || roomPositions.Any(point => Vector2.Distance(point, position) < 100))
+					{
+						continue;
+					}
+
+					built = true;
+					roomPositions.Add(position);
+					QuickBuild(x, floorY - roomHeight, mapIOPath);
+					FillLampWoodChestXYWH(x, floorY - roomHeight, roomWidth, roomHeight);
+					for (int xi = x; xi < x + roomWidth; xi++)
+					{
+						for (int yi = floorY; yi < floorY + LampWoodFoundationDepth; yi++)
+						{
+							Tile tileBottomGrass = SafeGetTile(xi, yi);
+							tileBottomGrass.TileType = (ushort)ModContent.TileType<DarkForestGrass>();
+							tileBottomGrass.HasTile = true;
+						}
+					}
+				}
+			}
+
+			// 罐子
+			for (int x = startX; x <= endX; x++)
+			{
+				for (int y = checkY - 40; y <= checkY + 10; y++)
+				{
+					float valueG = GetLargeSmokeTexturePixelG(x * 2.24f, y * 2.24f);
+					Tile tile0 = SafeGetTile(x, y);
+					Tile tile1 = SafeGetTile(x + 1, y);
+					Tile tile2 = SafeGetTile(x, y + 1);
+					Tile tile3 = SafeGetTile(x + 1, y + 1);
+					Tile tile4 = SafeGetTile(x, y - 1);
+					Tile tile5 = SafeGetTile(x + 1, y - 1);
+
+					// 罐子
+					if (valueG > 0.4f)
+					{
+						if (!tile0.HasTile && !tile1.HasTile && !tile4.HasTile && !tile5.HasTile && tile2.HasTile && tile3.HasTile && tile2.Slope == SlopeType.Solid && (tile2.TileType == ModContent.TileType<DarkForestGrass>() || tile2.TileType == ModContent.TileType<DarkForestSoil>()) && tile3.Slope == SlopeType.Solid && (tile3.TileType == ModContent.TileType<DarkForestGrass>() || tile3.TileType == ModContent.TileType<DarkForestSoil>()))
+						{
+							if (GenRand.NextBool(3))
+							{
+								if (GenRand.NextBool(2))
+								{
+									PlaceFrameImportantTiles(x, y - 1, 2, 2, ModContent.TileType<LampWoodPot>(), GenRand.Next(6) * 36);
+								}
+								else
+								{
+									PlaceFrameImportantTiles(x, y - 1, 2, 2, TileID.Pots, GenRand.Next(3) * 36, 36);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	/// <summary>
+	/// 逐列查找最近的地表，取高度中位数，避免单个高点抬起整间房
+	/// </summary>
+	private static int FindForestFloor(int x, int y, int width, int searchRange)
+	{
+		Span<int> heights = stackalloc int[width];
+		int count = 0;
+		for (int column = x; column < x + width; column++)
+		{
+			for (int dy = 0; dy <= searchRange; dy++)
+			{
+				if (IsSurface(column, y + dy))
+				{
+					heights[count++] = y + dy;
+					break;
+				}
+				if (dy > 0 && IsSurface(column, y - dy))
+				{
+					heights[count++] = y - dy;
+					break;
+				}
+			}
+		}
+		if (count * 2 < width)
+		{
+			return -1;
+		}
+		heights[..count].Sort();
+		return heights[count / 2];
+
+		static bool IsSurface(int column, int row)
+		{
+			var tile = SafeGetTile(column, row);
+			return tile.HasTile && Main.tileSolid[tile.TileType] && !Main.tileFrameImportant[tile.TileType]
+				&& !SafeGetTile(column, row - 1).HasTile;
+		}
+	}
+
+	private static bool OverlapsTwilightBubble(int x, int y, int width, int height)
+	{
+		foreach (var bubble in TwilightBubbles)
+		{
+			float dx = bubble.Center.X - Math.Clamp(bubble.Center.X, x, x + width - 1);
+			float dy = bubble.Center.Y - Math.Clamp(bubble.Center.Y, y, y + height - 1);
+			if (dx * dx + dy * dy <= bubble.Radius * bubble.Radius)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static bool CanPlaceLampWoodRoom(int x, int floorY, int width, int height)
+	{
+		// QuickBuild 从左上角放置模板，安全检查还要覆盖下方的地基。
+		return CanSupport(x) && CanSupport(x + width - 1)
+			&& !OverlapsTwilightBubble(x, floorY - height, width, height + LampWoodFoundationDepth)
+			&& ChestSafeArea(x, floorY - height, width - 1, height + LampWoodFoundationDepth - 1);
+
+		bool CanSupport(int column)
+		{
+			var floor = SafeGetTile(column, floorY);
+			return !SafeGetTile(column, floorY - height).HasTile && floor.HasTile
+				&& (floor.TileType == ModContent.TileType<DarkForestGrass>() || floor.TileType == ModContent.TileType<DarkForestSoil>());
 		}
 	}
 
@@ -1722,46 +1777,35 @@ public partial class YggdrasilTownGeneration
 		PlaceRectangleAreaOfWall(0, Layer1To2BoundaryY, Main.maxTilesX - 1, TownTop - 1, ModContent.WallType<StoneDragonScaleWoodWall_Unsafe>());
 	}
 
-	/// <summary>
-	/// 暮光之地
-	/// </summary>
-	public static void BuildTwilightLand()
+	private static List<Point> BuildTwilightGrassland(int top, int bottom)
 	{
-		int upBound = DomeBottom;
-		int bottomBound = Main.maxTilesY - 760;
-		int count = 0;
-		List<Vector2> twilightCellPoses = new List<Vector2>();
-
-		// 匍匐暮光草甸
+		var candidates = new List<Point>();
 		for (int i = 0; i < 1000; i++)
 		{
 			int x = GenRand.Next(20, Main.maxTilesX - 19);
-			int y = GenRand.Next(upBound, bottomBound);
-			if ((new Vector2(x, y) - TwilightRelicCenter).Length() > 300)
+			int y = GenRand.Next(top, bottom);
+			var position = new Vector2(x, y);
+			if (Vector2.Distance(position, TwilightRelicCenter) <= 300)
 			{
-				CrawlCarpetOfTypeTile(x, y, GenRand.Next(150, 450), 12, ModContent.TileType<TwilightGrassBlock>(), ModContent.TileType<StoneScaleWood>());
-				bool canBuildCell = true;
-				foreach (var pos in twilightCellPoses)
-				{
-					if ((pos - new Vector2(x, y)).Length() < 60)
-					{
-						canBuildCell = false;
-						break;
-					}
-				}
-				if (canBuildCell)
-				{
-					BuildTwilightCellRoom(x, y);
-					twilightCellPoses.Add(new Vector2(x, y));
-				}
+				continue;
+			}
+
+			CrawlCarpetOfTypeTile(x, y, GenRand.Next(150, 450), 12, ModContent.TileType<TwilightGrassBlock>(), ModContent.TileType<StoneScaleWood>());
+			if (!candidates.Any(other => Vector2.Distance(other.ToVector2(), position) < 60))
+			{
+				candidates.Add(new Point(x, y));
 			}
 		}
+		return candidates;
+	}
 
+	private static void PlaceTwilightCastleKeys(int top, int bottom)
+	{
 		// 暮光地层里、遗迹范围外的箱子中均匀抽出 10 个，各放一把遗迹钥匙。
 		var twilightChests = new List<Chest>();
 		foreach (Chest chest in Main.chest)
 		{
-			if (chest == null || chest.y < upBound - 30 || chest.y >= bottomBound)
+			if (chest == null || chest.y < top - 30 || chest.y >= bottom)
 			{
 				continue;
 			}
@@ -1792,13 +1836,16 @@ public partial class YggdrasilTownGeneration
 			}
 			twilightChests[i].item[slot] = new Item(keyType);
 		}
+	}
+
+	private static void BuildTwilightBubbleTerrain(int top, int bottom)
+	{
 		TwilightBubbles.Clear();
 
-		// 随机取点300次，但是只生成俩地形
 		for (int i = 0; i < 600; i++)
 		{
 			int x = GenRand.Next(20, Main.maxTilesX - 19);
-			int y = GenRand.Next(upBound, bottomBound);
+			int y = GenRand.Next(top, bottom);
 			int range = GenRand.Next(90, 200);
 			if ((new Vector2(x, y) - LifeLampWoodRootPos).Length() > 300 + range && (new Vector2(x, y) - TwilightRelicCenter).Length() > 300 + range)
 			{
@@ -1818,14 +1865,12 @@ public partial class YggdrasilTownGeneration
 					continue;
 				}
 				TwilightBubbles.Add(new YggdrasilWorld.TwilightBubble(basePos, range));
-				count++;
 				BuildTwilightLand_Shell(basePos, range);
 
 				// 低于某个点位则填满泥土
 				int x0CoordPerlin = GenRand.Next(1024);
 				int y0CoordPerlin = GenRand.Next(1024);
 				int radiusI = range - 15;
-				int y1 = (int)(radiusI * 0.5f + 5);
 				for (int x0 = -radiusI; x0 <= radiusI; x0++)
 				{
 					for (int y0 = -radiusI; y0 <= radiusI; y0++)
@@ -1854,90 +1899,76 @@ public partial class YggdrasilTownGeneration
 							}
 						}
 					}
-
-					// 泡中暮光森林平台建造零星遗迹
-					bool canBuildRoom = x0 == (int)(-radiusI * 0.45f - 10) || x0 == (int)(radiusI * 0.45f - 10);
-					var posCell = basePos + new Vector2(x0, y1);
-					string mapIOPath = string.Empty;
-					switch (GenRand.Next(3))
-					{
-						case 0:
-							mapIOPath = ModAsset.TF_RelicFarm54x15_Path;
-							break;
-						case 1:
-							mapIOPath = ModAsset.TF_RelicBuilding23x15_Path;
-							break;
-						case 2:
-							mapIOPath = ModAsset.TF_RelicGrave18x7_Path;
-							break;
-					}
-					var mapIO = new MapIO((int)posCell.X, (int)posCell.Y);
-					int roomHeight = mapIO.ReadHeight(ModIns.Mod.GetFileStream(mapIOPath));
-					int roomWidth = mapIO.ReadWidth(ModIns.Mod.GetFileStream(mapIOPath));
-					if (x < 100 || x + roomWidth > Main.maxTilesX - 100)
-					{
-						canBuildRoom = false;
-					}
-					if (canBuildRoom)
-					{
-						QuickBuild((int)posCell.X, (int)posCell.Y - roomHeight, mapIOPath);
-						FillLampWoodChestXYWH((int)posCell.X, (int)posCell.Y - roomHeight, roomWidth, roomHeight);
-						twilightCellPoses.Add(posCell);
-						for (int h = -4; h <= roomWidth; h++)
-						{
-							for (int v = 0; v < 4; v++)
-							{
-								var tile = SafeGetTile((int)posCell.X + h, (int)posCell.Y - 2 + v);
-								if (!tile.HasTile)
-								{
-									tile.TileType = (ushort)ModContent.TileType<TwilightGrassBlock>();
-									tile.HasTile = true;
-								}
-							}
-						}
-					}
-				}
-
-				// 圆壳结构下面穿破
-				// for (int j = 0; j < 4; j++)
-				// {
-				// DigTunnel(basePos.X, basePos.Y - range * 0.74f - j * 0.09f, GenRand.NextFloat(-0.2f, 0.2f), -1, GenRand.Next(127, 143), GenRand.Next(5, 8));
-				// }
-				// for (int j = 0; j < 6; j++)
-				// {
-				// DigTunnel(basePos.X, basePos.Y + range * 0.44f + j * 0.09f, GenRand.NextFloat(-0.5f, 0.5f), 1, GenRand.Next(127, 143), GenRand.Next(5, 8));
-				// }
-
-				// 种树
-				for (int x0 = -radiusI; x0 <= radiusI; x0++)
-				{
-					for (int y0 = -radiusI; y0 <= radiusI; y0++)
-					{
-						int height = GenRand.Next(7, 60);
-						Tile tile = SafeGetTile(basePos + new Vector2(x0, y0));
-						if (tile.TileType == ModContent.TileType<TwilightGrassBlock>())
-						{
-							if (GenRand.NextBool(3) && CanPlaceMultiAtTopTowardsUpRight((int)basePos.X + x0 - 3, (int)basePos.Y + y0, 8, height))
-							{
-								TreePlacer.BuildTwilightTree((int)basePos.X + x0, (int)basePos.Y + y0 - 1, height);
-							}
-						}
-					}
 				}
 			}
-			if (count > 12)
+			if (TwilightBubbles.Count > 12)
 			{
 				break;
 			}
 		}
+	}
 
-		ScatterStoneBridgePots(
-			20,
-			Main.maxTilesX - 20,
-			upBound - 400,
-			bottomBound + 260,
-			72,
-			tile => tile.TileType == ModContent.TileType<TwilightGrassBlock>());
+	private static void BuildTwilightBubbleRooms()
+	{
+		foreach (var bubble in TwilightBubbles)
+		{
+			var basePos = bubble.Center;
+			int radiusI = (int)bubble.Radius - 15;
+			// 泡中暮光森林平台建造零星遗迹
+			foreach (int side in new[] { -1, 1 })
+			{
+				string mapIOPath = GenRand.Next(3) switch
+				{
+					0 => ModAsset.TF_RelicFarm54x15_Path,
+					1 => ModAsset.TF_RelicBuilding23x15_Path,
+					_ => ModAsset.TF_RelicGrave18x7_Path,
+				};
+				var (roomWidth, roomHeight) = ReadForestRoomSize(mapIOPath);
+				int x = (int)basePos.X + side * (int)(radiusI * 0.45f) - roomWidth / 2;
+				if (x < 100 || x + roomWidth > Main.maxTilesX - 100)
+				{
+					continue;
+				}
+				int floorY = FindForestFloor(x, (int)basePos.Y + radiusI / 2, roomWidth, 6);
+				if (floorY < 0)
+				{
+					continue;
+				}
+				// 球泡遗迹模板的地表线在底部上方两格。
+				int top = floorY + 2 - roomHeight;
+				QuickBuild(x, top, mapIOPath);
+				FillLampWoodChestXYWH(x, top, roomWidth, roomHeight);
+				for (int h = -4; h <= roomWidth; h++)
+				{
+					for (int v = 0; v < 4; v++)
+					{
+						var tile = SafeGetTile(x + h, floorY + v);
+						if (!tile.HasTile)
+						{
+							tile.TileType = (ushort)ModContent.TileType<TwilightGrassBlock>();
+							tile.HasTile = true;
+						}
+					}
+				}
+			}
+
+			// 种树
+			for (int x0 = -radiusI; x0 <= radiusI; x0++)
+			{
+				for (int y0 = -radiusI; y0 <= radiusI; y0++)
+				{
+					int height = GenRand.Next(7, 60);
+					Tile tile = SafeGetTile(basePos + new Vector2(x0, y0));
+					if (tile.TileType == ModContent.TileType<TwilightGrassBlock>())
+					{
+						if (GenRand.NextBool(3) && CanPlaceMultiAtTopTowardsUpRight((int)basePos.X + x0 - 3, (int)basePos.Y + y0, 8, height))
+						{
+							TreePlacer.BuildTwilightTree((int)basePos.X + x0, (int)basePos.Y + y0 - 1, height);
+						}
+					}
+				}
+			}
+		}
 	}
 
 	public static void BuildTwilightLand_Shell(Vector2 basePos, float range)
@@ -2456,73 +2487,33 @@ public partial class YggdrasilTownGeneration
 	/// <summary>
 	/// 建造暮光之地火柴盒
 	/// </summary>
-	public static void BuildTwilightCellRoom(int x, int y)
+	private static void BuildTwilightCellRoom(Point candidate)
 	{
-		string mapIOPath = string.Empty;
-		switch (GenRand.Next(5))
+		int x = candidate.X;
+		string mapIOPath = GenRand.Next(5) switch
 		{
-			case 0:
-				mapIOPath = ModAsset.TF_RelicStitedBuilding26x20_Path;
-				break;
-			case 1:
-				mapIOPath = ModAsset.TF_RelicStitedBuilding26x23_Path;
-				break;
-			case 2:
-				mapIOPath = ModAsset.TF_RelicStitedBuilding26x19_Path;
-				break;
-			case 3:
-				mapIOPath = ModAsset.TF_RelicStitedBuilding23x20_Path;
-				break;
-			case 4:
-				mapIOPath = ModAsset.TF_RelicStitedBuilding24x19_Path;
-				break;
-		}
-
-		var mapIO = new MapIO(x, y);
-		int roomHeight = mapIO.ReadHeight(ModIns.Mod.GetFileStream(mapIOPath));
-		int roomWidth = mapIO.ReadWidth(ModIns.Mod.GetFileStream(mapIOPath));
-		int halfWidth = roomWidth / 2;
-
-		bool canBuild = true;
+			0 => ModAsset.TF_RelicStitedBuilding26x20_Path,
+			1 => ModAsset.TF_RelicStitedBuilding26x23_Path,
+			2 => ModAsset.TF_RelicStitedBuilding26x19_Path,
+			3 => ModAsset.TF_RelicStitedBuilding23x20_Path,
+			_ => ModAsset.TF_RelicStitedBuilding24x19_Path,
+		};
+		var (roomWidth, roomHeight) = ReadForestRoomSize(mapIOPath);
 		if (x < 50 || x + roomWidth > Main.maxTilesX - 50)
 		{
-			canBuild = false;
+			return;
 		}
-		if (canBuild)
+
+		int halfWidth = roomWidth / 2;
+		int y = FindForestFloor(x, candidate.Y, roomWidth, searchRange: 20);
+		if (y < 0 || OverlapsTwilightBubble(x, y - roomHeight, roomWidth, roomHeight + 1))
 		{
-			int minHeight = 200;
-			for (int i = x; i <= x + roomWidth; i++)
-			{
-				int height = CheckSpaceDown(i, y);
-				if (height < minHeight)
-				{
-					minHeight = height;
-				}
-			}
-			if (minHeight > 20)
-			{
-				canBuild = false;
-			}
-			if (minHeight <= 1)
-			{
-				int topHeight = CheckSpaceUp(x + halfWidth, y - roomHeight);
-				if (topHeight < 5)
-				{
-					canBuild = false;
-				}
-			}
+			return;
 		}
-		if (canBuild)
-		{
-			if (To100NearestTileTypeBlockDistance(x, y, ModContent.TileType<TwilightGrassBlock>()) > 50)
-			{
-				canBuild = false;
-			}
-			if (!ChestSafeArea(x, y - roomHeight, roomWidth, roomHeight))
-			{
-				canBuild = false;
-			}
-		}
+
+		bool canBuild = CheckSpaceUp(x + halfWidth, y - roomHeight) >= 5
+			&& To100NearestTileTypeBlockDistance(x, y, ModContent.TileType<TwilightGrassBlock>()) <= 50
+			&& ChestSafeArea(x, y - roomHeight, roomWidth - 1, roomHeight);
 		bool leftwall = SafeGetTile(x, y - roomHeight).wall == ModContent.WallType<StoneDragonScaleWoodWall_Unsafe>();
 		bool rightwall = SafeGetTile(x + roomWidth, y - roomHeight).wall == ModContent.WallType<StoneDragonScaleWoodWall_Unsafe>();
 		if (canBuild)
