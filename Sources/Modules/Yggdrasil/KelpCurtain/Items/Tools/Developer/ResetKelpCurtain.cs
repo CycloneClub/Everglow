@@ -22,6 +22,11 @@ public class ResetKelpCurtain : ModItem
 
 	public override bool CanUseItem(Player player)
 	{
+		if (!YggdrasilWorld.InYggdrasil)
+		{
+			return false;
+		}
+
 		ClearRectangleAreaExclude(20, (int)(Main.maxTilesY * 0.75f), Main.maxTilesX - 20, (int)(Main.maxTilesY * 0.9f), ModContent.TileType<StoneScaleWood>());
 
 		KelpCurtainGeneration.BuildKelpCurtain();

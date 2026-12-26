@@ -3,7 +3,10 @@ using Everglow.Commons.Mechanics.MirrorReflection.Core;
 using Everglow.Commons.Netcode;
 using Everglow.SubSpace;
 using Everglow.Yggdrasil.KelpCurtain;
+using Everglow.Yggdrasil.KelpCurtain.Biomes;
 using Everglow.Yggdrasil.Netcode;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Yggdrasil.YggdrasilTown.Tiles.TwilightForest.RoomScenes;
 using Everglow.Yggdrasil.YggdrasilTown.Walls;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
@@ -80,6 +83,10 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 	{
 		TwilightBubbles.Clear();
 		KelpCurtain_IsleOfBloom_CaveCenter = default;
+		YggdrasilTimer = 0;
+		YggdrasilTownBiome.ClearCenter();
+		DeathJadeLakeBiome.ClearShoreline();
+		WaterSluice_Scene.ClearWorldCache();
 	}
 
 	public override void SaveWorldData(TagCompound tag)

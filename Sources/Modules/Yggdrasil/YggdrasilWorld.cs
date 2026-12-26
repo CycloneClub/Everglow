@@ -1,5 +1,6 @@
 using System.Reflection;
 using Everglow.Commons.Mechanics.Quest.PlayerSide;
+using Everglow.Yggdrasil.YggdrasilTown;
 using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Yggdrasil.YggdrasilTown.Quests.MainStory;
 using Mono.Cecil.Cil;
@@ -46,7 +47,11 @@ public class YggdrasilWorld : Subworld
 
 	public override bool NormalUpdates => true;
 
-	public override bool ShouldSave => false; // Only in debug mode,when published,turn true.
+#if DEBUG
+	public override bool ShouldSave => false;
+#else
+	public override bool ShouldSave => true;
+#endif
 
 	public override List<GenPass> Tasks => new List<GenPass>()
 	{
@@ -56,7 +61,6 @@ public class YggdrasilWorld : Subworld
 	public override void OnEnter()
 	{
 		SubworldSystem.hideUnderworld = true;
-		YggdrasilTimer = 0;
 		if (!PlayerQuestManager.Instance.Quests.Contains(new TownAccessCard_Quest()))
 		{
 			PlayerQuestManager.Instance.AddQuest(new TownAccessCard_Quest(), PlayerQuestState.Available);
@@ -67,8 +71,9 @@ public class YggdrasilWorld : Subworld
 	{
 		Main.worldSurface = Main.maxTilesY - 100;
 		Main.rockLayer = Main.maxTilesY - 50;
-		YggdrasilTownBiome.CheckedBiomeCenter = false;
-		YggdrasilTownBiome.BiomeCenter = YggdrasilTownBiome.GetBiomeCenter();
+		StoneCageOfChallengesCenter = Vector2.Zero;
+		YggdrasilTownBiome.GetBiomeCenter();
+		YggdrasilTownCentralSystem.RestoreTownResidents();
 	}
 
 	public override void Load()

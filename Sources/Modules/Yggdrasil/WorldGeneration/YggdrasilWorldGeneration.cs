@@ -65,6 +65,9 @@ public class YggdrasilWorldGeneration : ModSystem
 
 		public override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
 		{
+#if !DEBUG
+			EnsureNewWorld();
+#endif
 			Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.Yggdrasil");
 			TotalInitialize();
 			Main.spawnTileX = 1475;
@@ -75,6 +78,21 @@ public class YggdrasilWorldGeneration : ModSystem
 			EndGenPass();
 			Main.statusText = string.Empty;
 		}
+
+#if !DEBUG
+		// SubworldLibrary 在读档及备份恢复失败后仍可能生成并保存，不能覆盖已有的任一存档文件。
+		private static void EnsureNewWorld()
+		{
+			var file = Main.ActiveWorldFileData;
+			if (WorldGen.loadFailed || Terraria.Utilities.FileUtilities.Exists(file.Path, file.IsCloudSave)
+				|| Terraria.Utilities.FileUtilities.Exists(Path.ChangeExtension(file.Path, ".twld"), file.IsCloudSave))
+			{
+				Main.statusText = "Yggdrasil loading failed. Generation stopped to protect the save. Restore the .wld and .twld pair before restarting.";
+				ModIns.Mod.Logger.Error($"{Main.statusText} {file.Path}");
+				throw new InvalidDataException(Main.statusText);
+			}
+		}
+#endif
 	}
 
 	public class MainWorldPylonRelicGenPass_Yggdrasil : GenPass

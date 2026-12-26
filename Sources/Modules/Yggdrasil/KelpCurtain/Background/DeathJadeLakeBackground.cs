@@ -10,6 +10,8 @@ public class DeathJadeLakeBackground : ModSystem
 
 	public float Alpha = 0f;
 
+	public override void ClearWorld() => Alpha = 0f;
+
 	public override void PostUpdateEverything()
 	{
 		const float increase = 0.02f;

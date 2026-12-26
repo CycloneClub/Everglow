@@ -63,6 +63,12 @@ public class YggdrasilTownBiome : ModBiome
 
 	public static Vector2 BiomeCenter = Vector2.zeroVector;
 
+	internal static void ClearCenter()
+	{
+		CheckedBiomeCenter = false;
+		BiomeCenter = Vector2.Zero;
+	}
+
 	/// <summary>
 	/// 地形中心
 	/// </summary>
@@ -95,12 +101,6 @@ public class YggdrasilTownBiome : ModBiome
 		// 沿用现有地图在缺少命令方块时使用的默认中心。
 		BiomeCenter = new Vector2(487, 20711).ToWorldCoordinates();
 		return BiomeCenter;
-	}
-
-	public override void Unload()
-	{
-		CheckedBiomeCenter = false;
-		BiomeCenter = Vector2.Zero;
 	}
 
 	/// <summary>第一层从穹顶起算，城镇命令方块只用于定位城区。</summary>

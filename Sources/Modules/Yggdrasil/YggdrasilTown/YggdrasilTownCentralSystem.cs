@@ -82,15 +82,21 @@ public class YggdrasilTownCentralSystem : ModSystem
 		Main.spriteBatch.Draw(texture, visible, source, Color.White * 0.5f);
 	}
 
+	// SubworldLibrary 在 OnWorldLoad 之后才读取 .twld 中的居民，等子世界 OnLoad 再补齐缺员。
+	internal static void RestoreTownResidents()
+	{
+		if (!YggdrasilWorld.InYggdrasil)
+		{
+			return;
+		}
+		foreach (var type in YggdrasilTownNPCList)
+		{
+			CheckNPC(type);
+		}
+	}
+
 	public override void OnWorldLoad()
 	{
-		if (SubworldSystem.Current is YggdrasilWorld)
-		{
-			foreach (var type in YggdrasilTownNPCList)
-			{
-				CheckNPC(type);
-			}
-		}
 		if (InCanteen_YggdrasilTown())
 		{
 			foreach (var type in CanteenNPCList)
@@ -111,13 +117,7 @@ public class YggdrasilTownCentralSystem : ModSystem
 	{
 		if (Main.time == 0)
 		{
-			if (SubworldSystem.Current is YggdrasilWorld)
-			{
-				foreach (var type in YggdrasilTownNPCList)
-				{
-					CheckNPC(type);
-				}
-			}
+			RestoreTownResidents();
 			if (InCanteen_YggdrasilTown())
 			{
 				foreach (var type in CanteenNPCList)

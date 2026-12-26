@@ -12,8 +12,15 @@ public class DeathJadeLakeBiome : ModBiome
 
 	public static Dictionary<int, int> RightBoundOfACertainY = [];
 
+	internal static void ClearShoreline()
+	{
+		LiquidSurfaceY = 0;
+		RightBoundOfACertainY.Clear();
+	}
+
 	public static void GetLiquidSurfaceY()
 	{
+		ClearShoreline();
 		int checkY = (int)(Main.maxTilesY * 0.88f);
 		int checkX = Main.maxTilesX / 2;
 		for (int j = 0; j < 1000; j++)
@@ -25,7 +32,10 @@ public class DeathJadeLakeBiome : ModBiome
 				break;
 			}
 		}
-		RightBoundOfACertainY = [];
+		if (LiquidSurfaceY == 0)
+		{
+			return;
+		}
 		checkY = (int)(LiquidSurfaceY / 16f);
 		for (int y = 0; y < 200; y++)
 		{
@@ -39,10 +49,6 @@ public class DeathJadeLakeBiome : ModBiome
 					valueX = x;
 					break;
 				}
-			}
-			if (RightBoundOfACertainY.ContainsKey(checkBoundY))
-			{
-				RightBoundOfACertainY.Remove(checkBoundY);
 			}
 			RightBoundOfACertainY.Add(checkBoundY, valueX + 3);
 		}

@@ -25,7 +25,7 @@ public class WaterSluice_Scene : ModTile, ISceneTile
 		Ins.HookManager.AddHook(typeof(LiquidRenderer).GetMethod(nameof(LiquidRenderer.DrawNormalLiquids), BindingFlags.Public | BindingFlags.Instance), ILHook_ModifyWaterStyle);
 	}
 
-	public override void Unload()
+	internal static void ClearWorldCache()
 	{
 		JungleWaterAreas.Clear();
 		flipHCache.Clear();
