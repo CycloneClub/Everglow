@@ -1972,26 +1972,41 @@ public partial class YggdrasilTownGeneration
 
 	public static void BuildTwilightLand_Shell(Vector2 basePos, float range)
 	{
-		int x0CoordPerlin = GenRand.Next(1024);
-		int y0CoordPerlin = GenRand.Next(1024);
+		const int ShellThickness = 24;
+		var shellOffset = new Point(GenRand.Next(1024), GenRand.Next(1024));
+		var upperOffset = new Point(GenRand.Next(1024), GenRand.Next(1024));
 		int radiusI = (int)range;
 		for (int x = -radiusI; x <= radiusI; x++)
 		{
 			for (int y = -radiusI; y <= radiusI; y++)
 			{
-				Tile tile = SafeGetTile(basePos + new Vector2(x, y));
-				float aValue = GetLargeSmokeTexturePixelR(x + x0CoordPerlin, y + y0CoordPerlin);
-				if (ChestSafe(basePos + new Vector2(x, y)))
+				var offset = new Vector2(x, y);
+				Vector2 position = basePos + offset;
+				if (!ChestSafe(position))
 				{
-					if (new Vector2(x, y).Length() <= range - aValue * 30 && aValue * 10 + y > 0)
-					{
-						tile.TileType = (ushort)ModContent.TileType<StoneScaleWood>();
-						tile.HasTile = true;
-					}
+					continue;
+				}
+
+				// 下半球沿外壳轮廓向内挖空，上半球保留原来的独立噪声。
+				float noise = GetLargeSmokeTexturePixelR(x + shellOffset.X, y + shellOffset.Y);
+				float outerRadius = range - noise * 30;
+				float innerRadius = y > 0
+					? outerRadius - ShellThickness
+					: range - ShellThickness - GetLargeSmokeTexturePixelR(x + upperOffset.X, y + upperOffset.Y) * 30;
+
+				float distance = offset.Length();
+				Tile tile = SafeGetTile(position);
+				if (distance <= innerRadius)
+				{
+					tile.ClearEverything();
+				}
+				else if (distance <= outerRadius && noise * 10 + y > 0)
+				{
+					tile.TileType = (ushort)ModContent.TileType<StoneScaleWood>();
+					tile.HasTile = true;
 				}
 			}
 		}
-		CircleTileWithRandomNoise(basePos, range - 24, -1, 30, true);
 	}
 
 	/// <summary>
