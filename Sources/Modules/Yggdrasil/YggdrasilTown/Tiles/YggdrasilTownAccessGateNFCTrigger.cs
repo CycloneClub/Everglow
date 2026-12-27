@@ -126,7 +126,7 @@ public class YggdrasilTownAccessGateNFCTrigger : ModTile
 		bool canActive = false;
 		foreach (var item in Main.LocalPlayer.inventory)
 		{
-			if (item.type == ModContent.ItemType<YggdrasilTownAccessCard>())
+			if (item.ModItem is YggdrasilTownAccessCardItem)
 			{
 				canActive = true;
 				break;
