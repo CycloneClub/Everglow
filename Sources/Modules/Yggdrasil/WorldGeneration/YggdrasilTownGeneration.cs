@@ -1973,11 +1973,33 @@ public partial class YggdrasilTownGeneration
 	public static void BuildTwilightLand_Shell(Vector2 basePos, float range)
 	{
 		const int ShellThickness = 24;
-		var shellOffset = new Point(GenRand.Next(1024), GenRand.Next(1024));
-		var upperOffset = new Point(GenRand.Next(1024), GenRand.Next(1024));
+		const int NoiseSize = 1024;
+		var shellOffset = new Point(GenRand.Next(NoiseSize), GenRand.Next(NoiseSize));
+		var erosionOffset = new Point(GenRand.Next(NoiseSize), GenRand.Next(NoiseSize));
+
+		// 复用每个球泡的噪声偏移，决定残壳多少、开口位置和宽度。
+		float resistance = 0.34f + 0.58f * erosionOffset.X / NoiseSize;
+		float openingX = 0.58f * ((float)erosionOffset.Y / NoiseSize - 0.5f);
+		float openingHalfWidth = 0.18f + 0.11f * shellOffset.X / NoiseSize;
+
+		// 球泡越过世界边界时，将开口偏向地图内侧。
+		float leftClip = MathF.Max(0f, range - basePos.X);
+		float rightClip = MathF.Max(0f, basePos.X + range - Main.maxTilesX);
+		float edgeBias = (leftClip - rightClip) / range;
+		openingX = openingX * (1f - MathF.Abs(edgeBias)) + 0.85f * edgeBias;
+
+		// 大球泡使用更大的噪声斑块，减少细碎残壳。
+		float scale = MathF.Min(1.15f, 150f / range);
+		int pattern = (shellOffset.X * 19 + shellOffset.Y * 31) % NoiseSize;
+		float largeScale = (0.78f + 1.15f * pattern / NoiseSize) * scale;
+		float detailScale = (2.4f + 1.3f * shellOffset.Y / NoiseSize) * scale;
+		var origin = new Vector2(erosionOffset.X + NoiseSize, erosionOffset.Y + NoiseSize);
+
 		int radiusI = (int)range;
 		for (int x = -radiusI; x <= radiusI; x++)
 		{
+			float relativeX = x / range;
+			float opening = MathHelper.SmoothStep(0f, 1f, 1f - MathF.Abs(relativeX - openingX) / openingHalfWidth);
 			for (int y = -radiusI; y <= radiusI; y++)
 			{
 				var offset = new Vector2(x, y);
@@ -1987,24 +2009,40 @@ public partial class YggdrasilTownGeneration
 					continue;
 				}
 
-				// 下半球沿外壳轮廓向内挖空，上半球保留原来的独立噪声。
 				float noise = GetLargeSmokeTexturePixelR(x + shellOffset.X, y + shellOffset.Y);
 				float outerRadius = range - noise * 30;
-				float innerRadius = y > 0
-					? outerRadius - ShellThickness
-					: range - ShellThickness - GetLargeSmokeTexturePixelR(x + upperOffset.X, y + upperOffset.Y) * 30;
-
+				float innerRadius = outerRadius - ShellThickness;
 				float distance = offset.Length();
+				if (distance > outerRadius)
+				{
+					continue;
+				}
+
 				Tile tile = SafeGetTile(position);
 				if (distance <= innerRadius)
 				{
 					tile.ClearEverything();
+					continue;
 				}
-				else if (distance <= outerRadius && noise * 10 + y > 0)
+
+				// 从球心高度向上逐渐溶解外壳，缺口处保留原有地形。
+				if (y < 0)
 				{
-					tile.TileType = (ushort)ModContent.TileType<StoneScaleWood>();
-					tile.HasTile = true;
+					float height = -y / range;
+					float transition = MathHelper.SmoothStep(0f, 1f, height / 0.3f);
+					float largeNoise = GetLargeSmokeTexturePixelG(origin.X + x * largeScale, origin.Y + y * largeScale);
+					float detailNoise = GetLargeSmokeTexturePixelB(origin.X + x * detailScale, origin.Y + y * detailScale);
+					float edge = MathF.Abs((distance - innerRadius) * 2f / ShellThickness - 1f);
+					float erosion = height + 1.45f * opening + openingX * relativeX
+						+ 1.05f * (largeNoise - 0.30f) + 0.6f * (detailNoise - 0.32f) + 0.18f * edge;
+					if (erosion * transition >= resistance)
+					{
+						continue;
+					}
 				}
+
+				tile.TileType = (ushort)ModContent.TileType<StoneScaleWood>();
+				tile.HasTile = true;
 			}
 		}
 	}
