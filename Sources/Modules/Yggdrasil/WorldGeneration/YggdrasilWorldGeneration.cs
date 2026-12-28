@@ -224,7 +224,35 @@ public class YggdrasilWorldGeneration : ModSystem
 
 	public static void EndGenPass()
 	{
+		ClearWaterInSolidTiles();
 		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.Finished");
+	}
+
+	private static void ClearWaterInSolidTiles()
+	{
+		// Tilemap 按列连续存储。先跳过无水格，避免为整张地图读取方块数据。
+		var tiles = Main.tile;
+		int width = Main.maxTilesX;
+		int height = Main.maxTilesY;
+		for (int x = 0; x < width; x++)
+		{
+			for (int y = 0; y < height; y++)
+			{
+				var tile = tiles[x, y];
+				if (tile.LiquidAmount == 0 || tile.LiquidType != LiquidID.Water || !tile.HasUnactuatedTile)
+				{
+					continue;
+				}
+
+				// WaterCheck 通过 tilesIgnoreWater 临时将这三种方块设为非实心，这里只做局部判断。
+				ushort type = tile.TileType;
+				if (Main.tileSolid[type] && !Main.tileSolidTop[type]
+					&& type is not (TileID.Boulder or TileID.RollingCactus or TileID.Grate))
+				{
+					tile.LiquidAmount = 0;
+				}
+			}
+		}
 	}
 
 	/// <summary>
