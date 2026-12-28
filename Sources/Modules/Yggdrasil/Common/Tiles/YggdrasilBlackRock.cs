@@ -10,6 +10,7 @@ public class YggdrasilBlackRock : ModTile
 		Main.tileNoSunLight[Type] = true;
 		Main.tileMerge[Type][(ushort)ModContent.TileType<YggdrasilTown.Tiles.StoneScaleWood>()] = true;
 		Main.tileMerge[(ushort)ModContent.TileType<YggdrasilTown.Tiles.StoneScaleWood>()][Type] = true;
+		Main.tileMerge[Type][ModContent.TileType<YggdrasilTown.Tiles.KelpCurtainAccessGate>()] = true;
 
 		Main.tileMerge[(ushort)ModContent.TileType<YggdrasilTown.Tiles.LampWood.DarkForestSoil>()][Type] = true;
 
