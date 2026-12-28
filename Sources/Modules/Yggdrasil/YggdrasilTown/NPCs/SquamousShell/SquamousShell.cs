@@ -18,8 +18,10 @@ using Everglow.Yggdrasil.YggdrasilTown.Items.Weapons.SquamousShell;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.Bosses.SquamousShell;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
 using Terraria.Audio;
+using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.GameContent.ItemDropRules;
+using Terraria.Localization;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.NPCs.SquamousShell;
 
@@ -1937,13 +1939,16 @@ public class SquamousShell : ModNPC
 	{
 		if (YggdrasilWorld.InYggdrasil && !NetUtils.IsClient && !YggdrasilWorldSystem.DownedSquamousShell)
 		{
+			const string LayerUnlocked = "Mods.Everglow.Common.Message.LayerUnlocked";
 			if (NetUtils.IsSingle)
 			{
 				YggdrasilWorldSystem.DownedSquamousShell = true;
+				Main.NewText(Language.GetTextValue(LayerUnlocked), Color.LightSteelBlue);
 			}
 			else
 			{
 				ModIns.PacketResolver.Route(new YggdrasilProgressSyncPacket(true), RouteDestination.MainServer);
+				ChatHelper.BroadcastChatMessage(NetworkText.FromKey(LayerUnlocked), Color.LightSteelBlue);
 			}
 		}
 		// 全局击败进度由主服同步；专用服务器不执行视觉效果。

@@ -1,14 +1,25 @@
-using Everglow.Commons.VFX.Scene;
-using Everglow.Yggdrasil.YggdrasilTown.Items.Miscs;
+using Terraria.DataStructures;
+using Terraria.ObjectData;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Tiles;
 
-public class KelpCurtainAccessGate : ModTile, ISceneTile
+public class KelpCurtainAccessGate : ModTile
 {
+	// 门本身是 1 × 5 的多格物块，第一帧就在顶板下方。
+	internal const int OpeningHeight = 5;
+
+	// 图集左侧是没有菱形的连续门体，右侧是独立的菱形。
+	public override string Texture => ModAsset.KelpCurtainAccessGate_VFX_Mod;
+
 	public override void SetStaticDefaults()
 	{
 		Main.tileSolid[Type] = true;
-		Main.tileMergeDirt[Type] = true;
+		Main.tileFrameImportant[Type] = true;
+		TileObjectData.newTile.CopyFrom(TileObjectData.Style1xX);
+		TileObjectData.newTile.Height = OpeningHeight;
+		TileObjectData.newTile.Origin = new Point16(0, OpeningHeight - 1);
+		TileObjectData.newTile.CoordinateHeights = [16, 16, 16, 16, 16];
+		TileObjectData.addTile(Type);
 		Main.tileBlockLight[Type] = false;
 		AddMapEntry(Color.Black);
 		MinPick = int.MaxValue;
@@ -20,40 +31,48 @@ public class KelpCurtainAccessGate : ModTile, ISceneTile
 
 	public override bool CanExplode(int i, int j) => false;
 
-	public override void MouseOver(int i, int j)
+	public override void SetDrawPositions(int i, int j, ref int width, ref int offsetY, ref int height, ref short tileFrameX, ref short tileFrameY)
 	{
-		string text = "[i:" + ModContent.ItemType<YggdrasilTownAccessCard_Silver>() + "]";
-		Main.instance.MouseText(text, ItemRarityID.White);
+		// 物块帧距仍为 18 像素，绘制时去掉每行的两像素间距。
+		tileFrameY = (short)(tileFrameY / 18 * 16);
 	}
 
-	public override bool RightClick(int i, int j)
+	public override void DrawEffects(int i, int j, SpriteBatch spriteBatch, ref TileDrawInfo drawData)
 	{
-		Tile tile = TileUtils.SafeGetTile(i, j);
-		tile.TileFrameY = 768;
-		return base.RightClick(i, j);
-	}
-
-	public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)
-	{
-		noBreak = true;
-		resetFrame = false;
-		return base.TileFrame(i, j, ref resetFrame, ref noBreak);
-	}
-
-	public void AddScene(int i, int j)
-	{
-		KelpCurtainAccessGate_VFX kCAGV = new KelpCurtainAccessGate_VFX()
+		// 保留门体轮廓，按环境光压暗到约七成，避免叠加原版致动器的暗化。
+		if (drawData.tileCache.IsActuated)
 		{
-			Active = true,
-			Visible = true,
-			Texture = ModAsset.KelpCurtainAccessGate_VFX.Value,
-			OpeningTimeMax = 30,
-			OpeningTimer = 30,
-			OriginTilePos = new Point(i, j),
-			OriginTileType = Type,
-			Direction = 1,
-			Position = new Point(i, j).ToWorldCoordinates(),
-		};
-		Ins.VFXManager.Add(kCAGV);
+			drawData.finalColor = new Color(drawData.tileLight.ToVector3() * 0.7f);
+		}
+		else if (!YggdrasilWorldSystem.DownedSquamousShell && drawData.tileCache.TileFrameY == OpeningHeight / 2 * 18)
+		{
+			drawData.glowTexture = drawData.drawTexture;
+			drawData.glowSourceRect = new Rectangle(18, 0, 16, 16);
+			drawData.glowColor = Color.White;
+		}
+	}
+}
+
+// 锁定时，门左右各留一列净空，避免用平台楼梯穿门。
+public class KelpCurtainGateProtection : GlobalTile
+{
+	// tML 的方块替换也会检查目标位置能否放置。
+	public override bool CanPlace(int i, int j, int type) => !IsProtected(i, j);
+
+	public override bool CanKillTile(int i, int j, int type, ref bool blockDamaged) => !IsProtected(i, j);
+
+	public override bool CanExplode(int i, int j, int type) => !IsProtected(i, j);
+
+	private static bool IsProtected(int i, int j)
+	{
+		if (WorldGen.generatingWorld || YggdrasilWorldSystem.DownedSquamousShell || !WorldGen.InWorld(i, j, 1))
+		{
+			return false;
+		}
+
+		int gate = ModContent.TileType<KelpCurtainAccessGate>();
+		return (IsGate(i - 1) || IsGate(i + 1)) && YggdrasilWorld.InYggdrasil;
+
+		bool IsGate(int x) => Main.tile[x, j] is { HasTile: true, IsActuated: false } tile && tile.TileType == gate;
 	}
 }
