@@ -4,8 +4,10 @@ using Everglow.Yggdrasil.YggdrasilTown.Tiles.CyanVine;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles.LampWood;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles.TwilightForest;
 using Everglow.Yggdrasil.YggdrasilTown.Walls;
+using Terraria.GameContent.Generation;
 using Terraria.Localization;
 using Terraria.Utilities;
+using Terraria.WorldBuilding;
 using static Everglow.Commons.Utilities.TileUtils;
 using static Everglow.Yggdrasil.WorldGeneration.YggdrasilWorldGeneration;
 
@@ -283,6 +285,55 @@ public partial class YggdrasilTownGeneration
 		return tileOffsets;
 	}
 
+	private static bool CanPlaceCyanVineCluster(Rectangle footprint, int supportX, int supportY)
+	{
+		int wood = ModContent.TileType<StoneScaleWood>();
+		Rectangle town = GetMineTownBounds();
+		// Validate the chosen variant before writing any of its fragments.
+		if (!CanReplaceTerrain(supportX, supportY, wood, town))
+		{
+			return false;
+		}
+		for (int x = footprint.Left; x < footprint.Right; x++)
+		{
+			for (int y = footprint.Top; y < footprint.Bottom; y++)
+			{
+				if (!CanReplaceTerrain(x, y, wood, town, allowAir: true))
+				{
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	private static void GenerateCyanVineStone(int x, int y)
+	{
+		int wood = ModContent.TileType<StoneScaleWood>();
+		Rectangle town = GetMineTownBounds();
+		if (!CanReplaceTerrain(x, y, wood, town)
+			|| Main.tile[x, y - 1].LiquidAmount != 0 || Main.tile[x, y + 1].LiquidAmount != 0
+			|| Main.tile[x - 1, y].LiquidAmount != 0 || Main.tile[x + 1, y].LiquidAmount != 0)
+		{
+			return;
+		}
+
+		ushort stone = (ushort)ModContent.TileType<CyanVineStone>();
+		var vein = new ShapeRunner(GenRand.NextFloat(2f, 6f), GenRand.Next(4, 18), default);
+		vein.Perform(new Point(x, y), new Actions.Custom((tx, ty, _) =>
+		{
+			if (!CanReplaceTerrain(tx, ty, wood, town))
+			{
+				return false;
+			}
+			Tile tile = Main.tile[tx, ty];
+			tile.TileType = stone;
+			tile.TileFrameX = 0;
+			tile.TileFrameY = 0;
+			return true;
+		}));
+	}
+
 	/// <summary>
 	/// 青缎矿化
 	/// </summary>
@@ -369,18 +420,7 @@ public partial class YggdrasilTownGeneration
 			{
 				if (GenRand.NextBool(1500))
 				{
-					Tile tile = SafeGetTile(x, y);
-					Tile tileUp = SafeGetTile(x, y - 1);
-					Tile tileDown = SafeGetTile(x, y + 1);
-					Tile tileLeft = SafeGetTile(x - 1, y);
-					Tile tileRight = SafeGetTile(x + 1, y);
-					if (tile.HasTile && tile.TileType == ModContent.TileType<StoneScaleWood>())
-					{
-						if (tileUp.LiquidAmount <= 0 && tileDown.LiquidAmount <= 0 && tileLeft.LiquidAmount <= 0 && tileRight.LiquidAmount <= 0)
-						{
-							WorldGen.TileRunner(x, y, GenRand.NextFloat(2f, 6f), GenRand.Next(4, 18), ModContent.TileType<CyanVineStone>());
-						}
-					}
+					GenerateCyanVineStone(x, y);
 				}
 			}
 		}
@@ -496,18 +536,7 @@ public partial class YggdrasilTownGeneration
 			int y = position.Y;
 			if (GenRand.NextBool(3000))
 			{
-				Tile tile = SafeGetTile(x, y);
-				Tile tileUp = SafeGetTile(x, y - 1);
-				Tile tileDown = SafeGetTile(x, y + 1);
-				Tile tileLeft = SafeGetTile(x - 1, y);
-				Tile tileRight = SafeGetTile(x + 1, y);
-				if (tile.HasTile && tile.TileType == ModContent.TileType<StoneScaleWood>())
-				{
-					if (tileUp.LiquidAmount <= 0 && tileDown.LiquidAmount <= 0 && tileLeft.LiquidAmount <= 0 && tileRight.LiquidAmount <= 0)
-					{
-						WorldGen.TileRunner(x, y, GenRand.NextFloat(2f, 6f), GenRand.Next(4, 18), ModContent.TileType<CyanVineStone>());
-					}
-				}
+				GenerateCyanVineStone(x, y);
 			}
 		}
 	}
@@ -522,6 +551,11 @@ public partial class YggdrasilTownGeneration
 		switch (GenRand.Next(2))
 		{
 			case 0:
+				if (!CanPlaceCyanVineCluster(new Rectangle(i, j, 5, 3), i + 1, j + 3)
+					|| !CanReplaceTerrain(i - 1, j + 3, ModContent.TileType<StoneScaleWood>(), GetMineTownBounds(), allowAir: true))
+				{
+					return;
+				}
 				for (int x = 0; x < 5; x++)
 				{
 					for (int y = 0; y < 3; y++)
@@ -582,6 +616,10 @@ public partial class YggdrasilTownGeneration
 				}
 				break;
 			case 1:
+				if (!CanPlaceCyanVineCluster(new Rectangle(i + 1, j + 1, 3, 2), i + 2, j + 3))
+				{
+					return;
+				}
 				for (int x = 1; x < 4; x++)
 				{
 					for (int y = 1; y < 3; y++)
@@ -626,7 +664,14 @@ public partial class YggdrasilTownGeneration
 	/// <param name="j"></param>
 	public static void PlaceMiddleCyanVineOre(int i, int j)
 	{
-		switch (GenRand.Next(4))
+		int variant = GenRand.Next(4);
+		int left = variant == 2 ? i + 1 : i;
+		int top = variant == 0 ? j : j + 1;
+		if (!CanPlaceCyanVineCluster(new Rectangle(left, top, 3, j + 3 - top), i + 1, j + 3))
+		{
+			return;
+		}
+		switch (variant)
 		{
 			case 0:
 				for (int x = 0; x < 3; x++)
@@ -791,7 +836,12 @@ public partial class YggdrasilTownGeneration
 	/// <param name="j"></param>
 	public static void PlaceSmallCyanVineOre(int i, int j)
 	{
-		switch (GenRand.Next(3))
+		int variant = GenRand.Next(3);
+		if (!CanPlaceCyanVineCluster(new Rectangle(i, j, variant == 2 ? 3 : 2, 2), i, j + 2))
+		{
+			return;
+		}
+		switch (variant)
 		{
 			case 0:
 				for (int x = 0; x < 2; x++)
@@ -911,7 +961,13 @@ public partial class YggdrasilTownGeneration
 	/// <param name="j"></param>
 	public static void PlaceSmallUpCyanVineOre(int i, int j)
 	{
-		switch (GenRand.Next(4))
+		int variant = GenRand.Next(4);
+		var footprint = variant < 2 ? new Rectangle(i + 1, j, 1, 2) : new Rectangle(i, j, 3, 2);
+		if (!CanPlaceCyanVineCluster(footprint, i + 1, j - 1))
+		{
+			return;
+		}
+		switch (variant)
 		{
 			case 0:
 				{
@@ -1013,6 +1069,10 @@ public partial class YggdrasilTownGeneration
 	/// <param name="j"></param>
 	public static void PlaceLargeUpCyanVineOre(int i, int j)
 	{
+		if (!CanPlaceCyanVineCluster(new Rectangle(i + 1, j, 4, 3), i + 2, j - 1))
+		{
+			return;
+		}
 		for (int x = 1; x < 5; x++)
 		{
 			for (int y = 0; y < 3; y++)

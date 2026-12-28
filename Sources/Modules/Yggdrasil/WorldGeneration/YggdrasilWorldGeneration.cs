@@ -10,6 +10,7 @@ using Everglow.Yggdrasil.YggdrasilTown.Tiles.CyanVine;
 using Everglow.Yggdrasil.YggdrasilTown.Walls;
 using ModLiquidLib.ModLoader;
 using ReLogic.Utilities;
+using Terraria.DataStructures;
 using Terraria.IO;
 using Terraria.Localization;
 using Terraria.WorldBuilding;
@@ -1689,6 +1690,35 @@ public class YggdrasilWorldGeneration : ModSystem
 			}
 		}
 		return true;
+	}
+
+	/// <summary>
+	/// Checks dry, unactuated terrain of the requested type, optionally allowing empty cells.
+	/// Protects registered structures, tile entities and supports of frame-important objects.
+	/// </summary>
+	internal static bool CanReplaceTerrain(int x, int y, int hostType, Rectangle excludedArea = default, bool allowAir = false)
+	{
+		if (!WorldGen.InWorld(x, y, 20) || excludedArea.Contains(x, y) || !CanLegallySmooth(x, y))
+		{
+			return false;
+		}
+
+		Tile tile = Main.tile[x, y];
+		if (tile.LiquidAmount != 0 || tile.IsActuated || tile.HasActuator || tile.IsHalfBlock || tile.Slope != SlopeType.Solid
+			|| TileEntity.ByPosition.ContainsKey(new Point16(x, y)))
+		{
+			return false;
+		}
+		if (!tile.HasTile)
+		{
+			return allowAir;
+		}
+
+		return tile.TileType == hostType
+			&& !IsObject(Main.tile[x, y - 1]) && !IsObject(Main.tile[x, y + 1])
+			&& !IsObject(Main.tile[x - 1, y]) && !IsObject(Main.tile[x + 1, y]);
+
+		static bool IsObject(Tile neighbor) => neighbor.HasTile && Main.tileFrameImportant[neighbor.TileType];
 	}
 
 	/// <summary>
