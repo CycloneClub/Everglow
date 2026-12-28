@@ -68,7 +68,7 @@ float4 DrawCloud(PSInput input) : COLOR0
 	float shade = smoothstep(0.29, 0.71, body + 0.08 * (0.5 - p.y / uHeight));
 	float light = tex2D(noiseSampler, rollUV - float2(0.005, 0.011)).r;
 	float grey = lerp(0.47, 0.91, shade) + 0.09 * saturate((rolls.r - light) * 2.1);
-	return float4(grey.xxx * opacity, opacity);
+	return float4(input.color.rgb * grey * opacity, opacity);
 }
 
 technique GateFog
