@@ -14,27 +14,23 @@ public class TwilightGrass_Grass_Fore : TileVFX
 	{
 		if (OriginTilePos.X >= Main.maxTilesX - 1 || OriginTilePos.X <= 1)
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 			return;
 		}
 		if (OriginTilePos.Y >= Main.maxTilesY - 1 || OriginTilePos.Y <= 1)
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 			return;
 		}
 		if (!VFXManager.InScreen(OriginTilePos.ToWorldCoordinates(), 150))
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 			return;
 		}
 		Tile tile = Main.tile[OriginTilePos];
 		if (tile.TileType != OriginTileType || !tile.HasTile)
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 			return;
 		}
 	}
@@ -46,21 +42,18 @@ public class TwilightGrass_Grass_Fore : TileVFX
 	{
 		if (OriginTilePos.X >= Main.maxTilesX - 1 || OriginTilePos.X <= 1)
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 			return;
 		}
 		if (OriginTilePos.Y >= Main.maxTilesY - 1 || OriginTilePos.Y <= 1)
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 			return;
 		}
 		Tile tile = Main.tile[OriginTilePos];
 		if (tile.TileType != OriginTileType || !tile.HasTile)
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 			return;
 		}
 

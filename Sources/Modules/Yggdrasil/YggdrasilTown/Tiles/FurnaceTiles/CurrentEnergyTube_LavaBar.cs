@@ -22,43 +22,37 @@ public class CurrentEnergyTube_LavaBar : TileVFX
 						{
 							if (!tile.HasTile)
 							{
-								Active = false;
-								SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+								Kill();
 								return;
 							}
 						}
 						else
 						{
-							Active = false;
-							SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+							Kill();
 							return;
 						}
 					}
 					else
 					{
-						Active = false;
-						SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+						Kill();
 						return;
 					}
 				}
 				else
 				{
-					Active = false;
-					SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+					Kill();
 					return;
 				}
 			}
 			else
 			{
-				Active = false;
-				SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+				Kill();
 				return;
 			}
 		}
 		else
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 			return;
 		}
 		Vector2 checkPos = Position;
@@ -68,8 +62,7 @@ public class CurrentEnergyTube_LavaBar : TileVFX
 		}
 		else
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 			return;
 		}
 	}
