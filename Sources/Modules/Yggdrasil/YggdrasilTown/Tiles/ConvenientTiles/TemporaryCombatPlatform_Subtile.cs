@@ -1,3 +1,4 @@
+using Everglow.Commons.VFX.Scene;
 using Terraria.Localization;
 using Terraria.ObjectData;
 
@@ -47,6 +48,92 @@ public class TemporaryCombatPlatform_Subtile : ModTile
 
 	public static List<int> ValidPlatformCenterTileTypes = new List<int>();
 
+	/// <summary>检查单侧可达长度，补回已铺范围内的空格，并在第一个障碍前停止。</summary>
+	internal static int ScanArm(Point center, int direction, int limit, int placed)
+	{
+		int segmentType = ModContent.TileType<TemporaryCombatPlatform_Subtile>();
+		for (int distance = 1; distance <= limit; distance++)
+		{
+			int x = center.X + direction * distance;
+			if (!WorldGen.InWorld(x, center.Y, 1))
+			{
+				return distance - 1;
+			}
+			var tile = Main.tile[x, center.Y];
+			if (tile.HasTile)
+			{
+				if (distance > placed || tile.TileType != segmentType || tile.TileFrameX != center.X
+					|| (tile.TileFrameY == 18) != (distance == 1))
+				{
+					return distance - 1;
+				}
+			}
+			else if (distance <= placed)
+			{
+				if (!TryPlaceSegment(tile, segmentType, center.X, distance))
+				{
+					return distance - 1;
+				}
+				if (Main.netMode == NetmodeID.Server && Netplay.HasClients)
+				{
+					NetMessage.SendTileSquare(-1, x, center.Y);
+				}
+			}
+		}
+		return limit;
+	}
+
+	internal static void UpdateArm(Point center, int direction, ref int placed, int target)
+	{
+		if (target == placed)
+		{
+			return;
+		}
+		int segmentType = ModContent.TileType<TemporaryCombatPlatform_Subtile>();
+		int previous = placed;
+		while (placed < target)
+		{
+			int distance = placed + 1;
+			var tile = Main.tile[center.X + direction * distance, center.Y];
+			if (!TryPlaceSegment(tile, segmentType, center.X, distance))
+			{
+				break;
+			}
+			placed = distance;
+		}
+		while (placed > target)
+		{
+			var tile = Main.tile[center.X + direction * placed, center.Y];
+			if (tile.HasTile && tile.TileType == segmentType && tile.TileFrameX == center.X)
+			{
+				tile.TileType = TileID.Dirt;
+				tile.ClearTile();
+			}
+			placed--;
+		}
+		if (previous != placed && Main.netMode == NetmodeID.Server && Netplay.HasClients)
+		{
+			int firstChanged = Math.Min(previous, placed) + 1;
+			int lastChanged = Math.Max(previous, placed);
+			int x = center.X + (direction < 0 ? -lastChanged : firstChanged);
+			NetMessage.SendTileSquare(-1, x, center.Y, lastChanged - firstChanged + 1, 1);
+		}
+	}
+
+	private static bool TryPlaceSegment(Tile tile, int segmentType, int centerX, int distance)
+	{
+		if (tile.HasTile)
+		{
+			return false;
+		}
+		tile.TileType = (ushort)segmentType;
+		// The row is implicit. Zero is reserved for rack-tree segments.
+		tile.TileFrameX = (short)centerX;
+		tile.TileFrameY = (short)(distance == 1 ? 18 : 0);
+		tile.HasTile = true;
+		return true;
+	}
+
 	public override void PlaceInWorld(int i, int j, Item item)
 	{
 		var tile = Main.tile[i, j];
@@ -63,12 +150,16 @@ public class TemporaryCombatPlatform_Subtile : ModTile
 
 	public override void NearbyEffects(int i, int j, bool closer)
 	{
+		if (Main.netMode == NetmodeID.MultiplayerClient)
+		{
+			return;
+		}
 		var tile = Main.tile[i, j];
-		if (tile.TileFrameY == 18)
+		if (tile.TileFrameX == 0 && tile.TileFrameY == 18)
 		{
 			var tileLeft = TileUtils.SafeGetTile(i - 1, j);
 			var tileRight = TileUtils.SafeGetTile(i + 1, j);
-			if (tileRight.HasTile && tileRight.TileType == Type)
+			if (tileRight.HasTile && tileRight.TileType == Type && tileRight.TileFrameX == 0)
 			{
 				if (!tileLeft.HasTile || !ValidPlatformCenterTileTypes.Contains(tileLeft.TileType))
 				{
@@ -76,7 +167,7 @@ public class TemporaryCombatPlatform_Subtile : ModTile
 					tileRight.TileFrameY = 18;
 				}
 			}
-			if (tileLeft.HasTile && tileLeft.TileType == Type)
+			if (tileLeft.HasTile && tileLeft.TileType == Type && tileLeft.TileFrameX == 0)
 			{
 				if (!tileRight.HasTile || !ValidPlatformCenterTileTypes.Contains(tileRight.TileType))
 				{
@@ -112,18 +203,34 @@ public class TemporaryCombatPlatform_Subtile : ModTile
 
 	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
 	{
+		var tile = Main.tile[i, j];
+		int centerX = tile.TileFrameX;
+		// A visible span either has an end on screen or crosses the middle of the viewport.
+		if (centerX > 0 && WorldGen.InWorld(centerX, j, 1) && WorldGen.InWorld(i, j, 1))
+		{
+			var left = Main.tile[i - 1, j];
+			var right = Main.tile[i + 1, j];
+			if (i == (int)((Main.screenPosition.X + Main.screenWidth * 0.5f) / 16)
+				|| !left.HasTile || left.TileType != Type || !right.HasTile || right.TileType != Type)
+			{
+				var center = Main.tile[centerX, j];
+				if (center.HasTile && ValidPlatformCenterTileTypes.Contains(center.TileType))
+				{
+					SceneVFXSystem.EnsureScene(centerX, j);
+				}
+			}
+		}
 		MinPick = int.MaxValue;
 		if (Commons.Utilities.AdministratorMode.Enabled)
 		{
 			MinPick = 0;
-			var tile = Main.tile[i, j];
 			tile.IsTileInvisible = true;
 			Vector2 zero = new Vector2(Main.offScreenRange, Main.offScreenRange);
 			if (Main.drawToScreen)
 			{
 				zero = Vector2.Zero;
 			}
-			var frame = new Rectangle(tile.TileFrameX, tile.TileFrameY, 16, 16);
+			var frame = new Rectangle(0, tile.TileFrameY, 16, 16);
 			spriteBatch.Draw(ModAsset.TemporaryCombatPlatform_Subtile.Value, new Vector2(i, j) * 16 - Main.screenPosition + zero, frame, Color.White, 0, new Vector2(0), 1f, SpriteEffects.None, 0);
 		}
 		return false;

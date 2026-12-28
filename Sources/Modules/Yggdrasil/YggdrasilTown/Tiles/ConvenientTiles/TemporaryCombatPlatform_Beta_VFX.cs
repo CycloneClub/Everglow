@@ -1,9 +1,5 @@
-using System.Diagnostics;
-using Everglow.Commons.DataStructures;
-using Everglow.Commons.Graphics;
 using Everglow.Commons.VFX.Scene;
-using Everglow.Food.UI;
-using static Terraria.GameContent.Animations.Actions.Sprites;
+using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.ConvenientTiles;
 
@@ -12,132 +8,27 @@ public class TemporaryCombatPlatform_Beta_VFX : TileVFX
 {
 	public override CodeLayer DrawLayer => CodeLayer.PostDrawTiles;
 
-	public float Duration;
-	public float MaxDuration = 60f;
-
-	/// <summary>
-	/// 0: stable, 1: expanding, 2:shrinking
-	/// </summary>
-	public int State = 1;
-	public int MaxDistance = 96;
+	private const int MaxDistance = TemporaryCombatPlatformEntity.BetaReach;
 	public int Timer;
-	public int MaxReachLeft;
-	public int MaxReachRight;
 
 	public override void Update()
 	{
-		Timer++;
-		var tile = Main.tile[OriginTilePos];
-		MaxReachLeft = UltimateConvenientRackTree_Root_VFX.GetMaxReachLeft(OriginTilePos);
-		MaxReachRight = UltimateConvenientRackTree_Root_VFX.GetMaxReachRight(OriginTilePos);
-		if (MaxReachLeft > MaxDistance)
-		{
-			MaxReachLeft = MaxDistance;
-		}
-		if (MaxReachRight > MaxDistance)
-		{
-			MaxReachRight = MaxDistance;
-		}
-		if (State == 1)
-		{
-			if (tile.TileFrameY == 18)
-			{
-				State = 2;
-			}
-			float value = GetDurationValue();
-			if (Duration < MaxDuration && (value * MaxDistance <= MaxReachLeft || value * MaxDistance <= MaxReachRight))
-			{
-				Duration++;
-				UpdateSubPlatforms();
-			}
-			else
-			{
-				State = 0;
-			}
-		}
-		if (State == 2)
-		{
-			if (tile.TileFrameY == 0)
-			{
-				State = 1;
-			}
-			if (Duration > 0)
-			{
-				Duration--;
-				UpdateSubPlatforms();
-			}
-			else
-			{
-				State = 0;
-				WorldGen.KillTile(OriginTilePos.X, OriginTilePos.Y);
-				Active = false;
-			}
-		}
-		if (State == 0)
-		{
-			if (tile.TileFrameY == 18)
-			{
-				State = 2;
-			}
-			if (Duration < MaxDuration)
-			{
-				float value = GetDurationValue();
-				if (value * MaxDistance < MaxReachLeft || value * MaxDistance < MaxReachRight)
-				{
-					State = 1;
-				}
-			}
-		}
-		Lighting.AddLight(Position, new Vector3(1.2f, 0f, 0f) * (MathF.Sin(Timer * 0.03f) * 0.5f + 0.5f));
 		base.Update();
-	}
-
-	public float GetDurationValue()
-	{
-		return (1 - MathF.Cos(Duration / MaxDuration * MathF.PI)) * 0.5f;
-	}
-
-	public void UpdateSubPlatforms()
-	{
-		float value = GetDurationValue();
-		for (int x = -MaxReachLeft; x <= MaxReachRight; x++)
+		if (Active)
 		{
-			if (x == 0)
-			{
-				continue;
-			}
-			if (Math.Abs(x) <= MaxDistance * value)
-			{
-				var tile = Main.tile[OriginTilePos + new Point(x, 0)];
-				tile.TileType = (ushort)ModContent.TileType<TemporaryCombatPlatform_Subtile>();
-				tile.TileFrameX = 0;
-				tile.TileFrameY = 0;
-				if (Math.Abs(x) == 1)
-				{
-					tile.TileFrameY = 18;
-				}
-				tile.HasTile = true;
-			}
-			else
-			{
-				var tile = Main.tile[OriginTilePos + new Point(x, 0)];
-				if (tile.HasTile && tile.TileType == ModContent.TileType<TemporaryCombatPlatform_Subtile>())
-				{
-					tile.HasTile = false;
-					tile.TileType = TileID.Dirt;
-					tile.ClearTile();
-				}
-			}
+			Timer++;
+			Lighting.AddLight(Position, new Vector3(1.2f, 0f, 0f) * (MathF.Sin(Timer * 0.03f) * 0.5f + 0.5f));
 		}
 	}
 
 	public override void Draw()
 	{
-		if (!VFXManager.InScreen(Position, 128 * 16))
+		if (!VFXManager.InScreen(Position, (MaxDistance + 1) * 16)
+			|| !TileEntity.TryGet(OriginTilePos.X, OriginTilePos.Y, out TemporaryCombatPlatformEntity platform))
 		{
 			return;
 		}
-		float value = GetDurationValue();
+		float value = platform.Extension;
 		Texture2D tex = ModAsset.TemporaryCombatPlatform_Beta_VFX.Value;
 		Rectangle frameLeft = new Rectangle(18, 0, 16, 10);
 		Rectangle frameLeftTip = new Rectangle(0, 0, 16, 10);
@@ -150,7 +41,7 @@ public class TemporaryCombatPlatform_Beta_VFX : TileVFX
 			{
 				Color drawColorLeft = Lighting.GetColor(OriginTilePos + new Point(-s, 0));
 				Color drawColorRight = Lighting.GetColor(OriginTilePos + new Point(s, 0));
-				if (s < MaxReachLeft)
+				if (s < platform.MaxReachLeft)
 				{
 					if (s <= value * MaxDistance - 1)
 					{
@@ -164,11 +55,11 @@ public class TemporaryCombatPlatform_Beta_VFX : TileVFX
 						Ins.Batch.Draw(tex, Position + new Vector2(-16 * s + 8, -4), smoothFrame, drawColorLeft, 0, smoothFrame.Size() * new Vector2(1, 0.5f), 1f, SpriteEffects.None);
 					}
 				}
-				else if (s == MaxReachLeft)
+				else if (s == platform.MaxReachLeft)
 				{
 					Ins.Batch.Draw(tex, Position + new Vector2(-16 * s, -4), frameLeftTip, drawColorLeft, 0, frameLeftTip.Size() * 0.5f, 1f, SpriteEffects.None);
 				}
-				if (s < MaxReachRight)
+				if (s < platform.MaxReachRight)
 				{
 					if (s <= value * MaxDistance - 1)
 					{
@@ -183,7 +74,7 @@ public class TemporaryCombatPlatform_Beta_VFX : TileVFX
 						Ins.Batch.Draw(tex, Position + new Vector2(16 * s - 8, -4), smoothFrame, drawColorRight, 0, smoothFrame.Size() * new Vector2(0, 0.5f), 1f, SpriteEffects.None);
 					}
 				}
-				else if(s == MaxReachRight)
+				else if(s == platform.MaxReachRight)
 				{
 					Ins.Batch.Draw(tex, Position + new Vector2(16 * s, -4), frameRightTip, drawColorRight, 0, frameRightTip.Size() * 0.5f, 1f, SpriteEffects.None);
 				}

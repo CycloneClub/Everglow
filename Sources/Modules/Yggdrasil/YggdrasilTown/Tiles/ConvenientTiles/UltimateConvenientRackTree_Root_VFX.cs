@@ -225,6 +225,10 @@ public class UltimateConvenientRackTree_Root_VFX : TileVFX
 			if (Math.Abs(x) <= MaxDistance_X * value)
 			{
 				var tile = Main.tile[point + new Point(x, 0)];
+				if (tile.HasTile && !IsRackPlatform(tile))
+				{
+					continue;
+				}
 				tile.TileType = (ushort)ModContent.TileType<TemporaryCombatPlatform_Subtile>();
 				tile.TileFrameX = 0;
 				tile.TileFrameY = 0;
@@ -237,7 +241,7 @@ public class UltimateConvenientRackTree_Root_VFX : TileVFX
 			else
 			{
 				var tile = Main.tile[point + new Point(x, 0)];
-				if (tile.HasTile && tile.TileType == ModContent.TileType<TemporaryCombatPlatform_Subtile>())
+				if (IsRackPlatform(tile))
 				{
 					tile.HasTile = false;
 					tile.TileType = TileID.Dirt;
@@ -246,6 +250,8 @@ public class UltimateConvenientRackTree_Root_VFX : TileVFX
 			}
 		}
 	}
+
+	private static bool IsRackPlatform(Tile tile) => tile.HasTile && tile.TileType == ModContent.TileType<TemporaryCombatPlatform_Subtile>() && tile.TileFrameX == 0;
 
 	public static int GetMaxReachLeft(Point point)
 	{
@@ -261,13 +267,13 @@ public class UltimateConvenientRackTree_Root_VFX : TileVFX
 			return count;
 		}
 		var tile0 = TileUtils.SafeGetTile(x0, y0);
-		bool continuePlatform = tile0.TileType == ModContent.TileType<TemporaryCombatPlatform_Subtile>() && tile0.HasTile;
+		bool continuePlatform = IsRackPlatform(tile0);
 		while (!TileUtils.SafeGetTile(x0, y0).HasTile || continuePlatform)
 		{
 			if (continuePlatform)
 			{
 				var tile1 = TileUtils.SafeGetTile(x0, y0);
-				continuePlatform = tile1.TileType == ModContent.TileType<TemporaryCombatPlatform_Subtile>() && tile1.HasTile;
+				continuePlatform = IsRackPlatform(tile1);
 				if (!continuePlatform && tile1.HasTile)
 				{
 					break;
@@ -297,13 +303,13 @@ public class UltimateConvenientRackTree_Root_VFX : TileVFX
 			return count;
 		}
 		var tile0 = TileUtils.SafeGetTile(x0, y0);
-		bool continuePlatform = tile0.TileType == ModContent.TileType<TemporaryCombatPlatform_Subtile>() && tile0.HasTile;
+		bool continuePlatform = IsRackPlatform(tile0);
 		while (!TileUtils.SafeGetTile(x0, y0).HasTile || continuePlatform)
 		{
 			if (continuePlatform)
 			{
 				var tile1 = TileUtils.SafeGetTile(x0, y0);
-				continuePlatform = tile1.TileType == ModContent.TileType<TemporaryCombatPlatform_Subtile>() && tile1.HasTile;
+				continuePlatform = IsRackPlatform(tile1);
 				if (!continuePlatform && tile1.HasTile)
 				{
 					break;

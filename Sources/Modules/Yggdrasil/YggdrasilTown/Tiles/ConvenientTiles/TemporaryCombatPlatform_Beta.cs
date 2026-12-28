@@ -38,6 +38,7 @@ public class TemporaryCombatPlatform_Beta : ModTile, ISceneTile
 		TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.None, 0, 0);
 		TileObjectData.newTile.UsesCustomCanPlace = true;
 		TileObjectData.newTile.LavaDeath = false;
+		TileObjectData.newTile.HookPostPlaceMyPlayer = ModContent.GetInstance<TemporaryCombatPlatformEntity>().Generic_HookPostPlaceMyPlayer;
 		TileObjectData.addTile(Type);
 
 		LocalizedText name = CreateMapEntryName();
@@ -48,6 +49,10 @@ public class TemporaryCombatPlatform_Beta : ModTile, ISceneTile
 	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
 	{
 		base.KillTile(i, j, ref fail, ref effectOnly, ref noItem);
+		if (!fail && !effectOnly)
+		{
+			TemporaryCombatPlatformEntity.RemoveAt(i, j);
+		}
 		if (fail || effectOnly || noItem || WorldGen.gen || Main.netMode == NetmodeID.MultiplayerClient)
 		{
 			return;
@@ -57,37 +62,13 @@ public class TemporaryCombatPlatform_Beta : ModTile, ISceneTile
 		Item.NewItem(WorldGen.GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 16, 16, ModContent.ItemType<TemporaryCombatPlatform_Beta_Item>());
 	}
 
-	public void AddScene(int i, int j)
-	{
-		Tile tile = Main.tile[i, j];
-		TemporaryCombatPlatform_Beta_VFX scene = new TemporaryCombatPlatform_Beta_VFX
-		{
-			Position = new Point(i, j).ToWorldCoordinates(),
-			Active = true,
-			OriginTilePos = new Point(i, j),
-			OriginTileType = Type,
-			MaxDiatanceOutOfScreen = float.PositiveInfinity,
-			MaxReachLeft = TileUtils.CheckSpaceLeft(i - 1, j),
-			MaxReachRight = TileUtils.CheckSpaceRight(i + 1, j),
-		};
-		Ins.VFXManager.Add(scene);
-	}
+	public void AddScene(int i, int j) => SceneVFXSystem.EnsurePersistentScene<TemporaryCombatPlatform_Beta_VFX>(i, j, Type);
 
-	public override bool RightClick(int i, int j)
+	public override bool RightClick(int i, int j) => Netcode.PlatformTogglePacket.Request(i, j);
+
+	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
 	{
-		Tile tile = Main.tile[i, j];
-		if (tile.TileFrameY == 0)
-		{
-			tile.TileFrameY = 18;
-			return true;
-		}
-		if (tile.TileFrameY == 18)
-		{
-			tile.TileFrameY = 0;
-			return true;
-		}
+		SceneVFXSystem.EnsureScene(i, j);
 		return false;
 	}
-
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch) => false;
 }
