@@ -174,6 +174,7 @@ public class VFXManager : IVFXManager
 			visuals.Clear();
 		}
 		lookup.Clear();
+		Scene.SceneVFXSystem.ClearScenes();
 	}
 
 	public void Dispose()
