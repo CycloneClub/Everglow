@@ -1,6 +1,7 @@
 CanteenMaid: {
 	DisplayName: Canteen Maid
 	Bestiary.Description: <No Description>
+	Greeting: "hello"
 
 	TownNPCMood: {
 		Content: I am content.
@@ -25,11 +26,13 @@ CanteenMaid: {
 Fevens: {
 	DisplayName: Fevens
 	Bestiary.Description: <No Description>
+	Greeting: "hello"
 }
 
 Guard_Of_YggdrasilTown: {
 	DisplayName: Guide of Yggdrasil Town
 	Bestiary.Description: <No Description>
+	Greeting: "hello"
 
 	TownNPCMood: {
 		Content: I am content.
@@ -56,18 +59,22 @@ Herm: {
 Howard_Warden: {
 	DisplayName: Warden Howard
 	Bestiary.Description: <No Description>
+	Greeting: "hello"
 }
 InnKeeper: {
 	DisplayName: Inn Keeper
 	Bestiary.Description: <No Description>
+	Greeting: "hello"
 }
 Restauranteur: {
 	DisplayName: Restauranteur
 	Bestiary.Description: <No Description>
+	Greeting: "hello"
 }
 TeahouseLady: {
 	DisplayName: Teahouse Lady
 	Bestiary.Description: <No Description>
+	Greeting: "hello"
 }
 
 Acytaea: {

@@ -1,6 +1,7 @@
 CanteenMaid: {
 	DisplayName: 餐厅女仆贝蒂
 	Bestiary.Description: <No Description>
+	Greeting: "你好"
 
 	TownNPCMood: {
 		Content: I feel pretty fine right now.
@@ -25,11 +26,13 @@ CanteenMaid: {
 Fevens: {
 	DisplayName: 霏文士
 	Bestiary.Description: <No Description>
+	Greeting: "你好"
 }
 
 Guard_Of_YggdrasilTown: {
 	DisplayName: 天穹引路人
 	Bestiary.Description: <No Description>
+	Greeting: "你好"
 
 	TownNPCMood: {
 		Content: 我对现在的生活挺满意。
@@ -56,18 +59,22 @@ Herm: {
 Howard_Warden: {
 	DisplayName: 警长霍华德
 	Bestiary.Description: <No Description>
+	Greeting: "你好"
 }
 InnKeeper: {
 	DisplayName: 酒馆老板格尔格
 	Bestiary.Description: <No Description>
+	Greeting: "你好"
 }
 Restauranteur: {
 	DisplayName: 餐厅老板罗尔
 	Bestiary.Description: <No Description>
+	Greeting: "你好"
 }
 TeahouseLady: {
 	DisplayName: 茶馆老板娘夜璃
 	Bestiary.Description: <No Description>
+	Greeting: "你好"
 }
 
 Acytaea: {

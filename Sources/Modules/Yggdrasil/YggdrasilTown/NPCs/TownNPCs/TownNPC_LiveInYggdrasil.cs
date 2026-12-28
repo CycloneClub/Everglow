@@ -565,7 +565,7 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 		Talking = true;
 		ChallengeClicked = false;
 		YggdrasilTownCentralSystem.FightingRequestPlayerNPCType = new Point(-1, -1);
-		return base.GetChat();
+		return this.GetLocalizedValue("Greeting");
 	}
 
 	public override void SetChatButtons(ref string button, ref string button2)
