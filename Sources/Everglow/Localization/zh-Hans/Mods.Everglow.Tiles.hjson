@@ -18,6 +18,7 @@ Desert_NavySnakeBanner.MapEntry: "{$Mods.Everglow.Items.Placeables.Desert_NavySn
 DevilHeartIronBar.MapEntry: "{$Mods.Everglow.Items.Materials.DevilHeartIronBar_Item.DisplayName}"
 DragonChest_DarkDragonRoom.MapEntry0: "{$Mods.Everglow.Items.Placeables.DragonChest_DarkDragonRoom_Item.DisplayName}"
 FireflyPiranhaBanner.MapEntry: "{$Mods.Everglow.Items.Placeables.FireflyPiranhaBanner.DisplayName}"
+FireflyPylon.MapEntry: "{$Mods.Everglow.Items.Placeables.FireflyPylonItem.DisplayName}"
 FluorescentTree.MapEntry: 荧光树
 
 FurnaceMeltingChest: {
@@ -71,6 +72,7 @@ HeatproofLantern.MapEntry: "{$Mods.Everglow.Items.Placeables.HeatproofLantern_It
 HeatproofPiano.MapEntry: "{$Mods.Everglow.Items.Placeables.HeatproofPiano_Item.DisplayName}"
 HeatproofSink.MapEntry: "{$Mods.Everglow.Items.Placeables.HeatproofSink_Item.DisplayName}"
 HeatproofSofa.MapEntry: "{$Mods.Everglow.Items.Placeables.HeatproofSofa_Item.DisplayName}"
+HolographicPylon.MapEntry: "{$Mods.Everglow.Items.Placeables.HolographicPylon_Item.DisplayName}"
 LampWoodBathtub.MapEntry: "{$Mods.Everglow.Items.Placeables.LampWoodBathtub.DisplayName}"
 LampWoodCandelabra.MapEntry: "{$Mods.Everglow.Items.Placeables.LampWoodCandelabra_Item.DisplayName}"
 LampWoodCandle.MapEntry: "{$Mods.Everglow.Items.Placeables.LampWoodCandle_Item.DisplayName}"
@@ -90,6 +92,7 @@ RubyDarkGoldChest_BloodyChurch.MapEntry0: "{$Mods.Everglow.Items.Placeables.Ruby
 RustBronzeTreasureChest_Lock.MapEntry0: Rust Bronze Treasure Chest Lock
 RustBronzeTreasureChest.MapEntry0: "{$Mods.Everglow.Items.Placeables.RustBronzeTreasureChest_Item.DisplayName}"
 SandgoldLantern.MapEntry: "{$Mods.Everglow.Items.Placeables.SandgoldLantern_Item.DisplayName}"
+ShabbyPylon.MapEntry: "{$Mods.Everglow.Items.Placeables.ShabbyPylonItem.DisplayName}"
 SnowPineChest_Fresh.MapEntry0: "{$Mods.Everglow.Items.Placeables.SnowPineChest_Fresh.DisplayName}"
 SnowPineChest_Gold.MapEntry0: "{$Mods.Everglow.Items.Placeables.SnowPineChest_Gold.DisplayName}"
 SnowPineChest.MapEntry0: "{$Mods.Everglow.Items.Placeables.SnowPineChest.DisplayName}"
@@ -105,6 +108,7 @@ StrangeTuskStone1.MapEntry: "{$Mods.Everglow.Items.Placeables.TuskStatusI.Displa
 StrangeTuskStone2.MapEntry: "{$Mods.Everglow.Items.Placeables.TuskStatusII.DisplayName}"
 StrangeTuskStone3.MapEntry: "{$Mods.Everglow.Items.Placeables.TuskStatusIII.DisplayName}"
 StrangeTuskStone4.MapEntry: "{$Mods.Everglow.Items.Placeables.TuskStatusIV.DisplayName}"
+TownGatePylon.MapEntry: "{$Mods.Everglow.Items.Placeables.TownGatePylon_Item.DisplayName}"
 TuskRelic.MapEntry: "{$Mods.Everglow.Items.Placeables.TuskRelic.DisplayName}"
 TwilightCrate.MapEntry: "{$Mods.Everglow.Items.Placeables.TwilightCrate_Item.DisplayName}"
 TwilightEucalyptusBathtub.MapEntry: "{$Mods.Everglow.Items.Placeables.TwilightEucalyptusBathtub.DisplayName}"
@@ -124,6 +128,7 @@ TwilightEucalyptusSink.MapEntry: "{$Mods.Everglow.Items.Placeables.TwilightEucal
 TwilightEucalyptusSofa_Type2.MapEntry: "{$Mods.Everglow.Items.Placeables.TwilightEucalyptusSofa_Type2.DisplayName}"
 TwilightEucalyptusSofa.MapEntry: "{$Mods.Everglow.Items.Placeables.TwilightEucalyptusSofa.DisplayName}"
 TwilightTree.MapEntry: 暮光桉
+UnregisteredPylon.MapEntry: "{$Mods.Everglow.Items.Placeables.UnregisteredPylon_Item.DisplayName}"
 UrbanCrate.MapEntry: "{$Mods.Everglow.Items.Placeables.UrbanCrate_Item.DisplayName}"
 WaterErodedChestInlaidWithGold.MapEntry0: "{$Mods.Everglow.Items.Placeables.WaterErodedChestInlaidWithGold_Item.DisplayName}"
 WaterErodedRustyCopperChest.MapEntry0: "{$Mods.Everglow.Items.Placeables.WaterErodedRustyCopperChest_Item.DisplayName}"
@@ -132,3 +137,4 @@ WitherWoodBrazier.MapEntry: "{$Mods.Everglow.Items.Placeables.WitherWoodBrazier_
 WitherWoodChandelier.MapEntry: "{$Mods.Everglow.Items.Placeables.WitherWoodChandelier.DisplayName}"
 WoodenChest_ForestCastle.MapEntry0: "{$Mods.Everglow.Items.Placeables.WoodenChest_ForestCastle_Item.DisplayName}"
 WornForestChest.MapEntry0: "{$Mods.Everglow.Items.Placeables.WornForestChest_Item.DisplayName}"
+YggdrasilWorldPylon.MapEntry: "{$Mods.Everglow.Items.Placeables.YggdrasilWorldPylon_Item.DisplayName}"

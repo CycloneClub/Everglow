@@ -164,6 +164,8 @@ ExampleElevator_Item: {
 	Tooltip: ""
 }
 
+ExamplePylon.MapEntry: "{$Mods.Everglow.Examples.ExamplePylon_Item.DisplayName}"
+
 ExamplePylon_Item: {
 	DisplayName: Example Pylon
 	Tooltip: ""
