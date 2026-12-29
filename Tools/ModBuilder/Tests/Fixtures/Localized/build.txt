@@ -1,0 +1,3 @@
+displayName = [c/86E9FF:Example] [[c/C9C1FF:Preview]]
+displayName.zh-Hans = [c/86E9FF:示例] [[c/C9C1FF:预览版]]
+version = 1.0

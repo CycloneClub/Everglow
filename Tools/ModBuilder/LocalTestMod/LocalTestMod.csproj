@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<Import Project="../ModBuilder/build/Solaestas.tModLoader.ModBuilder.props" />
+	<Import Project="../ModBuilder/build/Solaestas.tModLoader.ModBuilder.targets" />
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<Solaestas-TaskPath>$(MSBuildProjectDirectory)/../ModBuilder/bin/release/netstandard2/Solaestas.tModLoader.ModBuilder.dll</Solaestas-TaskPath>
+		<Solaestas-ShaderBuilderDirectory>$(MSBuildProjectDirectory)/../ShaderBuilder/bin/release/net472-windows/</Solaestas-ShaderBuilderDirectory>
+	</PropertyGroup>
+	<ItemGroup>
+	  <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1">
+	    <PrivateAssets>all</PrivateAssets>
+	    <IncludeAssets>build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  </PackageReference>
+	  <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="../ModGenerator/ModGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+		<ProjectReference Include="../ModBuilder/ModBuilder.csproj" />
+	</ItemGroup>
+</Project>

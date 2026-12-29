@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <ModName>Everglow</ModName>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ImplicitUsings>enable</ImplicitUsings>
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -76,7 +76,6 @@
     <AdditionalFiles Include="**\*.atlas" Pack="true" ModPath="%(Identity)" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Solaestas.tModLoader.ModBuilder" Version="1.5.11" />
     <PackageReference Include="StyleCop.Analyzers.Unstable" Version="1.2.0.556">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -87,4 +86,5 @@
     <AdditionalFiles Include="**\*.obj;**\*.bmp;**\*.mapio;**\*.ttf" Pack="true" ModPath="%(Identity)" Exclude="bin\**\*;obj\**\*" />
     <AdditionalFiles Include="$(MSBuildThisFileFullPath)" Pack="false" Visible="false" />
   </ItemGroup>
+  <Import Project="..\Tools\ModBuilder\ModBuilder\build\Solaestas.tModLoader.ModBuilder.props" />
 </Project>
