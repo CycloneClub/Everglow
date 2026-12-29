@@ -119,6 +119,12 @@ public class TuskGen : ModSystem
 		tasks.Add(new WorldTuskLandGenPass());
 	}
 
+	public override void ClearWorld()
+	{
+		ModContent.GetInstance<BloodyMossWheel>()?.ResetPuzzle();
+		ModContent.GetInstance<BloodyMossWheelFinished>()?.ResetPortal();
+	}
+
 	/// <summary>
 	/// 地形中心坐标
 	/// </summary>

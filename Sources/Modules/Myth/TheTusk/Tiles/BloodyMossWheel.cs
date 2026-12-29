@@ -13,6 +13,7 @@ public class BloodyMossWheel : ModTile
 		Main.tileFrameImportant[Type] = true;
 		Main.tileNoAttach[Type] = true;
 		TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
+		TileObjectData.newTile.AnchorBottom = default;
 		TileObjectData.newTile.Height = 1;
 		TileObjectData.newTile.Width = 1;
 		TileObjectData.newTile.CoordinateHeights = new int[]
@@ -47,6 +48,21 @@ public class BloodyMossWheel : ModTile
 	private static int? portalOpeningTimer;
 	public static float TileI = 0;
 	public static float TileJ = 0;
+
+	internal void ResetPuzzle()
+	{
+		Array.Clear(rot);
+		Array.Clear(aimRot);
+		Array.Clear(cooling);
+		Array.Clear(dir);
+		rot2 = 0;
+		Symbol = 1;
+		step = 0;
+		stepChange = 0;
+		portalOpeningTimer = null;
+		TileI = 0;
+		TileJ = 0;
+	}
 
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
 	{
@@ -251,7 +267,7 @@ public class BloodyMossWheel : ModTile
 
 		if (portalOpeningTimer is < -5)
 		{
-			portalOpeningTimer = null;
+			ResetPuzzle();
 			TuskModPlayer mplayer = Main.player[Main.myPlayer].GetModPlayer<TuskModPlayer>();
 			mplayer.Shake = 6;
 			SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode, new Vector2(i * 16 + 0, j * 16 - 72));
@@ -305,6 +321,7 @@ public class BloodyMossWheel : ModTile
 			Item.NewItem(null, new Vector2(i * 16 + 0, j * 16 - 72), ItemID.GoldCoin, 5);
 			Main.tile[i, j].TileType = (ushort)ModContent.TileType<BloodyMossWheelFinished>();
 			((Tile)Main.tile[i, j]).HasTile = true;
+			return;
 		}
 		TileI = i;
 		TileJ = j;

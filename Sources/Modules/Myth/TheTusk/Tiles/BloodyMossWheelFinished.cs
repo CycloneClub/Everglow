@@ -13,6 +13,7 @@ public class BloodyMossWheelFinished : ModTile
 		Main.tileFrameImportant[Type] = true;
 		Main.tileNoAttach[Type] = true;
 		TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
+		TileObjectData.newTile.AnchorBottom = default;
 		TileObjectData.newTile.Height = 1;
 		TileObjectData.newTile.Width = 1;
 		TileObjectData.newTile.CoordinateHeights = new int[]
@@ -39,6 +40,15 @@ public class BloodyMossWheelFinished : ModTile
 	public int TpTime = 0;
 	public static int[] PlayerTpTime = new int[255];
 	private int col = 0;
+
+	internal void ResetPortal()
+	{
+		TpTime = 0;
+		Array.Clear(PlayerTpTime);
+		col = 0;
+		TileI = 0;
+		TileJ = 0;
+	}
 
 	public override void PostDraw(int i, int j, SpriteBatch sb)
 	{
