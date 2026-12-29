@@ -51,7 +51,13 @@ SquamousShell_Quest: {
 	Objectives: [
 		{ Description: "An ancient shelled creature lies sealed in the space at the top of the stone pillar." }
 		{ Description: "Awaken the Squamous Shell and defeat it." }
+		{ Description: "Return to the guild counter and tell the receptionist you defeated the Squamous Shell." }
 	]
+	Dialogue: {
+		Counter: "Welcome back!"
+		Report: "Report victory"
+		Complete: "Well done! The guild has a special access card for you. With it, you can now pass through the gate beyond the Stone Cage."
+	}
 }
 
 Herm_Quest: {

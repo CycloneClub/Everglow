@@ -51,7 +51,13 @@ SquamousShell_Quest: {
 	Objectives: [
 		{ Description: "石柱顶部的空间里封印着一只远古的甲壳生物。" }
 		{ Description: "唤醒龙鳞古壳，并击败它。" }
+		{ Description: "返回工会柜台，向接待员汇报击败龙鳞古壳的消息。" }
 	]
+	Dialogue: {
+		Counter: "欢迎回来！"
+		Report: "汇报战果"
+		Complete: "干得漂亮！工会为你准备了一张特别的通行卡，现在可以通过石牢后的那道门了。"
+	}
 }
 
 Herm_Quest: {
