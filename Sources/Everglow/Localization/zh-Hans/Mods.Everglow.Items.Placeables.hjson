@@ -2014,6 +2014,11 @@ TownSteelBrick_Item: {
 	Tooltip: ""
 }
 
+TownSupplyCrate_Item: {
+	DisplayName: 天穹镇补给匣
+	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
 Travertine_Item: {
 	DisplayName: 钙华石
 	Tooltip: ""

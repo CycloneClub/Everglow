@@ -103,5 +103,6 @@ public class UrbanCrate_Item : ModItem
 			ItemDropRule.Common(ItemID.MasterBait, 1, 2, 7),
 		};
 		itemLoot.Add(new OneFromRulesRule(2, highendBait));
+		TownCrateLoot.AddMaterials(itemLoot);
 	}
 }

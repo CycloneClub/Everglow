@@ -2010,6 +2010,11 @@ TownSteelBrick_Item: {
 	Tooltip: ""
 }
 
+TownSupplyCrate_Item: {
+	DisplayName: Town Supply Crate
+	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
 Travertine_Item: {
 	DisplayName: Travertine
 	Tooltip: ""

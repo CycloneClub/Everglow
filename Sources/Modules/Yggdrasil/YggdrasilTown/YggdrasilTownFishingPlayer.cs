@@ -11,9 +11,18 @@ public class YggdrasilTownFishingPlayer : ModPlayer
 	public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
 	{
 		if (!YggdrasilWorld.InYggdrasil || attempt.inLava || attempt.inHoney || npcSpawn > 0
-			|| itemDrop <= ItemID.None || itemDrop >= ItemID.Count || itemDrop == attempt.questFish || itemDrop == ItemID.JojaCola
-			|| attempt.veryrare || attempt.legendary)
+			|| itemDrop <= ItemID.None || itemDrop >= ItemID.Count || itemDrop == attempt.questFish
+			|| itemDrop is ItemID.JojaCola or ItemID.SpecularFish)
 		{
+			return;
+		}
+
+		if (attempt.heightLevel <= 1 && !attempt.crate && !attempt.rare && !attempt.veryrare && !attempt.legendary
+			&& itemDrop is ItemID.Bass or ItemID.Salmon or ItemID.Damselfish
+			&& Main.rand.NextBool(3, attempt.common && !attempt.uncommon ? 4 : 16))
+		{
+			itemDrop = ItemID.SpecularFish;
+			sonar.Text = null;
 			return;
 		}
 
@@ -24,16 +33,29 @@ public class YggdrasilTownFishingPlayer : ModPlayer
 			return;
 		}
 
-		// 森林可能与城镇背景群系重叠，优先采用森林渔获。
+		bool protectedTier = attempt.veryrare || attempt.legendary;
 		if (attempt.crate)
 		{
-			if (!attempt.rare)
+			// 原版稀有度标记可以重叠，先沿用区域匣判定，再合并第一层的普通匣和困难模式匣。
+			if (attempt.rare && !protectedTier)
+			{
+				itemDrop = inLampWood ? ModContent.ItemType<LampWoodCrate_Item>()
+					: inTwilight ? ModContent.ItemType<TwilightCrate_Item>()
+					: ModContent.ItemType<UrbanCrate_Item>();
+			}
+			else if (YggdrasilTownBiome.IsTownLayer(Player.Center)
+				&& (itemDrop is ItemID.WoodenCrate or ItemID.IronCrate or ItemID.GoldenCrate || ItemID.Sets.IsFishingCrateHardmode[itemDrop]))
+			{
+				itemDrop = ModContent.ItemType<TownSupplyCrate_Item>();
+			}
+			else
 			{
 				return;
 			}
-			itemDrop = inLampWood ? ModContent.ItemType<LampWoodCrate_Item>()
-				: inTwilight ? ModContent.ItemType<TwilightCrate_Item>()
-				: ModContent.ItemType<UrbanCrate_Item>();
+		}
+		else if (protectedTier)
+		{
+			return;
 		}
 		else if (itemDrop is ItemID.OldShoe or ItemID.TinCan or ItemID.FishingSeaweed)
 		{
