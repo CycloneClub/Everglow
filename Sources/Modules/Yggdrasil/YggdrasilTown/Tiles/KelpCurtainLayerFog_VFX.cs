@@ -11,13 +11,13 @@ public class KelpCurtainGateFogPipeline : WCSPipeline
 	{
 		effect.Value.Parameters["uNoise"].SetValue(Commons.ModAsset.Noise_RGB_Perlin.Value);
 		effect.Value.Parameters["uTime"].SetValue((float)Main.timeForVisualEffects / 60f);
-		effect.Value.Parameters["uHeight"].SetValue(KelpCurtainAccessGate_VFX.PassageFogHeight * 16f);
+		effect.Value.Parameters["uHeight"].SetValue(KelpCurtainLayerFog_VFX.PassageFogHeight * 16f);
 		base.BeginRender();
 	}
 }
 
 [Pipeline(typeof(KelpCurtainGateFogPipeline))]
-public class KelpCurtainAccessGate_VFX : Visual
+public class KelpCurtainLayerFog_VFX : Visual
 {
 	internal const int PassageFogHeight = PassageWallOffset + ShaftFloorOffset - 2 * BlackRockMinThickness;
 	internal const int Margin = 64;
@@ -28,13 +28,13 @@ public class KelpCurtainAccessGate_VFX : Visual
 
 	internal int RemainingTicks { get; set; } = FadeTicks;
 
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawTiles;
+	public override CodeLayer DrawLayer => CodeLayer.PostDrawDusts;
 
 	internal static Rectangle GetPassageFogBounds(Point gate, Point entrance)
 	{
 		// 取黑岩中心线向内的最小厚度，云边可以稍微漫上岩壁。
 		int left = gate.X + 1;
-		int right = entrance.X + PassageLength + ShaftWallOffset - BlackRockMinThickness;
+		int right = entrance.X + PassageLength - ShaftWallOffset + BlackRockMinThickness;
 		int top = entrance.Y - PassageWallOffset + BlackRockMinThickness;
 		return new Rectangle(left * 16, top * 16, (right - left) * 16, PassageFogHeight * 16);
 	}

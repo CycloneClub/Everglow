@@ -2,6 +2,7 @@ using Everglow.Commons.CustomTiles;
 using Everglow.Yggdrasil.Common.Elevator;
 using Everglow.Yggdrasil.Common.Elevator.Tiles;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Miscs;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ObjectData;
 
@@ -132,6 +133,8 @@ public class YggdrasilTownAccessGateNFCTrigger : ModTile
 				break;
 			}
 		}
+		var sound = canActive ? SoundID.MenuTick with { Pitch = 0.5f } : SoundID.MenuClose with { Pitch = -0.5f };
+		SoundEngine.PlaySound(sound, new Point(i, j).ToWorldCoordinates());
 		if (canActive)
 		{
 			for (int x = -5; x <= 5; x++)

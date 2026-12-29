@@ -1,18 +1,26 @@
 using Everglow.Yggdrasil.WorldGeneration;
+using Terraria.Audio;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Tiles;
 
 public class KelpCurtainGateSystem : ModSystem
 {
-	private KelpCurtainAccessGate_VFX fog;
+	private const int TransitionTicks = 30;
+	private const int HoldTicks = 300;
+	private KelpCurtainLayerFog_VFX fog;
 	private Point? gateTop;
-	private bool? appliedDowned;
+	private Point? activeGate;
+	private int progress;
+	private int remaining;
+	private bool checkedSave;
 
 	public override void ClearWorld()
 	{
 		RemoveFog();
 		gateTop = null;
-		appliedDowned = null;
+		activeGate = null;
+		progress = remaining = 0;
+		checkedSave = false;
 	}
 
 	public override void PreUpdateDusts()
@@ -26,6 +34,7 @@ public class KelpCurtainGateSystem : ModSystem
 			RemoveFog();
 			return;
 		}
+		// 通行卡只解锁门体，通道内的雾仍在击败龙鳞古壳后消散。
 		bool downed = YggdrasilWorldSystem.DownedSquamousShell;
 		if (downed && fog == null)
 		{
@@ -41,12 +50,12 @@ public class KelpCurtainGateSystem : ModSystem
 	}
 
 	// 按整个雾区判断可见性，从竖井一侧接近时无需看见门体。仅返回需要新加入绘制队列的实例。
-	private KelpCurtainAccessGate_VFX UpdateFog(Point entrance, Rectangle view, bool downed)
+	private KelpCurtainLayerFog_VFX UpdateFog(Point entrance, Rectangle view, bool downed)
 	{
-		view.Inflate(KelpCurtainAccessGate_VFX.Margin, KelpCurtainAccessGate_VFX.Margin);
+		view.Inflate(KelpCurtainLayerFog_VFX.Margin, KelpCurtainLayerFog_VFX.Margin);
 		if (fog != null)
 		{
-			fog.RemainingTicks = downed ? fog.RemainingTicks - 1 : KelpCurtainAccessGate_VFX.FadeTicks;
+			fog.RemainingTicks = downed ? fog.RemainingTicks - 1 : KelpCurtainLayerFog_VFX.FadeTicks;
 			if (!fog.Active || !view.Intersects(fog.Area) || fog.RemainingTicks <= 0)
 			{
 				RemoveFog();
@@ -54,17 +63,17 @@ public class KelpCurtainGateSystem : ModSystem
 			return null;
 		}
 
-		if (downed || !view.Intersects(KelpCurtainAccessGate_VFX.GetPassageFogBounds(entrance - new Point(46, 0), entrance))
+		if (downed || !view.Intersects(KelpCurtainLayerFog_VFX.GetPassageFogBounds(entrance - new Point(46, 0), entrance))
 			|| FindGate(entrance) is not Point gate)
 		{
 			return null;
 		}
-		var area = KelpCurtainAccessGate_VFX.GetPassageFogBounds(gate, entrance);
+		var area = KelpCurtainLayerFog_VFX.GetPassageFogBounds(gate, entrance);
 		if (!view.Intersects(area))
 		{
 			return null;
 		}
-		fog = new KelpCurtainAccessGate_VFX { Area = area };
+		fog = new KelpCurtainLayerFog_VFX { Area = area };
 		return fog;
 	}
 
@@ -111,38 +120,68 @@ public class KelpCurtainGateSystem : ModSystem
 		return true;
 	}
 
+	internal float OpenFraction(Point top) => activeGate == top ? progress / (float)TransitionTicks : 0f;
+
+	internal bool TryOpen(Point top)
+	{
+		if (activeGate != null || !IsComplete(top))
+		{
+			return false;
+		}
+		activeGate = top;
+		remaining = HoldTicks;
+		return true;
+	}
+
 	public override void PostUpdateWorld()
 	{
-		bool downed = YggdrasilWorldSystem.DownedSquamousShell;
-		if (appliedDowned == downed || !YggdrasilWorld.InYggdrasil)
+		if (Main.netMode != NetmodeID.SinglePlayer || !YggdrasilWorld.InYggdrasil)
+		{
+			return;
+		}
+		if (!checkedSave)
+		{
+			checkedSave = true;
+			// 读档时已开启的门也按正常关门流程恢复，避免夹住门内的玩家。
+			if (activeGate == null && FindGate(KelpCurtainGeneration.DefaultPassageEntrance) is Point saved && Main.tile[saved].IsActuated)
+			{
+				activeGate = saved;
+				progress = TransitionTicks;
+			}
+		}
+		if (activeGate is not Point top)
 		{
 			return;
 		}
 
-		// 仅在默认直廊内找不到门时，才按实际封印位置查找。
-		var gate = FindGate(KelpCurtainGeneration.DefaultPassageEntrance) ?? FindGate(KelpCurtainGeneration.ChallengerPassageEntrance);
-		if (gate is Point top)
+		bool open = Main.tile[top].IsActuated;
+		var doorway = new Rectangle(top.X * 16, top.Y * 16, 16, KelpCurtainAccessGate.OpeningHeight * 16);
+		if (open && doorway.Intersects(Main.LocalPlayer.Hitbox))
 		{
-			if (SetGateOpen(top, downed) && Main.netMode == NetmodeID.Server)
+			// 通过后立即关门，折返时重新打开。
+			remaining = 1;
+		}
+		else if (progress == TransitionTicks && remaining > 0)
+		{
+			remaining--;
+		}
+		progress = Math.Clamp(progress + (remaining > 0 ? 1 : -1), 0, TransitionTicks);
+		bool passable = progress > TransitionTicks * 0.7f;
+		if (passable != open && IsComplete(top))
+		{
+			for (int row = 0; row < KelpCurtainAccessGate.OpeningHeight; row++)
 			{
-				NetMessage.SendTileSquare(-1, top.X, top.Y, 1, KelpCurtainAccessGate.OpeningHeight);
+				var tile = Main.tile[top.X, top.Y + row];
+				tile.IsActuated = passable;
+			}
+			if (!passable)
+			{
+				SoundEngine.PlaySound(SoundID.DoorClosed, top.ToWorldCoordinates());
 			}
 		}
-		appliedDowned = downed;
-	}
-
-	private static bool SetGateOpen(Point top, bool open)
-	{
-		bool changed = false;
-		for (int row = 0; row < KelpCurtainAccessGate.OpeningHeight; row++)
+		if (progress == 0)
 		{
-			var tile = Main.tile[top.X, top.Y + row];
-			if (tile.IsActuated != open)
-			{
-				tile.IsActuated = open;
-				changed = true;
-			}
+			activeGate = null;
 		}
-		return changed;
 	}
 }

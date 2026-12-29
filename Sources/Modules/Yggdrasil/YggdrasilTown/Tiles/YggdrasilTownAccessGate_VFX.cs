@@ -1,5 +1,6 @@
 using Everglow.Commons.VFX.Scene;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
+using Terraria.Audio;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Tiles;
 
@@ -39,6 +40,7 @@ public class YggdrasilTownAccessGate_VFX : TileVFX
 			CoolingTimer = 300;
 			tile.TileFrameY = 0;
 		}
+		float previousDecay = DecayTimer;
 		if (CoolingTimer > 0)
 		{
 			if (DecayTimer > 0)
@@ -73,6 +75,10 @@ public class YggdrasilTownAccessGate_VFX : TileVFX
 			{
 				DecayTimer++;
 			}
+		}
+		if (!Main.dedServ && (previousDecay >= DecayTimeMax * 0.3f) != (DecayTimer >= DecayTimeMax * 0.3f))
+		{
+			SoundEngine.PlaySound(SoundID.Mech with { Pitch = DecayTimer > previousDecay ? -0.3f : 0f }, Position);
 		}
 		if (DecayTimer >= DecayTimeMax * 0.3f)
 		{

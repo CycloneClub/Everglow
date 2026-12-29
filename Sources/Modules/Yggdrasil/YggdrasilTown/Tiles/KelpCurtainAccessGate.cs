@@ -1,4 +1,7 @@
+using Everglow.Yggdrasil.YggdrasilTown.Items.Miscs;
+using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent.ObjectInteractions;
 using Terraria.ObjectData;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Tiles;
@@ -31,6 +34,46 @@ public class KelpCurtainAccessGate : ModTile
 
 	public override bool CanExplode(int i, int j) => false;
 
+	public override bool HasSmartInteract(int i, int j, SmartInteractScanSettings settings) =>
+		YggdrasilWorld.InYggdrasil && !Main.tile[i, j].IsActuated;
+
+	public override void MouseOver(int i, int j)
+	{
+		if (Main.dedServ || !YggdrasilWorld.InYggdrasil || Main.tile[i, j].IsActuated)
+		{
+			return;
+		}
+		var player = Main.LocalPlayer;
+		player.noThrow = 2;
+		player.cursorItemIconEnabled = true;
+		player.cursorItemIconID = ModContent.ItemType<YggdrasilTownAccessCard_Silver>();
+	}
+
+	public override bool RightClick(int i, int j)
+	{
+		if (Main.netMode != NetmodeID.SinglePlayer || !YggdrasilWorld.InYggdrasil || Main.tile[i, j].IsActuated)
+		{
+			return false;
+		}
+		var player = Main.LocalPlayer;
+		var position = new Point(i, j).ToWorldCoordinates();
+		if (!player.HasItemInAnyInventory(ModContent.ItemType<YggdrasilTownAccessCard_Silver>())
+			&& !player.HasItemInAnyInventory(ModContent.ItemType<YggdrasilTownAccessCard_Golden>())
+			&& !player.HasItemInAnyInventory(ModContent.ItemType<YggdrasilTownAccessCard_Diamond>()))
+		{
+			SoundEngine.PlaySound(SoundID.MenuClose with { Pitch = -0.5f }, position);
+			return false;
+		}
+		var top = new Point(i, j - Main.tile[i, j].TileFrameY / 18);
+		if (!ModContent.GetInstance<KelpCurtainGateSystem>().TryOpen(top))
+		{
+			return false;
+		}
+		SoundEngine.PlaySound(SoundID.MenuTick with { Pitch = 0.5f }, position);
+		SoundEngine.PlaySound(SoundID.Unlock, position);
+		return true;
+	}
+
 	public override void SetDrawPositions(int i, int j, ref int width, ref int offsetY, ref int height, ref short tileFrameX, ref short tileFrameY)
 	{
 		// 物块帧距仍为 18 像素，绘制时去掉每行的两像素间距。
@@ -39,16 +82,17 @@ public class KelpCurtainAccessGate : ModTile
 
 	public override void DrawEffects(int i, int j, SpriteBatch spriteBatch, ref TileDrawInfo drawData)
 	{
-		// 保留门体轮廓，按环境光压暗到约七成，避免叠加原版致动器的暗化。
-		if (drawData.tileCache.IsActuated)
+		int row = drawData.tileCache.TileFrameY / 18;
+		float open = ModContent.GetInstance<KelpCurtainGateSystem>().OpenFraction(new Point(i, j - row));
+		if (open > 0)
 		{
-			drawData.finalColor = new Color(drawData.tileLight.ToVector3() * 0.7f);
+			drawData.finalColor = new Color(drawData.tileLight.ToVector3() * (1f - 0.3f * open));
 		}
-		else if (!YggdrasilWorldSystem.DownedSquamousShell && drawData.tileCache.TileFrameY == OpeningHeight / 2 * 18)
+		if (row == OpeningHeight / 2 && open < 1)
 		{
 			drawData.glowTexture = drawData.drawTexture;
 			drawData.glowSourceRect = new Rectangle(18, 0, 16, 16);
-			drawData.glowColor = Color.White;
+			drawData.glowColor = Color.White * (1 - open);
 		}
 	}
 }
@@ -65,7 +109,7 @@ public class KelpCurtainGateProtection : GlobalTile
 
 	private static bool IsProtected(int i, int j)
 	{
-		if (WorldGen.generatingWorld || YggdrasilWorldSystem.DownedSquamousShell || !WorldGen.InWorld(i, j, 1))
+		if (WorldGen.generatingWorld || !WorldGen.InWorld(i, j, 1))
 		{
 			return false;
 		}
