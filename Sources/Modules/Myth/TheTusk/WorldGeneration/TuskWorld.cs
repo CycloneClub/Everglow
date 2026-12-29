@@ -32,7 +32,7 @@ internal class TuskWorld : Subworld
 	public override void OnLoad()
 	{
 		Main.worldSurface = 250;
-		Main.rockLayer = 300;
+		Main.rockLayer = Main.maxTilesY - 42;
 		GenVars.waterLine = 260;
 	}
 }
