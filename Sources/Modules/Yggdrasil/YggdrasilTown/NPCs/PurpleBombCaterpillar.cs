@@ -254,7 +254,6 @@ public class PurpleBombCaterpillar : ModNPC
 					if (Collision.CanHit(NPC, player))
 					{
 						NPC.velocity.Y -= MathF.Abs(NPC.oldVelocity.X) * 0.5f;
-						NPC.position.Y -= 16;
 						NPC.velocity.X = NPC.oldVelocity.X * 0.5f;
 					}
 					else
@@ -270,6 +269,20 @@ public class PurpleBombCaterpillar : ModNPC
 					NPC.direction *= -1;
 					NPC.spriteDirection = NPC.direction;
 				}
+			}
+		}
+		if (NPC.collideY && NPC.velocity.Y >= 0 && NPC.velocity.X != 0)
+		{
+			// 原版跨步只检查前端，长身体还要确认背部上方有空间。
+			Vector2 position = NPC.position;
+			float stepSpeed = NPC.stepSpeed;
+			float gfxOffY = NPC.gfxOffY;
+			Collision.StepUp(ref position, ref NPC.velocity, NPC.width, NPC.height, ref stepSpeed, ref gfxOffY);
+			if (position.Y < NPC.position.Y && !Collision.SolidCollision(position, NPC.width, NPC.height))
+			{
+				NPC.position = position;
+				NPC.stepSpeed = stepSpeed;
+				NPC.gfxOffY = gfxOffY;
 			}
 		}
 		Lighting.AddLight(NPC.Center, new Vector3(1f, 0.05f, 0.6f) * GlowValue);
@@ -331,22 +344,10 @@ public class PurpleBombCaterpillar : ModNPC
 				BottomPoints_Current.Add(foot);
 			}
 		}
-		NPC.rotation = (BottomPoints_Trend[0] - BottomPoints_Trend[^1]).ToRotationSafe() - MathHelper.Pi;
+		NPC.rotation = (BottomPoints_Trend[^1] - BottomPoints_Trend[0]).ToRotationSafe();
 		for (int i = 0; i < BottomPoints_Trend.Count; i++)
 		{
 			BottomPoints_Current[i] = new Vector2(BottomPoints_Trend[i].X, BottomPoints_Current[i].Y * 0.75f + BottomPoints_Trend[i].Y * 0.25f);
-		}
-		if (MathF.Abs(NPC.rotation) > 0.3f)
-		{
-			var oldBottom = NPC.Bottom;
-			NPC.width = 36;
-			NPC.Bottom = oldBottom;
-		}
-		if (MathF.Abs(NPC.rotation) < 0.1f)
-		{
-			var oldBottom = NPC.Bottom;
-			NPC.width = 88;
-			NPC.Bottom = oldBottom;
 		}
 	}
 
@@ -400,7 +401,8 @@ public class PurpleBombCaterpillar : ModNPC
 		Texture2D body_glow = ModAsset.PurpleBombCaterpillar_Body_Glow.Value;
 		SpriteEffects flip = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-		Vector2 bottom = NPC.Bottom - screenPos;
+		Vector2 drawBottom = NPC.Bottom + new Vector2(0, NPC.gfxOffY);
+		Vector2 bottom = drawBottom - screenPos;
 		Color glow = new Color(1f, 0.65f, 0.25f, 0) * (NPC.IsABestiaryIconDummy ? 0.65f : GlowValue);
 		if (BottomPoints_Current.Count < 2)
 		{
@@ -426,7 +428,7 @@ public class PurpleBombCaterpillar : ModNPC
 			for (int i = 0; i < BottomPoints_Current.Count; i++)
 			{
 				Vector2 foot = BottomPoints_Current[i];
-				Vector2 top = NPC.Bottom + new Vector2(squzzeValue * 98 * NPC.scale * (i / 10f - 0.5f), -36 * (2 - squzzeValue) * NPC.scale).RotatedBy(NPC.rotation);
+				Vector2 top = drawBottom + new Vector2(squzzeValue * 98 * NPC.scale * (i / 10f - 0.5f), -36 * (2 - squzzeValue) * NPC.scale).RotatedBy(NPC.rotation);
 				float value = i / (float)(BottomPoints_Current.Count - 1);
 				if (NPC.spriteDirection == -1)
 				{
