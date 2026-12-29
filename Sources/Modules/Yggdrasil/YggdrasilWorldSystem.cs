@@ -1,7 +1,6 @@
 using Everglow.Commons.Mechanics.MirrorReflection;
 using Everglow.Commons.Mechanics.MirrorReflection.Core;
 using Everglow.Commons.Netcode;
-using Everglow.SubSpace;
 using Everglow.Yggdrasil.KelpCurtain;
 using Everglow.Yggdrasil.KelpCurtain.Biomes;
 using Everglow.Yggdrasil.Netcode;
@@ -39,11 +38,6 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 	public override void OnWorldLoad()
 	{
 		ClearVanillaEvents();
-		if (BlockVanillaResidents)
-		{
-			// 切换子世界时，清除上一世界留下的原版入住候选。
-			Array.Clear(Main.townNPCCanSpawn, 0, NPCID.Count);
-		}
 		if (NetUtils.IsSubServer)
 		{
 			// 新启动的子服向主服获取最新进度，同时兼容旧子世界存档中的记录。
@@ -173,7 +167,6 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 		IL_WorldGen.dropMeteor += SkipEventInYggdrasil;
 		IL_MysticLogFairiesEvent.StartNight += SkipEventInYggdrasil;
 		IL_MysticLogFairiesEvent.UpdateTime += SkipEventInYggdrasil;
-		IL_Main.UpdateTime_SpawnTownNPCs += SkipVanillaResidents;
 	}
 
 	public override void Unload()
@@ -202,23 +195,6 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 		IL_WorldGen.dropMeteor -= SkipEventInYggdrasil;
 		IL_MysticLogFairiesEvent.StartNight -= SkipEventInYggdrasil;
 		IL_MysticLogFairiesEvent.UpdateTime -= SkipEventInYggdrasil;
-		IL_Main.UpdateTime_SpawnTownNPCs -= SkipVanillaResidents;
-	}
-
-	private static bool BlockVanillaResidents => YggdrasilWorld.InYggdrasil
-		|| (SubworldSystem.IsActive<RoomWorld>() && RoomWorld.OriginalWorld is YggdrasilWorld);
-
-	private static void SkipVanillaResidents(ILContext il)
-	{
-		// 原版在优先候选为 0 时检查居民和地牢老人；分支之后才调用 tML 的模组居民检查。
-		var cursor = new ILCursor(il);
-		if (!cursor.TryGotoNext(MoveType.After, i =>
-			i.MatchLdsfld<WorldGen>(nameof(WorldGen.prioritizedTownNPCType)) && i.Next.MatchBrtrue(out _)))
-		{
-			throw new InvalidOperationException("Vanilla resident selection was not found in Main.UpdateTime_SpawnTownNPCs.");
-		}
-
-		cursor.EmitDelegate<Func<int, bool>>(priority => priority != 0 || BlockVanillaResidents);
 	}
 
 	public override void PostUpdateEverything()
