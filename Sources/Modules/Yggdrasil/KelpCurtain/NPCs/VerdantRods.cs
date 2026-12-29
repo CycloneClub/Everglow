@@ -62,7 +62,6 @@ public class VerdantRods : FlyingRod
 		NPC.value = 200;
 	}
 
-
 	/// <summary>
 	/// The neutral hover: drift toward the orbiting target with a sine wobble, damp the velocity,
 	/// rotate with the horizontal speed (the VerdantRods precedent), and represent the

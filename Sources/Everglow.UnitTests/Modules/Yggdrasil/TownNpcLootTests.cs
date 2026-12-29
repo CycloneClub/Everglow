@@ -223,7 +223,7 @@ public class TownNpcLootTests
 		Assert.IsFalse(conditions.All(c => c.CanDrop(new DropAttemptInfo { player = player })));
 	}
 
-	[DataTestMethod]
+	[TestMethod]
 	[DataRow(false)]
 	[DataRow(true)]
 	public void JellyBallsNeverDropDaifukuBeforeOrAfterKingDefeat(bool downedKing)

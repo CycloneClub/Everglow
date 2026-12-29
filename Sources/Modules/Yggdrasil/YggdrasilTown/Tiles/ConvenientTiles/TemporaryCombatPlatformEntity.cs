@@ -10,8 +10,11 @@ public class TemporaryCombatPlatformEntity : ModTileEntity
 	public const int MaxDuration = 60;
 
 	public int Duration { get; private set; }
+
 	public int MaxReachLeft { get; private set; }
+
 	public int MaxReachRight { get; private set; }
+
 	public float Extension => (1 - MathF.Cos(Duration / (float)MaxDuration * MathF.PI)) * 0.5f;
 
 	private Point placed;

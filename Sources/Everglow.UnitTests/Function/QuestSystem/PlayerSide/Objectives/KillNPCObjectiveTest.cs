@@ -83,20 +83,13 @@ public class KillNPCObjectiveTest
 	}
 
 	[TestMethod]
-	public void IndividualCounter_Should_NotThrowInvalidOperationException_When_CountWithoutBeingEnabled()
+	public void IndividualCounter_Should_IgnoreMatchingKills_When_Disabled()
 	{
-		int reqCount = 10;
-		var killNPCQuest = new KillNPCObjective(
-				[
-					NPCID.BlueSlime,
-					NPCID.IceSlime,
-					NPCID.SpikedJungleSlime,
-					NPCID.MotherSlime,
-				], reqCount, false);
-		var npc = new NPC();
-		npc.type = NPCID.BlueSlime;
-		killNPCQuest.CountKill(npc);
-		Assert.IsTrue(true);
+		var objective = new KillNPCObjective([NPCID.BlueSlime], 1, enableIndividualCounter: false);
+
+		objective.CountKill(new NPC { type = NPCID.BlueSlime });
+
+		Assert.AreEqual(0, objective.KilledCount);
 	}
 
 	[TestMethod]

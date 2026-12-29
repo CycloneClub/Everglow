@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using Everglow.Commons.Mechanics;
 using Everglow.SubSpace;
 using Everglow.Yggdrasil;
 using SubworldLibrary;
@@ -7,6 +8,7 @@ using Terraria;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
+using Terraria.ModLoader;
 using Terraria.Utilities;
 
 namespace Everglow.UnitTests.Modules.Yggdrasil;
@@ -15,6 +17,19 @@ namespace Everglow.UnitTests.Modules.Yggdrasil;
 [DoNotParallelize]
 public class YggdrasilOldManSpawnTests
 {
+	public enum WorldKind
+	{
+		MainWorld,
+		Yggdrasil,
+		Room,
+		OtherMod,
+	}
+
+	private sealed class TestMod(string name) : Mod
+	{
+		public override string Name => name;
+	}
+
 	[TestInitialize]
 	public void Initialize()
 	{
@@ -22,20 +37,19 @@ public class YggdrasilOldManSpawnTests
 	}
 
 	[TestMethod]
-	[DataRow(0, false, NetmodeID.SinglePlayer, 1)]
-	[DataRow(1, false, NetmodeID.SinglePlayer, 0)]
-	[DataRow(2, false, NetmodeID.SinglePlayer, 1)]
-	[DataRow(3, false, NetmodeID.SinglePlayer, 0)]
-	[DataRow(0, true, NetmodeID.SinglePlayer, 0)]
-	[DataRow(1, true, NetmodeID.SinglePlayer, 0)]
-	[DataRow(1, false, NetmodeID.Server, 0)]
-	public void TownSpawnSuppressesVanillaArrivalsOnlyInYggdrasil(int world, bool downedSkeletron, int netMode, int expectedOldMen)
+	[DataRow(WorldKind.MainWorld, false, NetmodeID.SinglePlayer, 1)]
+	[DataRow(WorldKind.Yggdrasil, false, NetmodeID.SinglePlayer, 0)]
+	[DataRow(WorldKind.Room, false, NetmodeID.SinglePlayer, 0)]
+	[DataRow(WorldKind.OtherMod, false, NetmodeID.SinglePlayer, 1)]
+	[DataRow(WorldKind.MainWorld, true, NetmodeID.SinglePlayer, 0)]
+	[DataRow(WorldKind.Yggdrasil, true, NetmodeID.SinglePlayer, 0)]
+	[DataRow(WorldKind.Yggdrasil, false, NetmodeID.Server, 0)]
+	public void TownSpawnSuppressesVanillaArrivalsOnlyInEverglowSubworlds(WorldKind world, bool downedSkeletron, int netMode, int expectedOldMen)
 	{
 		var currentWorld = typeof(SubworldSystem).GetField("current", BindingFlags.Static | BindingFlags.NonPublic)!;
 		var spawnCounter = typeof(Main).GetField("checkForSpawns", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)!;
 		var spawn = typeof(Main).GetMethod("UpdateTime_SpawnTownNPCs", BindingFlags.Static | BindingFlags.NonPublic)!;
 		object? oldWorld = currentWorld.GetValue(null);
-		var oldOrigin = RoomWorld.OriginalWorld;
 		object? oldCounter = spawnCounter.GetValue(null);
 		var oldNpcs = Main.npc;
 		var oldPlayers = Main.player;
@@ -52,26 +66,38 @@ public class YggdrasilOldManSpawnTests
 		CreativePowerManager.Initialize();
 		var freezeTime = CreativePowerManager.Instance.GetPower<CreativePowers.FreezeTime>();
 		bool frozen = freezeTime.Enabled;
-		var system = new YggdrasilWorldSystem();
+		var system = new EverglowSystem();
+		var mod = new TestMod("Everglow");
+		var owner = typeof(ModType).GetProperty(nameof(ModType.Mod))!;
+		owner.SetValue(system, mod);
+		Subworld? subworld = world switch
+		{
+			WorldKind.MainWorld => null,
+			WorldKind.Yggdrasil => new YggdrasilWorld(),
+			_ => new RoomWorld(),
+		};
+		if (subworld != null)
+		{
+			owner.SetValue(subworld, world == WorldKind.OtherMod ? new TestMod("OtherMod") : mod);
+		}
+		bool suppressVanilla = world is WorldKind.Yggdrasil or WorldKind.Room;
 		system.Load();
 		try
 		{
 			Assert.IsFalse(frozen, "The spawn test requires world updates to be enabled.");
-			currentWorld.SetValue(null, world switch { 1 => new YggdrasilWorld(), 2 or 3 => new RoomWorld(), _ => null });
-			RoomWorld.OriginalWorld = world == 3 ? new YggdrasilWorld() : null;
+			currentWorld.SetValue(null, subworld);
 			Main.npc = Enumerable.Range(0, Main.maxNPCs + 1).Select(i => new NPC { whoAmI = i }).ToArray();
 			Main.player = Enumerable.Range(0, Main.maxPlayers + 1).Select(_ => (Player)RuntimeHelpers.GetUninitializedObject(typeof(Player))).ToArray();
-			Main.townNPCCanSpawn = new bool[oldCanSpawn.Length];
+			Main.townNPCCanSpawn = new bool[NPCID.Count + 1];
 			Main.townNPCCanSpawn[NPCID.Guide] = true;
+			Main.townNPCCanSpawn[NPCID.Count] = true;
 			Main.BestiaryDB = new BestiaryDatabase();
 			Main.rand = new UnifiedRandom(1);
 			Main.netMode = netMode;
 			Main.dedServ = true;
-			if (world is 2 or 3)
-			{
-				system.OnWorldLoad();
-				Assert.AreEqual(world == 2, Main.townNPCCanSpawn[NPCID.Guide]);
-			}
+			system.OnWorldLoad();
+			Assert.AreEqual(!suppressVanilla, Main.townNPCCanSpawn[NPCID.Guide]);
+			Assert.IsTrue(Main.townNPCCanSpawn[NPCID.Count], "Modded residents must remain eligible.");
 			Main.desiredWorldTilesUpdateRate = 1;
 			Main.dungeonX = 100;
 			Main.dungeonY = 100;
@@ -81,7 +107,7 @@ public class YggdrasilOldManSpawnTests
 			spawn.Invoke(null, null);
 
 			Assert.AreEqual(expectedOldMen, Main.npc.Count(npc => npc.active && npc.type == NPCID.OldMan));
-			if (world is 1 or 3)
+			if (suppressVanilla)
 			{
 				Assert.IsFalse(Main.townNPCCanSpawn.Take(NPCID.Count).Any(eligible => eligible));
 				Assert.AreEqual(0, WorldGen.prioritizedTownNPCType);
@@ -96,7 +122,6 @@ public class YggdrasilOldManSpawnTests
 		{
 			system.Unload();
 			currentWorld.SetValue(null, oldWorld);
-			RoomWorld.OriginalWorld = oldOrigin;
 			spawnCounter.SetValue(null, oldCounter);
 			Main.npc = oldNpcs;
 			Main.player = oldPlayers;

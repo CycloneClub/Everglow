@@ -17,7 +17,7 @@ public class QuestPresentationServiceTest
 {
 	private int _originalNetMode;
 	private int _originalMyPlayer;
-	private Player _originalPlayer;
+	private Player? _originalPlayer;
 
 	private sealed class StubPlayerQuest : PlayerQuestBase
 	{

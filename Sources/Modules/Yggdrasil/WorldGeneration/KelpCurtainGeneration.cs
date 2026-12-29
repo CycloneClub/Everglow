@@ -52,7 +52,9 @@ public class KelpCurtainGeneration
 
 	// 原隧道的首个开挖圆心，Y 与石牢走廊的第一行净空齐平。
 	private static Point DefaultSealTopLeft => new(Main.maxTilesX / 2 - 24, Main.maxTilesY - 1960);
+
 	private static readonly Point PassageOffset = new(250, 5);
+
 	internal static Point ChallengerPassageEntrance => FindSquamousShellTopLeft() + PassageOffset;
 
 	// 客户端按生成时的石牢坐标定位直廊，避免在加载场景时遍历整层查找封印。

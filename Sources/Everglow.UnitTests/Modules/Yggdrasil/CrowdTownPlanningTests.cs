@@ -20,7 +20,15 @@ public class CrowdTownPlanningTests
 {
 	private sealed class CrowdChanceRandom(int roll) : UnifiedRandom(42)
 	{
+		public List<(int Min, int MaxExclusive)> Ranges { get; } = [];
+
 		public override int Next(int maxValue) => maxValue == 100 ? roll : base.Next(maxValue);
+
+		public override int Next(int minValue, int maxValue)
+		{
+			Ranges.Add((minValue, maxValue));
+			return base.Next(minValue, maxValue);
+		}
 	}
 
 	private readonly List<Action> restore = [];
@@ -893,12 +901,14 @@ public class CrowdTownPlanningTests
 				bubbles.Remove(id);
 			}
 		});
-		Main.rand = new CrowdChanceRandom(roll);
+		var random = new CrowdChanceRandom(roll);
+		Main.rand = random;
 		CaptureThreats(77); // PreUpdateNPCs advances to the 120-tick opportunity for seed 42.
 		new TownCrowdSystem().PreUpdateNPCs();
 		var type = first.GetType();
 		type.GetMethod("Update")!.Invoke(first, null);
 		Assert.AreEqual(converses, type.GetProperty("Stage")!.GetValue(first)!.ToString() == "Conversing");
+		Assert.AreEqual(converses, random.Ranges.Contains((8 * 60, 15 * 60 + 1)), "Only conversations roll an 8–15 second duration.");
 		if (!converses)
 		{
 			return;

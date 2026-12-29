@@ -289,16 +289,15 @@ public class YggdrasilVanillaEventTests
 			writer.Write((byte)42);
 		}
 		stream.Position = 3;
-		var reader = new BinaryReader(stream);
-		using (reader)
-		{
-			byte message = MessageID.SpawnBossUseLicenseStartEvent;
-			Assert.AreEqual(rejected, CreateSystem().HijackGetData(ref message, ref reader, 0));
-			Assert.AreEqual(3L, stream.Position, "Later packet handlers must see the same payload position.");
-			Assert.AreEqual((short)0, reader.ReadInt16());
-			Assert.AreEqual((short)summon, reader.ReadInt16());
-			Assert.AreEqual((byte)42, reader.ReadByte());
-		}
+		using var originalReader = new BinaryReader(stream);
+		var reader = originalReader;
+		byte message = MessageID.SpawnBossUseLicenseStartEvent;
+		Assert.AreEqual(rejected, CreateSystem().HijackGetData(ref message, ref reader, 0));
+		Assert.AreSame(originalReader, reader);
+		Assert.AreEqual(3L, stream.Position, "Later packet handlers must see the same payload position.");
+		Assert.AreEqual((short)0, reader.ReadInt16());
+		Assert.AreEqual((short)summon, reader.ReadInt16());
+		Assert.AreEqual((byte)42, reader.ReadByte());
 	}
 
 	private static ModSystem CreateSystem() => new YggdrasilWorldSystem();

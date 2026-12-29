@@ -67,8 +67,9 @@ public class SubworldSpawnRuleTests
 			cursor.GotoNext(i => i.MatchLdsfld<NPC>("defaultSpawnRate"), i => i.MatchStsfld<NPC>("spawnRate"));
 			var start = cursor.MarkLabel();
 			cursor.GotoNext(i => i.MatchLdsfld<Main>(nameof(Main.eclipse)));
-			ILLabel end = null!;
+			ILLabel? end = null;
 			cursor.GotoNext(i => i.MatchBrfalse(out end));
+			Assert.IsNotNull(end);
 			cursor.Goto(end.Target, MoveType.AfterLabel);
 			cursor.EmitRet();
 			cursor.Index = 0;

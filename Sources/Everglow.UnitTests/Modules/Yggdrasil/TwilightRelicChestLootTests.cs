@@ -139,7 +139,7 @@ public class TwilightRelicChestLootTests
 		Assert.IsTrue(assignments.Count > 1, "Secondary rewards must not be tied to fixed themes.");
 	}
 
-	[DataTestMethod]
+	[TestMethod]
 	[DataRow(false)]
 	[DataRow(true)]
 	public void MissingOrOccupiedThemeChestCannotSilentlyOmitRewards(bool occupied)

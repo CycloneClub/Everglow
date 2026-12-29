@@ -189,7 +189,6 @@ public class TemporaryCombatPlatform_Subtile : ModTile
 		tile.HasTile = false;
 		tile.TileType = TileID.Dirt;
 		tile.ClearTile();
-
 	}
 
 	public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)

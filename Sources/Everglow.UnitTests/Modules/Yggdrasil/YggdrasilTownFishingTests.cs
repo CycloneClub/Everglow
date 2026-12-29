@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Reflection;
 using Everglow.Yggdrasil;
+using Everglow.Yggdrasil.WorldGeneration;
 using Everglow.Yggdrasil.YggdrasilTown;
 using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Fishing;
@@ -47,6 +48,7 @@ public class YggdrasilTownFishingTests
 		SetItem<LampWoodCrate_Item>();
 		SetItem<TwilightCrate_Item>();
 		SetItem<UrbanCrate_Item>();
+		SetItem<TownSupplyCrate_Item>();
 		SetItem<GrassCarp>();
 		SetItem<Filefish>();
 		SetItem<Duskfin>();
@@ -122,7 +124,7 @@ public class YggdrasilTownFishingTests
 		Assert.AreEqual(ItemID.Seaweed, Catch(new FishingAttempt { veryrare = true }, ItemID.Seaweed));
 		Assert.AreEqual(ItemID.Bass, Catch(new FishingAttempt { common = true, inLava = true }));
 		Assert.AreEqual(ItemID.Bass, Catch(new FishingAttempt { common = true, inHoney = true }));
-		Assert.AreEqual(ItemID.WoodenCrate, Catch(new FishingAttempt { crate = true }, ItemID.WoodenCrate));
+		Assert.AreEqual(ItemID.SpecularFish, Catch(new FishingAttempt { common = true }, ItemID.SpecularFish));
 		Assert.AreEqual(ItemID.Bass, Catch(new FishingAttempt { rare = true, questFish = ItemID.Bass }));
 		Assert.AreEqual(ItemID.ZephyrFish, Catch(new FishingAttempt { uncommon = true, veryrare = true }, ItemID.ZephyrFish));
 		Assert.AreEqual(ItemID.GoldenCarp, Catch(new FishingAttempt { rare = true, legendary = true }, ItemID.GoldenCarp));
@@ -132,11 +134,20 @@ public class YggdrasilTownFishingTests
 	}
 
 	[TestMethod]
-	public void OutsideTargetBiomesOrYggdrasil_LeavesCatchUnchanged()
+	public void OutsideTargetBiomes_BassReplacementDependsOnHeightLevel()
 	{
-		Assert.AreEqual(ItemID.Bass, Catch(new FishingAttempt { common = true }));
+		Main.rand = new SuccessfulRollRandom();
+		Assert.AreEqual(ItemID.SpecularFish, Catch(new FishingAttempt { common = true, heightLevel = 1 }));
+		Assert.AreEqual(ItemID.Bass, Catch(new FishingAttempt { common = true, heightLevel = 2 }));
+	}
+
+	[TestMethod]
+	public void OutsideYggdrasil_LeavesShallowAndRegionalCatchesUnchanged()
+	{
+		Main.rand = new SuccessfulRollRandom();
 		biomeFlags[2] = true;
 		CurrentSubworld.SetValue(null, null);
+		Assert.AreEqual(ItemID.Bass, Catch(new FishingAttempt { common = true, heightLevel = 1 }));
 		Assert.AreEqual(ItemID.Bass, Catch(new FishingAttempt { rare = true }));
 	}
 
@@ -144,9 +155,11 @@ public class YggdrasilTownFishingTests
 	[DataRow(0)]
 	[DataRow(1)]
 	[DataRow(2)]
-	public void RareCrates_UseRegionalCratesAndPreserveLowerTiers(int biome)
+	public void RareCrates_AreRegionalAndLowerTiersDependOnTownLayer(int biome)
 	{
 		biomeFlags[biome] = true;
+		int boundary = YggdrasilWorldGeneration.Layer1To2BoundaryY * 16;
+		fishingPlayer.Player.Center = new Vector2(0, boundary - 1);
 		int expected = biome switch
 		{
 			1 => ModContent.ItemType<LampWoodCrate_Item>(),
@@ -157,6 +170,16 @@ public class YggdrasilTownFishingTests
 		Assert.AreEqual(ItemID.WoodenCrate, Catch(new FishingAttempt { crate = true }, ItemID.WoodenCrate));
 		Assert.AreEqual(ItemID.IronCrate, Catch(new FishingAttempt { crate = true, uncommon = true }, ItemID.IronCrate));
 		Assert.AreEqual(ItemID.JungleFishingCrate, Catch(new FishingAttempt { crate = true, rare = true, inLava = true }, ItemID.JungleFishingCrate));
+
+		fishingPlayer.Player.Center = new Vector2(0, boundary);
+		Assert.AreEqual(expected, Catch(new FishingAttempt { crate = true, rare = true }, ItemID.JungleFishingCrate));
+		Assert.AreEqual(ModContent.ItemType<TownSupplyCrate_Item>(), Catch(new FishingAttempt { crate = true }, ItemID.WoodenCrate));
+		Assert.AreEqual(ModContent.ItemType<TownSupplyCrate_Item>(), Catch(new FishingAttempt { crate = true, uncommon = true }, ItemID.IronCrate));
+	}
+
+	private sealed class SuccessfulRollRandom : UnifiedRandom
+	{
+		public override int Next(int maxValue) => 0;
 	}
 
 	private int Catch(FishingAttempt attempt, int item = ItemID.Bass, int npc = -1)

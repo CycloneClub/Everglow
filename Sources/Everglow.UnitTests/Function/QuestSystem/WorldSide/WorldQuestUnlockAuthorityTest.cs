@@ -45,7 +45,7 @@ public class WorldQuestUnlockAuthorityTest
 		CurrentWorld.SetValue(null, oldWorld);
 	}
 
-	[DataTestMethod]
+	[TestMethod]
 	[DataRow(NetmodeID.SinglePlayer, false)]
 	[DataRow(NetmodeID.MultiplayerClient, false)]
 	[DataRow(NetmodeID.MultiplayerClient, true)]
@@ -63,7 +63,7 @@ public class WorldQuestUnlockAuthorityTest
 		Assert.HasCount(1, quest.ActiveObjectives);
 	}
 
-	[DataTestMethod]
+	[TestMethod]
 	[DataRow(NetmodeID.MultiplayerClient, false)]
 	[DataRow(NetmodeID.MultiplayerClient, true)]
 	[DataRow(NetmodeID.Server, true)]
@@ -79,7 +79,7 @@ public class WorldQuestUnlockAuthorityTest
 		Assert.IsEmpty(quest.ActiveObjectives);
 	}
 
-	[DataTestMethod]
+	[TestMethod]
 	[DataRow(NetmodeID.SinglePlayer)]
 	[DataRow(NetmodeID.Server)]
 	public void AuthoritativeManagerEvaluatesUnlockCondition(int netMode)
