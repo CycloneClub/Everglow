@@ -204,7 +204,6 @@ public class HangingTileAdjustingHelper : Visual
 				return;
 			}
 		}
-		base.Update();
 	}
 
 	public bool RotatedClockwise()

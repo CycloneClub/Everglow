@@ -9,6 +9,7 @@ public class GlowWoodBookcase : ModTile
 {
 	public override void SetStaticDefaults()
 	{
+		AddMapEntry(new Color(69, 36, 78), ModContent.GetInstance<Items.Furnitures.GlowWoodBookcase>().DisplayName);
 		// Properties
 		Main.tileTable[Type] = true;
 		Main.tileSolidTop[Type] = true;
@@ -46,6 +47,5 @@ public class GlowWoodBookcase : ModTile
 
 		Texture2D tex = ModAsset.GlowWoodBookcaseGlow.Value;
 		spriteBatch.Draw(tex, new Vector2(i * 16, j * 16) - Main.screenPosition + zero, new Rectangle(tile.TileFrameX, tile.TileFrameY, 16, 16), new Color(0.2f, 0.2f, 0.2f, 0), 0, new Vector2(0), 1, SpriteEffects.None, 0);
-		base.PostDraw(i, j, spriteBatch);
 	}
 }

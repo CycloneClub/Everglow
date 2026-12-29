@@ -1,6 +1,5 @@
 using Everglow.Myth.Common;
 using Everglow.Myth.OmniElementItems;
-using Terraria.DataStructures;
 
 namespace Everglow.Myth.OmniElementItems.Projectiles;
 
@@ -88,7 +87,7 @@ internal class LilyHarpProj : ModProjectile// , IWarpProjectile
 
 		player.SetCompositeArmFront(true, PCAS, -player.direction + player.itemTime / 90f * -player.direction);
 
-		if (player.itemTime is >= 25 and <= 65)
+		if (Projectile.owner == Main.myPlayer && player.itemTime is >= 25 and <= 65 && player.HeldItem.type == ModContent.ItemType<LilyHarp>())
 		{
 			if (player.itemTime % 4 == 0)
 			{
@@ -96,7 +95,7 @@ internal class LilyHarpProj : ModProjectile// , IWarpProjectile
 				Vector2 v0 = new Vector2(0, -10).RotatedBy(Rot * player.direction);
 				v0.Y *= player.gravDir;
 
-				Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, v0, ModContent.ProjectileType<LilyHarpNote>(), player.HeldItem.damage, player.HeldItem.knockBack, player.whoAmI, Main.rand.Next(4), -1);
+				Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), Projectile.Center, v0, ModContent.ProjectileType<LilyHarpNote>(), player.GetWeaponDamage(player.HeldItem), player.GetWeaponKnockback(player.HeldItem), player.whoAmI, Main.rand.Next(4), -1);
 			}
 		}
 	}
@@ -372,8 +371,4 @@ internal class LilyHarpProj : ModProjectile// , IWarpProjectile
 
 internal class LilyHarpOwner : ModPlayer
 {
-	public override void ModifyDrawInfo(ref PlayerDrawSet drawInfo)
-	{
-		base.ModifyDrawInfo(ref drawInfo);
-	}
 }

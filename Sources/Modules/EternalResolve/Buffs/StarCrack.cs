@@ -24,6 +24,5 @@ public class StarCrackPlayer : ModPlayer
 			modifiers.CritDamage *= 2.64f;
 			Player.ClearBuff(ModContent.BuffType<StarCrack>());
 		}
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 }

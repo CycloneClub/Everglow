@@ -1,4 +1,4 @@
-using Everglow.Commons.Utilities.BackgroundHelper;
+using Everglow.Commons.Mechanics.CustomBackground;
 using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Background;
@@ -10,7 +10,7 @@ public class MidnightBayou_Close : BackgroundSlideBase
 		base.SetDefaults();
 		Texture = ModAsset.MidnightBayou_Close.Value;
 		Distance = 6f;
-		UseColorStyle = 2;
+		UseColorStyle = BackgroundColorStyle.White;
 		Shader = Effects.XWrap_YClamp_Shader;
 	}
 

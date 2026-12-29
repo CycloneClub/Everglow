@@ -107,8 +107,6 @@ public class Fevens_EnchantingSmash_Explosion : ModProjectile
 		return false;
 	}
 
-	public override void OnHitPlayer(Player target, Player.HurtInfo info) => base.OnHitPlayer(target, info);
-
 	public override void AI()
 	{
 		Lighting.AddLight(Projectile.Center, new Vector3(1f, 0.3f, 2f) * Projectile.timeLeft);
@@ -178,7 +176,7 @@ public class Fevens_EnchantingSmash_Explosion : ModProjectile
 				new Vertex2D(Projectile.Center + move + normalize - Main.screenPosition, shadow, new Vector3(endCoordY, 0, 0)),
 				new Vertex2D(Projectile.Center + move - normalize - Main.screenPosition, shadow, new Vector3(endCoordY, 1, 0)),
 			};
-			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Star2_black.Value;
+			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Star2_Black.Value;
 			if (bars.Count > 3)
 			{
 				Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars.ToArray(), 0, bars.Count - 2);

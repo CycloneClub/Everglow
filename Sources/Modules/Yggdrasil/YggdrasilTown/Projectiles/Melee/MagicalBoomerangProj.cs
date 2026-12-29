@@ -1,5 +1,5 @@
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
+using Terraria.Audio;
 using Terraria.WorldBuilding;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Melee;
@@ -53,15 +53,15 @@ public class MagicalBoomerangProj : ModProjectile
 		return false;
 	}
 
-	public override void OnSpawn(IEntitySource source)
-	{
-	}
-
 	public override void AI()
 	{
 		Player player = Main.player[Projectile.owner];
 		Timer++;
 		Projectile.rotation += 0.3f;
+		if (Timer % 8 == 1)
+		{
+			SoundEngine.PlaySound(SoundID.Item7, Projectile.Center);
+		}
 		if (!Returning && Timer > 60)
 		{
 			Returning = true;
@@ -80,6 +80,7 @@ public class MagicalBoomerangProj : ModProjectile
 		}
 		if (Timer > 5 && Main.mouseLeft && Main.mouseLeftRelease)
 		{
+			SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.55f, Pitch = 0.35f }, Projectile.Center);
 			Projectile.Kill();
 			float speed = 13f;
 			Vector2 startVel = new Vector2(0, 1).RotatedByRandom(MathHelper.TwoPi) * speed;
@@ -156,17 +157,14 @@ public class MagicalBoomerangProj : ModProjectile
 			};
 			Ins.VFXManager.Add(dustVFX);
 		}
-		base.OnHitNPC(target, hit, damageDone);
 	}
-
-	public override void OnKill(int timeLeft) => base.OnKill(timeLeft);
 
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Texture2D boomerang = ModAsset.MagicalBoomerangProj.Value;
-		Texture2D boomerangGlow = ModAsset.MagicalBoomerangProj_glow.Value;
-		Texture2D shape = ModAsset.MagicalBoomerangProj_shape.Value;
-		Texture2D bloom = ModAsset.MagicalBoomerangProj_bloom.Value;
+		Texture2D boomerangGlow = ModAsset.MagicalBoomerangProj_Glow.Value;
+		Texture2D shape = ModAsset.MagicalBoomerangProj_Shape.Value;
+		Texture2D bloom = ModAsset.MagicalBoomerangProj_Bloom.Value;
 		Main.EntitySpriteDraw(boomerang, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation, boomerang.Size() * 0.5f, Projectile.scale, SpriteEffects.None, 0);
 		Main.EntitySpriteDraw(boomerangGlow, Projectile.Center - Main.screenPosition, null, new Color(0.3f, 0.7f, 1f, 0), Projectile.rotation, boomerangGlow.Size() * 0.5f, Projectile.scale, SpriteEffects.None, 0);
 

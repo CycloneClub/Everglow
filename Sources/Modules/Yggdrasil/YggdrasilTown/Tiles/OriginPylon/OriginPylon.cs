@@ -51,7 +51,6 @@ public class OriginPylon : ModTile, ISceneTile
 		r = 10f;
 		g = 10f;
 		b = 10f;
-		base.ModifyLight(i, j, ref r, ref g, ref b);
 	}
 
 	public override bool CanExplode(int i, int j)
@@ -62,7 +61,6 @@ public class OriginPylon : ModTile, ISceneTile
 	public override void NumDust(int i, int j, bool fail, ref int num)
 	{
 		num = 0;
-		base.NumDust(i, j, fail, ref num);
 	}
 
 	public override bool CanKillTile(int i, int j, ref bool blockDamaged)

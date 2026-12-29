@@ -86,8 +86,6 @@ public class ActivatedJellyGlandMinion : ModProjectile
 
 	public override bool? CanCutTiles() => true;
 
-	public override bool MinionContactDamage() => false;
-
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI) => behindNPCsAndTiles.Add(index);
 
 	public override void AI()
@@ -115,7 +113,7 @@ public class ActivatedJellyGlandMinion : ModProjectile
 	private void BaseMinionAI()
 	{
 		// Update frame
-		if (Main.time % 10 == 0)
+		if (Main.timeForVisualEffects % 10 == 0)
 		{
 			Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Projectile.type];
 		}
@@ -293,8 +291,6 @@ public class ActivatedJellyGlandMinion : ModProjectile
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		modifiers.FinalDamage *= 0.15f;
-
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public override bool PreDraw(ref Color lightColor)
@@ -302,8 +298,8 @@ public class ActivatedJellyGlandMinion : ModProjectile
 		float glowStrength = HasTarget ? 1f : 0.4f;
 
 		Texture2D textureMain = ModAsset.JellyBall.Value;
-		Texture2D textureGlow = ModAsset.JellyBall_glow.Value;
-		Texture2D textureBloom = ModAsset.JellyBall_bloom.Value;
+		Texture2D textureGlow = ModAsset.JellyBall_Glow.Value;
+		Texture2D textureBloom = ModAsset.JellyBall_Bloom.Value;
 
 		Color drawColor = Lighting.GetColor(Projectile.Center.ToTileCoordinates());
 		int frameWidth = textureMain.Width / 2;

@@ -33,7 +33,12 @@ public class TwilightRelicChestLootTests
 		var chests = Main.chest;
 		var random = WorldGen._genRand;
 		bool basicChest = TileID.Sets.BasicChest[TileID.Containers];
-		restore.Add(() => { Main.chest = chests; WorldGen._genRand = random; TileID.Sets.BasicChest[TileID.Containers] = basicChest; });
+		restore.Add(() =>
+		{
+			Main.chest = chests;
+			WorldGen._genRand = random;
+			TileID.Sets.BasicChest[TileID.Containers] = basicChest;
+		});
 		TileID.Sets.BasicChest[TileID.Containers] = true;
 		Main.chest = new Chest[7];
 		SetItem<WiltedForestLamp>(Primary[0]);
@@ -56,8 +61,8 @@ public class TwilightRelicChestLootTests
 		SetItem<ScalePotion>(ItemID.IronskinPotion);
 		SetItem<RuinTorch_Item>(ItemID.Torch);
 		SetItem<StoneJavelin>(ItemID.Javelin);
-		SetItem<NylonRope>(ItemID.Rope);
-		SetItem<YggdrasilAmber>(ItemID.Amber);
+		SetItem<NylonRope_Item>(ItemID.Rope);
+		SetItem<Eldamber>(ItemID.Amber);
 		SetItem<CyanVineOre>(ItemID.CopperOre);
 		for (int i = 0; i < 6; i++)
 		{
@@ -67,7 +72,12 @@ public class TwilightRelicChestLootTests
 			var tile = Main.tile[x, y];
 			ushort type = tile.TileType;
 			var state = tile.Get<TileWallWireStateData>();
-			restore.Add(() => { var saved = Main.tile[x, y]; saved.TileType = type; saved.Get<TileWallWireStateData>() = state; });
+			restore.Add(() =>
+			{
+				var saved = Main.tile[x, y];
+				saved.TileType = type;
+				saved.Get<TileWallWireStateData>() = state;
+			});
 			tile.HasTile = true;
 			tile.TileType = TileID.Containers;
 			Main.chest[i] = new Chest { x = x, y = y };
@@ -129,7 +139,7 @@ public class TwilightRelicChestLootTests
 		Assert.IsTrue(assignments.Count > 1, "Secondary rewards must not be tied to fixed themes.");
 	}
 
-	[DataTestMethod]
+	[TestMethod]
 	[DataRow(false)]
 	[DataRow(true)]
 	public void MissingOrOccupiedThemeChestCannotSilentlyOmitRewards(bool occupied)
@@ -143,7 +153,7 @@ public class TwilightRelicChestLootTests
 		{
 			Main.chest[0] = null!;
 		}
-		var error = Assert.ThrowsException<TargetInvocationException>(Fill);
+		var error = Assert.Throws<TargetInvocationException>(Fill);
 		Assert.IsInstanceOfType<InvalidOperationException>(error.InnerException);
 	}
 
@@ -152,7 +162,7 @@ public class TwilightRelicChestLootTests
 	{
 		WorldGen._genRand = new UnifiedRandom(1);
 		rooms.Remove(new Point(1, 0));
-		var error = Assert.ThrowsException<TargetInvocationException>(Fill);
+		var error = Assert.Throws<TargetInvocationException>(Fill);
 		Assert.IsInstanceOfType<InvalidOperationException>(error.InnerException);
 	}
 }

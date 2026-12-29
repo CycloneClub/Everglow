@@ -160,6 +160,5 @@ public class JellyBall_Electric_Explosion : ModProjectile
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		modifiers.HitDirectionOverride = target.Center.X > Projectile.Center.X ? 1 : -1;
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 }

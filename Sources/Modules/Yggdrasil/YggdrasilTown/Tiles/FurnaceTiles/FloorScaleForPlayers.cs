@@ -58,7 +58,6 @@ public class FloorScaleForPlayers : ModTile
 				YggdrasilTownFurnaceSystem.CurrentScore = 0;
 			}
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public override bool CanExplode(int i, int j) => false;

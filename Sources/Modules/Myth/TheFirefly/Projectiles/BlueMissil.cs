@@ -9,7 +9,6 @@ public class BlueMissil : ModProjectile
 
 	public override void SetStaticDefaults()
 	{
-		// base.DisplayName.SetDefault("蓝鳞粉");
 		Main.projFrames[Projectile.type] = 3;
 	}
 
@@ -54,10 +53,6 @@ public class BlueMissil : ModProjectile
 		}
 		int num90 = Dust.NewDust(Projectile.position - new Vector2(8), Projectile.width, Projectile.height, ModContent.DustType<Dusts.BlueGlow>(), 0f, 0f, 100, default, Main.rand.NextFloat(0.7f, 3.9f));
 		Main.dust[num90].velocity = Projectile.velocity * 0.8f;
-	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
 	}
 
 	public override void OnKill(int timeLeft)

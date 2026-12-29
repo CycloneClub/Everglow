@@ -10,7 +10,7 @@ public class SquamousCore : ModItem
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.PermanentBoosters;
 
-	public static readonly int SquamousCoreMax = 1;
+	public static readonly int MaxUse = 1;
 	public static readonly int SquamousCoreLife = 30;
 
 	public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(30, 1);
@@ -30,6 +30,8 @@ public class SquamousCore : ModItem
 		Item.maxStack = Item.CommonMaxStack;
 		Item.useStyle = ItemUseStyleID.EatFood;
 	}
+
+	public override bool CanUseItem(Player player) => player.GetModPlayer<YggdrasilPlayer>().ConsumedSquamousCore < MaxUse;
 
 	public override bool? UseItem(Player player) => player.GetModPlayer<YggdrasilPlayer>().UseSquamousCore();
 }

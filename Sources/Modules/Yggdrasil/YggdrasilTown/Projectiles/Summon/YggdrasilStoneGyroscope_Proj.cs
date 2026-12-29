@@ -141,7 +141,7 @@ public class YggdrasilStoneGyroscope_Proj : GyroscopeProjectile
 		}
 		else
 		{
-			float targetRot = (1.5f - Power / 100f) * MathF.Sin((float)Main.time * 0.24f + Projectile.whoAmI);
+			float targetRot = (1.5f - Power / 100f) * MathF.Sin((float)Main.timeForVisualEffects * 0.24f + Projectile.whoAmI);
 			Projectile.rotation = targetRot * 0.1f + Projectile.rotation * 0.9f;
 		}
 	}
@@ -226,7 +226,7 @@ public class YggdrasilStoneGyroscope_Proj : GyroscopeProjectile
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Texture2D texture = ModAsset.YggdrasilStoneGyroscope_Proj.Value;
-		Texture2D textureGlow = ModAsset.YggdrasilStoneGyroscope_Proj_glow.Value;
+		Texture2D textureGlow = ModAsset.YggdrasilStoneGyroscope_Proj_Glow.Value;
 		var frame = new Rectangle(32 * Projectile.frame, 0, 32, 32);
 		if (Projectile.frame >= 4)
 		{

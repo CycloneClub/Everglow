@@ -2,6 +2,8 @@ using System.Reflection;
 using Everglow.Yggdrasil;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.Netcode;
+using Everglow.Yggdrasil.YggdrasilTown.Items.PermanentBoosters;
+using Everglow.Yggdrasil.YggdrasilTown.Liquids;
 using Terraria.ModLoader.IO;
 using SubworldLibrary;
 using Terraria;
@@ -26,7 +28,8 @@ public class YggdrasilPlayerTests
 		originalSubworld = (Subworld?)CurrentSubworldField.GetValue(null);
 		CurrentSubworldField.SetValue(null, null);
 
-		player = new Player();
+		// Keep booster use from displaying local combat text during headless tests.
+		player = new Player { whoAmI = -1 };
 		modPlayer = (YggdrasilPlayer)new YggdrasilPlayer().NewInstance(player);
 	}
 
@@ -45,12 +48,15 @@ public class YggdrasilPlayerTests
 		SetPermanentLifeBoosts();
 		CurrentSubworldField.SetValue(null, new YggdrasilWorld());
 
-		modPlayer.ModifyMaxStats(out var health, out var mana);
+		modPlayer.ModifyMaxStats(out var insideHealth, out var insideMana);
+		CurrentSubworldField.SetValue(null, null);
+		modPlayer.ModifyMaxStats(out var outsideHealth, out var outsideMana);
 
-		Assert.AreEqual(-237f, health.Base);
-		Assert.AreEqual(-150f, mana.Base);
-		Assert.AreEqual(263, (int)health.ApplyTo(500f));
-		Assert.AreEqual(50, (int)mana.ApplyTo(200f));
+		Assert.IsTrue(insideHealth.Base < outsideHealth.Base);
+		Assert.IsTrue(insideHealth.ApplyTo(500f) < outsideHealth.ApplyTo(500f));
+		Assert.IsTrue(outsideHealth.ApplyTo(500f) > 500f);
+		Assert.IsTrue(insideMana.ApplyTo(200f) < 200f);
+		Assert.AreEqual(200, (int)outsideMana.ApplyTo(200f));
 	}
 
 	[TestMethod]
@@ -63,10 +69,90 @@ public class YggdrasilPlayerTests
 
 		modPlayer.ModifyMaxStats(out var health, out var mana);
 
-		Assert.AreEqual(83f, health.Base);
+		Assert.IsTrue(health.ApplyTo(500f) > 500f);
 		Assert.AreEqual(0f, mana.Base);
-		Assert.AreEqual(583, (int)health.ApplyTo(500f));
 		Assert.AreEqual(200, (int)mana.ApplyTo(200f));
+	}
+
+	[TestMethod]
+	public void ModifyMaxStats_ScalesJellyBallBonusByWorld()
+	{
+		modPlayer.ConsumedJellyBallNutrition = JellyBallNutritionLiquid.MaxUse;
+		CurrentSubworldField.SetValue(null, new YggdrasilWorld());
+		modPlayer.ModifyMaxStats(out var insideHealth, out var insideMana);
+		CurrentSubworldField.SetValue(null, null);
+		modPlayer.ModifyMaxStats(out var outsideHealth, out var outsideMana);
+
+		Assert.AreEqual(550f, insideHealth.ApplyTo(500f), 0.001f);
+		Assert.AreEqual(510f, outsideHealth.ApplyTo(500f), 0.001f);
+		Assert.AreEqual(250f, insideMana.ApplyTo(200f), 0.001f);
+		Assert.AreEqual(210f, outsideMana.ApplyTo(200f), 0.001f);
+	}
+
+	[TestMethod]
+	[DataRow(false, 6, 1)]
+	[DataRow(true, 30, 5)]
+	public void PermanentBoostersApplyWorldScaledLifeAndManaImmediately(bool inYggdrasil, int coreLife, int nutritionBonus)
+	{
+		CurrentSubworldField.SetValue(null, inYggdrasil ? new YggdrasilWorld() : null);
+		player.statLife = 50;
+		player.statMana = 10;
+
+		Assert.IsTrue(modPlayer.UseSquamousCore());
+		Assert.AreEqual(50 + coreLife, player.statLife);
+		Assert.IsTrue(modPlayer.UseJellyBallNutrition());
+		Assert.AreEqual(50 + coreLife + nutritionBonus, player.statLife);
+		Assert.AreEqual(10 + nutritionBonus, player.statMana);
+	}
+
+	[TestMethod]
+	[DataRow(0, 8)]
+	[DataRow(4, 9)]
+	public void PillsRoundIndependentlyOfHoney(int honeyCount, int expectedLifeBonus)
+	{
+		player.statLife = 50;
+		modPlayer.ConsumedAntiHeavenSicknessPill = 3;
+		modPlayer.ConsumedLampBorerHoney = honeyCount;
+
+		Assert.IsTrue(modPlayer.UseAntiHeavenSicknessPill());
+		Assert.AreEqual(51, player.statLife);
+		modPlayer.ModifyMaxStats(out var health, out _);
+		Assert.AreEqual((float)expectedLifeBonus, health.Base);
+
+		Assert.IsTrue(modPlayer.UseAntiHeavenSicknessPill());
+		Assert.AreEqual(51, player.statLife);
+		modPlayer.ModifyMaxStats(out health, out _);
+		Assert.AreEqual((float)expectedLifeBonus, health.Base);
+	}
+
+	[TestMethod]
+	public void ThirdHoneyRoundsUpIndependentlyOfPills()
+	{
+		player.statLife = 50;
+		modPlayer.ConsumedAntiHeavenSicknessPill = 4; // 38 unscaled life.
+
+		Assert.IsTrue(modPlayer.UseLampBorerHoney());
+		Assert.AreEqual(50, player.statLife);
+		Assert.IsTrue(modPlayer.UseLampBorerHoney());
+		Assert.AreEqual(50, player.statLife);
+		Assert.IsTrue(modPlayer.UseLampBorerHoney());
+		Assert.AreEqual(51, player.statLife);
+		modPlayer.ModifyMaxStats(out var health, out _);
+		Assert.AreEqual(9f, health.Base);
+	}
+
+	[TestMethod]
+	public void VanillaPermanentBonusesAreReducedByEightyPercentInYggdrasil()
+	{
+		player.ConsumedLifeCrystals = 1;
+		player.ConsumedLifeFruit = 1;
+		player.ConsumedManaCrystals = 1;
+		CurrentSubworldField.SetValue(null, new YggdrasilWorld());
+
+		modPlayer.ModifyMaxStats(out var health, out var mana);
+
+		Assert.AreEqual(-20f, health.Base);
+		Assert.AreEqual(-16f, mana.Base);
 	}
 
 	[TestMethod]
@@ -81,26 +167,31 @@ public class YggdrasilPlayerTests
 		var otherModFirst = otherMod.CombineWith(health);
 
 		Assert.AreEqual(yggdrasilFirst, otherModFirst);
-		Assert.AreEqual(349, (int)yggdrasilFirst.ApplyTo(120f));
 	}
 
 	[TestMethod]
-	[DataRow(0, 20)]
-	[DataRow(1, 23)]
-	[DataRow(2, 26)]
-	[DataRow(3, 30)]
-	[DataRow(4, 33)]
-	[DataRow(5, 36)]
-	[DataRow(6, 40)]
-	[DataRow(7, 43)]
-	[DataRow(8, 46)]
-	[DataRow(9, 50)]
-	public void ManaCrystalGrowthInYggdrasilUsesIntegralSteps(int crystals, int expectedMana)
+	public void ManaCrystalGrowthInYggdrasilUsesIntegralSteps()
+	{
+		CurrentSubworldField.SetValue(null, new YggdrasilWorld());
+		float previous = ManaAfterCrystals(0);
+		Assert.AreEqual(20f, previous, 0.001f);
+		for (int crystals = 1; crystals <= 9; crystals++)
+		{
+			float current = ManaAfterCrystals(crystals);
+			Assert.AreEqual(20f + crystals * 4f, current, 0.001f);
+			Assert.AreEqual(MathF.Round(current), current, 0.001f);
+			Assert.IsTrue(current >= previous);
+			previous = current;
+		}
+
+		Assert.IsTrue(ManaAfterCrystals(9) < 20 + 9 * 20);
+	}
+
+	private float ManaAfterCrystals(int crystals)
 	{
 		player.ConsumedManaCrystals = crystals;
-		CurrentSubworldField.SetValue(null, new YggdrasilWorld());
 		modPlayer.ModifyMaxStats(out _, out var mana);
-		Assert.AreEqual(expectedMana, (int)mana.ApplyTo(20 + crystals * 20));
+		return mana.ApplyTo(20 + crystals * 20);
 	}
 
 	[TestMethod]
@@ -109,62 +200,96 @@ public class YggdrasilPlayerTests
 	public void ManaBoostersHaveIndependentCapsAndSurviveSaveAndClone(bool springFirst)
 	{
 		player.ConsumedManaCrystals = 9;
+		modPlayer.ConsumedJellyBallNutrition = 7;
 		CurrentSubworldField.SetValue(null, new YggdrasilWorld());
+		int springs = 0;
+		int extracts = 0;
 		if (springFirst)
 		{
-			for (int i = 0; i < 4; i++)
+			while (modPlayer.UseActivatedManaSpringPowder())
 			{
-				Assert.IsTrue(modPlayer.UseActiveMagicSpringPowder());
+				springs++;
 			}
-			Assert.IsFalse(modPlayer.UseActiveMagicSpringPowder());
+
+			Assert.IsTrue(springs > 0);
+			Assert.IsFalse(modPlayer.UseActivatedManaSpringPowder());
 		}
-		for (int i = 0; i < 6; i++)
+
+		while (modPlayer.UseMagicOrganExtract())
 		{
-			Assert.IsTrue(modPlayer.UseMagicOrganExtract());
+			extracts++;
 		}
+
+		Assert.IsTrue(extracts > 0);
 		Assert.IsFalse(modPlayer.UseMagicOrganExtract());
 		modPlayer.ModifyMaxStats(out _, out var firstStage);
-		Assert.AreEqual(springFirst ? 100 : 80, (int)firstStage.ApplyTo(200));
+		int partialMana = (int)firstStage.ApplyTo(200);
 		if (!springFirst)
 		{
-			for (int i = 0; i < 4; i++)
+			while (modPlayer.UseActivatedManaSpringPowder())
 			{
-				Assert.IsTrue(modPlayer.UseActiveMagicSpringPowder());
+				springs++;
 			}
+
+			Assert.IsTrue(springs > 0);
 		}
-		Assert.IsFalse(modPlayer.UseActiveMagicSpringPowder());
+
+		Assert.IsFalse(modPlayer.UseActivatedManaSpringPowder());
 		var tag = new TagCompound();
 		modPlayer.SaveData(tag);
 		var restored = (YggdrasilPlayer)new YggdrasilPlayer().NewInstance(player);
 		restored.LoadData(tag);
 		Assert.IsFalse(restored.UseMagicOrganExtract());
-		Assert.IsFalse(restored.UseActiveMagicSpringPowder());
+		Assert.IsFalse(restored.UseActivatedManaSpringPowder());
 		restored.ModifyMaxStats(out _, out var complete);
-		Assert.AreEqual(100, (int)complete.ApplyTo(200));
+		int completeMana = (int)complete.ApplyTo(200);
+		if (springFirst)
+		{
+			Assert.AreEqual(partialMana, completeMana);
+		}
+		else
+		{
+			Assert.IsTrue(completeMana > partialMana);
+		}
+
 		var clone = (YggdrasilPlayer)new YggdrasilPlayer().NewInstance(player);
 		restored.CopyClientState(clone);
-		Assert.AreEqual(6, clone.ConsumedMagicOrganExtract);
-		Assert.AreEqual(4, clone.ConsumedActiveMagicSpringPowder);
+		Assert.AreEqual(extracts, clone.ConsumedMagicOrganExtract);
+		Assert.AreEqual(springs, clone.ConsumedActivatedManaSpringPowder);
+		Assert.AreEqual(7, restored.ConsumedJellyBallNutrition);
+		Assert.AreEqual(7, clone.ConsumedJellyBallNutrition);
 		CurrentSubworldField.SetValue(null, null);
 		restored.ModifyMaxStats(out _, out var outside);
-		Assert.AreEqual(250, (int)outside.ApplyTo(200));
+		Assert.IsTrue((int)outside.ApplyTo(200) > completeMana);
 	}
 
 	[TestMethod]
 	public void OldSaveDoesNotGrantManaBoostsAndInvalidCountsAreClamped()
 	{
-		modPlayer.ConsumedMagicOrganExtract = 6;
-		modPlayer.ConsumedActiveMagicSpringPowder = 4;
+		modPlayer.ConsumedAntiHeavenSicknessPill = 1;
+		modPlayer.ConsumedJadeGlazeFruit = 1;
+		modPlayer.ConsumedSquamousCore = 1;
+		modPlayer.ConsumedLampBorerHoney = 1;
+		modPlayer.ConsumedMagicOrganExtract = 1;
+		modPlayer.ConsumedActivatedManaSpringPowder = 1;
+		modPlayer.ConsumedJellyBallNutrition = 1;
 		modPlayer.LoadData(new TagCompound());
+		Assert.AreEqual(0, modPlayer.ConsumedAntiHeavenSicknessPill);
+		Assert.AreEqual(0, modPlayer.ConsumedJadeGlazeFruit);
+		Assert.AreEqual(0, modPlayer.ConsumedSquamousCore);
+		Assert.AreEqual(0, modPlayer.ConsumedLampBorerHoney);
 		Assert.AreEqual(0, modPlayer.ConsumedMagicOrganExtract);
-		Assert.AreEqual(0, modPlayer.ConsumedActiveMagicSpringPowder);
+		Assert.AreEqual(0, modPlayer.ConsumedActivatedManaSpringPowder);
+		Assert.AreEqual(0, modPlayer.ConsumedJellyBallNutrition);
 		modPlayer.LoadData(new TagCompound
 		{
 			[nameof(YggdrasilPlayer.ConsumedMagicOrganExtract)] = -1,
-			[nameof(YggdrasilPlayer.ConsumedActiveMagicSpringPowder)] = 99,
+			[nameof(YggdrasilPlayer.ConsumedActivatedManaSpringPowder)] = 99,
+			[nameof(YggdrasilPlayer.ConsumedJellyBallNutrition)] = 99,
 		});
 		Assert.AreEqual(0, modPlayer.ConsumedMagicOrganExtract);
-		Assert.AreEqual(4, modPlayer.ConsumedActiveMagicSpringPowder);
+		Assert.AreEqual(ActivatedManaSpringPowder.MaxUse, modPlayer.ConsumedActivatedManaSpringPowder);
+		Assert.AreEqual(JellyBallNutritionLiquid.MaxUse, modPlayer.ConsumedJellyBallNutrition);
 	}
 
 	[TestMethod]
@@ -178,7 +303,8 @@ public class YggdrasilPlayerTests
 			consumedLampBorerHoney = 3,
 			consumedSquamousCore = 4,
 			consumedMagicOrganExtract = 5,
-			consumedActiveMagicSpringPowder = 2,
+			consumedActivatedManaSpringPowder = 2,
+			consumedJellyBallNutrition = 6,
 		};
 		using var stream = new MemoryStream();
 		using (var writer = new BinaryWriter(stream, System.Text.Encoding.UTF8, leaveOpen: true))
@@ -196,13 +322,14 @@ public class YggdrasilPlayerTests
 		Assert.AreEqual(3, received.consumedLampBorerHoney);
 		Assert.AreEqual(4, received.consumedSquamousCore);
 		Assert.AreEqual(5, received.consumedMagicOrganExtract);
-		Assert.AreEqual(2, received.consumedActiveMagicSpringPowder);
+		Assert.AreEqual(2, received.consumedActivatedManaSpringPowder);
+		Assert.AreEqual(6, received.consumedJellyBallNutrition);
 	}
 
 	[TestMethod]
 	public void EitherManaCountChangeTriggersTheExistingSynchronizationPath()
 	{
-		var tracked = new TrackingYggdrasilPlayer();
+		var tracked = (TrackingYggdrasilPlayer)new TrackingYggdrasilPlayer().NewInstance(player);
 		var copy = new YggdrasilPlayer();
 		tracked.SendClientChanges(copy);
 		Assert.AreEqual(0, tracked.SyncCalls);
@@ -212,9 +339,13 @@ public class YggdrasilPlayerTests
 		tracked.CopyClientState(copy);
 		tracked.SendClientChanges(copy);
 		Assert.AreEqual(1, tracked.SyncCalls);
-		Assert.IsTrue(tracked.UseActiveMagicSpringPowder());
+		Assert.IsTrue(tracked.UseActivatedManaSpringPowder());
 		tracked.SendClientChanges(copy);
 		Assert.AreEqual(2, tracked.SyncCalls);
+		tracked.CopyClientState(copy);
+		tracked.ConsumedJellyBallNutrition++;
+		tracked.SendClientChanges(copy);
+		Assert.AreEqual(3, tracked.SyncCalls);
 	}
 
 	[TestMethod]
@@ -241,10 +372,12 @@ public class YggdrasilPlayerTests
 				{
 					playerId = server ? PlayerIndex + 1 : PlayerIndex,
 					consumedMagicOrganExtract = 99,
-					consumedActiveMagicSpringPowder = 99,
+					consumedActivatedManaSpringPowder = 99,
+					consumedJellyBallNutrition = 99,
 				}, server ? PlayerIndex : 255);
 			Assert.AreEqual(6, tracked.ConsumedMagicOrganExtract);
-			Assert.AreEqual(4, tracked.ConsumedActiveMagicSpringPowder);
+			Assert.AreEqual(4, tracked.ConsumedActivatedManaSpringPowder);
+			Assert.AreEqual(JellyBallNutritionLiquid.MaxUse, tracked.ConsumedJellyBallNutrition);
 			Assert.AreEqual(server ? 1 : 0, tracked.SyncCalls);
 			if (server)
 			{

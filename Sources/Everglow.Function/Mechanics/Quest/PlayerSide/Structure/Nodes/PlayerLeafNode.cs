@@ -1,5 +1,4 @@
 using Everglow.Commons.Mechanics.Quest.PlayerSide.Abstractions;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Terraria.ModLoader.IO;
 
 namespace Everglow.Commons.Mechanics.Quest.PlayerSide.Structure.Nodes;
@@ -47,6 +46,4 @@ public class PlayerLeafNode : PlayerObjectiveNodeBase
 			Objective.RestoreStructuralCompletionState(completed != 0);
 		}
 	}
-
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup) => Objective.GetObjectivesIcon(iconGroup);
 }

@@ -1,5 +1,4 @@
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Terraria.ModLoader.IO;
 
 namespace Everglow.Commons.Mechanics.Quest.WorldSide.Structure.Nodes;
@@ -59,8 +58,6 @@ public abstract class WorldObjectiveNodeBase
 	/// All child objectives should also reset their internal state.
 	/// </summary>
 	public abstract void ResetProgress();
-
-	public abstract void GetObjectivesIcon(QuestIconGroup iconGroup);
 
 	/// <summary>
 	/// Saves node-specific data into the provided tag compound.

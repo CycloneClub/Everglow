@@ -1,7 +1,6 @@
 using Everglow.Commons.DataStructures;
 using Everglow.Commons.Graphics;
 using Everglow.Yggdrasil.KelpCurtain.NPCs.VampireMat;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.KelpCurtain.Projectiles.Enemies;
 
@@ -11,7 +10,7 @@ public class VampireMat_Attack_Proj_Ball_Small_Group_1 : ModProjectile
 
 	public int ParentNPCIndex => (int)Projectile.ai[1];
 
-	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MagicProjectiles;
+	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.BossProjectiles;
 
 	public int Timer;
 
@@ -39,10 +38,6 @@ public class VampireMat_Attack_Proj_Ball_Small_Group_1 : ModProjectile
 		Projectile.friendly = false;
 		Projectile.hostile = true;
 		ProjectileID.Sets.DrawScreenCheckFluff[Type] = 4096;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public override void AI()
@@ -116,7 +111,6 @@ public class VampireMat_Attack_Proj_Ball_Small_Group_1 : ModProjectile
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		VampireMat.OnVampireMatHitPlayer(target, info.Damage);
-		base.OnHitPlayer(target, info);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

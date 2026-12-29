@@ -15,8 +15,13 @@ public abstract class Tile_MirrorFaceVFX : Visual
 	public int OriginTileType;
 	public float DepthZ = -50;
 
-	public override void OnSpawn()
+	public override void Kill()
 	{
+		if (Active)
+		{
+			base.Kill();
+			SceneVFXSystem.InvalidateScan(OriginTilePos, OriginTileType);
+		}
 	}
 
 	public override void Update()
@@ -34,38 +39,32 @@ public abstract class Tile_MirrorFaceVFX : Visual
 						{
 							if (!tile.HasTile)
 							{
-								Active = false;
-								SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+								Kill();
 							}
 						}
 						else
 						{
-							Active = false;
-							SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+							Kill();
 						}
 					}
 					else
 					{
-						Active = false;
-						SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+						Kill();
 					}
 				}
 				else
 				{
-					Active = false;
-					SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+					Kill();
 				}
 			}
 			else
 			{
-				Active = false;
-				SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+				Kill();
 			}
 		}
 		else
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 		}
 		Vector2 checkPos = Position + Texture.Size() / 2;
 		if (VFXManager.InScreen(checkPos, Math.Max(Texture.Width, Texture.Height + 200)))
@@ -74,8 +73,7 @@ public abstract class Tile_MirrorFaceVFX : Visual
 		}
 		else
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 		}
 	}
 

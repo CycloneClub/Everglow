@@ -2,55 +2,56 @@ ActivatedJellyGlandBeam.DisplayName: Activated Jelly Gland Beam
 ActivatedJellyGlandExplosion.DisplayName: Activated Jelly Gland Explosion
 ActivatedJellyGlandMinion.DisplayName: Activated Jelly Gland Minion
 AuburnBellMinion.DisplayName: Auburn Bell Minion
-BlackCorruptRain3Friendly.DisplayName: Black Corrupt Rain3 Friendly
-BlackCorruptRainFriendly.DisplayName: Black Corrupt Rain Friendly
-CrimsonMoonAlgaeSummonStaff_minion_Explosion.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.RedAlgaeMinionStaff.DisplayName}"
-CrimsonMoonAlgaeSummonStaff_minion_spore.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.RedAlgaeMinionStaff.DisplayName}"
-CrimsonMoonAlgaeSummonStaff_minion.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.RedAlgaeMinionStaff.DisplayName}"
+BlackCorruptRain3Friendly.DisplayName: Black Corrupt Ball
+BlackCorruptRainFriendly.DisplayName: Black Corrupt Rain
+CrimsonMoonAlgaeSummonStaff_Minion_Explosion.DisplayName: Crimson Moon Algae Summon Staff
+CrimsonMoonAlgaeSummonStaff_Minion_Spore.DisplayName: Crimson Moon Algae Summon Staff
+CrimsonMoonAlgaeSummonStaff_Minion.DisplayName: Crimson Moon Algae Summon Staff
+DarkFan.DisplayName: Dark Fan
 DarkFanFly.DisplayName: Dark Fan Fly
-DeadBeetleEgg_beetle_proj.DisplayName: Dead Beetle Egg_beetle_proj
-DeadBeetleEgg_beetle.DisplayName: Dead Beetle Egg_beetle
-DeadBeetleEgg_egg.DisplayName: Dead Beetle Egg_egg
-DevilHeartGyroscope_Proj_Hit.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.DevilHeartGyroscope.DisplayName}"
-DevilHeartGyroscope_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.DevilHeartGyroscope.DisplayName}"
-DreamWeaverArray.DisplayName: Dream Weaver Array
+DeadBeetleEgg_Beetle_Proj.DisplayName: Dead Beetle Egg Beetle
+DeadBeetleEgg_Beetle.DisplayName: Dead Beetle Egg Beetle
+DeadBeetleEgg_Egg.DisplayName: Dead Beetle Egg Egg
+DevilHeartGyroscope_Proj_Hit.DisplayName: Devil Heart Gyroscope
+DevilHeartGyroscope_Proj.DisplayName: Devil Heart Gyroscope
 EvilChrysalis.DisplayName: Evil Chrysalis
 EvilChrysalisRightClick.DisplayName: Evil Chrysalis Right Click
-EvilMusicRemnant_Explosion.DisplayName: Evil Music Remnant_ Explosion
-EvilMusicRemnant_Minion_Flame.DisplayName: Evil Music Remnant_ Minion_ Flame
-EvilMusicRemnant_Minion.DisplayName: Evil Music Remnant_ Minion
-EvilMusicRemnant_Note_Mark.DisplayName: Evil Music Remnant_ Note_ Mark
-EvilMusicRemnant_Projectile.DisplayName: Evil Music Remnant_ Projectile
+EvilMusicRemnant_Explosion.DisplayName: Evil Music Remnant Explosion
+EvilMusicRemnant_Minion_Flame.DisplayName: Evil Music Remnant Minion Flame
+EvilMusicRemnant_Minion.DisplayName: Evil Music Remnant Minion
+EvilMusicRemnant_Note_Mark.DisplayName: Evil Music Remnant Note Mark
+EvilMusicRemnant_Projectile.DisplayName: Evil Music Remnant
 Fae.DisplayName: Fae
 FaeCharmRing.DisplayName: Fae Charm Ring
 Faelanternbranch.DisplayName: Faelanternbranch
 FaelanternProj.DisplayName: Faelantern Proj
+FanHit.DisplayName: Fan Hit
 GlowingButterfly.DisplayName: Glowing Butterfly
 GlowMoth.DisplayName: Glow Moth
-GoldenLotusStaff_proj.DisplayName: Golden Lotus Staff_proj
-GoldenLotusStaff_subproj.DisplayName: Golden Lotus Staff_subproj
-GreenVineWhip_proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.GreenVineWhip.DisplayName}"
-GrilledSquidTentacle_proj.DisplayName: Grilled Squid Tentacle_proj
-Legume_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.LegumeGyroscope.DisplayName}"
-LegumeGyroscope_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.LegumeGyroscope.DisplayName}"
-LichenTentacle_proj.DisplayName: Lichen Tentacle_proj
-MeltingSideGyroscope_Proj.DisplayName: Melting Side Gyroscope_ Proj
+GoldenLotusStaff_Proj.DisplayName: Golden Lotus Staff
+GoldenLotusStaff_Subproj.DisplayName: Golden Lotus Staff Secondary Shot
+GreenVineWhip_Proj.DisplayName: Green Vine Whip
+GrilledSquidTentacle_Proj.DisplayName: Grilled Squid Tentacle
+Legume_Proj.DisplayName: Legume Gyroscope
+LegumeGyroscope_Proj.DisplayName: Legume Gyroscope
+LichenTentacle_Proj.DisplayName: Lichen Tentacle
+MeltingSideGyroscope_Proj.DisplayName: Melting Side Gyroscope
 MothMagicArray.DisplayName: Moth Magic Array
 PhantomMoth.DisplayName: Phantom Moth
 PineSprite.DisplayName: Pine Sprite
-RedAlgaeMagicWhip_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.RedAlgaeMagicWhip.DisplayName}"
-RedAlgaeMinionGyroscope_Proj.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.RedAlgaeMinionGyroscope.DisplayName}"
+RedAlgaeMagicWhip_Proj.DisplayName: Crimson Moon Algae Whip
+RedAlgaeMinionGyroscope_Proj.DisplayName: Crimson Moon Algae Gyroscope
 RestrictionDroneRE01.DisplayName: Restriction DroneRE01
 RestrictionDroneRE01Laser.DisplayName: Restriction DroneRE01 Laser
-Thermoprobe_Fireball.DisplayName: Thermoprobe_ Fireball
+Thermoprobe_Fireball.DisplayName: Thermoprobe Fireball
 Thermoprobe.DisplayName: Thermoprobe
 TuskSummon.DisplayName: Tusk Summon
-WiltedForestLamp_Proj_shoot.DisplayName: Wilted Forest Lamp_ Proj_shoot
-WiltedForestLamp_Proj.DisplayName: Wilted Forest Lamp_ Proj
-Wither_Activated_Dog_Summon_background.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.ActivatedDogStaff.DisplayName}"
-Wither_Activated_Dog_Summon.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.ActivatedDogStaff.DisplayName}"
-Wither_Activated_Dog.DisplayName: "{$Mods.Everglow.Items.Weapons.Summon.ActivatedDogStaff.DisplayName}"
-WitherbarkMinion_Leaf.DisplayName: Witherbark Minion_ Leaf
+WiltedForestLamp_Proj_Shoot.DisplayName: Wilted Forest Lamp Shot
+WiltedForestLamp_Proj.DisplayName: Wilted Forest Lamp
+Wither_Activated_Dog_Summon_Background.DisplayName: Activated Dog Staff
+Wither_Activated_Dog_Summon.DisplayName: Activated Dog Staff
+Wither_Activated_Dog.DisplayName: Activated Dog Staff
+WitherbarkMinion_Leaf.DisplayName: Witherbark Minion Leaf
 WitherbarkMinion.DisplayName: Witherbark Minion
 WoodlandWraithStaff_BloodStream.DisplayName: Woodland Wraith Bloodstream
 WoodlandWraithStaff_FungiBall.DisplayName: Woodland Wraith
@@ -58,4 +59,4 @@ WoodlandWraithStaff_SetAnimation.DisplayName: Power of the Ruins
 WoodlandWraithStaff_SporeBeam.DisplayName: Woodland Wraith Spore
 WoodlandWraithStaff_SporeZone.DisplayName: Spore Zone
 XmasWhip.DisplayName: Xmas Whip
-YggdrasilStoneGyroscope_Proj.DisplayName: Yggdrasil Stone Gyroscope_ Proj
+YggdrasilStoneGyroscope_Proj.DisplayName: Yggdrasil Stone Gyroscope

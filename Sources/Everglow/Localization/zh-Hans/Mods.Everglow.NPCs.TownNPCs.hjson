@@ -1,5 +1,7 @@
 CanteenMaid: {
 	DisplayName: 餐厅女仆贝蒂
+	Bestiary.Description: <No Description>
+	Greeting: "你好"
 
 	TownNPCMood: {
 		Content: I feel pretty fine right now.
@@ -21,26 +23,79 @@ CanteenMaid: {
 	}
 }
 
-Fevens.DisplayName: 霏文士
+Fevens: {
+	DisplayName: 霏文士
+	Bestiary.Description: <No Description>
+	Greeting: "你好"
+}
 
-Guard_of_YggdrasilTown: {
+Guard_Of_YggdrasilTown: {
 	DisplayName: 天穹引路人
+	Bestiary.Description: <No Description>
+	Greeting: "你好"
 
 	TownNPCMood: {
-		Content: I am content.
-		DislikeBiome: I dislike {BiomeName}.
-		DislikeCrowded: I dislike how crowded I am.
-		FarFromHome: I am too far from home.
-		HateCrowded: I hate how crowded I am.
-		LikeBiome: I like {BiomeName}.
-		LikeNPC_Princess: I like {NPCName}.
-		LoveSpace: I love having so much space.
-		NoHome: I hate not having a home.
-		Princess_LovesNPC: I like {NPCName}.
+		Content: 我对现在的生活挺满意。
+		DislikeBiome: 我不喜欢{BiomeName}。
+		DislikeCrowded: 这里太挤了。
+		FarFromHome: 我离家太远了。
+		HateCrowded: 这么多人挤在一起，真让人受不了！
+		LikeBiome: 我喜欢{BiomeName}。
+		LikeNPC_Princess: 我喜欢{NPCName}。
+		LoveSpace: 这里真宽敞，我太喜欢了！
+		NoHome: 我讨厌无家可归的感觉。
+		Princess_LovesNPC: 我喜欢{NPCName}。
 	}
 }
 
-Howard_Warden.DisplayName: 警长霍华德
-InnKeeper.DisplayName: 酒馆老板格尔格
-Restauranteur.DisplayName: 餐厅老板罗尔
-TeahouseLady.DisplayName: 茶馆老板娘夜璃
+Herm: {
+	DisplayName: "赫姆"
+	Bestiary.Description: <No Description>
+	Greeting: "你好，朋友。"
+	Waiting: "麻烦你把通勤卡带给工会。巴德尔会陪着我的。"
+	Silence: "……"
+}
+
+Howard_Warden: {
+	DisplayName: 警长霍华德
+	Bestiary.Description: <No Description>
+	Greeting: "你好"
+}
+InnKeeper: {
+	DisplayName: 酒馆老板格尔格
+	Bestiary.Description: <No Description>
+	Greeting: "你好"
+}
+Restauranteur: {
+	DisplayName: 餐厅老板罗尔
+	Bestiary.Description: <No Description>
+	Greeting: "你好"
+}
+TeahouseLady: {
+	DisplayName: 茶馆老板娘夜璃
+	Bestiary.Description: <No Description>
+	Greeting: "你好"
+}
+
+Acytaea: {
+	DisplayName: 雅斯塔亚
+
+	TownNPCMood: {
+		Content: 我对现在的生活挺满意。
+		DislikeBiome: 我不喜欢{BiomeName}。
+		DislikeCrowded: 这里太挤了。
+		FarFromHome: 我离家太远了。
+		HateCrowded: 这么多人挤在一起，真让人受不了！
+		LikeBiome: 我喜欢{BiomeName}。
+		LikeNPC_Princess: 我喜欢{NPCName}。
+		LoveSpace: 这里真宽敞，我太喜欢了！
+		NoHome: 我讨厌无家可归的感觉。
+		Princess_LovesNPC: 我喜欢{NPCName}。
+	}
+}
+
+QuestCounter_Consultant: {
+	DisplayName: 工会接待员
+	Bestiary.Description: <No Description>
+	Greeting: "欢迎来到攀登者工会。"
+}

@@ -1,4 +1,3 @@
-using Everglow.Commons.Enums;
 using Everglow.Commons.Utilities;
 using Everglow.Commons.Vertex;
 using Everglow.Commons.VFX.Pipelines;
@@ -11,8 +10,6 @@ namespace Everglow.Commons.VFX.Scene;
 [Pipeline(typeof(WCSPipeline))]
 public class FlagLikeVFX : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	public Vector2[,] Meshgrid;
 
 	public Vector2 AnchorOffset = Vector2.zeroVector;
@@ -130,7 +127,7 @@ public class FlagLikeVFX : TileVFX
 	public static Vector2 GetWindPush(float x, float y, float hardness)
 	{
 		float noise = 0;
-		float timeValue = (float)Main.time * 0.08f;
+		float timeValue = (float)Main.timeForVisualEffects * 0.08f;
 
 		for (int i = 0; i < 8; i++)
 		{

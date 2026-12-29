@@ -26,7 +26,6 @@ public class YggdrasilTownFurnaceSystem : ModSystem
 
 	public override void Load()
 	{
-		base.Load();
 		UISystem.Instance.PostDrawChestUI += DrawFurnaceMeltingChest;
 	}
 
@@ -221,7 +220,6 @@ public class YggdrasilTownFurnaceSystem : ModSystem
 				MeltingAnimationTimer.RemoveAt(k);
 			}
 		}
-		base.PostUpdateEverything();
 	}
 
 	internal static int CalculateContribution(int value, int rarity, int stack)

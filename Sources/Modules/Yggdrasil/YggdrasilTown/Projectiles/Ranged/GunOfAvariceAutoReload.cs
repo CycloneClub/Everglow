@@ -48,7 +48,7 @@ public class GunOfAvariceAutoReload : ModProjectile
 			}
 			for (int i = 0; i < 14; i++)
 			{
-				var dust = Dust.NewDustDirect(Projectile.Center - new Vector2(4), 0, 0, ModContent.DustType<BulletShell_yggdrasil>());
+				var dust = Dust.NewDustDirect(Projectile.Center - new Vector2(4), 0, 0, ModContent.DustType<BulletShell_Yggdrasil>());
 				dust.velocity = new Vector2(0, -Main.rand.NextFloat(5, 8)).RotatedBy(Main.rand.NextFloat(-1.4f, 1.4f));
 			}
 		}
@@ -114,7 +114,7 @@ public class GunOfAvariceAutoReload : ModProjectile
 			effect.Parameters["uColor1"].SetValue(new Vector4(1f, 1f, 1f, 1f));
 			effect.CurrentTechnique.Passes[0].Apply();
 			Vector2 drawCenter = Projectile.Center;
-			float timeValue = (float)Main.time * 0.004f;
+			float timeValue = (float)Main.timeForVisualEffects * 0.004f;
 			timeValue += MathF.Pow(timer / 210f, 5) * 20f;
 
 			// dark net

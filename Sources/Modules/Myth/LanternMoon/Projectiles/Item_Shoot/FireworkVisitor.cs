@@ -51,7 +51,5 @@ public class FireworkVisitor : ModPlayer
 		{
 			Main.screenPosition = Main.screenPosition + SwapFireworkView;
 		}
-
-		base.ModifyScreenPosition();
 	}
 }

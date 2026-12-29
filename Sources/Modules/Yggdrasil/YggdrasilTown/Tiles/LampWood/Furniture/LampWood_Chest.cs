@@ -20,6 +20,7 @@ public class LampWood_Chest : ModTile
 		Main.tileOreFinderPriority[Type] = 500;
 		TileID.Sets.HasOutlines[Type] = true;
 		TileID.Sets.BasicChest[Type] = true;
+		TileID.Sets.CanBeClearedDuringGeneration[Type] = false;
 		TileID.Sets.DisableSmartCursor[Type] = true;
 		TileID.Sets.AvoidedByNPCs[Type] = true;
 		TileID.Sets.InteractibleByNPCs[Type] = true;
@@ -47,7 +48,7 @@ public class LampWood_Chest : ModTile
 		TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop | AnchorType.SolidSide, TileObjectData.newTile.Width, 0);
 		TileObjectData.addTile(Type);
 
-		AddMapEntry(new Color(85, 72, 126));
+		AddMapEntry(new Color(85, 72, 126), ModContent.GetInstance<Items.Placeables.Furniture.LampWood.LampWood_Chest_Item>().DisplayName, MapChestName);
 	}
 
 	public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)
@@ -168,7 +169,7 @@ public class LampWood_Chest : ModTile
 			{
 				zero = Vector2.Zero;
 			}
-			spriteBatch.Draw(ModAsset.LampWood_Chest_crystal.Value, new Vector2(i, j) * 16 - Main.screenPosition + zero, new Rectangle(tile.TileFrameX, tile.TileFrameY + chest.frame * 38, 16, 16), lightColor * 2.5f, 0, Vector2.zeroVector, 1, SpriteEffects.None, 0);
+			spriteBatch.Draw(ModAsset.LampWood_Chest_Crystal.Value, new Vector2(i, j) * 16 - Main.screenPosition + zero, new Rectangle(tile.TileFrameX, tile.TileFrameY + chest.frame * 38, 16, 16), lightColor * 2.5f, 0, Vector2.zeroVector, 1, SpriteEffects.None, 0);
 		}
 	}
 }

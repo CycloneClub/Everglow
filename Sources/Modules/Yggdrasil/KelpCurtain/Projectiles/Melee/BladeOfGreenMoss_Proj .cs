@@ -18,11 +18,6 @@ public class BladeOfGreenMoss_Proj : MeleeProj
 		maxClickTimer = 240;
 	}
 
-	public override string TrailShapeTex()
-	{
-		return Commons.ModAsset.Melee_Mod;
-	}
-
 	public override string TrailColorTex()
 	{
 		return ModAsset.Blade_Of_Green_Moss_Color_Mod;
@@ -40,7 +35,7 @@ public class BladeOfGreenMoss_Proj : MeleeProj
 
 	public override void DrawSelf(SpriteBatch spriteBatch, Color lightColor, Vector4 diagonal = default, Vector2 drawScale = default, Texture2D glowTexture = null)
 	{
-		glowTexture = ModAsset.BladeOfGreenMoss_glow.Value;
+		glowTexture = ModAsset.BladeOfGreenMoss_Glow.Value;
 
 		base.DrawSelf(spriteBatch, lightColor, diagonal, drawScale, glowTexture);
 	}

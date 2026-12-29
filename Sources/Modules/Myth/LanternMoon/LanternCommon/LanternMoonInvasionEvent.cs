@@ -2,6 +2,7 @@ using Everglow.Commons.DataStructures;
 using Everglow.Commons.Mechanics.Events;
 using Everglow.Myth.LanternMoon.NPCs;
 using Everglow.Myth.LanternMoon.NPCs.LanternGhostKing;
+using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.Localization;
 
@@ -144,6 +145,7 @@ public class LanternMoonInvasionEvent : ReplicaEvent
 
 	public override void OnActivate(params object[] args)
 	{
+		SoundEngine.PlaySound(SoundID.Roar);
 		Initialization();
 		base.OnActivate();
 	}
@@ -240,7 +242,6 @@ public class LanternMoonInvasionEvent : ReplicaEvent
 	public override void ModifyInvasionProgress(ref string text, ref Color c)
 	{
 		text = "Lantern Moon";
-		base.ModifyInvasionProgress(ref text, ref c);
 	}
 
 	public string GetWaveEnemiesMessage()

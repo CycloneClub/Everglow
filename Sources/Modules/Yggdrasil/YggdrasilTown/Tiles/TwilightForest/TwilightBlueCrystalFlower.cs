@@ -3,10 +3,11 @@ using Terraria.ObjectData;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.TwilightForest;
 
-public class TwilightBlueCrystalFlower : ModTile
+public class TwilightBlueCrystalFlower : TwilightBlueCrystalTile
 {
 	public override void SetStaticDefaults()
 	{
+		base.SetStaticDefaults();
 		Main.tileFrameImportant[Type] = true;
 		Main.tileLighted[Type] = true;
 		Main.tileLavaDeath[Type] = false;
@@ -28,8 +29,6 @@ public class TwilightBlueCrystalFlower : ModTile
 		TileObjectData.addTile(Type);
 		AddMapEntry(new Color(40, 80, 148));
 		DustType = ModContent.DustType<TwilightCrystalDust>();
-		MinPick = 75;
-		RegisterItemDrop(ModContent.ItemType<Items.Materials.TwilightCrystal>());
 	}
 
 	public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
@@ -37,7 +36,6 @@ public class TwilightBlueCrystalFlower : ModTile
 		r = 0.05f;
 		g = 0.25f;
 		b = 0.45f;
-		base.ModifyLight(i, j, ref r, ref g, ref b);
 	}
 
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)

@@ -20,10 +20,6 @@ internal class RedFlame2Split : ModProjectile
 		ProjectileID.Sets.TrailCacheLength[Projectile.type] = 40;
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
-
 	public override Color? GetAlpha(Color lightColor)
 	{
 		return new Color(0, 0, 0, 0);
@@ -68,7 +64,7 @@ internal class RedFlame2Split : ModProjectile
 		}
 		if (Projectile.timeLeft > 100)
 		{
-			if (Projectile.timeLeft % 12 == 0)
+			if (Main.netMode != NetmodeID.MultiplayerClient && Projectile.timeLeft % 12 == 0)
 			{
 				Vector2 vm = Projectile.velocity.RotatedBy(1.57) * 0.35f;
 				Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, vm, ModContent.ProjectileType<RedFlame0Little>(), Projectile.damage, 0, Projectile.owner, 0, 0);

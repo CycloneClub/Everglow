@@ -1,4 +1,3 @@
-using System.Collections.ObjectModel;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles.FurnaceTiles;
 using Everglow.Yggdrasil.YggdrasilTown.UI;
 using Terraria.GameContent;
@@ -12,7 +11,6 @@ public class YggdrasilTownFurnaceGlobalItem : GlobalItem
 	{
 		if (!FurnaceScoreShopUI.Instance.IsVisible || item.type == ItemID.None)
 		{
-			base.ModifyTooltips(item, tooltips);
 			return;
 		}
 
@@ -21,21 +19,6 @@ public class YggdrasilTownFurnaceGlobalItem : GlobalItem
 		{
 			tooltips.Add(new TooltipLine(Mod, "FurnaceScoreShopItem", $"Sell Price:   {FurnaceScoreShop.SellPricesInFurnaceScore[item.type]}") { OverrideColor = new Color(1f, 0.4f, 0.05f, 1f) });
 		}
-	}
-
-	public override bool PreDrawTooltip(Item item, ReadOnlyCollection<TooltipLine> lines, ref int x, ref int y)
-	{
-		// if (!FurnaceScoreShopUI.Instance.IsVisible || item.type == ItemID.None)
-		// {
-		// return base.PreDrawTooltip(item, lines, ref x, ref y);
-		// }
-		// if (FurnaceScoreShop.SellPricesInFurnaceScore.ContainsKey(item.type) && item.tooltipContext == 36)
-		// {
-		// Vector2 size = ChatManager.GetStringSize(FontAssets.MouseText.Value, lines[^1].Text, Vector2.One);
-		// Texture2D tex = ModAsset.FurnaceScoreIcon.Value;
-		// Main.spriteBatch.Draw(tex, new Vector2(x + size.X, y), null, Color.White, 0, tex.Size() * 0.5f, 1f, SpriteEffects.None, 0);
-		// }
-		return base.PreDrawTooltip(item, lines, ref x, ref y);
 	}
 
 	public override bool PreDrawTooltipLine(Item item, DrawableTooltipLine line, ref int yOffset)

@@ -36,7 +36,6 @@ public class NPCBossValueBar : Visual
 			Active = false;
 			return;
 		}
-		base.Update();
 	}
 
 	public override void Draw()

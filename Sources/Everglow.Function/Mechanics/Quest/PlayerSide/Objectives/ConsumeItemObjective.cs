@@ -34,11 +34,11 @@ public class ConsumeItemObjective : PlayerObjectiveBase
 
 	public override bool CheckCompletion() => ConsumedCount >= ItemCount;
 
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup)
+	public override IEnumerable<QuestIconBase> GetObjectiveIcons()
 	{
 		foreach (var item in ItemTypes)
 		{
-			iconGroup.Add(ItemQuestIcon.Create(item, new Item(item).Name));
+			yield return ItemQuestIcon.Create(item);
 		}
 	}
 
@@ -51,7 +51,7 @@ public class ConsumeItemObjective : PlayerObjectiveBase
 			return QuestText.Get("Objectives.ConsumeAny", itemString, ItemCount, progress);
 		}
 
-		return QuestText.Get("Objectives.Consume", ItemDrawer.Create(ItemTypes.First()), ItemCount, progress);
+		return QuestText.Get("Objectives.Consume", ItemDrawer.Create(ItemTypes.First(), ItemCount), progress);
 	}
 
 	public override void Activate(PlayerQuestBase sourceQuest)

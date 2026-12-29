@@ -15,6 +15,7 @@ public class StoneJavelin : ModItem
 
 		// Use Properties
 		Item.useStyle = ItemUseStyleID.Swing;
+		Item.useTurn = true;
 		Item.useAnimation = Item.useTime = 18;
 		Item.UseSound = SoundID.Item1;
 		Item.autoReuse = true;

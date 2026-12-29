@@ -161,7 +161,6 @@ public class Fevens_Wing_Slash_Down : ModProjectile, IWarpProjectile
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		target.AddBuff(ModContent.BuffType<ShortImmune12>(), 10);
-		base.OnHitPlayer(target, info);
 	}
 
 	public override bool PreDraw(ref Color lightColor)
@@ -222,7 +221,7 @@ public class Fevens_Wing_Slash_Down : ModProjectile, IWarpProjectile
 			new Vertex2D(Projectile.Center + normalize - Main.screenPosition, shadow, new Vector3(endCoordY, 0, 0)),
 			new Vertex2D(Projectile.Center - normalize - Main.screenPosition, shadow, new Vector3(endCoordY, 1, 0)),
 		};
-		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Star2_black.Value;
+		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Star2_Black.Value;
 		if (bars.Count > 3)
 		{
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars.ToArray(), 0, bars.Count - 2);
@@ -258,7 +257,7 @@ public class Fevens_Wing_Slash_Down : ModProjectile, IWarpProjectile
 		{
 			return;
 		}
-		float time = (float)(Main.time * 0.03);
+		float time = (float)(Main.timeForVisualEffects * 0.03);
 		float value0 = (120 - Projectile.timeLeft) / 120f;
 		float value1 = MathF.Pow(value0, 0.5f);
 		float width = (1 - MathF.Cos(value1 * 2f * MathF.PI)) * 5f;

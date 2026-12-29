@@ -13,7 +13,7 @@ public class YggdrasilPlayerRoomDoorKey : ModItem
 
 		Item.rare = ItemRarityID.White;
 		Item.value = 60000;
-	}
 
-	public override bool CanStackInWorld(Item source) => true;
+		Item.questItem = true;
+	}
 }

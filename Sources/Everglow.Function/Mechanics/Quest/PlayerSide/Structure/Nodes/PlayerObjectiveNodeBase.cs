@@ -1,5 +1,4 @@
 using Everglow.Commons.Mechanics.Quest.PlayerSide.Abstractions;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Terraria.ModLoader.IO;
 
 namespace Everglow.Commons.Mechanics.Quest.PlayerSide.Structure.Nodes;
@@ -28,8 +27,6 @@ public abstract class PlayerObjectiveNodeBase
 	public abstract void SaveData(TagCompound tag);
 
 	public abstract void LoadData(TagCompound tag);
-
-	public abstract void GetObjectivesIcon(QuestIconGroup iconGroup);
 
 	protected static void SaveCompletionStates(TagCompound tag, IEnumerable<PlayerObjectiveBase> objectives)
 	{

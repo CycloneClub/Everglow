@@ -23,16 +23,14 @@ public class WaterSluice_Scene : ModTile, ISceneTile
 	{
 		On_WaterfallManager.DrawWaterfall_int_int_int_float_Vector2_Rectangle_Color_SpriteEffects += OnHook_ModifyWaterfallStyle;
 		Ins.HookManager.AddHook(typeof(LiquidRenderer).GetMethod(nameof(LiquidRenderer.DrawNormalLiquids), BindingFlags.Public | BindingFlags.Instance), ILHook_ModifyWaterStyle);
-		base.Load();
 	}
 
-	public override void Unload()
+	internal static void ClearWorldCache()
 	{
 		JungleWaterAreas.Clear();
 		flipHCache.Clear();
 		liquidLightPoints.Clear();
 		liquidLightTimers.Clear();
-		base.Unload();
 	}
 
 	private static void OnHook_ModifyWaterfallStyle(On_WaterfallManager.orig_DrawWaterfall_int_int_int_float_Vector2_Rectangle_Color_SpriteEffects orig, WaterfallManager self, int waterfallType, int x, int y, float opacity, Vector2 Position, Rectangle sourceRect, Color color, SpriteEffects effects)
@@ -116,7 +114,7 @@ public class WaterSluice_Scene : ModTile, ISceneTile
 		Main.tileMerge[Type][ModContent.TileType<GreenRelicBrick>()] = true;
 		Main.tileMerge[ModContent.TileType<GreenRelicBrick>()][Type] = true;
 		Main.tileBlockLight[Type] = true;
-		DustType = ModContent.DustType<GreenRelicBrick_dust>();
+		DustType = ModContent.DustType<GreenRelicBrick_Dust>();
 		HitSound = SoundID.Dig;
 		MinPick = int.MaxValue;
 		AddMapEntry(new Color(35, 58, 58));
@@ -202,13 +200,12 @@ public class WaterSluice_Scene : ModTile, ISceneTile
 		{
 			Lighting.AddLight(lightPoint.X, lightPoint.Y, 0.1f, 0.5f, 1f);
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public float GetRandomWave(float x)
 	{
 		float value = 0;
-		float timeValue = (float)Main.time * 0.06f;
+		float timeValue = (float)Main.timeForVisualEffects * 0.06f;
 		for (int i = 0; i < 8; i++)
 		{
 			float rate = MathF.Pow(2, i);

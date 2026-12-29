@@ -5,17 +5,10 @@ namespace Everglow.Yggdrasil.KelpCurtain.Tiles.IsleOfBloom;
 [Pipeline(typeof(WCSPipeline_PointWrap))]
 public class IsleOfBloom_CaveRay_VFX : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	public override void OnSpawn()
 	{
 		Texture = Commons.ModAsset.Noise_Flame_2.Value;
 		MaxDiatanceOutOfScreen = 3000;
-	}
-
-	public override void Update()
-	{
-		base.Update();
 	}
 
 	public override void Draw()

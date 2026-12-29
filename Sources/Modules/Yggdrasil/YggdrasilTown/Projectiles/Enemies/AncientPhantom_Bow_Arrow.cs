@@ -43,16 +43,6 @@ public class AncientPhantom_Bow_Arrow : ModProjectile
 		}
 	}
 
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-	{
-		return base.Colliding(projHitbox, targetHitbox);
-	}
-
-	public override void OnKill(int timeLeft)
-	{
-		base.OnKill(timeLeft);
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		var tex = ModAsset.AncientPhantom_Bow_Arrow.Value;

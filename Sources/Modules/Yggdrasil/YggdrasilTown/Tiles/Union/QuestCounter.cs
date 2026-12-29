@@ -142,6 +142,5 @@ public class QuestCounter : ShapeDataTile
 				qCC.TilePos = new Point(i, j);
 			}
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 }

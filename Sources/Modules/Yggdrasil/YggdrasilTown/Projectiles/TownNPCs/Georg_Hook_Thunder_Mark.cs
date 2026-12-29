@@ -26,7 +26,6 @@ public class Georg_Hook_Thunder_Mark : ModProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		Projectile.scale = 0;
-		base.OnSpawn(source);
 	}
 
 	public override void AI()

@@ -3,7 +3,7 @@ using Everglow.Commons.DataStructures;
 using Everglow.Commons.Mechanics.Miscs;
 using Everglow.Commons.Physics.MassSpringSystem;
 using Everglow.Yggdrasil.Common;
-using Everglow.Yggdrasil.KelpCurtain.Items.Consumables;
+using Everglow.Yggdrasil.KelpCurtain.Items.BossDrops;
 using Everglow.Yggdrasil.KelpCurtain.Items.Misc;
 using Everglow.Yggdrasil.KelpCurtain.Projectiles.Enemies;
 using Everglow.Yggdrasil.KelpCurtain.VFXs.VampireMat;
@@ -86,6 +86,15 @@ public class VampireMat : ModNPC
 
 		NPC.noTileCollide = true;
 		NPC.aiStyle = -1;
+
+		if (!Main.dedServ)
+		{
+			Mod everglow = ModLoader.GetMod("Everglow");
+			if (everglow != null)
+			{
+				Music = MusicLoader.GetMusicSlot(everglow, ModAsset.RedThingUnderwater_Path);
+			}
+		}
 	}
 
 	private void SpawnAttackProjectile(Vector2 position, Vector2 velocity, int type, int damage, float knockback, float initialRotation = 0)
@@ -95,7 +104,7 @@ public class VampireMat : ModNPC
 			return;
 		}
 		Projectile.NewProjectile(NPC.GetSource_FromAI(), position, velocity, type, damage, knockback,
-			Owner: Main.maxPlayers, ai0: NPC.target, ai1: NPC.whoAmI, ai2: initialRotation);
+			Owner: -1, ai0: NPC.target, ai1: NPC.whoAmI, ai2: initialRotation);
 	}
 
 	public override void OnSpawn(IEntitySource source)
@@ -917,7 +926,6 @@ public class VampireMat : ModNPC
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		OnVampireMatHitPlayer(target, info.Damage);
-		base.OnHitPlayer(target, info);
 	}
 
 	public static void OnVampireMatHitPlayer(Player target, int damage)
@@ -992,13 +1000,9 @@ public class VampireMat : ModNPC
 	public override void ModifyNPCLoot(NPCLoot npcLoot)
 	{
 		npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<VampireMatTreasureBag>()));
+		npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<VampireMatRelic>()));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<VampireMatTrophy>(), 10));
 		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<FleshOfVampireMat>(), 1, 1, 1));
-		base.ModifyNPCLoot(npcLoot);
-	}
-
-	public override float SpawnChance(NPCSpawnInfo spawnInfo)
-	{
-		return 0;
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
@@ -1028,8 +1032,8 @@ public class VampireMat : ModNPC
 				{
 					Vector2 offset0 = new Vector2(200, 0).RotatedBy(k / 20f * MathHelper.TwoPi);
 					Vector2 offset1 = new Vector2(200, 0).RotatedBy((k + 1) / 20f * MathHelper.TwoPi);
-					Vector2 pos0 = drawPos + offset0 * (1 + MathF.Sin(k / 4f * MathHelper.TwoPi + (float)Main.time * 0.09f) * 0.1f) * npc.scale;
-					Vector2 pos1 = drawPos + offset1 * (1 + MathF.Sin((k + 1) / 4f * MathHelper.TwoPi + (float)Main.time * 0.09f) * 0.1f) * npc.scale;
+					Vector2 pos0 = drawPos + offset0 * (1 + MathF.Sin(k / 4f * MathHelper.TwoPi + (float)Main.timeForVisualEffects * 0.09f) * 0.1f) * npc.scale;
+					Vector2 pos1 = drawPos + offset1 * (1 + MathF.Sin((k + 1) / 4f * MathHelper.TwoPi + (float)Main.timeForVisualEffects * 0.09f) * 0.1f) * npc.scale;
 					SpriteBatchUtils.AddVertexWithEnv_Light(boss_bottom_bars, pos0, new Vector3((new Vector2(200, 1800) + offset0) / texture.Size(), 0), false, fade);
 					SpriteBatchUtils.AddVertexWithEnv_Light(boss_bottom_bars, pos1, new Vector3((new Vector2(200, 1800) + offset1) / texture.Size(), 0), false, fade);
 					SpriteBatchUtils.AddVertexWithEnv_Light(boss_bottom_bars, drawPos, new Vector3(new Vector2(200, 1800) / texture.Size(), 0), false, fade);

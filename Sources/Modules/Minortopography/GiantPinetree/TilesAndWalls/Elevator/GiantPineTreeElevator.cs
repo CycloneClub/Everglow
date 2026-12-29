@@ -13,8 +13,6 @@ public class GiantPineTreeElevator : ElevatorBase
 		LightSourceColor = new Vector3(0.4f, 0.6f, 0.8f) * 0.6f;
 	}
 
-	public override int ElevatorCableJointOffset => 125;
-
 	public override void AddLight()
 	{
 		if (LightSourceOn)

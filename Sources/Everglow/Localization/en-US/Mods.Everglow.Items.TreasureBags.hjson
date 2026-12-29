@@ -1,24 +1,29 @@
 CorruptMothTreasureBag: {
 	DisplayName: Corrupt Moth Treasure Bag
-	Tooltip: ""
+	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
+KingJellyBallTreasureBag: {
+	DisplayName: King Jelly Ball Treasure Bag
+	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 SquamousShellTreasureBag: {
 	DisplayName: Squamous Shell Treasure Bag
-	Tooltip: ""
+	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 TreasureBag_LanternGhostKing: {
-	DisplayName: Treasure Bag_ Lantern Ghost King
-	Tooltip: ""
+	DisplayName: Lantern Ghost King Treasure Bag
+	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 TuskTreasureBag: {
 	DisplayName: Tusk Treasure Bag
-	Tooltip: ""
+	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 VampireMatTreasureBag: {
 	DisplayName: Vampire Mat Treasure Bag
-	Tooltip: ""
+	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }

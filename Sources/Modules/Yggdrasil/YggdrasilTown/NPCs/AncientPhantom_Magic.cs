@@ -1,8 +1,10 @@
+using Everglow.Commons.Utilities;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
 using Everglow.Commons.Templates.Enemies;
 using Everglow.Yggdrasil.YggdrasilTown.Dusts.TwilightForest;
 using Everglow.Yggdrasil.YggdrasilTown.NPCs.ProjNPC;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.NPCs;
 
@@ -20,11 +22,15 @@ public class AncientPhantom_Magic : Fighter
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 3;
 		Main.npcFrameCount[NPC.type] = 12;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<TwilightForsetAndRelic>().Type];
+		Banner = Type;
+		BannerItem = ModContent.ItemType<AncientPhantom_MagicBanner>();
 		NPC.width = 16;
 		NPC.height = 40;
 		NPC.lifeMax = 110;
@@ -39,11 +45,6 @@ public class AncientPhantom_Magic : Fighter
 
 		JumpScale = 1f;
 		MaxSpeedX = 2.1f;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		base.OnSpawn(source);
 	}
 
 	public override void FindFrame(int frameHeight)
@@ -64,7 +65,7 @@ public class AncientPhantom_Magic : Fighter
 			NPC.frameCounter = 0;
 			frameNumber = 0;
 		}
-		if (!NPC.collideY)
+		if (!NPC.IsABestiaryIconDummy && !NPC.collideY)
 		{
 			frameNumber = 11;
 		}
@@ -183,7 +184,6 @@ public class AncientPhantom_Magic : Fighter
 	public override void HitEffect(NPC.HitInfo hit)
 	{
 		HurtValue = 60f;
-		base.HitEffect(hit);
 	}
 
 	public override void Fighters_FindTarget()
@@ -271,8 +271,6 @@ public class AncientPhantom_Magic : Fighter
 		}
 	}
 
-	public override void Fighters_Jump(int pushTileX, int pushTileY, bool canJump) => base.Fighters_Jump(pushTileX, pushTileY, canJump);
-
 	public override void OnKill()
 	{
 		for (int h = 0; h < 40; h++)
@@ -302,7 +300,7 @@ public class AncientPhantom_Magic : Fighter
 	{
 		SpriteEffects flip = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 		float fade = (255 - NPC.alpha) / 255f;
-		Texture2D body_glow = ModAsset.AncientPhantom_Magic_glow.Value;
+		Texture2D body_glow = ModAsset.AncientPhantom_Magic_Glow.Value;
 		spriteBatch.Draw(body_glow, NPC.Center + new Vector2(0, NPC.gfxOffY - 7) - screenPos, NPC.frame, Color.White, 0, NPC.frame.Size() * 0.5f, NPC.scale, flip, 0);
 
 		if (CanShoot)
@@ -310,14 +308,14 @@ public class AncientPhantom_Magic : Fighter
 			Vector2 shootPos = NPC.Center + new Vector2(NPC.direction * 9, 0);
 			Texture2D orb = ModAsset.AncientPhantom_Magic_Orb.Value;
 			float timer = ShootTimer / (float)MaxShootTime;
-			spriteBatch.Draw(orb, shootPos + new Vector2(0, NPC.gfxOffY - 7) - screenPos, null, Color.White, (float)Main.time * 0.1f + NPC.whoAmI, orb.Size() * 0.5f, 1 - timer, flip, 0);
+			spriteBatch.Draw(orb, shootPos + new Vector2(0, NPC.gfxOffY - 7) - screenPos, null, Color.White, (float)Main.timeForVisualEffects * 0.1f + NPC.whoAmI, orb.Size() * 0.5f, 1 - timer, flip, 0);
 			if (ShootTimer % 6 == 0 && ShootTimer < 48f)
 			{
 				Texture2D star = Commons.ModAsset.StarSlash.Value;
 				float size = Main.rand.NextFloat(0.2f, 0.5f);
 				for (int t = 0; t < 3; t++)
 				{
-					Main.EntitySpriteDraw(star, shootPos + new Vector2(0, NPC.gfxOffY - 7) + new Vector2(10, 0).RotatedBy((float)Main.time * 0.1f + NPC.whoAmI) - screenPos, null, new Color(1f, 1f, 1f, 0) * size, t * MathHelper.TwoPi / 3f, star.Size() * 0.5f, size, SpriteEffects.None, 0);
+					Main.EntitySpriteDraw(star, shootPos + new Vector2(0, NPC.gfxOffY - 7) + new Vector2(10, 0).RotatedBy((float)Main.timeForVisualEffects * 0.1f + NPC.whoAmI) - screenPos, null, new Color(1f, 1f, 1f, 0) * size, t * MathHelper.TwoPi / 3f, star.Size() * 0.5f, size, SpriteEffects.None, 0);
 				}
 			}
 		}
@@ -326,9 +324,5 @@ public class AncientPhantom_Magic : Fighter
 		hurtColor *= HurtValue / 60f;
 
 		spriteBatch.Draw(body_Shape, NPC.Center + new Vector2(0, NPC.gfxOffY - 7) - screenPos, NPC.frame, hurtColor, 0, NPC.frame.Size() * 0.5f, NPC.scale, flip, 0);
-	}
-
-	public override void ModifyNPCLoot(NPCLoot npcLoot)
-	{
 	}
 }

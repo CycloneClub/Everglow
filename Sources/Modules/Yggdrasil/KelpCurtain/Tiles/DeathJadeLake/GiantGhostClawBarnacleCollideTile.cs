@@ -16,7 +16,7 @@ public class GiantGhostClawBarnacleCollideTile : ShapeDataTile, ISceneTile
 	public override void Load()
 	{
 		base.Load();
-		var imageData = ImageReader.Read<SixLabors.ImageSharp.PixelFormats.Rgb24>(ShapePath);
+		var imageData = ImageReader.Read(ShapePath);
 		imageData.ProcessPixelRows(accessor =>
 		{
 			PixelHideForeground = new int[accessor.Width, accessor.Height];
@@ -83,11 +83,6 @@ public class GiantGhostClawBarnacleCollideTile : ShapeDataTile, ISceneTile
 		return false;
 	}
 
-	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		base.PostDraw(i, j, spriteBatch);
-	}
-
 	public override void NearbyEffects(int i, int j, bool closer)
 	{
 		Tile tile = Main.tile[i, j];
@@ -112,7 +107,6 @@ public class GiantGhostClawBarnacleCollideTile : ShapeDataTile, ISceneTile
 				}
 			}
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public override void PlaceOriginAtTopLeft(int x, int y)

@@ -20,10 +20,7 @@ public class DevilHeartGyroscope_Proj_Hit : ModProjectile
 		Projectile.ignoreWater = true;
 		Projectile.timeLeft = 60;
 		Projectile.extraUpdates = 3;
-		base.SetDefaults();
 	}
-
-	public override void AI() => base.AI();
 
 	public override bool PreDraw(ref Color lightColor)
 	{

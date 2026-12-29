@@ -1,9 +1,10 @@
 using Everglow.Myth.Common;
+using Everglow.Myth.TheFirefly.Items.Banners;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
-using Terraria.Localization;
 
 namespace Everglow.Myth.TheFirefly.NPCs;
 
@@ -21,18 +22,21 @@ internal class CentipedeHead : FireWormHead
 
 	public override void SetStaticDefaults()
 	{
-		var drawModifier = new NPCID.Sets.NPCBestiaryDrawModifiers()
+		ContentSamples.NpcBestiaryRarityStars[Type] = 4;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
 		{
-			CustomTexturePath = ModAsset.FireflyCentipede_Bestiary_Mod,
-			Position = new Vector2(40f, 24f),
+			Scale = 0.42f,
+			Position = new Vector2(33f, 0f),
+			PortraitScale = 0.57f,
 			PortraitPositionXOverride = 0f,
-			PortraitPositionYOverride = 12f,
 		};
-		NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, drawModifier);
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<FireflyBiome>().Type];
+		Banner = Type;
+		BannerItem = ModContent.ItemType<CentipedeHeadBanner>();
 		// Head is 10 defence, body 20, tail 30.
 		NPC.netAlways = true;
 		NPC.noGravity = true;
@@ -46,6 +50,7 @@ internal class CentipedeHead : FireWormHead
 		NPC.height = 22;
 		NPC.defense = 16;
 		NPC.lifeMax = 600;
+		NPC.HitSound = SoundID.NPCHit1;
 		NPC.knockBackResist = 0f;
 		NPC.value = 300f;
 		NPC.aiStyle = -1;
@@ -53,14 +58,7 @@ internal class CentipedeHead : FireWormHead
 
 	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
 	{
-		// 我们可以使用AddRange，而不是多次调用Add，以便一次添加多个项目
-		bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[]
-		{
-			BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Underground,
-			BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Caverns,
-
-			new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.Everglow.Bestiary.Centipede.Flavor")),
-		});
+		bestiaryEntry.Info.Add(new RareSpawnBestiaryInfoElement(1));
 	}
 
 	public override float SpawnChance(NPCSpawnInfo spawnInfo)
@@ -129,10 +127,66 @@ internal class CentipedeHead : FireWormHead
 		}
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter = (NPC.frameCounter + 1) % 96;
+		}
+	}
+
+	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+	{
+		if (!NPC.IsABestiaryIconDummy)
+		{
+			return true;
+		}
+
+		DrawBestiary(spriteBatch, NPC.Center - screenPos, NPC.GetAlpha(drawColor));
+		return false;
+	}
+
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			return;
+		}
+
 		Texture2D tex = ModAsset.CentipedeHead_Glow.Value;
-		spriteBatch.Draw(tex, NPC.Center - Main.screenPosition + new Vector2(0, -28), null, new Color(255, 255, 255, 0), NPC.rotation, tex.Size() / 2f, NPC.scale, SpriteEffects.None, 0);
+		spriteBatch.Draw(tex, NPC.Center - screenPos + new Vector2(0, -28), null, new Color(255, 255, 255, 0), NPC.rotation, tex.Size() / 2f, NPC.scale, SpriteEffects.None, 0);
+	}
+
+	private void DrawBestiary(SpriteBatch spriteBatch, Vector2 center, Color drawColor)
+	{
+		// 图鉴只创建头部。沿波形从尾到头绘制各节，朝向取曲线切线。
+		const int tailIndex = 11;
+		const float spacing = 20f;
+		const float amplitude = 19f;
+		const float phaseStep = 0.6f;
+		float time = (float)NPC.frameCounter * MathHelper.TwoPi / 96f;
+		for (int i = tailIndex; i >= 0; i--)
+		{
+			(Texture2D texture, Texture2D glow) = i switch
+			{
+				0 => (TextureAssets.Npc[Type].Value, ModAsset.CentipedeHead_Glow.Value),
+				tailIndex => (ModAsset.CentipedeTail.Value, ModAsset.CentipedeTail_Glow.Value),
+				_ when (tailIndex - i) % 4 == 1 => (ModAsset.CentipedeBody2.Value, ModAsset.CentipedeBody2_Glow.Value),
+				_ when (tailIndex - i) % 4 == 3 => (ModAsset.CentipedeBody1.Value, ModAsset.CentipedeBody1_Glow.Value),
+				_ => (ModAsset.CentipedeBody.Value, null),
+			};
+
+			float phase = time - i * phaseStep;
+			var (sin, cos) = MathF.SinCos(phase);
+			Vector2 position = center + new Vector2((i - tailIndex * 0.5f) * spacing, amplitude * sin) * NPC.scale;
+			float rotation = MathF.Atan2(-amplitude * phaseStep * cos, spacing) - MathHelper.PiOver2;
+			Vector2 origin = texture.Size() * 0.5f;
+			spriteBatch.Draw(texture, position, null, drawColor, rotation, origin, NPC.scale, SpriteEffects.None, 0f);
+			if (glow != null)
+			{
+				spriteBatch.Draw(glow, position, null, new Color(255, 255, 255, 0), rotation, origin, NPC.scale, SpriteEffects.None, 0f);
+			}
+		}
 	}
 
 	private bool HeadAI_CheckCollisionForDustSpawns()
@@ -526,6 +580,8 @@ internal class CentipedeBody : FireWormBody
 
 	public override void SetDefaults()
 	{
+		Banner = ModContent.NPCType<CentipedeHead>();
+		BannerItem = ModContent.ItemType<CentipedeHeadBanner>();
 		NPC.netAlways = true;
 		NPC.noGravity = true;
 		NPC.noTileCollide = true;
@@ -538,6 +594,7 @@ internal class CentipedeBody : FireWormBody
 		NPC.height = 24;
 		NPC.defense = 12;
 		NPC.lifeMax = 600;
+		NPC.HitSound = SoundID.NPCHit1;
 		NPC.knockBackResist = 0f;
 		NPC.value = 300f;
 		NPC.aiStyle = -1;
@@ -550,47 +607,23 @@ internal class CentipedeBody : FireWormBody
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		float AddRot = (float)(Math.Sin(Main.timeForVisualEffects * 0.2 + NPC.ai[2] * 0.7) * 0.3f);
-		Texture2D tex = ModAsset.CentipedeBody.Value;
-		int FrameType = (int)NPC.ai[2] % 2;
-		if (FrameType == 1 && (int)NPC.ai[2] % 4 == 1)
+		float segment = NPC.ai[2];
+		(Texture2D texture, Texture2D glow) = ((int)segment % 4) switch
 		{
-			FrameType = 2;
-		}
+			1 => (ModAsset.CentipedeBody2.Value, ModAsset.CentipedeBody2_Glow.Value),
+			3 => (ModAsset.CentipedeBody1.Value, ModAsset.CentipedeBody1_Glow.Value),
+			_ => (ModAsset.CentipedeBody.Value, null),
+		};
 
-		if (FrameType == 1)
+		float rotation = NPC.rotation + (float)(Math.Sin(Main.timeForVisualEffects * 0.2 + segment * 0.7) * 0.3f);
+		Vector2 center = NPC.Center - screenPos + new Vector2(0, -28);
+		Color color = Lighting.GetColor((int)(NPC.Center.X / 16), (int)(NPC.Center.Y / 16));
+		spriteBatch.Draw(texture, center, null, color, rotation, texture.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0);
+		if (glow != null)
 		{
-			tex = ModAsset.CentipedeBody1.Value;
+			spriteBatch.Draw(glow, center, null, new Color(255, 255, 255, 0), rotation, glow.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0);
 		}
-
-		if (FrameType == 2)
-		{
-			tex = ModAsset.CentipedeBody2.Value;
-		}
-
-		spriteBatch.Draw(tex, NPC.Center - Main.screenPosition + new Vector2(0, -28), null, Lighting.GetColor((int)(NPC.Center.X / 16), (int)(NPC.Center.Y / 16)), NPC.rotation + AddRot, tex.Size() / 2f, NPC.scale, SpriteEffects.None, 0);
 		return false;
-	}
-
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		float AddRot = (float)(Math.Sin(Main.timeForVisualEffects * 0.2 + NPC.ai[2] * 0.7) * 0.3f);
-		int FrameType = (int)NPC.ai[2] % 2;
-		if (FrameType == 1 && (int)NPC.ai[2] % 4 == 1)
-		{
-			FrameType = 2;
-		}
-
-		if (FrameType == 1)
-		{
-			Texture2D tex = ModAsset.CentipedeBody1_Glow.Value;
-			spriteBatch.Draw(tex, NPC.Center - Main.screenPosition + new Vector2(0, -28), null, new Color(255, 255, 255, 0), NPC.rotation + AddRot, tex.Size() / 2f, NPC.scale, SpriteEffects.None, 0);
-		}
-		if (FrameType == 2)
-		{
-			Texture2D tex = ModAsset.CentipedeBody2_Glow.Value;
-			spriteBatch.Draw(tex, NPC.Center - Main.screenPosition + new Vector2(0, -28), null, new Color(255, 255, 255, 0), NPC.rotation + AddRot, tex.Size() / 2f, NPC.scale, SpriteEffects.None, 0);
-		}
 	}
 
 	public override void AI()
@@ -670,6 +703,8 @@ internal class CentipedeTail : FireWormTail
 
 	public override void SetDefaults()
 	{
+		Banner = ModContent.NPCType<CentipedeHead>();
+		BannerItem = ModContent.ItemType<CentipedeHeadBanner>();
 		NPC.netAlways = true;
 		NPC.noGravity = true;
 		NPC.noTileCollide = true;
@@ -682,6 +717,7 @@ internal class CentipedeTail : FireWormTail
 		NPC.height = 24;
 		NPC.defense = 8;
 		NPC.lifeMax = 600;
+		NPC.HitSound = SoundID.NPCHit1;
 		NPC.knockBackResist = 0f;
 		NPC.value = 300f;
 		NPC.aiStyle = -1;
@@ -704,7 +740,7 @@ internal class CentipedeTail : FireWormTail
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D tex = ModAsset.CentipedeTail_Glow.Value;
-		spriteBatch.Draw(tex, NPC.Center - Main.screenPosition + new Vector2(0, -28), null, new Color(255, 255, 255, 0), NPC.rotation, tex.Size() / 2f, NPC.scale, SpriteEffects.None, 0);
+		spriteBatch.Draw(tex, NPC.Center - screenPos + new Vector2(0, -28), null, new Color(255, 255, 255, 0), NPC.rotation, tex.Size() / 2f, NPC.scale, SpriteEffects.None, 0);
 	}
 
 	public override void AI()

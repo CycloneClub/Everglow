@@ -30,7 +30,7 @@ public class Betty_Apple : TrailingProjectile
 		TrailWidth = 24f;
 		SelfLuminous = false;
 		TrailTexture = Commons.ModAsset.Trail_10.Value;
-		TrailTextureBlack = Commons.ModAsset.Trail_10_black.Value;
+		TrailTextureBlack = Commons.ModAsset.Trail_10_Black.Value;
 		TrailShader = Commons.ModAsset.Trailing.Value;
 	}
 
@@ -60,8 +60,6 @@ public class Betty_Apple : TrailingProjectile
 		Projectile.rotation = Main.rand.NextFloat(6.283f);
 		Projectile.ai[0] = Main.rand.NextFloat(-0.15f, 0.15f);
 	}
-
-	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0) => base.GetTrailColor(style, worldPos, index, ref factor, extraValue0, extraValue1);
 
 	public override void DestroyEntityEffect()
 	{

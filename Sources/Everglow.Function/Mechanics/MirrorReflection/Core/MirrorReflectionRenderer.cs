@@ -4,21 +4,27 @@ namespace Everglow.Commons.Mechanics.MirrorReflection.Core;
 
 /// <summary>
 /// 客户端倒影绘制器：处理投影、法线扭曲和模糊，并将结果裁剪到墙格。
-/// 接收组织者提供的法线纹理和渲染目标；只缓存高斯权重，不管理捕获或纹理生命周期。
+/// 接收组织者提供的法线纹理和渲染目标，复用高斯权重与屏幕区域缓冲区。
 /// </summary>
 internal sealed class MirrorReflectionRenderer
 {
+	private const int RegionSize = 128;
+	private Rectangle[] filterRegions = [];
 	private float cachedSigma = float.NaN;
 	private int cachedSampleCount;
 	private float[] blurWeights;
 
-	public void ProcessForeground(Texture2D foreground, RenderTarget2D projected, RenderTarget2D processed, MirrorReflectionDefinition definition, Texture2D normalMap, int sampleCount)
+	public Matrix GetProjection(MirrorReflectionDefinition definition)
 	{
 		Player viewer = Main.LocalPlayer;
 		// 整张前景使用同一个观察基准，不按对象或镜墙拼接范围分别翻转。
 		Vector2 anchor = viewer.Bottom + new Vector2(0, viewer.gfxOffY) - Main.screenPosition;
-		Matrix projection = CreateScreenProjection(anchor, definition.Offset, definition.ReflectionScale,
+		return CreateScreenProjection(anchor, definition.Offset, definition.ReflectionScale,
 			definition.FlipHorizontally, definition.Angles, definition.Distance, Main.GameViewMatrix.TransformationMatrix);
+	}
+
+	public void ProjectForeground(Texture2D foreground, RenderTarget2D projected, Matrix projection)
+	{
 		Main.graphics.GraphicsDevice.SetRenderTarget(projected);
 		Main.graphics.GraphicsDevice.Clear(Color.Transparent);
 		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Opaque, SamplerState.LinearClamp,
@@ -31,7 +37,6 @@ internal sealed class MirrorReflectionRenderer
 		{
 			Main.spriteBatch.End();
 		}
-		ProcessReflection(projected, processed, definition, normalMap, sampleCount);
 	}
 
 	public void DrawReflection(RenderTarget2D[] reflections, IReadOnlyList<MirrorWallReflectionCollector.ReflectionGroup> groups)
@@ -40,11 +45,12 @@ internal sealed class MirrorReflectionRenderer
 			DepthStencilState.None, RasterizerState.CullNone);
 		try
 		{
-			for (int index = 0; index < groups.Count; index++)
+			foreach (var group in groups)
 			{
-				foreach (var wall in groups[index].Walls)
+				var reflection = reflections[group.ReflectionTargetIndex];
+				foreach (var wall in group.Walls)
 				{
-					DrawWallReflection(wall.Position, reflections[index], wall.Tint);
+					DrawWallReflection(wall.Bounds, reflection, wall.Tint);
 				}
 			}
 		}
@@ -54,19 +60,34 @@ internal sealed class MirrorReflectionRenderer
 		}
 	}
 
-	private void ProcessReflection(RenderTarget2D captured, RenderTarget2D processed, MirrorReflectionDefinition definition, Texture2D normalMap, int sampleCount)
+	public void ProcessReflection(RenderTarget2D projected, RenderTarget2D processed, RenderTarget2D blurTarget, MirrorWallReflectionCollector.ReflectionGroup group, Texture2D normalMap, int sampleCount)
 	{
-		Effect effect = ModAsset.MirrorReflectionShader.Value;
 		Matrix view = Main.GameViewMatrix.TransformationMatrix;
-		Vector3 angles = definition.Angles;
-		effect.Parameters["uTransform"].SetValue(Matrix.CreateOrthographicOffCenter(0, captured.Width, captured.Height, 0, 0, 1));
-		effect.Parameters["uSize"].SetValue(captured.Size());
-		effect.Parameters["uScreenToWorld"].SetValue(Matrix.Invert(view) * Matrix.CreateTranslation(Main.screenPosition.X, Main.screenPosition.Y, 0));
-		effect.Parameters["uWorldToScreen"].SetValue(view);
-		effect.Parameters["uSurfaceRotation"].SetValue(Matrix.CreateRotationX(angles.X) * Matrix.CreateRotationY(angles.Y) * Matrix.CreateRotationZ(angles.Z));
-		effect.Parameters["uNormalStrength"].SetValue(definition.NormalStrength);
-		effect.Parameters["uNormalPeriod"].SetValue(definition.NormalPeriod);
-		RenderPass(captured, processed, effect, "NormalDistortion", normalMap);
+		var regions = GetFilterRegions(group.Walls, Main.screenPosition, view, projected.Bounds);
+		if (regions.Count == 0)
+		{
+			return;
+		}
+		var definition = group.Definition;
+		// 倒推两道模糊的输入范围。最远采样点在各画质档位都是 4 × Blur。
+		Point verticalPadding = GetSamplePadding(new Vector2(0, 4 * definition.Blur), view);
+		Point horizontalPadding = GetSamplePadding(new Vector2(4 * definition.Blur, 0), view);
+		Effect effect = ModAsset.MirrorReflectionShader.Value;
+		effect.Parameters["uTransform"].SetValue(Matrix.CreateOrthographicOffCenter(0, projected.Width, projected.Height, 0, 0, 1));
+		Texture2D blurSource = projected;
+		if (normalMap != null)
+		{
+			Vector3 angles = definition.Angles;
+			effect.Parameters["uSize"].SetValue(projected.Size());
+			effect.Parameters["uScreenToWorld"].SetValue(Matrix.Invert(view) * Matrix.CreateTranslation(Main.screenPosition.X, Main.screenPosition.Y, 0));
+			effect.Parameters["uWorldToScreen"].SetValue(view);
+			effect.Parameters["uSurfaceRotation"].SetValue(Matrix.CreateRotationX(angles.X) * Matrix.CreateRotationY(angles.Y) * Matrix.CreateRotationZ(angles.Z));
+			effect.Parameters["uNormalStrength"].SetValue(definition.NormalStrength);
+			effect.Parameters["uNormalPeriod"].SetValue(definition.NormalPeriod);
+			Point padding = new(horizontalPadding.X + verticalPadding.X, horizontalPadding.Y + verticalPadding.Y);
+			RenderPass(projected, processed, effect, "NormalDistortion", normalMap, regions, padding);
+			blurSource = processed;
+		}
 		if (definition.Blur > 0)
 		{
 			if (cachedSigma != definition.Sigma || cachedSampleCount != sampleCount)
@@ -86,26 +107,93 @@ internal sealed class MirrorReflectionRenderer
 			};
 			Vector2 horizontal = Vector2.TransformNormal(new Vector2(spacing, 0), view);
 			Vector2 vertical = Vector2.TransformNormal(new Vector2(0, spacing), view);
-			effect.Parameters["uBlurStep"].SetValue(horizontal / captured.Size());
-			RenderPass(processed, captured, effect, technique, normalMap);
-			effect.Parameters["uBlurStep"].SetValue(vertical / captured.Size());
-			RenderPass(captured, processed, effect, technique, normalMap);
+			effect.Parameters["uBlurStep"].SetValue(horizontal / projected.Size());
+			RenderPass(blurSource, blurTarget, effect, technique, null, regions, verticalPadding);
+			effect.Parameters["uBlurStep"].SetValue(vertical / projected.Size());
+			RenderPass(blurTarget, processed, effect, technique, null, regions, Point.Zero);
 		}
 	}
 
-	private static void RenderPass(Texture2D source, RenderTarget2D target, Effect effect, string technique, Texture2D normalMap)
+	private ArraySegment<Rectangle> GetFilterRegions(List<(Rectangle Bounds, Color Tint)> walls, Vector2 screenPosition, Matrix view, Rectangle viewport)
+	{
+		int columns = (viewport.Width + RegionSize - 1) / RegionSize;
+		int rows = (viewport.Height + RegionSize - 1) / RegionSize;
+		int count = columns * rows;
+		if (filterRegions.Length < count)
+		{
+			filterRegions = new Rectangle[count];
+		}
+		else
+		{
+			Array.Clear(filterRegions, 0, count);
+		}
+		foreach (var wall in walls)
+		{
+			Rectangle screen = GetScreenRectangle(wall.Bounds.TopLeft(), wall.Bounds.Size(), screenPosition, view);
+			Rectangle slice = Rectangle.Intersect(screen, viewport);
+			if (slice.Width <= 0 || slice.Height <= 0)
+			{
+				continue;
+			}
+			for (int y = slice.Top / RegionSize; y <= (slice.Bottom - 1) / RegionSize; y++)
+			{
+				for (int x = slice.Left / RegionSize; x <= (slice.Right - 1) / RegionSize; x++)
+				{
+					var part = Rectangle.Intersect(slice, new Rectangle(x * RegionSize, y * RegionSize, RegionSize, RegionSize));
+					ref Rectangle bounds = ref filterRegions[y * columns + x];
+					bounds = bounds.IsEmpty ? part : Rectangle.Union(bounds, part);
+				}
+			}
+		}
+		int used = 0;
+		long area = 0;
+		for (int i = 0; i < count; i++)
+		{
+			Rectangle region = filterRegions[i];
+			if (!region.IsEmpty)
+			{
+				area += region.Width * region.Height;
+				filterRegions[used++] = region;
+			}
+		}
+		// 大片连续镜面直接提交整屏，省去分块绘制与重复采样边缘。
+		if (area * 4 >= (long)viewport.Width * viewport.Height * 3)
+		{
+			filterRegions[0] = viewport;
+			used = 1;
+		}
+		return new ArraySegment<Rectangle>(filterRegions, 0, used);
+	}
+
+	private static Point GetSamplePadding(Vector2 extent, Matrix view)
+	{
+		if (extent == Vector2.Zero)
+		{
+			return Point.Zero;
+		}
+		Vector2 screen = Vector2.TransformNormal(extent, view);
+		// 多留一个纹素，覆盖双线性采样边缘与 UV 舍入误差。
+		return new Point((int)MathF.Ceiling(MathF.Abs(screen.X)) + 1, (int)MathF.Ceiling(MathF.Abs(screen.Y)) + 1);
+	}
+
+	private static void RenderPass(Texture2D source, RenderTarget2D target, Effect effect, string technique, Texture2D normalMap, ArraySegment<Rectangle> regions, Point padding)
 	{
 		GraphicsDevice device = Main.graphics.GraphicsDevice;
 		device.SetRenderTarget(target);
-		device.Clear(Color.Transparent);
 		effect.CurrentTechnique = effect.Techniques[technique];
-		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Opaque, SamplerState.LinearClamp,
+		Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Opaque, SamplerState.LinearClamp,
 			DepthStencilState.None, RasterizerState.CullNone, effect);
 		try
 		{
 			device.Textures[1] = normalMap;
 			device.SamplerStates[1] = SamplerState.LinearWrap;
-			Main.spriteBatch.Draw(source, target.Bounds, Color.White);
+			foreach (Rectangle region in regions)
+			{
+				Rectangle padded = region;
+				padded.Inflate(padding.X, padding.Y);
+				Rectangle slice = Rectangle.Intersect(padded, target.Bounds);
+				Main.spriteBatch.Draw(source, slice, slice, Color.White);
+			}
 		}
 		finally
 		{
@@ -113,9 +201,9 @@ internal sealed class MirrorReflectionRenderer
 		}
 	}
 
-	private static void DrawWallReflection(Point point, Texture2D reflection, Color tint)
+	private static void DrawWallReflection(Rectangle bounds, Texture2D reflection, Color tint)
 	{
-		Rectangle cell = GetScreenRectangle(point.ToVector2() * 16, new Vector2(16), Main.screenPosition, Main.GameViewMatrix.TransformationMatrix);
+		Rectangle cell = GetScreenRectangle(bounds.TopLeft(), bounds.Size(), Main.screenPosition, Main.GameViewMatrix.TransformationMatrix);
 		Rectangle viewport = new(0, 0, reflection.Width, reflection.Height);
 		Rectangle slice = Rectangle.Intersect(cell, viewport);
 		if (slice.Width > 0 && slice.Height > 0)

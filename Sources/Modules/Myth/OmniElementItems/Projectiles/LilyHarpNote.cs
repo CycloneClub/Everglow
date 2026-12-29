@@ -7,23 +7,22 @@ public class LilyHarpNote : ModProjectile
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MagicProjectiles;
 
-	public override void SetStaticDefaults()
-	{
-	}
-
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = DamageClass.Magic;
 		Projectile.extraUpdates = 1;
 		Projectile.width = 24;
 		Projectile.height = 24;
 		Projectile.hostile = false;
-		Projectile.friendly = false;
+		Projectile.friendly = true;
 		Projectile.ignoreWater = true;
 		Projectile.tileCollide = true;
 		Projectile.penetrate = 1;
 		Projectile.timeLeft = 300;
 		Projectile.aiStyle = -1;
 	}
+
+	public override bool? CanDamage() => Projectile.timeLeft < 220 ? null : false;
 
 	public override void AI()
 	{
@@ -55,7 +54,6 @@ public class LilyHarpNote : ModProjectile
                 {
                     CheckEmemies();
                 }*/
-			Projectile.friendly = true;
 			if (Main.mouseLeft)
 			{
 				Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.DirectionTo(Main.MouseWorld) * 15, 0.05f);
@@ -123,6 +121,5 @@ public class LilyHarpNote : ModProjectile
 			int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, ModContent.DustType<LilyLeaf>(), Projectile.velocity.X * 0.5f, Projectile.velocity.Y * 0.5f, 0, default, Main.rand.NextFloat(1.7f, 3.1f));
 			Main.dust[index2].velocity = new Vector2(0, Main.rand.NextFloat(2f, 4f)).RotatedByRandom(6.283);
 		}
-		base.OnKill(timeLeft);
 	}
 }

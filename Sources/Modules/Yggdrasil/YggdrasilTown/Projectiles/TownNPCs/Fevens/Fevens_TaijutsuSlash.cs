@@ -4,7 +4,7 @@ using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs.Fevens;
 
-public class Fevens_TaijutsuSlash : ModProjectile, IWarpProjectile_warpStyle2
+public class Fevens_TaijutsuSlash : ModProjectile, IWarpProjectile_WarpStyle2
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.TownNPCProjectiles;
 
@@ -100,7 +100,6 @@ public class Fevens_TaijutsuSlash : ModProjectile, IWarpProjectile_warpStyle2
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		target.AddBuff(ModContent.BuffType<ShortImmune12>(), 15);
-		base.OnHitPlayer(target, info);
 	}
 
 	public List<Vector2> SmoothTrail = new List<Vector2>();

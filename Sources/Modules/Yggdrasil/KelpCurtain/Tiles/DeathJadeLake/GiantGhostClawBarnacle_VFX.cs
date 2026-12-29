@@ -5,8 +5,6 @@ namespace Everglow.Yggdrasil.KelpCurtain.Tiles.DeathJadeLake;
 [Pipeline(typeof(WCSPipeline))]
 public class GiantGhostClawBarnacle_VFX : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	/// <summary>
 	/// Became 0.05f when local player inside the barnacle.
 	/// </summary>

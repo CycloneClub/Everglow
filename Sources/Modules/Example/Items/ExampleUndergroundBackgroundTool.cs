@@ -1,14 +1,12 @@
+using Everglow.Commons.Mechanics.CustomBackground;
 using Everglow.Commons.Utilities;
-using Everglow.Commons.Utilities.BackgroundHelper;
 using Everglow.Example.BgSlides;
 
 namespace Everglow.Example.Items;
 
 public class ExampleUndergroundBackgroundTool : ModItem
 {
-	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.Tools;
-
-	public override void SetDefaults() => base.SetDefaults();
+	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.Examples;
 
 	public override void HoldItem(Player player)
 	{

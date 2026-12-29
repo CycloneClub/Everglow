@@ -1,4 +1,5 @@
 using Everglow.Commons.DataStructures;
+using Terraria.Audio;
 using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs;
@@ -62,6 +63,11 @@ public class Georg_Hammer : ModProjectile
 			Projectile.rotation = Projectile.rotation * 0.6f + 4 * 0.4f;
 			Projectile.ai[1] = 0.4f;
 		}
+		if (Timer == 16)
+		{
+			SoundEngine.PlaySound(SoundID.DD2_MonkStaffSwing, Projectile.Center);
+		}
+
 		if (Timer > 12 && Timer < 16)
 		{
 			Projectile.ai[1] -= 0.03f;
@@ -145,7 +151,7 @@ public class Georg_Hammer : ModProjectile
 		SpriteBatchState sBS = Main.spriteBatch.GetState().Value;
 		Main.spriteBatch.End();
 		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_1_black.Value;
+		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_1_Black.Value;
 		if (barsDark.Count > 3)
 		{
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, barsDark.ToArray(), 0, barsDark.Count - 2);

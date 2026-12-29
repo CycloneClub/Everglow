@@ -1,3 +1,7 @@
+using Everglow.Commons.Utilities;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
+using Terraria.GameContent.Bestiary;
 using Everglow.Commons.CustomTiles;
 using Everglow.Commons.DataStructures;
 using Everglow.Commons.Mechanics.Miscs;
@@ -18,6 +22,8 @@ public class RockElemental : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 4;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.72f };
 		Main.npcFrameCount[NPC.type] = 8;
 		NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Confused] = true;
 		NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Poisoned] = true;
@@ -30,8 +36,16 @@ public class RockElemental : ModNPC
 	public Vector2 SuckPoint;
 	public Vector2 NextStandPoint;
 
+	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+	{
+		bestiaryEntry.Info.Add(new RareSpawnBestiaryInfoElement(1));
+	}
+
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<TangledSubmineBiome>().Type];
+		Banner = Type;
+		BannerItem = ModContent.ItemType<RockElementalBanner>();
 		NPC.width = 64;
 		NPC.height = 64;
 		NPC.lifeMax = 360;
@@ -62,12 +76,13 @@ public class RockElemental : ModNPC
 		}
 	}
 
-	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-	{
-	}
-
 	public override void FindFrame(int frameHeight)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+		}
+
 		if (State is (int)BehaviorState.SmashDown_1 or (int)BehaviorState.Defense)
 		{
 			if (NPC.frame.Y < 630 && NPC.frameCounter % 5 == 4)
@@ -303,7 +318,7 @@ public class RockElemental : ModNPC
 					// 吸起一个石块
 					if (NPC.ai[0] == 380)
 					{
-						Projectile projectile = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<RockElemental_ThrowingStone>(), 6, 10, Main.maxPlayers, NPC.target, NPC.whoAmI);
+						Projectile projectile = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<RockElemental_ThrowingStone>(), 6, 10, -1, NPC.target, NPC.whoAmI);
 						RockElemental_ThrowingStone RockElemental_ThrowingStone = projectile.ModProjectile as RockElemental_ThrowingStone;
 						if (RockElemental_ThrowingStone != null)
 						{
@@ -417,7 +432,7 @@ public class RockElemental : ModNPC
 						for (int i = 0; i <= num; i++)
 						{
 							Vector2 v = new Vector2(0, Main.rand.NextFloat(-12, -7)).RotatedBy((float)(i - num * 0.5f) * 0.1f);
-							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Top + new Vector2((i - num * 0.5f) * 4, 20), v, ModContent.ProjectileType<RockElemental_Stonefragment>(), 6, 0, Owner: Main.maxPlayers);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Top + new Vector2((i - num * 0.5f) * 4, 20), v, ModContent.ProjectileType<RockElemental_Stonefragment>(), 6, 0, Owner: -1);
 						}
 						for (int i = 0; i < 2; i++)
 						{
@@ -778,8 +793,6 @@ public class RockElemental : ModNPC
 					}
 			}
 		}
-
-		base.HitEffect(hit);
 	}
 
 	public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
@@ -793,10 +806,10 @@ public class RockElemental : ModNPC
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		Texture2D glow = ModAsset.RockElemental_glow.Value;
+		Texture2D glow = ModAsset.RockElemental_Glow.Value;
 		Texture2D texture = ModAsset.RockElemental.Value;
-		Texture2D eyes = ModAsset.RockElemental_eye.Value;
-		Texture2D hiteffect = ModAsset.RockElemental_defense.Value;
+		Texture2D eyes = ModAsset.RockElemental_Eye.Value;
+		Texture2D hiteffect = ModAsset.RockElemental_Defense.Value;
 		Vector2 size = glow.Size();
 		size.Y /= 8;
 		SpriteEffects spriteEffect = SpriteEffects.None;
@@ -811,13 +824,13 @@ public class RockElemental : ModNPC
 				float value = MathF.Sin((NPC.ai[0] - 260 / 120f) * MathHelper.Pi) * 2;
 				for (int k = 0; k < 8; k++)
 				{
-					spriteBatch.Draw(hiteffect, NPC.Center - Main.screenPosition + new Vector2(0, 8).RotatedBy(k / 8d * MathHelper.TwoPi), null, new Color(0.4f, 0.2f, 1f, 0f) * value * 0.4f, NPC.rotation, size * 0.5f, NPC.scale * 1.05f, spriteEffect, 0);
+					spriteBatch.Draw(hiteffect, NPC.Center - screenPos + new Vector2(0, 8).RotatedBy(k / 8d * MathHelper.TwoPi), null, new Color(0.4f, 0.2f, 1f, 0f) * value * 0.4f, NPC.rotation, size * 0.5f, NPC.scale * 1.05f, spriteEffect, 0);
 				}
-				spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
-				spriteBatch.Draw(glow, NPC.Center - Main.screenPosition, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f) * ((value + 0.2f) * 5f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+				spriteBatch.Draw(texture, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+				spriteBatch.Draw(glow, NPC.Center - screenPos, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f) * ((value + 0.2f) * 5f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 				if (OpenEyes)
 				{
-					spriteBatch.Draw(eyes, NPC.Center - Main.screenPosition, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+					spriteBatch.Draw(eyes, NPC.Center - screenPos, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 				}
 				return false;
 			}
@@ -829,13 +842,13 @@ public class RockElemental : ModNPC
 				float value = (NPC.ai[0] % 120f - 90f) / 30f;
 				for (int k = 0; k < 8; k++)
 				{
-					spriteBatch.Draw(hiteffect, NPC.Center - Main.screenPosition + new Vector2(0, 8).RotatedBy(k / 8d * MathHelper.TwoPi), null, new Color(0.4f, 0.2f, 1f, 0f) * value * 0.4f, NPC.rotation, size * 0.5f, NPC.scale * 1.05f, spriteEffect, 0);
+					spriteBatch.Draw(hiteffect, NPC.Center - screenPos + new Vector2(0, 8).RotatedBy(k / 8d * MathHelper.TwoPi), null, new Color(0.4f, 0.2f, 1f, 0f) * value * 0.4f, NPC.rotation, size * 0.5f, NPC.scale * 1.05f, spriteEffect, 0);
 				}
-				spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
-				spriteBatch.Draw(glow, NPC.Center - Main.screenPosition, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f) * ((value + 0.2f) * 5f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+				spriteBatch.Draw(texture, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+				spriteBatch.Draw(glow, NPC.Center - screenPos, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f) * ((value + 0.2f) * 5f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 				if (OpenEyes)
 				{
-					spriteBatch.Draw(eyes, NPC.Center - Main.screenPosition, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+					spriteBatch.Draw(eyes, NPC.Center - screenPos, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 				}
 				return false;
 			}
@@ -847,22 +860,26 @@ public class RockElemental : ModNPC
 				float value = 1 - NPC.ai[0] / 60f;
 				for (int k = 0; k < 8; k++)
 				{
-					spriteBatch.Draw(hiteffect, NPC.Center - Main.screenPosition + new Vector2(0, 8).RotatedBy(k / 8d * MathHelper.TwoPi), null, new Color(0.4f, 0.2f, 1f, 0f) * value * 0.4f, NPC.rotation, size * 0.5f, NPC.scale * 1.05f, spriteEffect, 0);
+					spriteBatch.Draw(hiteffect, NPC.Center - screenPos + new Vector2(0, 8).RotatedBy(k / 8d * MathHelper.TwoPi), null, new Color(0.4f, 0.2f, 1f, 0f) * value * 0.4f, NPC.rotation, size * 0.5f, NPC.scale * 1.05f, spriteEffect, 0);
 				}
-				spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
-				spriteBatch.Draw(glow, NPC.Center - Main.screenPosition, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f) * ((value + 0.2f) * 5f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+				spriteBatch.Draw(texture, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+				spriteBatch.Draw(glow, NPC.Center - screenPos, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f) * ((value + 0.2f) * 5f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 				if (OpenEyes)
 				{
-					spriteBatch.Draw(eyes, NPC.Center - Main.screenPosition, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+					spriteBatch.Draw(eyes, NPC.Center - screenPos, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 				}
 				return false;
 			}
 		}
-		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
-		spriteBatch.Draw(glow, NPC.Center - Main.screenPosition, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
-		if (OpenEyes)
+		if (NPC.IsABestiaryIconDummy)
 		{
-			spriteBatch.Draw(eyes, NPC.Center - Main.screenPosition, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+			drawColor = NPC.GetAlpha(drawColor);
+		}
+		spriteBatch.Draw(texture, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+		spriteBatch.Draw(glow, NPC.Center - screenPos, NPC.frame, new Color(0.4f, 0.2f, 1f, 0f), NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
+		if (OpenEyes || NPC.IsABestiaryIconDummy)
+		{
+			spriteBatch.Draw(eyes, NPC.Center - screenPos, null, Color.White, NPC.rotation, size * 0.5f, NPC.scale, spriteEffect, 0);
 		}
 		if (NPC.ai[1] > 0)
 		{
@@ -872,7 +889,7 @@ public class RockElemental : ModNPC
 
 			Effect dissolve = Commons.ModAsset.DissolveWithLight.Value;
 			var projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, 0, 1);
-			var model = Matrix.CreateTranslation(new Vector3(-Main.screenPosition, 0)) * Main.GameViewMatrix.TransformationMatrix;
+			var model = Matrix.CreateTranslation(new Vector3(-screenPos, 0)) * Main.GameViewMatrix.TransformationMatrix;
 			float dissolveDuration = NPC.ai[1] / 15f * 1.2f - 0.2f;
 
 			dissolve.Parameters["uTransform"].SetValue(model * projection);
@@ -896,7 +913,7 @@ public class RockElemental : ModNPC
 		for (int i = 0; i < 6; i++)
 		{
 			Vector2 v0 = new Vector2(0, Main.rand.NextFloat(0, 6f)).RotatedByRandom(MathHelper.TwoPi);
-			int type = ModContent.Find<ModGore>("Everglow/RockElemental_gore" + i).Type;
+			int type = ModContent.Find<ModGore>("Everglow/RockElemental_Gore" + i).Type;
 			Gore.NewGore(NPC.GetSource_Death(), NPC.Center, v0, type, NPC.scale);
 		}
 		for (int x = 0; x < 45; x++)
@@ -906,7 +923,7 @@ public class RockElemental : ModNPC
 		}
 		for (int x = 0; x < 64; x++)
 		{
-			Dust d = Dust.NewDustDirect(NPC.position - new Vector2(4), NPC.width, NPC.height, ModContent.DustType<RockElemental_fragments>(), 0f, 0f, 0, default, 0.7f);
+			Dust d = Dust.NewDustDirect(NPC.position - new Vector2(4), NPC.width, NPC.height, ModContent.DustType<RockElemental_Fragments>(), 0f, 0f, 0, default, 0.7f);
 			d.scale = Main.rand.NextFloat(0.7f, 2.1f);
 			d.velocity = new Vector2(0, Main.rand.NextFloat(7f, 16f)).RotatedByRandom(6.283);
 		}

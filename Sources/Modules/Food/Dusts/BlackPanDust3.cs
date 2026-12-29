@@ -32,11 +32,6 @@ public class BlackPanDust3 : ModDust
 		return false;
 	}
 
-	public override void OnSpawn(Dust dust)
-	{
-		base.OnSpawn(dust);
-	}
-
 	public override Color? GetAlpha(Dust dust, Color lightColor)
 	{
 		return new Color(255, 255, 255, 255);

@@ -1,7 +1,6 @@
 using Everglow.Yggdrasil.YggdrasilTown.Items.Materials;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.Ranged;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Items.Weapons.CyanVine;
 
@@ -36,12 +35,6 @@ public class CyanVineFlintlock : ModItem
 		{
 			ammo.stack++;
 		}
-		base.OnConsumeAmmo(ammo, player);
-	}
-
-	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
-	{
-		return base.Shoot(player, source, position, velocity, type, damage, knockback);
 	}
 
 	public override Vector2? HoldoutOffset()

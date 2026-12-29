@@ -14,7 +14,7 @@ public class YggdrasilAmberLaser : ModItem
 		Item.DamageType = DamageClass.Magic;
 		Item.damage = 16;
 		Item.knockBack = 4f;
-		Item.mana = 12;
+		Item.mana = 10;
 
 		Item.rare = ItemRarityID.Blue;
 		Item.value = Item.buyPrice(silver: 31, copper: 6);
@@ -28,7 +28,7 @@ public class YggdrasilAmberLaser : ModItem
 		Item.noMelee = true;
 		Item.noUseGraphic = true;
 
-		Item.shoot = ModContent.ProjectileType<YggdrasilAmberLaser_proj>();
+		Item.shoot = ModContent.ProjectileType<YggdrasilAmberLaser_Proj>();
 		Item.shootSpeed = 12;
 	}
 }

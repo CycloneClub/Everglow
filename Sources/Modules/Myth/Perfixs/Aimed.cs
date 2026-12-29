@@ -15,7 +15,6 @@ public class Aimed : ModPrefix
 	public override void Apply(Item item)
 	{
 		item.FindOwner(item.whoAmI);
-		base.Apply(item);
 	}
 
 	public override float RollChance(Item item)

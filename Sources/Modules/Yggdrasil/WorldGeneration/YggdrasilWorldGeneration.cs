@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Everglow.Commons.TileHelper;
 using Everglow.Yggdrasil.CorruptWormHive.Tiles;
 using Everglow.Yggdrasil.HurricaneMaze.Tiles;
@@ -9,7 +10,9 @@ using Everglow.Yggdrasil.YggdrasilTown.Tiles.CyanVine;
 using Everglow.Yggdrasil.YggdrasilTown.Walls;
 using ModLiquidLib.ModLoader;
 using ReLogic.Utilities;
+using Terraria.DataStructures;
 using Terraria.IO;
+using Terraria.Localization;
 using Terraria.WorldBuilding;
 using static Everglow.Commons.Utilities.TileUtils;
 using static Everglow.Yggdrasil.WorldGeneration.KelpCurtainGeneration;
@@ -19,6 +22,41 @@ namespace Everglow.Yggdrasil.WorldGeneration;
 
 public class YggdrasilWorldGeneration : ModSystem
 {
+	public static int Layer1To2BoundaryY => (int)(Main.maxTilesY * 0.9f);
+
+	/// <summary>二、三层的固定分界，单位为格。铺设地形使用原始坐标，群系判定按格取整。</summary>
+	public static Lazy<ImmutableArray<Vector2>> Layer2To3Boundary { get; } = new(static () =>
+	{
+		// 首次访问时可能仍在主世界，起点始终使用天穹树自身的尺寸。
+		const int pointCount = 264;
+		var curve = ImmutableArray.CreateBuilder<Vector2>(pointCount);
+		int startY = (int)(YggdrasilWorld.HeightInTiles * 0.75);
+		Vector2 position = new(YggdrasilWorld.WidthInTiles - 20, startY);
+		Vector2 velocity = new(0, 16);
+		float omega = 0f;
+		bool joint = false;
+		for (int step = 0; step < pointCount; step++)
+		{
+			curve.Add(position);
+			position += velocity;
+			velocity = velocity.RotatedBy(omega);
+			if (!joint)
+			{
+				omega += 0.00013f;
+				if (omega > 0.02f)
+				{
+					joint = true;
+				}
+			}
+			else if (omega > -0.018f)
+			{
+				omega -= 0.006f;
+			}
+		}
+
+		return curve.MoveToImmutable();
+	});
+
 	public class YggdrasilWorldGenPass : GenPass
 	{
 		public YggdrasilWorldGenPass()
@@ -28,7 +66,10 @@ public class YggdrasilWorldGeneration : ModSystem
 
 		public override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
 		{
-			Main.statusText = Terraria.Localization.Language.GetTextValue("Mods.Everglow.Common.WorldSystem.BuildtheTreeWorld");
+#if !DEBUG
+			EnsureNewWorld();
+#endif
+			Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.Yggdrasil");
 			TotalInitialize();
 			Main.spawnTileX = 1475;
 			Main.spawnTileY = 20560;
@@ -38,6 +79,21 @@ public class YggdrasilWorldGeneration : ModSystem
 			EndGenPass();
 			Main.statusText = string.Empty;
 		}
+
+#if !DEBUG
+		// SubworldLibrary 在读档及备份恢复失败后仍可能生成并保存，不能覆盖已有的任一存档文件。
+		private static void EnsureNewWorld()
+		{
+			var file = Main.ActiveWorldFileData;
+			if (WorldGen.loadFailed || Terraria.Utilities.FileUtilities.Exists(file.Path, file.IsCloudSave)
+				|| Terraria.Utilities.FileUtilities.Exists(Path.ChangeExtension(file.Path, ".twld"), file.IsCloudSave))
+			{
+				Main.statusText = "Yggdrasil loading failed. Generation stopped to protect the save. Restore the .wld and .twld pair before restarting.";
+				ModIns.Mod.Logger.Error($"{Main.statusText} {file.Path}");
+				throw new InvalidDataException(Main.statusText);
+			}
+		}
+#endif
 	}
 
 	public class MainWorldPylonRelicGenPass_Yggdrasil : GenPass
@@ -49,7 +105,7 @@ public class YggdrasilWorldGeneration : ModSystem
 
 		public override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
 		{
-			progress.Message = "Inserting Yggdrasil Relic...";
+			progress.Message = Language.GetTextValue("Mods.Everglow.WorldGen.YggdrasilPylonRelic");
 			MainWorldGeneration_Yggdrasil.BuildYggdrasilPylonRelic();
 		}
 	}
@@ -103,6 +159,10 @@ public class YggdrasilWorldGeneration : ModSystem
 	/// </summary>
 	public static void TotalInitialize()
 	{
+		// Subservers skip the normal world load that sets the seed used by WorldGen.genRand.
+		WorldGen._lastSeed = Main.ActiveWorldFileData.Seed;
+		ShouldNotSmoothAreas.Clear();
+		TileUtils.TotalInitialize();
 		FillPerlinPixel();
 	}
 
@@ -111,7 +171,7 @@ public class YggdrasilWorldGeneration : ModSystem
 	/// </summary>
 	public static void FillPerlinPixel()
 	{
-		var imageData = ImageReader.Read<SixLabors.ImageSharp.PixelFormats.Rgb24>(ModAsset.Noise_Perlin_Mod);
+		var imageData = ImageReader.Read(ModAsset.Noise_Perlin_Mod);
 		var perlinCoordCenter = new Vector2(GenRand.NextFloat(0f, 1f), GenRand.NextFloat(0f, 1f));
 		imageData.ProcessPixelRows(accessor =>
 		{
@@ -128,7 +188,7 @@ public class YggdrasilWorldGeneration : ModSystem
 			}
 		});
 
-		imageData = ImageReader.Read<SixLabors.ImageSharp.PixelFormats.Rgb24>(ModAsset.Noise_Cell_Mod);
+		imageData = ImageReader.Read(ModAsset.Noise_Cell_Mod);
 		perlinCoordCenter = new Vector2(GenRand.NextFloat(0f, 1f), GenRand.NextFloat(0f, 1f));
 		imageData.ProcessPixelRows(accessor =>
 		{
@@ -145,7 +205,7 @@ public class YggdrasilWorldGeneration : ModSystem
 			}
 		});
 
-		imageData = ImageReader.Read<SixLabors.ImageSharp.PixelFormats.Rgb24>(ModAsset.Noise_Melting_Mod);
+		imageData = ImageReader.Read(ModAsset.Noise_Melting_Mod);
 		perlinCoordCenter = new Vector2(GenRand.NextFloat(0f, 1f), GenRand.NextFloat(0f, 1f));
 		imageData.ProcessPixelRows(accessor =>
 		{
@@ -165,7 +225,35 @@ public class YggdrasilWorldGeneration : ModSystem
 
 	public static void EndGenPass()
 	{
-		Main.statusText = "Finished";
+		ClearWaterInSolidTiles();
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.Finished");
+	}
+
+	private static void ClearWaterInSolidTiles()
+	{
+		// Tilemap 按列连续存储。先跳过无水格，避免为整张地图读取方块数据。
+		var tiles = Main.tile;
+		int width = Main.maxTilesX;
+		int height = Main.maxTilesY;
+		for (int x = 0; x < width; x++)
+		{
+			for (int y = 0; y < height; y++)
+			{
+				var tile = tiles[x, y];
+				if (tile.LiquidAmount == 0 || tile.LiquidType != LiquidID.Water || !tile.HasUnactuatedTile)
+				{
+					continue;
+				}
+
+				// WaterCheck 通过 tilesIgnoreWater 临时将这三种方块设为非实心，这里只做局部判断。
+				ushort type = tile.TileType;
+				if (Main.tileSolid[type] && !Main.tileSolidTop[type]
+					&& type is not (TileID.Boulder or TileID.RollingCactus or TileID.Grate))
+				{
+					tile.LiquidAmount = 0;
+				}
+			}
+		}
 	}
 
 	/// <summary>
@@ -1164,7 +1252,7 @@ public class YggdrasilWorldGeneration : ModSystem
 	/// <param name="type"></param>
 	public static void ShapeTile(string Shapepath, int a, int b, int type)
 	{
-		var imageData = ImageReader.Read<SixLabors.ImageSharp.PixelFormats.Rgb24>("Everglow/Yggdrasil/WorldGeneration/" + Shapepath);
+		var imageData = ImageReader.Read("Everglow/Yggdrasil/WorldGeneration/" + Shapepath);
 		imageData.ProcessPixelRows(accessor =>
 		{
 			for (int y = 0; y < accessor.Height; y++)
@@ -1259,14 +1347,14 @@ public class YggdrasilWorldGeneration : ModSystem
 							{
 								if (tile.TileType != TileID.Containers && SafeGetTile(x + a, y + b - 1).TileType != TileID.Containers)
 								{
-									tile.WallType = (ushort)ModContent.WallType<StoneDragonScaleWoodWall>();
+									tile.WallType = (ushort)ModContent.WallType<StoneDragonScaleWoodWall_Unsafe>();
 								}
 							}
 							if (pixel.R == 40 && pixel.G == 32 && pixel.B == 31)// 龙鳞木
 							{
 								if (tile.TileType != TileID.Containers && SafeGetTile(x + a, y + b - 1).TileType != TileID.Containers)
 								{
-									tile.WallType = (ushort)ModContent.WallType<DragonScaleWoodWall>();
+									tile.WallType = (ushort)ModContent.WallType<DragonScaleWoodWall_Unsafe>();
 								}
 							}
 							if (pixel.R == 56 && pixel.G == 56 && pixel.B == 56)// 石墙
@@ -1280,7 +1368,7 @@ public class YggdrasilWorldGeneration : ModSystem
 							{
 								if (tile.TileType != TileID.Containers && SafeGetTile(x + a, y + b - 1).TileType != TileID.Containers)
 								{
-									tile.WallType = (ushort)ModContent.WallType<MossProneSandSoilWall>();
+									tile.WallType = (ushort)ModContent.WallType<MossProneSandSoilWall_Unsafe>();
 								}
 							}
 							break;
@@ -1605,7 +1693,36 @@ public class YggdrasilWorldGeneration : ModSystem
 	}
 
 	/// <summary>
-	/// Return true when no chest in given aren(include one row above).
+	/// Checks dry, unactuated terrain of the requested type, optionally allowing empty cells.
+	/// Protects registered structures, tile entities and supports of frame-important objects.
+	/// </summary>
+	internal static bool CanReplaceTerrain(int x, int y, int hostType, Rectangle excludedArea = default, bool allowAir = false)
+	{
+		if (!WorldGen.InWorld(x, y, 20) || excludedArea.Contains(x, y) || !CanLegallySmooth(x, y))
+		{
+			return false;
+		}
+
+		Tile tile = Main.tile[x, y];
+		if (tile.LiquidAmount != 0 || tile.IsActuated || tile.HasActuator || tile.IsHalfBlock || tile.Slope != SlopeType.Solid
+			|| TileEntity.ByPosition.ContainsKey(new Point16(x, y)))
+		{
+			return false;
+		}
+		if (!tile.HasTile)
+		{
+			return allowAir;
+		}
+
+		return tile.TileType == hostType
+			&& !IsObject(Main.tile[x, y - 1]) && !IsObject(Main.tile[x, y + 1])
+			&& !IsObject(Main.tile[x - 1, y]) && !IsObject(Main.tile[x + 1, y]);
+
+		static bool IsObject(Tile neighbor) => neighbor.HasTile && Main.tileFrameImportant[neighbor.TileType];
+	}
+
+	/// <summary>
+	/// Return true when the area contains no chest or dresser, including one row above to protect their supports.
 	/// </summary>
 	/// <param name="x"></param>
 	/// <param name="y"></param>
@@ -1618,9 +1735,11 @@ public class YggdrasilWorldGeneration : ModSystem
 		{
 			for (int y0 = y; y0 <= y + height; y0++)
 			{
-				Tile tile = SafeGetTile(x, y);
-				Tile tileUp = SafeGetTile(x, y - 1);
-				if (TileID.Sets.BasicChest[tile.TileType] || TileID.Sets.BasicChest[tileUp.TileType])
+				Tile tile = SafeGetTile(x0, y0);
+				Tile tileUp = SafeGetTile(x0, y0 - 1);
+				// Partially overwriting a filled dresser can make CheckModTile recurse indefinitely.
+				if ((tile.HasTile && (TileID.Sets.BasicChest[tile.TileType] || TileID.Sets.BasicDresser[tile.TileType]))
+					|| (tileUp.HasTile && (TileID.Sets.BasicChest[tileUp.TileType] || TileID.Sets.BasicDresser[tileUp.TileType])))
 				{
 					return false;
 				}
@@ -1630,7 +1749,7 @@ public class YggdrasilWorldGeneration : ModSystem
 	}
 
 	/// <summary>
-	/// Return true when no chest in given aren(include one row above).
+	/// Return true when the area contains no chest or dresser, including one row above to protect their supports.
 	/// </summary>
 	/// <param name="center"></param>
 	/// <param name="size"></param>

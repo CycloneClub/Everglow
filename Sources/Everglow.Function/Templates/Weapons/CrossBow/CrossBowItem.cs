@@ -36,6 +36,7 @@ public abstract class CrossBowItem : ModItem
 		var p0 = Projectile.NewProjectileDirect(source, position, Vector2.zeroVector, CrossBowProjType, damage, knockback, player.whoAmI);
 		var crossBowProjectile = p0.ModProjectile as CrossBowProjectile;
 		crossBowProjectile.ShootProjType = type;
+		crossBowProjectile.ShootSpeed = velocity.Length();
 		return false;
 	}
 }

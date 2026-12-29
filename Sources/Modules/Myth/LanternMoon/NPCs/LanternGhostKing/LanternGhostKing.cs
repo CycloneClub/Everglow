@@ -1,13 +1,14 @@
 using Everglow.Commons.DataStructures;
 using Everglow.Commons.Physics.MassSpringSystem;
 using Everglow.Myth.LanternMoon.Gores;
-using Everglow.Myth.LanternMoon.Items;
+using Everglow.Myth.LanternMoon.Items.BossDrops;
 using Everglow.Myth.LanternMoon.Items.Weapons;
 using Everglow.Myth.LanternMoon.LanternCommon;
 using Everglow.Myth.LanternMoon.Projectiles.LanternKing;
 using Everglow.Myth.LanternMoon.VFX;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
 
 namespace Everglow.Myth.LanternMoon.NPCs.LanternGhostKing;
@@ -43,6 +44,12 @@ public class LanternGhostKing : LanternMoonNPC
 	public Rope LanternTail = null;
 	public static MassSpringContainer LanternGhostKingMassSpringSystem = new MassSpringContainer();
 	public static PBDSolver LanternGhostKingPBDSolver = new PBDSolver(8);
+
+	public override void SetStaticDefaults()
+	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 5;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.11f, PortraitScale = 0.23f };
+	}
 
 	public override void SetDefaults()
 	{
@@ -92,7 +99,7 @@ public class LanternGhostKing : LanternMoonNPC
 			MaxFade = 240,
 		};
 		Ins.VFXManager.Add(spark);
-		var warp = new LanternFlameRing_warpDust
+		var warp = new LanternFlameRing_WarpDust
 		{
 			OwnerLanternKing = NPC,
 			Active = true,
@@ -105,7 +112,7 @@ public class LanternGhostKing : LanternMoonNPC
 		{
 			float value = t - 0.5f;
 			value *= 2;
-			Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(-200 * value, 0), Vector2.zeroVector, ModContent.ProjectileType<LanternGhostKingPower>(), 0, 0, Main.maxPlayers, value);
+			Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(-200 * value, 0), Vector2.zeroVector, ModContent.ProjectileType<LanternGhostKingPower>(), 0, 0, -1, value);
 			LanternGhostKingPower l0 = p0.ModProjectile as LanternGhostKingPower;
 			if (l0 is not null)
 			{
@@ -396,6 +403,7 @@ public class LanternGhostKing : LanternMoonNPC
 
 	public override void ModifyNPCLoot(NPCLoot npcLoot)
 	{
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<LanternGhostKingTrophy>(), 10));
 		npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<TreasureBag_LanternGhostKing>()));
 		npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<Relic_LanternGhostKing>()));
 		var rule = new LeadingConditionRule(new Conditions.NotExpert());
@@ -485,7 +493,7 @@ public class LanternGhostKing : LanternMoonNPC
 			if (duration % 2 == 1 && Main.netMode != NetmodeID.MultiplayerClient)
 			{
 				Vector2 v0 = new Vector2(0, 24 * MathF.Abs(NPC.ai[1]) + 12).RotatedBy(Main.rand.NextFloat(-0.4f, 0.4f));
-				Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, 20) + v0 * 6, v0, ModContent.ProjectileType<GoldLanternLine>(), 40, 0f, Main.maxPlayers, 0, 0);
+				Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, 20) + v0 * 6, v0, ModContent.ProjectileType<GoldLanternLine>(), 40, 0f, -1, 0, 0);
 				float myDamage = 40;
 				if (Main.expertMode)
 				{
@@ -550,7 +558,7 @@ public class LanternGhostKing : LanternMoonNPC
 			{
 				myDamage = 100;
 			}
-			Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<WheelShapeLantern3Layer>(), myDamage, 0f, Main.maxPlayers, 0, 0);
+			Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<WheelShapeLantern3Layer>(), myDamage, 0f, -1, 0, 0);
 		}
 		if (Timer % 250 > 120)
 		{
@@ -623,7 +631,7 @@ public class LanternGhostKing : LanternMoonNPC
 			{
 				myDamage = 40;
 			}
-			Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, 150), Vector2.zeroVector, ModContent.ProjectileType<SmallLanternGroup>(), myDamage, 0f, Main.maxPlayers, Main.rand.Next(4), 0);
+			Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, 150), Vector2.zeroVector, ModContent.ProjectileType<SmallLanternGroup>(), myDamage, 0f, -1, Main.rand.Next(4), 0);
 		}
 		RingCenterTrend = NPC.Center + new Vector2(0, 150);
 		RingRadiusTrend = 1000;
@@ -828,7 +836,7 @@ public class LanternGhostKing : LanternMoonNPC
 				float addValue = Main.rand.NextFloat(6.283f);
 				for (int x = 0; x < count; x++)
 				{
-					Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, 50) + new Vector2(2000, 0).RotatedBy(x / (float)count * MathHelper.TwoPi + addValue), new Vector2(-11, 0).RotatedBy(x / (float)count * MathHelper.TwoPi + addValue), ModContent.ProjectileType<LanternFlow>(), damage, 0f, Main.maxPlayers, 0.02f, 0);
+					Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, 50) + new Vector2(2000, 0).RotatedBy(x / (float)count * MathHelper.TwoPi + addValue), new Vector2(-11, 0).RotatedBy(x / (float)count * MathHelper.TwoPi + addValue), ModContent.ProjectileType<LanternFlow>(), damage, 0f, -1, 0.02f, 0);
 					LanternFlow lanternF = p0.ModProjectile as LanternFlow;
 					lanternF.OwnerNPC = NPC;
 					lanternF.MinDisToNPC = 500;
@@ -881,7 +889,7 @@ public class LanternGhostKing : LanternMoonNPC
 			TeleportTo(testPos);
 			if (Main.netMode != NetmodeID.MultiplayerClient)
 			{
-				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<SmallLanternGroup_LanternRain>(), 50, 0f, Main.maxPlayers, Main.rand.Next(4), 0);
+				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<SmallLanternGroup_LanternRain>(), 50, 0f, -1, Main.rand.Next(4), 0);
 			}
 		}
 		if (Timer > 1230 && Timer < 1250)
@@ -909,7 +917,7 @@ public class LanternGhostKing : LanternMoonNPC
 			{
 				float deltaY = MathF.Sin(x + (float)Main.time * 0.2f) * 60;
 				float deltaY2 = MathF.Cos(x + (float)Main.time * 0.2f) * 60;
-				NPC npc0 = NPC.NewNPCDirect(NPC.GetSource_FromAI(), target.Center - new Vector2(0, 1000), ModContent.NPCType<ExplosiveLantern_growing>(), 0, 0f, 0, 0, 0);
+				NPC npc0 = NPC.NewNPCDirect(NPC.GetSource_FromAI(), target.Center - new Vector2(0, 1000), ModContent.NPCType<ExplosiveLantern_Growing>(), 0, 0f, 0, 0, 0);
 
 				npc0.Center = target.Center + new Vector2(x * 600 + Timer % 135 - 70, -700 + deltaY);
 				npc0.velocity = new Vector2(0, -deltaY2 * 0.005f);
@@ -991,7 +999,7 @@ public class LanternGhostKing : LanternMoonNPC
 			if (Timer % 2 == 0 && Main.netMode != NetmodeID.MultiplayerClient)
 			{
 				Vector2 v0 = -Vector2.Normalize(addValue) * 10f;
-				Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + v0 * 6, v0, ModContent.ProjectileType<GoldLanternLine3>(), 40, 0f, Main.maxPlayers, 0, 0);
+				Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + v0 * 6, v0, ModContent.ProjectileType<GoldLanternLine3>(), 40, 0f, -1, 0, 0);
 				float myDamage = 40;
 				if (Main.expertMode)
 				{
@@ -1050,7 +1058,7 @@ public class LanternGhostKing : LanternMoonNPC
 			Vector2 v0 = new Vector2(0, 24 * MathF.Abs(NPC.ai[1]) + 12).RotatedBy(Main.rand.NextFloat(-0.4f, 0.4f));
 			if (Main.netMode != NetmodeID.MultiplayerClient)
 			{
-				Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, 20) + v0 * 6, v0, ModContent.ProjectileType<GoldLanternLine>(), 40, 0f, Main.maxPlayers, 0, 0);
+				Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, 20) + v0 * 6, v0, ModContent.ProjectileType<GoldLanternLine>(), 40, 0f, -1, 0, 0);
 				float myDamage = 40;
 				if (Main.expertMode)
 				{
@@ -1121,20 +1129,20 @@ public class LanternGhostKing : LanternMoonNPC
 				{
 					myDamage = 100;
 				}
-				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<WheelShapeLantern3Layer>(), myDamage, 0f, Main.maxPlayers, 0, 0);
+				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<WheelShapeLantern3Layer>(), myDamage, 0f, -1, 0, 0);
 				if (Main.expertMode)
 				{
 					for (int i = 0; i < 8; i++)
 					{
 						Vector2 vel = new Vector2(0, 12).RotatedBy(i / 8f * MathHelper.TwoPi);
-						Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, vel, ModContent.ProjectileType<GoldLanternLine_NoTarget>(), myDamage, 0f, Main.maxPlayers, (i + 0.22f) / 8f * MathHelper.TwoPi + MathHelper.PiOver2, 0);
+						Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, vel, ModContent.ProjectileType<GoldLanternLine_NoTarget>(), myDamage, 0f, -1, (i + 0.22f) / 8f * MathHelper.TwoPi + MathHelper.PiOver2, 0);
 						GoldLanternLine_NoTarget gLLNT0 = p0.ModProjectile as GoldLanternLine_NoTarget;
 						if (gLLNT0 is not null)
 						{
 							gLLNT0.Timer = Main.rand.Next(-5, 5);
 						}
 
-						Projectile p1 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, vel, ModContent.ProjectileType<GoldLanternLine_NoTarget>(), myDamage, 0f, Main.maxPlayers, (i - 0.22f) / 8f * MathHelper.TwoPi + MathHelper.PiOver2, 0);
+						Projectile p1 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, vel, ModContent.ProjectileType<GoldLanternLine_NoTarget>(), myDamage, 0f, -1, (i - 0.22f) / 8f * MathHelper.TwoPi + MathHelper.PiOver2, 0);
 						GoldLanternLine_NoTarget gLLNT1 = p1.ModProjectile as GoldLanternLine_NoTarget;
 						if (gLLNT1 is not null)
 						{
@@ -1186,7 +1194,7 @@ public class LanternGhostKing : LanternMoonNPC
 			{
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
-					Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2((i - 3.5f) * distance, -600), Vector2.Zero, ModContent.ProjectileType<LanternFlowLine>(), 40, 0f, Main.maxPlayers, 0, 0);
+					Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2((i - 3.5f) * distance, -600), Vector2.Zero, ModContent.ProjectileType<LanternFlowLine>(), 40, 0f, -1, 0, 0);
 					p0.timeLeft = Main.rand.Next(580, 620);
 				}
 			}
@@ -1242,7 +1250,7 @@ public class LanternGhostKing : LanternMoonNPC
 				for (int i = 0; i < count; i++)
 				{
 					Vector2 v0 = new Vector2(0, count).RotatedBy(i / (float)count * MathHelper.TwoPi);
-					Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, 20) + v0, v0, ModContent.ProjectileType<GoldLanternLine>(), 40, 0f, Main.maxPlayers, 0, 0);
+					Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, 20) + v0, v0, ModContent.ProjectileType<GoldLanternLine>(), 40, 0f, -1, 0, 0);
 					float myDamage = 40;
 					if (Main.expertMode)
 					{
@@ -1265,7 +1273,7 @@ public class LanternGhostKing : LanternMoonNPC
 				for (int i = 0; i < 15; i++)
 				{
 					Vector2 v0 = new Vector2(0, 8).RotatedBy((i + 0.5f) / 15f * MathHelper.TwoPi);
-					Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, 20) + v0, v0, ModContent.ProjectileType<GoldLanternLine>(), 40, 0f, Main.maxPlayers, 0, 0);
+					Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, 20) + v0, v0, ModContent.ProjectileType<GoldLanternLine>(), 40, 0f, -1, 0, 0);
 					float myDamage = 40;
 					if (Main.expertMode)
 					{
@@ -1318,7 +1326,7 @@ public class LanternGhostKing : LanternMoonNPC
 				speed = 10f;
 				myDamage = 70;
 			}
-			Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), RingCenter + dir, -dir.NormalizeSafe() * speed, ModContent.ProjectileType<LanternFlameWall>(), (int)myDamage, 1, Main.maxPlayers);
+			Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), RingCenter + dir, -dir.NormalizeSafe() * speed, ModContent.ProjectileType<LanternFlameWall>(), (int)myDamage, 1, -1);
 		}
 		if (dashTimer == 40 && Timer < 4140)
 		{
@@ -1470,7 +1478,6 @@ public class LanternGhostKing : LanternMoonNPC
 			LanternMoon.NewWave();
 			LanternMoon.AccumulatedScore = LanternMoon.ScoreRequireOfWave.Take(15).Sum();
 		}
-		base.OnKill();
 	}
 
 	public void SwitchAttackTypeInPhase2()
@@ -1528,18 +1535,43 @@ public class LanternGhostKing : LanternMoonNPC
 		OldSkillInPhase2.Add(value);
 	}
 
+	// 图鉴不运行灯穗的物理模拟，也不切换世界着色器。
+	private void DrawBestiary(SpriteBatch spriteBatch, Vector2 center)
+	{
+		var atlas = ModAsset.LanternGhostKing_Atlas.Value;
+		float time = (float)NPC.frameCounter * 0.045f;
+		float sway = MathF.Sin(time) * 0.12f;
+		float scale = NPC.scale;
+		var body = center + new Vector2(0, -40 + 8 * MathF.Cos(time)) * scale;
+		var hook = body + new Vector2(0, 50) * scale;
+		var tail = new Rectangle(812, 100, 100, 202);
+		spriteBatch.Draw(atlas, hook, tail, Color.White, sway, new Vector2(50, 0), scale, SpriteEffects.None, 0f);
+		spriteBatch.Draw(atlas, hook, CoreAndTailFrame, Color.White, sway, new Vector2(50, 48), scale, SpriteEffects.None, 0f);
+		spriteBatch.Draw(atlas, body, BodyFrame, Color.White, 0f, BodyFrame.Size() * 0.5f, scale, SpriteEffects.None, 0f);
+		spriteBatch.Draw(atlas, body, ExteriorFrameworkFrame, Color.White, -sway * 0.25f, new Vector2(ExteriorFrameworkFrame.Width * 0.5f, 170), scale, SpriteEffects.None, 0f);
+	}
+
 	public override bool SpecialOnKill()
 	{
 		return false;
 	}
 
-	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+	public override void FindFrame(int frameHeight)
 	{
-		return false;
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+		}
 	}
 
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			DrawBestiary(spriteBatch, NPC.Center - screenPos);
+			return false;
+		}
+
 		Texture2D tex = ModAsset.LanternGhostKing_Atlas.Value;
 		Vector2 drawPos = NPC.Center;
 		DrawTail(spriteBatch);
@@ -1618,6 +1650,7 @@ public class LanternGhostKing : LanternMoonNPC
 				spriteBatch.Draw(crack, NPC.Center - Main.screenPosition, null, new Color(1f, 1f, 1f, 1f), 0, crack.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0f);
 			}
 		}
+		return false;
 	}
 
 	public void UpdateTailRope()

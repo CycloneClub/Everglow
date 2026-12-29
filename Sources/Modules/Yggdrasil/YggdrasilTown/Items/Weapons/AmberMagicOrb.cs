@@ -19,7 +19,7 @@ public class AmberMagicOrb : ModItem
 		Item.UseSound = SoundID.Item1;
 		Item.value = 4514;
 		Item.DamageType = DamageClass.Magic;
-		Item.mana = 6;
+		Item.mana = 5;
 		Item.noUseGraphic = true;
 		Item.autoReuse = true;
 		Item.noMelee = true;

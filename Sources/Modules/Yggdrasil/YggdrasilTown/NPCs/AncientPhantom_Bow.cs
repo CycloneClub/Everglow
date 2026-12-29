@@ -1,8 +1,10 @@
+using Everglow.Commons.Utilities;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
 using Everglow.Commons.Templates.Enemies;
 using Everglow.Yggdrasil.YggdrasilTown.Dusts.TwilightForest;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.Enemies;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.NPCs;
 
@@ -20,11 +22,15 @@ public class AncientPhantom_Bow : Fighter
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
 		Main.npcFrameCount[NPC.type] = 12;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<TwilightForsetAndRelic>().Type];
+		Banner = Type;
+		BannerItem = ModContent.ItemType<AncientPhantom_BowBanner>();
 		NPC.width = 16;
 		NPC.height = 40;
 		NPC.lifeMax = 110;
@@ -39,11 +45,6 @@ public class AncientPhantom_Bow : Fighter
 
 		JumpScale = 1f;
 		MaxSpeedX = 2.8f;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		base.OnSpawn(source);
 	}
 
 	public override void FindFrame(int frameHeight)
@@ -64,7 +65,7 @@ public class AncientPhantom_Bow : Fighter
 			NPC.frameCounter = 0;
 			frameNumber = 0;
 		}
-		if (!NPC.collideY)
+		if (!NPC.IsABestiaryIconDummy && !NPC.collideY)
 		{
 			frameNumber = 11;
 		}
@@ -108,7 +109,7 @@ public class AncientPhantom_Bow : Fighter
 			else
 			{
 				ShootTimer = 60;
-				Projectile.NewProjectile(NPC.GetSource_FromAI(), shootPos, shootVel, ModContent.ProjectileType<AncientPhantom_Bow_Arrow>(), 20, 0f, Main.maxPlayers);
+				Projectile.NewProjectile(NPC.GetSource_FromAI(), shootPos, shootVel, ModContent.ProjectileType<AncientPhantom_Bow_Arrow>(), 20, 0f, -1);
 
 				float dis_X = Math.Abs(NPC.Center.X - Main.player[NPC.target].Center.X);
 				if (dis_X <= SafeShootDistance || dis_X >= SafeShootDistance + 160)
@@ -175,7 +176,6 @@ public class AncientPhantom_Bow : Fighter
 	public override void HitEffect(NPC.HitInfo hit)
 	{
 		HurtValue = 60f;
-		base.HitEffect(hit);
 	}
 
 	public override void Fighters_FindTarget()
@@ -263,8 +263,6 @@ public class AncientPhantom_Bow : Fighter
 		}
 	}
 
-	public override void Fighters_Jump(int pushTileX, int pushTileY, bool canJump) => base.Fighters_Jump(pushTileX, pushTileY, canJump);
-
 	public override void OnKill()
 	{
 		for (int h = 0; h < 40; h++)
@@ -294,11 +292,11 @@ public class AncientPhantom_Bow : Fighter
 	{
 		SpriteEffects flip = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 		float fade = (255 - NPC.alpha) / 255f;
-		Texture2D body_glow = ModAsset.AncientPhantom_Bow_glow.Value;
+		Texture2D body_glow = ModAsset.AncientPhantom_Bow_Glow.Value;
 		spriteBatch.Draw(body_glow, NPC.Center + new Vector2(0, NPC.gfxOffY - 7) - screenPos, NPC.frame, Color.White, 0, NPC.frame.Size() * 0.5f, NPC.scale, flip, 0);
 
 		Texture2D bow = ModAsset.AncientPhantom_Bow_Bow.Value;
-		Texture2D bow_glow = ModAsset.AncientPhantom_Bow_Bow_glow.Value;
+		Texture2D bow_glow = ModAsset.AncientPhantom_Bow_Bow_Glow.Value;
 		float bowRot = -MathHelper.PiOver2 - 0.7f * NPC.spriteDirection;
 		Vector2 bowOffset = new Vector2(8 * NPC.spriteDirection, NPC.gfxOffY);
 		if (CanShoot)
@@ -319,9 +317,5 @@ public class AncientPhantom_Bow : Fighter
 		hurtColor *= HurtValue / 60f;
 
 		spriteBatch.Draw(body_Shape, NPC.Center + new Vector2(0, NPC.gfxOffY - 7) - screenPos, NPC.frame, hurtColor, 0, NPC.frame.Size() * 0.5f, NPC.scale, flip, 0);
-	}
-
-	public override void ModifyNPCLoot(NPCLoot npcLoot)
-	{
 	}
 }

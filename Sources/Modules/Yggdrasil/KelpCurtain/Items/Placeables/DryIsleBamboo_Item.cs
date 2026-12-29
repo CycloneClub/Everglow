@@ -28,6 +28,5 @@ public class DryIsleBamboo_Item : ModItem
 				Item.DefaultToPlaceableTile(ModContent.TileType<IsleBamboo_H>());
 			}
 		}
-		base.HoldItem(player);
 	}
 }

@@ -31,12 +31,6 @@ public class AncientPhantom_Spear_Spear : ModProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		HoldoutRangeMax = Main.rand.NextFloat(96f, 124f);
-		base.OnSpawn(source);
-	}
-
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-	{
-		return base.Colliding(projHitbox, targetHitbox);
 	}
 
 	public override bool PreAI()

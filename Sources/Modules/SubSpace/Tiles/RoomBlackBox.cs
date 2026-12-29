@@ -18,7 +18,6 @@ public class RoomBlackBox : ModTile
 		TileObjectData.addTile(Type);
 
 		AddMapEntry(new Color(255, 46, 0));
-		base.SetStaticDefaults();
 	}
 
 	public override bool CanKillTile(int i, int j, ref bool blockDamaged) => false;

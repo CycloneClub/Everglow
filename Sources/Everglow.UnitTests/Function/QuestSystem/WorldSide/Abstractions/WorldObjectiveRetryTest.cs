@@ -1,4 +1,3 @@
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Everglow.Commons.Mechanics.Quest.WorldSide;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Structure.Nodes;
@@ -49,10 +48,6 @@ public class WorldObjectiveRetryTest
 			base.ResetProgress();
 			ProgressValue = 0;
 			ResetCalls++;
-		}
-
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-		{
 		}
 
 		public override string GetObjectiveText() => string.Empty;

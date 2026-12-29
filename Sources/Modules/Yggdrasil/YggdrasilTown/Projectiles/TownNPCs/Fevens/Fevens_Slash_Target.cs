@@ -24,10 +24,6 @@ public class Fevens_Slash_Target : ModProjectile
 		Projectile.usesLocalNPCImmunity = true;
 	}
 
-	public override void AI()
-	{
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		SpriteBatchState sBS = Main.spriteBatch.GetState().Value;

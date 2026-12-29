@@ -2,7 +2,6 @@ using Everglow.Commons.DataStructures;
 using Everglow.Commons.Graphics;
 using Everglow.Yggdrasil.KelpCurtain.NPCs.VampireMat;
 using Everglow.Yggdrasil.KelpCurtain.Projectiles.TileEffect;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.KelpCurtain.Projectiles.Enemies;
 
@@ -18,7 +17,7 @@ public class VampireMat_Attack_Proj_Absorb : ModProjectile
 
 	public float rotationValue = 0;
 
-	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MagicProjectiles;
+	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.BossProjectiles;
 
 	public override void SetDefaults()
 	{
@@ -32,12 +31,6 @@ public class VampireMat_Attack_Proj_Absorb : ModProjectile
 		Projectile.friendly = false;
 		Projectile.hostile = true;
 		ProjectileID.Sets.DrawScreenCheckFluff[Type] = 1024;
-		base.SetDefaults();
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		base.OnSpawn(source);
 	}
 
 	public override void AI()
@@ -94,7 +87,6 @@ public class VampireMat_Attack_Proj_Absorb : ModProjectile
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		VampireMat.OnVampireMatHitPlayer(target, info.Damage);
-		base.OnHitPlayer(target, info);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

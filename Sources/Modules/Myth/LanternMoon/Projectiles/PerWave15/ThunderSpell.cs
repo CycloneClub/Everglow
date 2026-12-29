@@ -1,6 +1,7 @@
 using Everglow.Commons.Utilities.BuffHelpers;
 using Everglow.Myth.LanternMoon.NPCs;
 using Everglow.Myth.LanternMoon.VFX;
+using Terraria.Audio;
 using Terraria.DataStructures;
 
 namespace Everglow.Myth.LanternMoon.Projectiles.PerWave15;
@@ -98,20 +99,18 @@ public class ThunderSpell : ModProjectile
 
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
-		Projectile p0 = Projectile.NewProjectileDirect(Projectile.GetSource_OnHit(target), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<ThunderSpell_AttachPlayer>(), 0, 1.5f, Main.maxPlayers);
+		Projectile p0 = Projectile.NewProjectileDirect(Projectile.GetSource_OnHit(target), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<ThunderSpell_AttachPlayer>(), 0, 1.5f, Projectile.owner);
 		ThunderSpell_AttachPlayer tSAP = p0.ModProjectile as ThunderSpell_AttachPlayer;
 		tSAP.AttachedPlayer = target;
 		tSAP.OwnerNPC = OwnerNPC;
 		target.AddBuff(ModContent.BuffType<ShortImmune3>(), 6);
 		KillEffect();
 		Projectile.Kill();
-		base.OnHitPlayer(target, info);
 	}
 
 	public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
 	{
 		modifiers.Knockback *= 0;
-		base.ModifyHitPlayer(target, ref modifiers);
 	}
 
 	public override bool OnTileCollide(Vector2 oldVelocity)
@@ -122,6 +121,7 @@ public class ThunderSpell : ModProjectile
 
 	public void KillEffect()
 	{
+		SoundEngine.PlaySound(SoundID.DD2_LightningAuraZap with { MaxInstances = 1 }, Projectile.Center);
 		for (int k = 0; k < 16; k++)
 		{
 			Vector2 newVelocity = new Vector2(0, Main.rand.NextFloat(7f, 14f)).RotatedByRandom(MathHelper.TwoPi);
@@ -160,7 +160,6 @@ public class ThunderSpell : ModProjectile
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCs.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public override bool PreDraw(ref Color lightColor)
@@ -180,9 +179,9 @@ public class ThunderSpell : ModProjectile
 			effects = SpriteEffects.FlipHorizontally;
 		}
 		Texture2D tex = ModContent.Request<Texture2D>(Texture).Value;
-		Texture2D tex_shape = ModAsset.Spell_shape.Value;
-		Texture2D tex_glow = ModAsset.ThunderSpell_glow.Value;
-		Texture2D bloom = ModAsset.Spell_bloom.Value;
+		Texture2D tex_shape = ModAsset.Spell_Shape.Value;
+		Texture2D tex_glow = ModAsset.ThunderSpell_Glow.Value;
+		Texture2D bloom = ModAsset.Spell_Bloom.Value;
 		float fade = 1f;
 		if (Projectile.timeLeft < 60f)
 		{

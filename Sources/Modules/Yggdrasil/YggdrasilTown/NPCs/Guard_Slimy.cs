@@ -1,4 +1,5 @@
 using Everglow.Commons.Mechanics.Miscs;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.YggdrasilTown.NPCs.TownNPCs;
 using Terraria.DataStructures;
@@ -14,11 +15,13 @@ public class Guard_Slimy : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
 		Main.npcFrameCount[NPC.type] = 4;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		NPC.width = 22;
 		NPC.height = 22;
 		NPC.lifeMax = 250;
@@ -42,11 +45,11 @@ public class Guard_Slimy : ModNPC
 		{
 			foreach (NPC npc in Main.npc)
 			{
-				if (npc.active && npc.type == ModContent.NPCType<Guard_of_YggdrasilTown>())
+				if (npc.active && npc.type == ModContent.NPCType<Guard_Of_YggdrasilTown>())
 				{
 					if ((npc.Center - NPC.Center).Length() < 2000)
 					{
-						Guard_of_YggdrasilTown goYT = npc.ModNPC as Guard_of_YggdrasilTown;
+						Guard_Of_YggdrasilTown goYT = npc.ModNPC as Guard_Of_YggdrasilTown;
 						if (goYT != null)
 						{
 							if (goYT.MySlimyWhoAmI == NPC.whoAmI)
@@ -74,7 +77,7 @@ public class Guard_Slimy : ModNPC
 			return;
 		}
 		NPC owner = Main.npc[MyYggdrasilTownGuardWhoAmI];
-		Guard_of_YggdrasilTown goYT = owner.ModNPC as Guard_of_YggdrasilTown;
+		Guard_Of_YggdrasilTown goYT = owner.ModNPC as Guard_Of_YggdrasilTown;
 		if (!owner.active || goYT == null || goYT.MySlimyWhoAmI != NPC.whoAmI)
 		{
 			NPC.active = false;
@@ -156,6 +159,15 @@ public class Guard_Slimy : ModNPC
 		OldPosition = NPC.position;
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+			NPC.frame.Y = (int)(NPC.frameCounter / 8 % 4) * frameHeight;
+		}
+	}
+
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D texture = ModAsset.Guard_Slimy.Value;
@@ -164,11 +176,7 @@ public class Guard_Slimy : ModNPC
 		{
 			spriteEffect = SpriteEffects.FlipHorizontally;
 		}
-		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, spriteEffect, 0);
+		spriteBatch.Draw(texture, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, spriteEffect, 0);
 		return false;
-	}
-
-	public override void OnKill()
-	{
 	}
 }

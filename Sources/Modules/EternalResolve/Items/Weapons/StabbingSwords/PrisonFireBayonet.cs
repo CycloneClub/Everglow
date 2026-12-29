@@ -1,33 +1,27 @@
 using Everglow.Commons.Templates.Weapons.StabbingSwords;
 using Everglow.EternalResolve.Projectiles;
 
-namespace Everglow.EternalResolve.Items.Weapons.StabbingSwords
-{
-	public class PrisonFireBayonet : StabbingSwordItem
-	{
-		// TODO:翻译
-		// 点燃敌人！
-		// 在水里无法点燃,但是在熔岩里造成两倍伤害
-		// 切勿伤敌一万自损八千
-		public override void SetDefaults()
-		{
-			Item.damage = 26;
-			Item.knockBack = 2.34f;
-			Item.rare = ItemRarityID.Orange;
-			Item.value = Item.buyPrice(0, 2, 70, 0);
-			Item.shoot = ModContent.ProjectileType<PrisonFireBayonet_Pro>();
-			PowerfulStabDamageFlat = 4f;
-			PowerfulStabProj = ModContent.ProjectileType<PrisonFireBayonet_Pro_Stab>();
-			base.SetDefaults();
-		}
+namespace Everglow.EternalResolve.Items.Weapons.StabbingSwords;
 
-		public override void AddRecipes()
-		{
-			CreateRecipe().
-				AddIngredient(ItemID.HellstoneBar, 16).
-				AddTile(TileID.Anvils).
-				Register();
-			base.AddRecipes();
-		}
+public class PrisonFireBayonet : StabbingSwordItem
+{
+	public override void SetDefaults()
+	{
+		Item.damage = 26;
+		Item.knockBack = 2.34f;
+		Item.rare = ItemRarityID.Orange;
+		Item.value = Item.buyPrice(0, 2, 70, 0);
+		Item.shoot = ModContent.ProjectileType<PrisonFireBayonet_Pro>();
+		PowerfulStabDamageFlat = 4f;
+		PowerfulStabProj = ModContent.ProjectileType<PrisonFireBayonet_Pro_Stab>();
+		base.SetDefaults();
+	}
+
+	public override void AddRecipes()
+	{
+		CreateRecipe().
+			AddIngredient(ItemID.HellstoneBar, 16).
+			AddTile(TileID.Anvils).
+			Register();
 	}
 }

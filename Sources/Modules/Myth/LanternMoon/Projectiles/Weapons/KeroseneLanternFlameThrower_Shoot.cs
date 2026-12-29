@@ -10,6 +10,7 @@ public class KeroseneLanternFlameThrower_Shoot : ModProjectile
 
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = DamageClass.Ranged;
 		Projectile.width = 40;
 		Projectile.height = 40;
 		Projectile.friendly = true;
@@ -134,7 +135,6 @@ public class KeroseneLanternFlameThrower_Shoot : ModProjectile
 			};
 			Ins.VFXManager.Add(somg);
 		}
-		base.OnKill(timeLeft);
 	}
 
 	public bool CanEmit(Vector2 pos, Vector2 vel)
@@ -153,7 +153,6 @@ public class KeroseneLanternFlameThrower_Shoot : ModProjectile
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		target.AddBuff(BuffID.OnFire3, 180);
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

@@ -47,11 +47,11 @@ public class CollectItemObjective : PlayerObjectiveBase
 
 	public override bool CheckCompletion() => Progress >= 1f;
 
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup)
+	public override IEnumerable<QuestIconBase> GetObjectiveIcons()
 	{
 		foreach (var item in ItemTypes)
 		{
-			iconGroup.Add(ItemQuestIcon.Create(item, new Item(item).Name));
+			yield return ItemQuestIcon.Create(item);
 		}
 	}
 
@@ -67,7 +67,7 @@ public class CollectItemObjective : PlayerObjectiveBase
 			return QuestText.Get(textKey + "Any", itemString, ItemCount, progress);
 		}
 
-		return QuestText.Get(textKey, ItemDrawer.Create(ItemTypes.First()), ItemCount, progress);
+		return QuestText.Get(textKey, ItemDrawer.Create(ItemTypes.First(), ItemCount), progress);
 	}
 
 	/// <summary>

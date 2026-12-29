@@ -1,5 +1,7 @@
+using Everglow.Myth.TheFirefly.Items.Banners;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 
 namespace Everglow.Myth.TheFirefly.NPCs;
 
@@ -7,11 +9,24 @@ public class FireflyPiranha : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
+		{
+			Scale = 0.6f,
+			Position = new Vector2(0, 6),
+			PortraitScale = 1f,
+			PortraitPositionYOverride = -14f,
+			IsWet = true,
+			Velocity = 2f,
+		};
 		Main.npcFrameCount[NPC.type] = 8;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<FireflyBiome>().Type];
+		Banner = Type;
+		BannerItem = ModContent.ItemType<FireflyPiranhaBanner>();
 		NPC.damage = 24;
 		NPC.width = 74;
 		NPC.height = 64;
@@ -103,7 +118,7 @@ public class FireflyPiranha : ModNPC
 			}
 			else
 			{
-				NPC.rotation += MathF.Sin((float)Main.time * 0.03f + NPC.whoAmI) * 0.03f;
+				NPC.rotation += MathF.Sin((float)Main.timeForVisualEffects * 0.03f + NPC.whoAmI) * 0.03f;
 			}
 		}
 		if (NPC.velocity.X > 0)
@@ -126,7 +141,7 @@ public class FireflyPiranha : ModNPC
 				NPC.target = 255;
 				return;
 			}
-			Vector2 velocityRotation = Vector2.Normalize(toPlayer) * 15f;
+			Vector2 velocityRotation = toPlayer.SafeNormalize(Vector2.Zero) * 15f;
 			float mulVelocity = 0.15f * NPC.scale;
 			NPC.velocity = velocityRotation * mulVelocity + NPC.velocity * (1 - mulVelocity);
 			NPC.velocity.Y *= 0.85f;
@@ -135,7 +150,7 @@ public class FireflyPiranha : ModNPC
 		{
 			if (Main.rand.NextBool(20))
 			{
-				Vector2 velocityRotation = Vector2.Normalize(toPlayer) * 45f;
+				Vector2 velocityRotation = toPlayer.SafeNormalize(Vector2.Zero) * 45f;
 				NPC.velocity = velocityRotation * 0.55f + NPC.velocity * 0.45f;
 			}
 		}
@@ -222,7 +237,7 @@ public class FireflyPiranha : ModNPC
 		Vector2 toPlayer = target.Center - NPC.Center;
 		if (MathF.Abs(toPlayer.X) > 200 && Main.rand.NextBool(200))
 		{
-			Vector2 velocityRotation = Vector2.Normalize(toPlayer) * 5f;
+			Vector2 velocityRotation = toPlayer.SafeNormalize(Vector2.Zero) * 5f;
 			NPC.velocity.Y = velocityRotation.Y;
 			if (NPC.Center.X > target.Center.X)
 			{
@@ -256,33 +271,21 @@ public class FireflyPiranha : ModNPC
 
 	public override void FindFrame(int frameHeight)
 	{
-		frameHeight = 64;
-		NPC.frameCounter += Math.Max(Math.Abs(NPC.velocity.X), 0.5f);
-		if (NPC.frameCounter > 15)
-		{
-			if (NPC.frame.Y < 192)
-			{
-				NPC.frame.Y += frameHeight;
-			}
-			else
-			{
-				NPC.frame.Y = 0;
-			}
-			NPC.frameCounter = 0;
-		}
+		const int swimFrames = 4;
+		float frameSpeed = Math.Max(Math.Abs(NPC.velocity.X), 0.5f) / 15f;
+		NPC.frameCounter += frameSpeed;
+		NPC.frameCounter %= swimFrames;
+		NPC.frame.Y = (int)NPC.frameCounter * frameHeight;
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
+		Vector2 center = NPC.Center - screenPos;
+		Vector2 origin = NPC.frame.Size() * 0.5f;
+		SpriteEffects effects = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		spriteBatch.Draw(TextureAssets.Npc[Type].Value, center, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, effects, 0f);
+		spriteBatch.Draw(ModAsset.FireflyPiranha_Glow.Value, center, NPC.frame, new Color(160, 160, 160, 0), NPC.rotation, origin, NPC.scale, effects, 0f);
 		return false;
-	}
-
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		Texture2D tex = ModAsset.FireflyPiranha.Value;
-		spriteBatch.Draw(tex, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, new Vector2(NPC.frame.Width, NPC.frame.Height) * 0.5f, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
-		tex = ModAsset.FireflyPiranha_glow.Value;
-		spriteBatch.Draw(tex, NPC.Center - screenPos, NPC.frame, new Color(160, 160, 160, 0), NPC.rotation, new Vector2(NPC.frame.Width, NPC.frame.Height) * 0.5f, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
 	}
 
 	public override void OnKill()

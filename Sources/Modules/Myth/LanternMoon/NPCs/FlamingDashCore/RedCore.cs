@@ -11,8 +11,8 @@ public class RedCore : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
-		// DisplayName.SetDefault("Red Core");
 		Main.npcFrameCount[NPC.type] = 4;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Hide = true };
 	}
 
 	public override void SetDefaults()
@@ -130,10 +130,6 @@ public class RedCore : ModNPC
 				}
 			}
 		}
-	}
-
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
 	}
 
 	private struct CustomVertexInfo : IVertexType

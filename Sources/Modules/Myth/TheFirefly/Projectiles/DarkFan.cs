@@ -6,7 +6,7 @@ namespace Everglow.Myth.TheFirefly.Projectiles;
 
 internal class DarkFan : ModProjectile
 {
-	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MeleeProjectiles;
+	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.SummonProjectiles;
 
 	public override void SetDefaults()
 	{
@@ -18,7 +18,7 @@ internal class DarkFan : ModProjectile
 		Projectile.timeLeft = 200;
 		Projectile.extraUpdates = 1;
 		Projectile.tileCollide = false;
-		Projectile.DamageType = DamageClass.Melee;
+		Projectile.DamageType = DamageClass.Summon;
 		ProjectileID.Sets.TrailingMode[Projectile.type] = 0;
 		ProjectileID.Sets.TrailCacheLength[Projectile.type] = 70;
 	}
@@ -73,9 +73,9 @@ internal class DarkFan : ModProjectile
 			dir = true;
 		}
 		Vector2 v0 = v_1.RotatedBy(1.6 / 170d * Math.PI * (200 - Projectile.timeLeft));
-		if (Projectile.timeLeft < 30)
+		bool finalSwing = Projectile.timeLeft < 30;
+		if (finalSwing)
 		{
-			Projectile.Kill();
 			v0 = v_1.RotatedBy(1.6 * Math.PI);
 		}
 		Projectile.spriteDirection = pdir;
@@ -114,9 +114,14 @@ internal class DarkFan : ModProjectile
 			Projectile.timeLeft = 70;
 		}
 		int frequency = 270 / (2 + player.maxMinions);
-		if (Projectile.timeLeft % frequency == 0)
+		// Spawn the last butterfly before Kill frees the fan's slot and its inherited stats.
+		if (finalSwing || Projectile.timeLeft % frequency == 0)
 		{
 			Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), player.Center, (v1 + new Vector2(29, 29)) / 8f, ModContent.ProjectileType<GlowingButterfly>(), Projectile.damage / 3 * 2, Projectile.knockBack, player.whoAmI, Main.rand.Next(2), 0f);
+		}
+		if (finalSwing)
+		{
+			Projectile.Kill();
 		}
 	}
 
@@ -261,10 +266,6 @@ internal class DarkFan : ModProjectile
 		return false;
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-	}
-
 	private Vector2[] vFanP = new Vector2[20];
 	private Color[] aDc = new Color[20];
 
@@ -353,7 +354,7 @@ internal class DarkFan : ModProjectile
 			}
 		}
 
-		Main.graphics.GraphicsDevice.Textures[0] = ModAsset.DarknessFan_glow.Value;
+		Main.graphics.GraphicsDevice.Textures[0] = ModAsset.DarknessFan_Glow.Value;
 		Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleList, Vx.ToArray(), 0, Vx.Count / 3);
 	}
 }

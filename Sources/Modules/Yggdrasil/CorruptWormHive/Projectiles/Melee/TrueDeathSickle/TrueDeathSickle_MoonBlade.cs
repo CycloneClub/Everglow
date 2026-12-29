@@ -10,6 +10,7 @@ public class TrueDeathSickle_MoonBlade : ModProjectile, IWarpProjectile
 
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = DamageClass.Melee;
 		Projectile.friendly = true;
 		Projectile.hostile = false;
 		Projectile.width = 40;
@@ -25,7 +26,6 @@ public class TrueDeathSickle_MoonBlade : ModProjectile, IWarpProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		startVelocity = Vector2.Normalize(Projectile.velocity);
-		base.OnSpawn(source);
 	}
 
 	public void GenerateSmog(int frequency)
@@ -36,7 +36,7 @@ public class TrueDeathSickle_MoonBlade : ModProjectile, IWarpProjectile
 			{
 				Vector2 v0 = startVelocity.RotatedBy(g / 20f * Projectile.ai[1]) * Projectile.ai[0];
 				Vector2 pos = Projectile.Center + v0 - startVelocity * 40f;
-				var df = new DevilFlame3DSickle_worldCoordDust
+				var df = new DevilFlame3DSickle_WorldCoordDust
 				{
 					Velocity3D = new Vector3(startVelocity * 15, 0),
 					Active = true,
@@ -147,11 +147,6 @@ public class TrueDeathSickle_MoonBlade : ModProjectile, IWarpProjectile
 		{
 			spriteBatch.Draw(t, bars, PrimitiveType.TriangleStrip);
 		}
-	}
-
-	public override bool OnTileCollide(Vector2 oldVelocity)
-	{
-		return true;
 	}
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

@@ -1,5 +1,5 @@
 using System.Runtime.InteropServices;
-using Everglow.Commons.Utilities.BackgroundHelper;
+using Everglow.Commons.Mechanics.CustomBackground;
 using Everglow.Yggdrasil.KelpCurtain.Biomes;
 
 namespace Everglow.Yggdrasil.KelpCurtain.Background;
@@ -9,6 +9,8 @@ public class DeathJadeLakeBackground : ModSystem
 	public static Vector2 BiomeCenter = new Vector2(325, 18775) * 16;
 
 	public float Alpha = 0f;
+
+	public override void ClearWorld() => Alpha = 0f;
 
 	public override void PostUpdateEverything()
 	{

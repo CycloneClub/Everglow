@@ -20,7 +20,6 @@ internal class DevilFlame3DSickleDust : Visual
 	public override void OnSpawn()
 	{
 		Trails.Enqueue(Position3D - Velocity3D);
-		base.OnSpawn();
 	}
 
 	public override void Update()

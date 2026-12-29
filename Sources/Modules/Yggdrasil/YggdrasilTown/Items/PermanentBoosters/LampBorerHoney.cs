@@ -31,11 +31,12 @@ public class LampBorerHoney : ModItem
 		Item.useStyle = ItemUseStyleID.EatFood;
 	}
 
+	public override bool CanUseItem(Player player) => player.GetModPlayer<YggdrasilPlayer>().ConsumedLampBorerHoney < MaxUse;
+
 	public override bool? UseItem(Player player) => player.GetModPlayer<YggdrasilPlayer>().UseLampBorerHoney();
 
 	public override void Update(ref float gravity, ref float maxFallSpeed)
 	{
 		Lighting.AddLight(Item.Center, new Vector3(0.6f, 0.4f, 0));
-		base.Update(ref gravity, ref maxFallSpeed);
 	}
 }

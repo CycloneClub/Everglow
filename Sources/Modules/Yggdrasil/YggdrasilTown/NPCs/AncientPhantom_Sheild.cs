@@ -1,3 +1,6 @@
+using Everglow.Commons.Utilities;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
 using Everglow.Commons.Templates.Enemies;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.YggdrasilTown.Dusts.TwilightForest;
@@ -20,11 +23,15 @@ public class AncientPhantom_Sheild : Fighter
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
 		Main.npcFrameCount[NPC.type] = 11;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<TwilightForsetAndRelic>().Type];
+		Banner = Type;
+		BannerItem = ModContent.ItemType<AncientPhantom_SheildBanner>();
 		NPC.width = 30;
 		NPC.height = 40;
 		NPC.lifeMax = 110;
@@ -71,7 +78,7 @@ public class AncientPhantom_Sheild : Fighter
 			NPC.frameCounter = 0;
 			frameNumber = 0;
 		}
-		if (!NPC.collideY)
+		if (!NPC.IsABestiaryIconDummy && !NPC.collideY)
 		{
 			frameNumber = 10;
 		}
@@ -109,7 +116,6 @@ public class AncientPhantom_Sheild : Fighter
 	public override void ModifyHitByItem(Player player, Item item, ref NPC.HitModifiers modifiers)
 	{
 		HitInSheild(ref modifiers);
-		base.ModifyHitByItem(player, item, ref modifiers);
 	}
 
 	public override void ModifyHitByProjectile(Projectile projectile, ref NPC.HitModifiers modifiers)
@@ -118,7 +124,6 @@ public class AncientPhantom_Sheild : Fighter
 		{
 			HitInSheild(ref modifiers);
 		}
-		base.ModifyHitByProjectile(projectile, ref modifiers);
 	}
 
 	public void HitInSheild(ref NPC.HitModifiers modifiers)
@@ -159,7 +164,6 @@ public class AncientPhantom_Sheild : Fighter
 		{
 			HurtValue = 60f;
 		}
-		base.HitEffect(hit);
 	}
 
 	public override void OnKill()
@@ -187,16 +191,11 @@ public class AncientPhantom_Sheild : Fighter
 		}
 	}
 
-	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		return true;
-	}
-
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		SpriteEffects flip = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 		float fade = (255 - NPC.alpha) / 255f;
-		Texture2D body_glow = ModAsset.AncientPhantom_Sheild_glow.Value;
+		Texture2D body_glow = ModAsset.AncientPhantom_Sheild_Glow.Value;
 		spriteBatch.Draw(body_glow, NPC.Center + new Vector2(0, NPC.gfxOffY - 7) - screenPos, NPC.frame, Color.White, 0, NPC.frame.Size() * 0.5f, NPC.scale, flip, 0);
 
 		Texture2D sheild = ModAsset.AncientPhantom_Sheild_Shield.Value;
@@ -253,9 +252,5 @@ public class AncientPhantom_Sheild : Fighter
 		Main.spriteBatch.Draw(progressTexture, progressPosition + linePositionOffset, null, frameColor, 0, progressTexture.Size() / 2, lineScaleOuter, SpriteEffects.None, 0);
 		Main.spriteBatch.Draw(progressTexture, progressPosition + linePositionOffset, null, lineColor, 0, progressTexture.Size() / 2, lineScale, SpriteEffects.None, 0);
 		Main.spriteBatch.Draw(progressTexture, progressPosition + linePositionOffset, null, lineColorInner, 0, progressTexture.Size() / 2, lineScale2, SpriteEffects.None, 0);
-	}
-
-	public override void ModifyNPCLoot(NPCLoot npcLoot)
-	{
 	}
 }

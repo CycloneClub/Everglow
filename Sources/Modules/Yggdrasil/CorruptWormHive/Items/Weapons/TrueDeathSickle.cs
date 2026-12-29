@@ -33,14 +33,14 @@ public class TrueDeathSickle : ModItem
 			{
 				if (player.altFunctionUse != 2)
 				{
-					player.itemTime = (int)(Item.useTime / player.meleeSpeed);
-					player.itemAnimation = (int)(Item.useAnimation / player.meleeSpeed);
-					Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickleManager>(), player.GetWeaponDamage(Item), Item.knockBack, player.whoAmI);
+					player.itemTime = (int)(Item.useTime / player.GetWeaponAttackSpeed(Item));
+					player.itemAnimation = (int)(Item.useAnimation / player.GetWeaponAttackSpeed(Item));
+					Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickleManager>(), player.GetWeaponDamage(Item), player.GetWeaponKnockback(Item), player.whoAmI);
 				}
 				else// 右键
 				{
-					player.itemTime = (int)(Item.useTime / player.meleeSpeed);
-					player.itemAnimation = (int)(Item.useAnimation / player.meleeSpeed);
+					player.itemTime = (int)(Item.useTime / player.GetWeaponAttackSpeed(Item));
+					player.itemAnimation = (int)(Item.useAnimation / player.GetWeaponAttackSpeed(Item));
 					if (Main.MouseWorld.X > player.Center.X)
 					{
 						player.direction = 1;
@@ -49,7 +49,7 @@ public class TrueDeathSickle : ModItem
 					{
 						player.direction = -1;
 					}
-					Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_RightClick>(), player.GetWeaponDamage(Item), Item.knockBack, player.whoAmI, 250, 0, 0.5f * player.direction);
+					Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueDeathSickle_RightClick>(), player.GetWeaponDamage(Item), player.GetWeaponKnockback(Item), player.whoAmI, 250, 0, 0.5f * player.direction);
 				}
 			}
 			return false;

@@ -45,7 +45,6 @@ public class LanternMoonMusicManager : MusicHelper
 				FadeMusic(ModAsset.LanternMoonMusic_Pre15_15_Transition_Mod, 120);
 			}
 		}
-		base.PostUpdateEverything();
 	}
 
 	public override void EndMusicEffect(string path)

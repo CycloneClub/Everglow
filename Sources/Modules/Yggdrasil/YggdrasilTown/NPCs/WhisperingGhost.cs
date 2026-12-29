@@ -1,6 +1,9 @@
+using Everglow.Commons.Utilities;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
+using Terraria.GameContent.Bestiary;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.YggdrasilTown.Dusts;
-using Terraria.DataStructures;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.WorldBuilding;
 
@@ -10,11 +13,21 @@ public class WhisperingGhost : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.58f, PortraitScale = 0.95f, Position = new Vector2(0, -30) };
 		Main.npcFrameCount[NPC.type] = 9;
+	}
+
+	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+	{
+		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime);
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<LampWoodForest>().Type];
+		Banner = Type;
+		BannerItem = ModContent.ItemType<WhisperingGhostBanner>();
 		NPC.width = 40;
 		NPC.height = 40;
 		NPC.lifeMax = 45;
@@ -116,24 +129,22 @@ public class WhisperingGhost : ModNPC
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D texture = ModAsset.WhisperingGhost.Value;
-		Texture2D glow = ModAsset.WhisperingGhost_glow.Value;
+		Texture2D glow = ModAsset.WhisperingGhost_Glow.Value;
 		SpriteEffects spriteEffect = SpriteEffects.None;
 		if (NPC.spriteDirection == -1)
 		{
 			spriteEffect = SpriteEffects.FlipHorizontally;
 		}
-		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition + new Vector2(0, 30), NPC.frame, drawColor, 0, NPC.frame.Size() * 0.5f, NPC.scale, spriteEffect, 0);
-		spriteBatch.Draw(glow, NPC.Center - Main.screenPosition + new Vector2(0, 30), NPC.frame, new Color(1f, 1f, 1f, 0) * 0.6f, 0, NPC.frame.Size() * 0.5f, NPC.scale, spriteEffect, 0);
+		Vector2 drawPos = NPC.Center - screenPos + new Vector2(0, 30);
+
+		spriteBatch.Draw(texture, drawPos, NPC.frame, drawColor, 0, NPC.frame.Size() * 0.5f, NPC.scale, spriteEffect, 0);
+		spriteBatch.Draw(glow, drawPos, NPC.frame, new Color(1f, 1f, 1f, 0) * 0.6f, 0, NPC.frame.Size() * 0.5f, NPC.scale, spriteEffect, 0);
 		return false;
 	}
 
 	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
 	{
 		target.AddBuff(BuffID.Silenced, 180);
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public override void HitEffect(NPC.HitInfo hit)
@@ -152,7 +163,7 @@ public class WhisperingGhost : ModNPC
 		{
 			Vector2 newVelocity = new Vector2(0, Main.rand.NextFloat(0f, 4f)).RotatedByRandom(MathHelper.TwoPi);
 			newVelocity.Y *= 2;
-			Dust dust = Dust.NewDustDirect(NPC.Center - new Vector2(0, 20), 0, 0, ModContent.DustType<WhisperingGhostGas_hot>());
+			Dust dust = Dust.NewDustDirect(NPC.Center - new Vector2(0, 20), 0, 0, ModContent.DustType<WhisperingGhostGas_Hot>());
 			dust.velocity = newVelocity;
 			dust.scale = Main.rand.NextFloat(0.8f, 1.6f);
 			dust.rotation = Main.rand.NextFloat(0.4f, 0.8f);
@@ -176,7 +187,7 @@ public class WhisperingGhost : ModNPC
 		{
 			Vector2 newVelocity = new Vector2(0, Main.rand.NextFloat(0f, 8f)).RotatedByRandom(MathHelper.TwoPi);
 			newVelocity.Y *= 1.4f;
-			Dust dust = Dust.NewDustDirect(NPC.Center - new Vector2(0, 20), 0, 0, ModContent.DustType<WhisperingGhostGas_hot>());
+			Dust dust = Dust.NewDustDirect(NPC.Center - new Vector2(0, 20), 0, 0, ModContent.DustType<WhisperingGhostGas_Hot>());
 			dust.velocity = newVelocity;
 			dust.scale = Main.rand.NextFloat(0.8f, 1.6f);
 			dust.rotation = Main.rand.NextFloat(0.4f, 0.8f);

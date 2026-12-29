@@ -50,7 +50,7 @@ public class RockElemental_ThrowingStone : ModProjectile
 			Projectile.velocity.Y += 0.163f;
 			for (int j = 0; j < 3; j++)
 			{
-				var d = Dust.NewDustDirect(Projectile.position - Projectile.velocity * 2, Projectile.width, Projectile.height, ModContent.DustType<RockElemental_Energy_normal>());
+				var d = Dust.NewDustDirect(Projectile.position - Projectile.velocity * 2, Projectile.width, Projectile.height, ModContent.DustType<RockElemental_Energy_Normal>());
 				d.velocity = Projectile.velocity * 0.5f;
 				d.scale = Main.rand.NextFloat(0.75f, 1.4f);
 				d.noGravity = true;
@@ -228,7 +228,7 @@ public class RockElemental_ThrowingStone : ModProjectile
 	{
 		for (int x = 0; x < 16; x++)
 		{
-			var d = Dust.NewDustDirect(Projectile.position - new Vector2(4), Projectile.width, Projectile.height, ModContent.DustType<RockElemental_fragments>(), 0f, 0f, 0, default, 0.7f);
+			var d = Dust.NewDustDirect(Projectile.position - new Vector2(4), Projectile.width, Projectile.height, ModContent.DustType<RockElemental_Fragments>(), 0f, 0f, 0, default, 0.7f);
 			d.velocity = new Vector2(0, Main.rand.NextFloat(7f, 16f)).RotatedByRandom(6.283);
 		}
 		for (int x = 0; x < 32; x++)
@@ -282,7 +282,7 @@ public class RockElemental_ThrowingStone : ModProjectile
 			Vector2 drawCenter2 = drawCenter + OffestSuck + shake;
 			for (int i = 0; i < 20 * silence; i++)
 			{
-				Main.EntitySpriteDraw(texture, drawCenter2 + new Vector2(0, 7).RotatedBy(i / 5d * MathHelper.TwoPi + Main.time * 0.08), null, new Color(0.7f, 0.2f, 1f, 0f), Projectile.rotation + i, texture.Size() * 0.5f, Projectile.scale, SpriteEffects.None, 0);
+				Main.EntitySpriteDraw(texture, drawCenter2 + new Vector2(0, 7).RotatedBy(i / 5d * MathHelper.TwoPi + Main.timeForVisualEffects * 0.08), null, new Color(0.7f, 0.2f, 1f, 0f), Projectile.rotation + i, texture.Size() * 0.5f, Projectile.scale, SpriteEffects.None, 0);
 			}
 			Main.EntitySpriteDraw(texture, drawCenter2 + shake, null, lightColor, Projectile.rotation, texture.Size() * 0.5f, Projectile.scale, SpriteEffects.None, 0);
 		}

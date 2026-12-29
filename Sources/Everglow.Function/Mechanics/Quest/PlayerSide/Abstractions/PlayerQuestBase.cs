@@ -23,7 +23,13 @@ public abstract partial class PlayerQuestBase : ITagCompoundEntity
 	protected PlayerQuestBase()
 	{
 		Objectives = new PlayerObjectiveContainer(this);
+		HintClues = [];
 		RewardItems = [];
 		Time = 0;
+	}
+
+	/// <summary>任务构造完成后，在首次加入管理器或读取存档前初始化。</summary>
+	public virtual void Initialize()
+	{
 	}
 }

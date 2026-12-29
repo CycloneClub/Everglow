@@ -4,8 +4,6 @@ public class GoldenDelightBuff : ModBuff
 {
 	public override void Update(Player player, ref int buffIndex)
 	{
-		FoodBuffModPlayer FoodBuffModPlayer = player.GetModPlayer<FoodBuffModPlayer>();
-		FoodBuffModPlayer.GoldenDelightBuff = true;
 		player.statDefense += 4; // +4 defense
 		player.GetCritChance(DamageClass.Generic) += 4; // 加4%暴击
 		// +4% damage

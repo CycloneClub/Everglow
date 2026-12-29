@@ -1,4 +1,4 @@
-using Everglow.Commons.Utilities.BackgroundHelper;
+using Everglow.Commons.Mechanics.CustomBackground;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Tiles;
 
@@ -15,14 +15,9 @@ public class PylonSquare : BackgroundSlideBase
 		base.SetDefaults();
 		Texture = ModAsset.PylonSquare.Value;
 		Distance = 1;
-		UseColorStyle = 1;
+		UseColorStyle = BackgroundColorStyle.TileMap;
 		LayerPriority = 2;
 		Shader = Effects.XWrap_YWrap_Shader;
-	}
-
-	public override void Update()
-	{
-		base.Update();
 	}
 
 	public override void Draw()
@@ -50,7 +45,7 @@ public class PylonSquare : BackgroundSlideBase
 
 		drawPos0 = center - new Vector2(664, 0);
 		drawPos1 = center + new Vector2(664, 0);
-		int tick = (int)(Main.time / 6) % 10;
+		int tick = (int)(Main.timeForVisualEffects / 6) % 10;
 		Rectangle frame = new Rectangle(0, 350 * tick, 200, 350);
 
 		Lighting.AddLight(drawPos0 + new Vector2(0, -150), new Vector3(3f, 2f, 6f));
@@ -59,7 +54,7 @@ public class PylonSquare : BackgroundSlideBase
 		Lighting.AddLight(drawPos1 + new Vector2(0, -150), new Vector3(3f, 2f, 6f));
 		Main.spriteBatch.Draw(torch, drawPos1 - Main.screenPosition, frame, Color.White, 0, new Vector2(100, 350), 1f, SpriteEffects.FlipHorizontally, 0);
 
-		Texture2D bloom = ModAsset.PylonSquare_bloom.Value;
+		Texture2D bloom = ModAsset.PylonSquare_Bloom.Value;
 		Main.spriteBatch.Draw(bloom, center + new Vector2(0, 318) - Main.screenPosition, null, new Color(1f, 1f, 1f, 0), 0, bloom.Size() * 0.5f, 1f, SpriteEffects.None, 0);
 	}
 

@@ -24,6 +24,7 @@ public class ArcI_Current : ModProjectile
 
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = DamageClass.Ranged;
 		Projectile.timeLeft = 60;
 		Projectile.extraUpdates = 2;
 		Projectile.aiStyle = -1;
@@ -35,7 +36,7 @@ public class ArcI_Current : ModProjectile
 		Projectile.hide = true;
 	}
 
-	public override string Texture => Commons.ModAsset.Trail_10_black_Mod;
+	public override string Texture => Commons.ModAsset.Trail_10_Black_Mod;
 
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
@@ -46,7 +47,7 @@ public class ArcI_Current : ModProjectile
 	{
 		foreach (var proj in Main.projectile)
 		{
-			if (proj is not null && proj.active && proj.owner == Projectile.owner && proj.type == ModContent.ProjectileType<ArcI_proj>())
+			if (proj is not null && proj.active && proj.owner == Projectile.owner && proj.type == ModContent.ProjectileType<ArcI_Proj>())
 			{
 				if ((proj.Center - Projectile.Center).Length() < 60)
 				{
@@ -55,7 +56,6 @@ public class ArcI_Current : ModProjectile
 				}
 			}
 		}
-		base.OnSpawn(source);
 	}
 
 	public override void AI()

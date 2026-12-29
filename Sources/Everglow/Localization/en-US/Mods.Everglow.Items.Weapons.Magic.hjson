@@ -5,12 +5,12 @@ AmberMagicOrb: {
 
 AncientSyringe: {
 	DisplayName: Ancient Syringe
-	Tooltip: ""
+	Tooltip: Injects enemies with infectious spores
 }
 
 BacterialAgent: {
 	DisplayName: Bacterial Agent
-	Tooltip: ""
+	Tooltip: Releases infectious spores when thrown
 }
 
 BloodySwamp: {
@@ -24,7 +24,7 @@ BloodySwamp: {
 
 BoneFeatherMagic: {
 	DisplayName: Bone Feather Magic
-	Tooltip: ""
+	Tooltip: Teaches a spell that fires bone feathers like darts
 }
 
 BronzeLotusLamp: {
@@ -38,12 +38,16 @@ BronzeLotusLamp: {
 
 CreamChocolateCupStaff: {
 	DisplayName: Cream Chocolate Cup Staff
-	Tooltip: ""
+	Tooltip:
+		'''
+		Fires chunks of chocolate in different shapes
+		Right-click to squeeze out a stream of cream with extra force
+		'''
 }
 
 CyanAmberStaff: {
 	DisplayName: Cyan Rectifier Staff
-	Tooltip: Fires an unstable mass of cyan vine energy and sky amber
+	Tooltip: Fires an unstable mass of cyan vine energy and Eldamber
 }
 
 CyanVineStaff: {
@@ -100,12 +104,12 @@ FeatheredStaff: {
 
 FeatherMagic: {
 	DisplayName: Feather Magic
-	Tooltip: ""
+	Tooltip: Teaches a spell that fires feathers like darts
 }
 
 FireFeatherMagic: {
 	DisplayName: Fire Feather Magic
-	Tooltip: ""
+	Tooltip: Teaches a spell that fires fiery feathers like darts
 }
 
 FlowLightMissile: {
@@ -120,22 +124,22 @@ FlurryingBlades: {
 
 FreezeFeatherMagic: {
 	DisplayName: Freeze Feather Magic
-	Tooltip: ""
+	Tooltip: Teaches a spell that fires icy feathers like darts
 }
 
 FrostBomb: {
 	DisplayName: Frost Bomb
-	Tooltip: ""
+	Tooltip:
+		'''
+		Left-click to fire a small bomb that explodes on landing
+		Right-click to fire a large bomb that detonates on contact with an enemy or a small bomb
+		The explosion inflicts Frostburn on nearby enemies
+		'''
 }
 
 GlowBeadGun: {
 	DisplayName: Glow Bead Gun
 	Tooltip: Charge to fire a chain of explosive shots
-}
-
-GoldenLotusStaff: {
-	DisplayName: Golden Lotus Staff
-	Tooltip: ""
 }
 
 GreenSungloStaff: {
@@ -145,11 +149,6 @@ GreenSungloStaff: {
 		Fires a harmless spore that grows into damaging thorns when it lands
 		Only one patch of thorns can remain at a time, lasting 20 seconds
 		'''
-}
-
-HandholdItem: {
-	DisplayName: Handhold Item
-	Tooltip: ""
 }
 
 HexaCrystalStaff: {
@@ -164,7 +163,7 @@ IntroductiontoThermalElectricity: {
 
 LanternBombRemoteControl: {
 	DisplayName: Lantern Bomb Remote Control
-	Tooltip: ""
+	Tooltip: Developer item containing high explosives. Misuse can destroy your world.
 }
 
 LightBeamStaff: {
@@ -178,7 +177,7 @@ LightBeamStaff: {
 
 LilyHarp: {
 	DisplayName: Lily Harp
-	Tooltip: ""
+	Tooltip: Plays notes that home in on enemies
 }
 
 MagicOfLightAndShadow: {
@@ -204,11 +203,6 @@ NavyThunder: {
 NightfireStaff: {
 	DisplayName: Nightfire Staff
 	Tooltip: Fires nightfire missiles
-}
-
-PearShapedNeedle: {
-	DisplayName: Pear Shaped Needle
-	Tooltip: ""
 }
 
 RedAlgaeMagicSpellBook: {
@@ -238,11 +232,6 @@ RockQuake: {
 	Tooltip: Fires a damaging force beam that raises spikes inside solid blocks it passes through
 }
 
-SightOfTile: {
-	DisplayName: Sight Of Tile
-	Tooltip: ""
-}
-
 SmeltingStaff: {
 	DisplayName: Smelting Staff
 	Tooltip:
@@ -263,22 +252,17 @@ SpringOfQuicksand: {
 
 ThunderFlower: {
 	DisplayName: Thunder Flower
-	Tooltip: ""
+	Tooltip: Fires a ball of lightning
 }
 
 ToothMagicBall: {
-	DisplayName: Tooth Magic Ball
+	DisplayName: Sanguine Orb
 	Tooltip: Fires clots of blood
 }
 
 TwilightShamanStaff: {
 	DisplayName: Twilight Shaman Staff
 	Tooltip: Fires a ball of frost
-}
-
-VineRepairWand: {
-	DisplayName: Vine Repair Wand
-	Tooltip: ""
 }
 
 VitalizedRocks: {

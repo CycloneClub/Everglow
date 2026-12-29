@@ -12,6 +12,5 @@ public class JellyBallStick : ModBuff
 	{
 		// -50% movement speed
 		player.moveSpeed -= 0.5f;
-		base.Update(player, ref buffIndex);
 	}
 }

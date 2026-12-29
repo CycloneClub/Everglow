@@ -27,6 +27,10 @@ public partial class WorldQuestViewAdapterTest
 
 		public QuestSourceBase SourceValue { get; set; } = QuestSourceBase.Default;
 
+		public QuestSourceBase? SubSourceValue { get; set; }
+
+		public QuestIconBase? QuestIconValue { get; set; }
+
 		public QuestType TypeValue { get; set; } = QuestType.None;
 
 		public QuestHideMode HideModeValue { get; set; }
@@ -43,7 +47,20 @@ public partial class WorldQuestViewAdapterTest
 
 		public override string Hint => HintValue;
 
+		public override void Initialize()
+		{
+			HintClues =
+			[
+				new QuestClue(static () => throw new InvalidOperationException("Snapshot accessed a texture")),
+				new QuestClue(1),
+			];
+		}
+
 		public override QuestSourceBase Source => SourceValue;
+
+		public override QuestSourceBase SubSource => SubSourceValue!;
+
+		public override QuestIconBase? QuestIcon => QuestIconValue;
 
 		public override QuestType Type => TypeValue;
 
@@ -102,11 +119,11 @@ public partial class WorldQuestViewAdapterTest
 
 		public override string GetObjectiveText() => ObjectiveTextValue;
 
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
+		public override IEnumerable<QuestIconBase> GetObjectiveIcons()
 		{
 			if (Icon is not null)
 			{
-				iconGroup.Add(Icon);
+				yield return Icon;
 			}
 		}
 
@@ -163,6 +180,19 @@ public partial class WorldQuestViewAdapterTest
 		public override void Draw(SpriteBatch spriteBatch, Rectangle destinationRectangle, Color color, float baseScale)
 		{
 		}
+	}
+
+	[TestMethod]
+	public void Create_PreservesHintCluesInOrderWithoutLoadingTextures()
+	{
+		var quest = new StubQuest();
+		Assert.HasCount(0, quest.HintClues);
+		quest.Initialize();
+
+		QuestView view = WorldQuestViewAdapter.Create(quest);
+
+		Assert.HasCount(2, view.HintClues);
+		CollectionAssert.AreEqual(quest.HintClues.ToArray(), view.HintClues.ToArray());
 	}
 
 	[TestMethod]

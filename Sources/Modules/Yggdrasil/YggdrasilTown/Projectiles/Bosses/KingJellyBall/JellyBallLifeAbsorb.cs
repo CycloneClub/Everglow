@@ -2,7 +2,6 @@ using Everglow.Commons.DataStructures;
 using Everglow.Yggdrasil.YggdrasilTown.NPCs;
 using Everglow.Yggdrasil.YggdrasilTown.NPCs.KingJellyBall;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Bosses.KingJellyBall;
 
@@ -13,17 +12,11 @@ public class JellyBallLifeAbsorb : ModProjectile
 	public NPC OwnerBoss;
 	public NPC Absorbee;
 
+	internal static int DurationTicks => (Main.masterMode ? 12 : Main.expertMode ? 13 : 15) * 60;
+
 	public override void SetDefaults()
 	{
-		Projectile.timeLeft = 1440;
-		if (Main.expertMode)
-		{
-			Projectile.timeLeft = 1230;
-		}
-		if (Main.masterMode)
-		{
-			Projectile.timeLeft = 1200;
-		}
+		Projectile.timeLeft = DurationTicks;
 		Projectile.aiStyle = -1;
 		Projectile.friendly = false;
 		Projectile.hostile = true;
@@ -53,24 +46,13 @@ public class JellyBallLifeAbsorb : ModProjectile
 		}
 		if (Projectile.timeLeft == 30)
 		{
-			if (Absorbee.type == ModContent.NPCType<JellyBall>())
-			{
-				OwnerBoss.HealEffect(60);
-				OwnerBoss.life += 60;
-				if (OwnerBoss.life > OwnerBoss.lifeMax)
-				{
-					OwnerBoss.life = OwnerBoss.lifeMax;
-				}
-			}
+			int healAmount = Main.masterMode ? 220 : Main.expertMode ? 200 : 180;
 			if (Absorbee.type == ModContent.NPCType<GiantJellyBall>())
 			{
-				OwnerBoss.HealEffect(160);
-				OwnerBoss.life += 160;
-				if (OwnerBoss.life > OwnerBoss.lifeMax)
-				{
-					OwnerBoss.life = OwnerBoss.lifeMax;
-				}
+				healAmount *= 2;
 			}
+			OwnerBoss.HealEffect(healAmount);
+			OwnerBoss.life = Math.Min(OwnerBoss.life + healAmount, OwnerBoss.lifeMax);
 			if (Main.expertMode)
 			{
 				var largeJelly = NPC.NewNPCDirect(Projectile.GetSource_FromAI(), OwnerBoss.Center, ModContent.NPCType<GiantJellyBall>(), default, default, 127);
@@ -103,13 +85,9 @@ public class JellyBallLifeAbsorb : ModProjectile
 		Projectile.Center = OwnerBoss.Center;
 	}
 
-	public override void OnSpawn(IEntitySource source)
-	{
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
-		float timeValue = (float)Main.time * 0.03f;
+		float timeValue = (float)Main.timeForVisualEffects * 0.03f;
 		float mulColor = 1f;
 		if (Projectile.timeLeft < 60)
 		{
@@ -189,7 +167,7 @@ public class JellyBallLifeAbsorb : ModProjectile
 		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 		if (powerFlow.Count > 3)
 		{
-			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_9_black.Value;
+			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_9_Black.Value;
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, powerFlow_dark.ToArray(), 0, powerFlow_dark.Count - 2);
 
 			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_9.Value;
@@ -213,7 +191,7 @@ public class JellyBallLifeAbsorb : ModProjectile
 			}
 			if (powerCircleLarge.Count > 3)
 			{
-				Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_thick.Value;
+				Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_Thick.Value;
 				Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, powerCircleLarge.ToArray(), 0, powerCircleLarge.Count - 2);
 			}
 		}

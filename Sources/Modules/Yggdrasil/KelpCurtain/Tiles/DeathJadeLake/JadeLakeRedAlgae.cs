@@ -74,7 +74,6 @@ public class JadeLakeRedAlgae : ModTile, ITileFluentlyDrawn
 				}
 			}
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public override void RandomUpdate(int i, int j)

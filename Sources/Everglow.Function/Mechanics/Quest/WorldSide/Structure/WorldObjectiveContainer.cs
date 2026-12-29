@@ -1,5 +1,4 @@
 using System.Diagnostics.CodeAnalysis;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Structure.Nodes;
 using Terraria.ModLoader.IO;
@@ -213,18 +212,6 @@ public class WorldObjectiveContainer
 		}
 
 		return [];
-	}
-
-	#endregion
-
-	#region Presentation
-
-	public void GetObjectivesIcon(QuestIconGroup iconGroup)
-	{
-		foreach (WorldObjectiveNodeBase node in _nodes)
-		{
-			node.GetObjectivesIcon(iconGroup);
-		}
 	}
 
 	#endregion

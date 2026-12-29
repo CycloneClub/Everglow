@@ -40,6 +40,5 @@ public class UnderwaterLightningMechanism_Item : ModItem
 				Item.height = 36;
 			}
 		}
-		base.HoldItem(player);
 	}
 }

@@ -1,11 +1,9 @@
-using Everglow.Commons.DeveloperContent.Items;
-using Everglow.Commons.Utilities.BackgroundHelper;
-using Everglow.Yggdrasil.KelpCurtain.Background;
+using Everglow.Commons.Mechanics.CustomBackground;
+using Everglow.Yggdrasil.WorldGeneration;
 using Everglow.Yggdrasil.YggdrasilTown.Background;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles.FurnaceTiles;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles.TwilightForest;
-using Everglow.Yggdrasil.WorldGeneration;
 using SubworldLibrary;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Biomes;
@@ -22,11 +20,9 @@ public class YggdrasilTownBiome : ModBiome
 			{
 				return MusicLoader.GetMusicSlot(Mod, ModAsset.Arena_BGM_Path);
 			}
-			if (YggdrasilTownCentralSystem.InFurnace_YggdrasilTown())
-			{
-				return MusicLoader.GetMusicSlot(Mod, ModAsset.FurnaceArea_BGM_Path);
-			}
-			return !Main.dayTime ? MusicLoader.GetMusicSlot(Mod, ModAsset.NewYggdrasilTownBGM_Path) : MusicLoader.GetMusicSlot(Mod, ModAsset.YggdrasilTownBGM_Path);
+			return YggdrasilTownCentralSystem.InFurnace_YggdrasilTown()
+				? MusicLoader.GetMusicSlot(Mod, ModAsset.FurnaceArea_BGM_Path)
+				: !Main.dayTime ? MusicLoader.GetMusicSlot(Mod, ModAsset.NewYggdrasilTownBGM_Path) : MusicLoader.GetMusicSlot(Mod, ModAsset.YggdrasilTownBGM_Path);
 		}
 		else
 		{
@@ -40,16 +36,11 @@ public class YggdrasilTownBiome : ModBiome
 
 	public override string BackgroundPath => ModAsset.YggdrasilTown_MapBackground_Mod;
 
+	public override Color? BackgroundColor => new Color(255, 235, 206);
+
 	public override string MapBackground => ModAsset.YggdrasilTown_MapBackground_Mod;
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<Water.YggdrasilTownWaterStyle>();
-
-	public override Color? BackgroundColor => base.BackgroundColor;
-
-	public override void Load()
-	{
-		base.Load();
-	}
 
 	public override bool IsBiomeActive(Player player)
 	{
@@ -65,16 +56,18 @@ public class YggdrasilTownBiome : ModBiome
 		{
 			return true;
 		}
-		if (YggdrasilTownCentralSystem.InArena_YggdrasilTown())
-		{
-			return true;
-		}
-		return IsTownLayer(player.Center);
+		return YggdrasilTownCentralSystem.InArena_YggdrasilTown() ? true : IsTownLayer(player.Center);
 	}
 
 	public static bool CheckedBiomeCenter = false;
 
 	public static Vector2 BiomeCenter = Vector2.zeroVector;
+
+	internal static void ClearCenter()
+	{
+		CheckedBiomeCenter = false;
+		BiomeCenter = Vector2.Zero;
+	}
 
 	/// <summary>
 	/// 地形中心
@@ -110,25 +103,9 @@ public class YggdrasilTownBiome : ModBiome
 		return BiomeCenter;
 	}
 
-	public override void Unload()
-	{
-		CheckedBiomeCenter = false;
-		BiomeCenter = Vector2.Zero;
-	}
-
-	/// <summary>按世界坐标判定天穹镇地层，供玩家群落和自然刷怪共用。</summary>
-	public static bool IsTownLayer(Vector2 position)
-	{
-		if (!YggdrasilWorld.InYggdrasil)
-		{
-			return false;
-		}
-		if (BiomeCenter == Vector2.Zero)
-		{
-			BiomeCenter = GetBiomeCenter();
-		}
-		return BiomeCenter != Vector2.Zero && position.Y > BiomeCenter.Y - 18000;
-	}
+	/// <summary>第一层从穹顶起算，城镇命令方块只用于定位城区。</summary>
+	public static bool IsTownLayer(Vector2 position) =>
+		YggdrasilWorld.InYggdrasil && position.Y >= YggdrasilWorldGeneration.Layer1To2BoundaryY * 16;
 
 	public override void OnInBiome(Player player)
 	{
@@ -144,33 +121,65 @@ public class YggdrasilTownBiome : ModBiome
 		}
 		Main.bloodMoon = false;
 
-		BackgroundSystem bgSystem = ModContent.GetInstance<BackgroundSystem>();
-		if (!bgSystem.HasBgSlide("Everglow.Yggdrasil.YggdrasilTown.Background.Town_Close"))
+		if (!Main.dedServ)
 		{
-			Town_Sky town_Sky = new Town_Sky();
-			town_Sky.WorldAnchor = BiomeCenter;
-			bgSystem.AddBackgroundSlide(town_Sky);
-
-			Town_Far town_Far = new Town_Far();
-			town_Far.WorldAnchor = BiomeCenter;
-			bgSystem.AddBackgroundSlide(town_Far);
-
-			Town_Middle town_Middle = new Town_Middle();
-			town_Middle.WorldAnchor = BiomeCenter + new Vector2(0, -500);
-			bgSystem.AddBackgroundSlide(town_Middle);
-
-			Town_Close town_Close = new Town_Close();
-			town_Close.WorldAnchor = BiomeCenter + new Vector2(0, -900);
-			bgSystem.AddBackgroundSlide(town_Close);
-			AddBackground(bgSystem);
+			AddBackground(ModContent.GetInstance<BackgroundSystem>());
 		}
-		base.OnInBiome(player);
 	}
 
-	public void AddBackground(BackgroundSystem bgSystem)
+	private static void AddBackground(BackgroundSystem bgSystem)
 	{
+		var screenCenter = Main.screenPosition + new Vector2(Main.screenWidth, Main.screenHeight) * 0.5f;
+		if (IsTownLayer(screenCenter))
+		{
+			bgSystem.AddBackgroundSlide(new YggdrasilTownBackgroundSky { WorldAnchor = BiomeCenter });
+		}
+		bool inYggdrasil = YggdrasilWorld.InYggdrasil;
+		if (inYggdrasil && GreenRelicCentralWall.IsCameraInRange())
+		{
+			bgSystem.AddBackgroundSlide(new GreenRelicCentralWall());
+		}
+		else if (YggdrasilTownCentralSystem.InYggdrasilTown(screenCenter))
+		{
+			if (!bgSystem.HasBgSlide(typeof(Town_Close).FullName))
+			{
+				Town_Sky town_Sky = new Town_Sky();
+				town_Sky.WorldAnchor = BiomeCenter;
+				bgSystem.AddBackgroundSlide(town_Sky);
+
+				Town_Far town_Far = new Town_Far();
+				town_Far.WorldAnchor = BiomeCenter;
+				bgSystem.AddBackgroundSlide(town_Far);
+
+				Town_Middle town_Middle = new Town_Middle();
+				town_Middle.WorldAnchor = BiomeCenter + new Vector2(0, -500);
+				bgSystem.AddBackgroundSlide(town_Middle);
+
+				Town_Close town_Close = new Town_Close();
+				town_Close.WorldAnchor = BiomeCenter + new Vector2(0, -900);
+				bgSystem.AddBackgroundSlide(town_Close);
+			}
+			if (inYggdrasil)
+			{
+				Point tileAnchor = BiomeCenter.ToTileCoordinates();
+				var anchor = TileUtils.SafeGetTile(tileAnchor);
+				if (anchor.HasTile && anchor.TileType == ModContent.TileType<YggdrasilCommandBlock>())
+				{
+					var areaOrigin = BiomeCenter + new Vector2(228, -464);
+					AddTownBackgrounds(bgSystem, areaOrigin);
+				}
+			}
+		}
+	}
+
+	private static void AddTownBackgrounds(BackgroundSystem bgSystem, Vector2 centerPosWorld)
+	{
+		if (bgSystem.HasBgSlide(typeof(YggdrasilTown_Construct).FullName))
+		{
+			return;
+		}
+
 		List<Vector2> polygon = new List<Vector2>();
-		Vector2 centerPosWorld = BiomeCenter + new Vector2(228, -464);
 		polygon.Add(centerPosWorld + new Vector2(-210, 0) * 16);
 		polygon.Add(centerPosWorld + new Vector2(-210, -30) * 16);
 		polygon.Add(centerPosWorld + new Vector2(-150, -60) * 16);
@@ -195,13 +204,13 @@ public class YggdrasilTownBiome : ModBiome
 		gfc.TileAnchor = centerPosWorld.ToTileCoordinates() + new Point(-14, 29);
 		bgSystem.AddBackgroundSlide(gfc);
 
-		GiantFurnace_Construct_far gfcf = new GiantFurnace_Construct_far();
+		GiantFurnace_Construct_Far gfcf = new GiantFurnace_Construct_Far();
 		gfcf.WorldAnchor = centerPosWorld + new Vector2(183, 63) * 16 + new Vector2(-264, -164);
 		gfcf.BgTiles = TileUtils.GetAABBAreaOfTile((int)centerPosWorld.X / 16 + 106, (int)centerPosWorld.Y / 16 + 34, 112, 60);
 		gfcf.TileAnchor = centerPosWorld.ToTileCoordinates() + new Point(-14, 29);
 		bgSystem.AddBackgroundSlide(gfcf);
 
-		GiantFurnace_Construct_sky gfcs = new GiantFurnace_Construct_sky();
+		GiantFurnace_Construct_Sky gfcs = new GiantFurnace_Construct_Sky();
 		gfcs.WorldAnchor = centerPosWorld + new Vector2(0, -240);
 		gfcs.BgTiles = TileUtils.GetAABBAreaOfTile((int)centerPosWorld.X / 16 + 106, (int)centerPosWorld.Y / 16 + 4, 112, 90);
 		gfcs.TileAnchor = centerPosWorld.ToTileCoordinates() + new Point(-14, 29);
@@ -212,10 +221,5 @@ public class YggdrasilTownBiome : ModBiome
 		fSS.BgTiles = TileUtils.GetAABBAreaOfTile((int)centerPosWorld.X / 16 + 102, (int)centerPosWorld.Y / 16 + 78, 20, 14);
 		fSS.TileAnchor = centerPosWorld.ToTileCoordinates() + new Point(-14, 29);
 		bgSystem.AddBackgroundSlide(fSS);
-
-		GreenRelicCentralWall centralWall = new GreenRelicCentralWall();
-		centralWall.WorldAnchor = YggdrasilTownGeneration.TwilightRelicCenter.ToWorldCoordinates();
-		centralWall.BgTiles = TileUtils.GetAABBAreaOfTile((int)YggdrasilTownGeneration.TwilightRelicCenter.X - 24, (int)YggdrasilTownGeneration.TwilightRelicCenter.Y - 98, 47, 245);
-		bgSystem.AddBackgroundSlide(centralWall);
 	}
 }

@@ -1,5 +1,4 @@
 using Everglow.Commons.VFX.CommonVFXDusts;
-using Terraria.DataStructures;
 
 namespace Everglow.Myth.Misc.Projectiles.Accessory;
 
@@ -14,11 +13,6 @@ public class IchorRing : ModProjectile
 		Projectile.penetrate = -1;
 		Projectile.tileCollide = false;
 		Projectile.ignoreWater = true;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		// Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.One, ModContent.ProjectileType<GoldenShowerBomb>(), 0, 0, Projectile.owner, 10f, Main.rand.NextFloat(6.283f));
 	}
 
 	public override void AI()
@@ -107,7 +101,7 @@ public class IchorRing : ModProjectile
 		energyValue = MathF.Pow(energyValue, 0.3f);
 		energyValue *= 12f / 5f;
 		Color c0 = new Color(1, 0.7f, 0, 0);
-		float timeValue = (float)Main.time * 0.009f;
+		float timeValue = (float)Main.timeForVisualEffects * 0.009f;
 		List<Vertex2D> bars = new List<Vertex2D>();
 		float accuracy = 16;
 		List<Vertex2D> bars2 = new List<Vertex2D>();
@@ -140,7 +134,7 @@ public class IchorRing : ModProjectile
 				addVel = addVel.RotatedBy((1 - factor * factor * 1.2f) * 0.36f) * 1.08f;
 			}
 		}
-		timeValue = (float)Main.time * 0.09f;
+		timeValue = (float)Main.timeForVisualEffects * 0.09f;
 		for (int x = 0; x < 45; x++)
 		{
 			float factor = x / 44f;
@@ -214,7 +208,7 @@ public class IchorRing : ModProjectile
 		effect.Parameters["uTransform"].SetValue(model * projection);
 		effect.CurrentTechnique.Passes[0].Apply();
 		Main.graphics.GraphicsDevice.RasterizerState = RasterizerState.CullNone;
-		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_black.Value;
+		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_Black.Value;
 		Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
 		if (bars2.Count > 3)
 		{
@@ -228,7 +222,7 @@ public class IchorRing : ModProjectile
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars.ToArray(), 0, bars.Count - 2);
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars.ToArray(), 0, bars.Count - 2);
 		}
-		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_5_black.Value;
+		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_5_Black.Value;
 		if (bars4.Count > 3)
 		{
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars4.ToArray(), 0, bars4.Count - 2);

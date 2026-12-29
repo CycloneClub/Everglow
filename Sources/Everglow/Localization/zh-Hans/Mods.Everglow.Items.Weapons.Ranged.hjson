@@ -1,5 +1,5 @@
 AmbiguousNight: {
-	DisplayName: 幻夜弹弓
+	DisplayName: 幻夜
 	Tooltip: 不消耗弹药，蓄力提升威力
 }
 
@@ -60,11 +60,6 @@ Caltrop: {
 	Tooltip: “哦，那一定很疼！”
 }
 
-CaterpillarJuiceArrow: {
-	DisplayName: 虫汁箭
-	Tooltip: ""
-}
-
 CeremonialRifle: {
 	DisplayName: 仪式用枪
 	Tooltip: ""
@@ -108,15 +103,6 @@ CyanVineFlintlock: {
 CyanVineThrowingSpear: {
 	DisplayName: 青缎投矛
 	Tooltip: 手持且不攻击时自动蓄力，点击投掷
-}
-
-CyatheaArrow: {
-	DisplayName: 桫椤箭
-	Tooltip:
-		'''
-		命中有25%概率造成3秒中毒
-		命中敌人后向两侧45度方向释放两枚尖刺，各造成一半伤害
-		'''
 }
 
 DevilHeartBow: {
@@ -164,12 +150,15 @@ GunOfAvarice: {
 	Tooltip:
 		'''
 		每射击14发自动换弹，期间1.5秒内无法攻击
-		自动换弹有80%概率使等级提高1级，最高10级
-		子弹伤害乘以（1 + 0.18 × 当前等级）
+		自动换弹有90%概率使等级提高1级，最高10级
+		子弹伤害乘以（1 + 0.2 × 当前等级）
 		换弹失败会使等级重置为1级并引发伤害自身的爆炸
-		爆炸基础伤害为计入换弹前等级加成的武器基础伤害的1.5倍
+		爆炸伤害按武器基础伤害和换弹前的等级加成计算
 		弹匣未满时右键可用0.5秒手动换弹，并将等级重置为1级
 		'''
+	Ammo: "当前弹药：{0}/{1}"
+	Level: "等级：{0}"
+	MaxLevel: 最高等级
 }
 
 HandgunOfEnlightment: {
@@ -210,16 +199,6 @@ LampWoodBow: {
 	Tooltip: “在这里，照亮你前路的第一道光”
 }
 
-LightArrow: {
-	DisplayName: 灯油箭
-	Tooltip: 造成4秒光解效果
-}
-
-LightBullet: {
-	DisplayName: 灯火弹
-	Tooltip: 造成4秒光解效果
-}
-
 MossyCyatheaBow: {
 	DisplayName: 青苔桫椤弓
 	Tooltip:
@@ -249,6 +228,11 @@ PearlwoodSlingshot: {
 	Tooltip: 不消耗弹药，蓄力提升威力
 }
 
+PearShapedNeedle: {
+	DisplayName: Pear Shaped Needle
+	Tooltip: ""
+}
+
 PhosphorescenceGun: {
 	DisplayName: 磷光枪
 	Tooltip:
@@ -257,6 +241,8 @@ PhosphorescenceGun: {
 		装备蛾眼、处于流萤群系或进入困难模式，任一条件满足时射击不会将你向后推
 		困难模式下装备蛾眼且处于流萤群系时，磷光弹伤害由本次射击伤害的25%提高至35%
 		'''
+	MothEyeDamage: 提高磷光弹的伤害
+	MothEyeRecoil: 射击不会将玩家向后推
 }
 
 RampageShark: {
@@ -277,11 +263,6 @@ RazorbeakBow: {
 RichMahoganySlingshot: {
 	DisplayName: 红木弹弓
 	Tooltip: 不消耗弹药，蓄力提升威力
-}
-
-RockArrow: {
-	DisplayName: 岩甲箭
-	Tooltip: ""
 }
 
 RockSpikeBallista: {
@@ -317,6 +298,7 @@ ShadewoodSlingShot: {
 ShadowWingBow: {
 	DisplayName: 影翼巨弓
 	Tooltip: 蓄力发射更多幻箭
+	MothEyeBonus: 加快蓄力速度
 }
 
 SilveralGun: {

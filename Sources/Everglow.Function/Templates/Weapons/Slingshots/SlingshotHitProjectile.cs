@@ -9,8 +9,6 @@ namespace Everglow.Commons.Templates.Weapons.Slingshots;
 /// </summary>
 public abstract class SlingshotHitProjectile : ModProjectile, IWarpProjectile
 {
-	public override bool CloneNewInstances => false;
-
 	public override bool IsCloneable => false;
 
 	public override void SetDefaults()

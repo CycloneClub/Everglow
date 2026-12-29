@@ -6,10 +6,6 @@ namespace Everglow.CagedDomain.Tiles.CableTiles;
 
 public class LightbulbBand : CableTile
 {
-	public override void PostSetDefaults()
-	{
-	}
-
 	public override void DrawCable(Rope rope, Point pos, SpriteBatch spriteBatch, TileDrawing tileDrawing, Color color = default)
 	{
 		// 回声涂料
@@ -21,8 +17,8 @@ public class LightbulbBand : CableTile
 		var tile = Main.tile[pos];
 		ushort type = tile.TileType;
 		int paint = Main.tile[pos].TileColor;
-		Texture2D tex = PaintedTextureSystem.TryGetPaintedTexture(ModAsset.LightbulbBand_bulb_Path, type, 1, paint, tileDrawing);
-		tex ??= ModAsset.LightbulbBand_bulb.Value;
+		Texture2D tex = PaintedTextureSystem.TryGetPaintedTexture(ModAsset.LightbulbBand_Bulb_Path, type, 1, paint, tileDrawing);
+		tex ??= ModAsset.LightbulbBand_Bulb.Value;
 		var tileSpriteEffect = SpriteEffects.None;
 
 		var masses = rope.Masses;

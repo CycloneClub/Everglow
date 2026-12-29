@@ -6,10 +6,6 @@ public class YggdrasilEnvironmentLightManager : ModSystem
 	public float Alpha = 0f;
 	public static YggdrasilScene LightingScene = YggdrasilScene.Null;
 
-	public override void OnModLoad()
-	{
-	}
-
 	// 目前环境光公式为 环境光[环境ID] + 原版光照 * 受日光影响的程度[环境ID]
 	public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
 	{

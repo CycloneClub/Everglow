@@ -1,4 +1,5 @@
 using Everglow.Commons.Modules;
+using Everglow.Yggdrasil.WorldGeneration;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using SubworldLibrary;
@@ -33,29 +34,51 @@ public class YggdrasilModule : EverglowModule
 			IL_Main.DrawToMap_Section += IL_Main_DrawToMap_Section;
 			On_Main.UpdateTime_StartDay += On_Main_UpdateTime_StartDay;
 			On_Main.UpdateTime_StartNight += On_Main_UpdateTime_StartNight;
-			On_Main.CanStartInvasion += On_Main_CanStartInvasion;
-			On_Main.StartInvasion += On_Main_StartInvasion;
+
+			// 保留 DrawBG 对地表背景状态的更新，天穹树由 PostDrawBG 绘制背景。
+			On_Main.DrawSurfaceBG += static (orig, self) =>
+			{
+				if (!YggdrasilWorld.InYggdrasil)
+				{
+					orig(self);
+				}
+			};
+			On_Main.DrawUnderworldBackground += static (orig, self, flat) =>
+			{
+				if (!YggdrasilWorld.InYggdrasil)
+				{
+					orig(self, flat);
+				}
+			};
+			On_Main.DrawBackground += static (orig, self) =>
+			{
+				if (!YggdrasilWorld.InYggdrasil)
+				{
+					orig(self);
+				}
+			};
+			On_Main.DrawSunAndMoon += static (orig, self, sceneArea, moonColor, sunColor, mushroomInfluence) =>
+			{
+				if (!YggdrasilWorld.InYggdrasil)
+				{
+					orig(self, sceneArea, moonColor, sunColor, mushroomInfluence);
+				}
+			};
+			On_Main.DrawStarsInBackground += static (orig, self, sceneArea, artificial) =>
+			{
+				if (!YggdrasilWorld.InYggdrasil)
+				{
+					orig(self, sceneArea, artificial);
+				}
+			};
+			On_Main.DrawStarsInForeground += static (orig, self, sceneArea) =>
+			{
+				if (!YggdrasilWorld.InYggdrasil)
+				{
+					orig(self, sceneArea);
+				}
+			};
 		}
-	}
-
-	private void On_Main_StartInvasion(On_Main.orig_StartInvasion orig, int type)
-	{
-		if (YggdrasilWorld.InYggdrasil)
-		{
-			return;
-		}
-
-		orig(type);
-	}
-
-	private bool On_Main_CanStartInvasion(On_Main.orig_CanStartInvasion orig, int type, bool ignoreDelay)
-	{
-		if (YggdrasilWorld.InYggdrasil)
-		{
-			return false;
-		}
-
-		return orig(type, ignoreDelay);
 	}
 
 	private void On_Main_UpdateTime_StartNight(On_Main.orig_UpdateTime_StartNight orig, ref bool stopEvents)
@@ -129,12 +152,12 @@ public class YggdrasilModule : EverglowModule
 		{
 			return;
 		}
-		if (y > Main.maxTilesY - 2100)
+		if (y >= YggdrasilWorldGeneration.Layer1To2BoundaryY)
 		{
 			color = new Color(0, 0, 0);
 			return;
 		}
-		else if (y <= Main.maxTilesY - 2100 && y > Main.maxTilesY - 4200)
+		else if (y > Main.maxTilesY - 4200)
 		{
 			color = new Color(73, 99, 62);
 			return;

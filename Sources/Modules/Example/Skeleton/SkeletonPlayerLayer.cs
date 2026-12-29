@@ -38,11 +38,6 @@ public class SkeletonPlayerLayer : PlayerDrawLayer
 		return new BeforeParent(PlayerDrawLayers.ProjectileOverArm);
 	}
 
-	public override bool GetDefaultVisibility(PlayerDrawSet drawInfo)
-	{
-		return true;
-	}
-
 	public override void Draw(ref PlayerDrawSet drawInfo)
 	{
 		var player = drawInfo.drawPlayer;

@@ -3,9 +3,6 @@ namespace Everglow.Myth.TheFirefly.Dusts;
 public class NavyBlood : ModDust
 {
 	// private float Ome = 0;
-	public override void OnSpawn(Dust dust)
-	{
-	}
 
 	public override bool Update(Dust dust)
 	{

@@ -66,7 +66,6 @@ public class UnderwaterLightningMechanism_H : ModTile
 			ModTileEntity.PlaceEntityNet(i + 4, j, ModContent.TileEntityType<UnderwaterLightningMechanismEntity>());
 			TileEntity.ByPosition.TryGetValue(new Point16(i, j), out _);
 		}
-		base.PlaceInWorld(i, j, item);
 	}
 
 	public override void HitWire(int i, int j)
@@ -101,7 +100,7 @@ public class UnderwaterLightningMechanism_H : ModTile
 		if (!Main.dedServ)
 		{
 			Point point = BFSFindOtherMechanism(entityPos.X, entityPos.Y);
-			Projectile proj = Projectile.NewProjectileDirect(WorldGen.GetProjectileSource_PlayerOrWires(i, j, true, Main.LocalPlayer), point.ToWorldCoordinates(), Vector2.zeroVector, ModContent.ProjectileType<UnderwaterLightningMechanism_Lightning>(), 250, 1.5f, Main.maxPlayers, Main.rand.NextFloat(30f));
+			Projectile proj = Projectile.NewProjectileDirect(WorldGen.GetProjectileSource_PlayerOrWires(i, j, true, Main.LocalPlayer), point.ToWorldCoordinates(), Vector2.zeroVector, ModContent.ProjectileType<UnderwaterLightningMechanism_Lightning>(), 250, 1.5f, -1, Main.rand.NextFloat(30f));
 			UnderwaterLightningMechanism_Lightning uLLML = proj.ModProjectile as UnderwaterLightningMechanism_Lightning;
 			if (uLLML is not null)
 			{
@@ -213,11 +212,6 @@ public class UnderwaterLightningMechanism_H : ModTile
 		}
 	}
 
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		return true;
-	}
-
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
 	{
 		Tile tile = Main.tile[i, j];
@@ -226,7 +220,7 @@ public class UnderwaterLightningMechanism_H : ModTile
 		{
 			zero = Vector2.zeroVector;
 		}
-		Texture2D glowTex = ModAsset.UnderwaterLightningMechanism_H_glow.Value;
+		Texture2D glowTex = ModAsset.UnderwaterLightningMechanism_H_Glow.Value;
 		Point16 entityPoint = new Point16(i - tile.TileFrameX % 90 / 18, j - tile.TileFrameY / 18 + 1);
 		Tile entityTile = Main.tile[entityPoint];
 		if (entityTile.TileFrameX == 90)
@@ -239,7 +233,6 @@ public class UnderwaterLightningMechanism_H : ModTile
 			frameYOffset = mechanismEntity.GetFrame() * AnimationFrameHeight; // 获取状态帧
 		}
 		spriteBatch.Draw(glowTex, new Point(i, j).ToWorldCoordinates() - Main.screenPosition + zero, new Rectangle(tile.TileFrameX, tile.TileFrameY + frameYOffset, 16, 16), new Color(1f, 1f, 1f, 0), 0, new Vector2(8), 1f, SpriteEffects.None, 0);
-		base.PostDraw(i, j, spriteBatch);
 	}
 
 	public override void KillMultiTile(int i, int j, int frameX, int frameY)

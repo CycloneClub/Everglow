@@ -1,4 +1,4 @@
-using Everglow.Commons.Utilities.BackgroundHelper;
+using Everglow.Commons.Mechanics.CustomBackground;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles;
 using SubworldLibrary;
 
@@ -48,7 +48,7 @@ public abstract class StoneCageOfChallengesBackgroundBase : BackgroundSlideBase
 	public override void SetDefaults()
 	{
 		base.SetDefaults();
-		UseColorStyle = 2;
+		UseColorStyle = BackgroundColorStyle.White;
 		Shader = Effects.XWrap_YClamp_Shader;
 	}
 

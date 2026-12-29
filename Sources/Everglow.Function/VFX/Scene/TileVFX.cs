@@ -23,68 +23,27 @@ public abstract class TileVFX : Visual
 
 	public override void Update()
 	{
-		if (OriginTilePos.X > 0 && OriginTilePos.X < Main.maxTilesX)
+		int x = OriginTilePos.X;
+		int y = OriginTilePos.Y;
+		if (x > 0 && x < Main.maxTilesX && y > 0 && y < Main.maxTilesY)
 		{
-			if (OriginTilePos.Y > 0 && OriginTilePos.Y < Main.maxTilesY)
+			var tile = Main.tile[x, y];
+			if (tile.HasTile && tile.TileType == OriginTileType && TileLoader.GetTile(tile.TileType) is ISceneTile
+				&& VFXManager.InScreen(CullingCheckPos, MaxDiatanceOutOfScreen))
 			{
-				Tile tile = Main.tile[OriginTilePos.X, OriginTilePos.Y];
-				if (tile != null)
-				{
-					if (TileLoader.GetTile(tile.TileType) is ISceneTile)
-					{
-						if (tile.TileType == OriginTileType)
-						{
-							if (!tile.HasTile)
-							{
-								Active = false;
-								SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
-								return;
-							}
-						}
-						else
-						{
-							Active = false;
-							SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
-							return;
-						}
-					}
-					else
-					{
-						Active = false;
-						SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
-						return;
-					}
-				}
-				else
-				{
-					Active = false;
-					SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
-					return;
-				}
-			}
-			else
-			{
-				Active = false;
-				SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+				Visible = true;
 				return;
 			}
 		}
-		else
+		Kill();
+	}
+
+	public override void Kill()
+	{
+		if (Active)
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
-			return;
-		}
-		Vector2 checkPos = CullingCheckPos;
-		if (VFXManager.InScreen(checkPos, MaxDiatanceOutOfScreen))
-		{
-			Visible = true;
-		}
-		else
-		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
-			return;
+			base.Kill();
+			SceneVFXSystem.ReleaseScene(this);
 		}
 	}
 

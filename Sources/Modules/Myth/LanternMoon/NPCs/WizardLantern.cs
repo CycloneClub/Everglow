@@ -1,9 +1,12 @@
+using Everglow.Commons.Utilities;
+using Everglow.Myth.LanternMoon.Items.Banners;
 using Everglow.Commons.DataStructures;
 using Everglow.Commons.Physics.MassSpringSystem;
 using Everglow.Myth.LanternMoon.Gores;
 using Everglow.Myth.LanternMoon.Projectiles.PerWave15;
 using Everglow.Myth.LanternMoon.VFX;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -15,8 +18,16 @@ public class WizardLantern : LanternMoonNPC
 
 	public Vector2 SkillReleasePosition;
 
+	public override void SetStaticDefaults()
+	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 4;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.6f, PortraitScale = 0.9f };
+	}
+
 	public override void SetDefaults()
 	{
+		Banner = Type;
+		BannerItem = ModContent.ItemType<WizardLanternBanner>();
 		NPC.damage = 88;
 		NPC.lifeMax = 1605;
 		NPC.npcSlots = 2.5f;
@@ -84,7 +95,7 @@ public class WizardLantern : LanternMoonNPC
 			switch (Main.rand.Next(3))
 			{
 				case 0:
-					Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<WizardLantern_Matrix_Thunder>(), 0, 0f, Main.maxPlayers);
+					Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<WizardLantern_Matrix_Thunder>(), 0, 0f, -1);
 					WizardLantern_Matrix_Thunder wLMT = p0.ModProjectile as WizardLantern_Matrix_Thunder;
 					if (wLMT is not null)
 					{
@@ -92,7 +103,7 @@ public class WizardLantern : LanternMoonNPC
 					}
 					break;
 				case 1:
-					Projectile p1 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<WizardLantern_Matrix_Curse>(), 0, 0f, Main.maxPlayers);
+					Projectile p1 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<WizardLantern_Matrix_Curse>(), 0, 0f, -1);
 					WizardLantern_Matrix_Curse wLMC = p1.ModProjectile as WizardLantern_Matrix_Curse;
 					if (wLMC is not null)
 					{
@@ -100,7 +111,7 @@ public class WizardLantern : LanternMoonNPC
 					}
 					break;
 				case 2:
-					Projectile p2 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<WizardLantern_Matrix_Witching>(), 0, 0f, Main.maxPlayers);
+					Projectile p2 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<WizardLantern_Matrix_Witching>(), 0, 0f, -1);
 					WizardLantern_Matrix_Witching wLMW = p2.ModProjectile as WizardLantern_Matrix_Witching;
 					if (wLMW is not null)
 					{
@@ -128,12 +139,17 @@ public class WizardLantern : LanternMoonNPC
 					Vector2 v0 = NPC.Center - npc.Center;
 					if (v0.Length() < 400)
 					{
-						NPC.velocity += Vector2.Normalize(v0) * 2.5f;
+						NPC.velocity += v0.SafeNormalize(Vector2.Zero) * 2.5f;
 						break;
 					}
 				}
 			}
 		}
+	}
+
+	public override void PostAI()
+	{
+		Lighting.AddLight(NPC.Center, new Vector3(1f, 0.6f, 0.4f) * NPC.Opacity);
 	}
 
 	public override void OnKill()
@@ -171,7 +187,7 @@ public class WizardLantern : LanternMoonNPC
 		for (int k = 0; k < 8; k++)
 		{
 			Vector2 newVelocity = new Vector2(0, Main.rand.NextFloat(1f, 9f)).RotatedByRandom(MathHelper.TwoPi);
-			var CurseSpark = new CurseSpellDust_blue_normal
+			var CurseSpark = new CurseSpellDust_Blue_Normal
 			{
 				Velocity = newVelocity,
 				Active = true,
@@ -187,7 +203,7 @@ public class WizardLantern : LanternMoonNPC
 		for (int k = 0; k < 16; k++)
 		{
 			Vector2 newVelocity = new Vector2(0, Main.rand.NextFloat(1f, 6f)).RotatedByRandom(MathHelper.TwoPi);
-			var CurseSpark = new CurseSpellSmoke_normal
+			var CurseSpark = new CurseSpellSmoke_Normal
 			{
 				Velocity = newVelocity,
 				Active = true,
@@ -244,20 +260,39 @@ public class WizardLantern : LanternMoonNPC
 	public static MassSpringContainer WizardLanternMassSpringSystem = new MassSpringContainer();
 	public static PBDSolver WizardLanternPBDSolver = new PBDSolver(8);
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+		}
+	}
+
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		var texture = ModAsset.WizardLantern_body.Value;
-		float mulColor = (255 - NPC.alpha) / 255f;
-		SpriteEffects effects = SpriteEffects.None;
-		NPC.spriteDirection = NPC.direction;
-		if (NPC.spriteDirection == 1)
+		Texture2D texture = ModAsset.WizardLantern_Body.Value;
+		Vector2 center = NPC.Center - screenPos;
+		Vector2 origin = new Vector2(texture.Width * 0.5f, texture.Height * 0.7f);
+		SpriteEffects effects = NPC.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		float sway = 0f;
+		if (NPC.IsABestiaryIconDummy)
 		{
-			effects = SpriteEffects.FlipHorizontally;
+			sway = MathF.Sin((float)NPC.frameCounter * 0.07f);
+			center.Y += (-51f + sway * 3f) * NPC.scale;
+			origin.Y = 0f;
 		}
-		Vector2 bodyOrigin = new Vector2(texture.Width * 0.5f, texture.Height * 0.7f);
-		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, null, drawColor * mulColor, NPC.rotation, bodyOrigin, NPC.scale, effects, 0);
-		DrawCloak(spriteBatch);
-		Lighting.AddLight(NPC.Center, new Vector3(1f, 0.6f, 0.4f) * mulColor);
+
+		spriteBatch.Draw(texture, center, null, drawColor * NPC.Opacity, NPC.rotation, origin, NPC.scale, effects, 0f);
+		if (NPC.IsABestiaryIconDummy)
+		{
+			// 图鉴不运行 AI，直接摆动披风贴图，避免创建物理绳索。
+			Texture2D cloak = ModAsset.WizardLantern_Cloak.Value;
+			spriteBatch.Draw(cloak, center + new Vector2(0, 39) * NPC.scale, null, drawColor, sway * 0.14f, new Vector2(cloak.Width / 2f, 0), NPC.scale, effects, 0f);
+		}
+		else
+		{
+			DrawCloak(spriteBatch);
+		}
 		return false;
 	}
 
@@ -308,7 +343,7 @@ public class WizardLantern : LanternMoonNPC
 		}
 		Texture2D tex = ModAsset.WizardLantern_Cloak.Value;
 		float effectWidth = 48f;
-		float alphaFade = (255 - NPC.alpha) / 255f;
+		float alphaFade = NPC.Opacity;
 		List<Vertex2D> bars = new List<Vertex2D>();
 		for (int i = 0; i < LanternCloak.Masses.Length; i++)
 		{

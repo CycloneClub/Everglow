@@ -46,12 +46,6 @@ public class FurnaceTrapDoor_Open : ModTile
 		player.noThrow = 2;
 		player.cursorItemIconEnabled = true;
 		player.cursorItemIconID = ModContent.ItemType<Items.Placeables.FurnaceTrapDoor_Item>();
-		base.MouseOver(i, j);
-	}
-
-	public override bool RightClick(int i, int j)
-	{
-		return base.RightClick(i, j);
 	}
 
 	public void CloseTrapDoor(int i, int j)
@@ -83,6 +77,5 @@ public class FurnaceTrapDoor_Open : ModTile
 		{
 			CloseTrapDoor(i, j);
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 }

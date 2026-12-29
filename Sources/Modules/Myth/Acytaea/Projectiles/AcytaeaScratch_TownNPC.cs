@@ -7,7 +7,7 @@ public class AcytaeaScratch_TownNPC : ModProjectile
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.TownNPCProjectiles;
 
-	public override string Texture => ModAsset.AcytaeaSword_projectile_Mod;
+	public override string Texture => ModAsset.AcytaeaSword_Projectile_Mod;
 
 	public override void SetDefaults()
 	{
@@ -100,44 +100,6 @@ public class AcytaeaScratch_TownNPC : ModProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		OwnerNPC = (int)Projectile.ai[0];
-	}
-
-	public override void OnHitPlayer(Player target, Player.HurtInfo info)
-	{
-		// for (int x = 0; x < 25; x++)
-		// {
-		// Vector2 newVec = new Vector2(0, Main.rand.NextFloat(4f, 12f)).RotatedByRandom(6.238f);
-		// var positionVFX = target.Center + newVec * Main.rand.NextFloat(0.7f, 0.9f);
-
-		// var acytaeaFlame = new AcytaeaFlameDust
-		// {
-		// velocity = newVec,
-		// Active = true,
-		// Visible = true,
-		// position = positionVFX,
-		// maxTime = Main.rand.Next(14, 16),
-		// ai = new float[] { Main.rand.NextFloat(0.1f, 1f), Main.rand.NextFloat(-0.04f, 0.04f), Main.rand.NextFloat(18f, 30f) },
-		// };
-		// Ins.VFXManager.Add(acytaeaFlame);
-		// }
-		// for (int x = 0; x < 60; x++)
-		// {
-		// Vector2 newVec = new Vector2(0, Main.rand.NextFloat(4f, 12f)).RotatedByRandom(6.238f);
-		// var positionVFX = target.Center + newVec * Main.rand.NextFloat(0.7f, 0.9f);
-
-		// var acytaeaSpark = new AcytaeaSparkDust
-		// {
-		// velocity = newVec,
-		// Active = true,
-		// Visible = true,
-		// position = positionVFX,
-		// maxTime = Main.rand.Next(14, 30),
-		// ai = new float[] { Main.rand.NextFloat(0.1f, 1f), Main.rand.NextFloat(-0.01f, 0.01f), Main.rand.NextFloat(8f, 10f) },
-		// };
-		// Ins.VFXManager.Add(acytaeaSpark);
-		// }
-		// target.AddBuff(ModContent.BuffType<AcytaeaInferno>(), 450);
-		base.OnHitPlayer(target, info);
 	}
 
 	public override bool PreDraw(ref Color lightColor)
@@ -314,7 +276,7 @@ public class AcytaeaScratch_TownNPC : ModProjectile
 
 			if (bars.Count > 2)
 			{
-				Texture2D t = Commons.ModAsset.Trail_black.Value;
+				Texture2D t = Commons.ModAsset.Trail_Black.Value;
 				Main.spriteBatch.End();
 				Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone);
 				Effect effect = ModAsset.AcytaeaScratchEffect.Value;

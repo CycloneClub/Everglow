@@ -20,11 +20,6 @@ public class QuenchingBladeProj : MeleeProj
 		Omega = 0;
 	}
 
-	public override string TrailShapeTex()
-	{
-		return Commons.ModAsset.Melee_Mod;
-	}
-
 	public override string TrailColorTex()
 	{
 		return ModAsset.HeatMap_Quenching_Blade_Proj_Mod;
@@ -56,7 +51,7 @@ public class QuenchingBladeProj : MeleeProj
 			drawScale *= drawScaleFactor;
 		}
 		Texture2D tex = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-		Texture2D texGlow = ModAsset.QuenchingBladeProj_glow.Value;
+		Texture2D texGlow = ModAsset.QuenchingBladeProj_Glow.Value;
 		Vector2 drawCenter = Projectile.Center - Main.screenPosition;
 
 		SpriteBatchState sBS = spriteBatch.GetState().Value;
@@ -80,7 +75,7 @@ public class QuenchingBladeProj : MeleeProj
 			ShakeStrength = 1f;
 		}
 		modifiers.HitDirectionOverride = target.Center.X > Main.player[Projectile.owner].Center.X ? 1 : -1;
-		ShakerManager.AddShaker(Projectile.Center, Vector2.One.RotatedByRandom(MathHelper.Pi), 10 * ShakeStrength, 20f, 120, 0.9f, 0.8f, 30);
+		ScreenShake(Projectile.Center, 10 * ShakeStrength, period: 20f, speed: 120f);
 	}
 
 	public float Omega;
@@ -387,16 +382,16 @@ public class QuenchingBladeProj : MeleeProj
 		switch (Main.rand.Next(4))
 		{
 			case 0:
-				AttSound(new SoundStyle(ModAsset.QuenchingBlade_attack_1_Mod));
+				AttSound(new SoundStyle(ModAsset.QuenchingBlade_Attack_1_Mod));
 				break;
 			case 1:
-				AttSound(new SoundStyle(ModAsset.QuenchingBlade_attack_2_Mod));
+				AttSound(new SoundStyle(ModAsset.QuenchingBlade_Attack_2_Mod));
 				break;
 			case 2:
-				AttSound(new SoundStyle(ModAsset.QuenchingBlade_attack_3_Mod));
+				AttSound(new SoundStyle(ModAsset.QuenchingBlade_Attack_3_Mod));
 				break;
 			case 3:
-				AttSound(new SoundStyle(ModAsset.QuenchingBlade_attack_4_Mod));
+				AttSound(new SoundStyle(ModAsset.QuenchingBlade_Attack_4_Mod));
 				break;
 		}
 	}

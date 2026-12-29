@@ -1,3 +1,7 @@
+using Everglow.Commons.Utilities;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
+using Terraria.GameContent.Bestiary;
 using Everglow.Yggdrasil.Common;
 using Terraria.DataStructures;
 
@@ -7,11 +11,21 @@ public class LeafcutterAnt : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 1f, Scale = 0.65f };
 		Main.npcFrameCount[NPC.type] = 5;
+	}
+
+	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+	{
+		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.DayTime);
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<LampWoodForest>().Type];
+		Banner = Type;
+		BannerItem = ModContent.ItemType<LeafcutterAntBanner>();
 		NPC.width = 50;
 		NPC.height = 30;
 		NPC.lifeMax = 65;
@@ -126,13 +140,10 @@ public class LeafcutterAnt : ModNPC
 		for (int i = 0; i < 5; i++)
 		{
 			Vector2 v0 = new Vector2(0, Main.rand.NextFloat(0, 6f)).RotatedByRandom(MathHelper.TwoPi);
-			int type = ModContent.Find<ModGore>("Everglow/LeafcutterAnt_gore" + i).Type;
+			int type = ModContent.Find<ModGore>("Everglow/LeafcutterAnt_Gore" + i).Type;
 			Gore.NewGore(NPC.GetSource_Death(), NPC.Center, v0, type, NPC.scale);
 		}
 	}
 
-	public override void ModifyNPCLoot(NPCLoot npcLoot)
-	{
-		// TODO 掉落物
-	}
+	// TODO: 添加切叶蚁的掉落物。
 }

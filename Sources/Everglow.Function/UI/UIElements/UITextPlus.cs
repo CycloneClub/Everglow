@@ -79,7 +79,6 @@ public class UITextPlus : BaseElement, IUIText
 
 	protected override void DrawSelf(SpriteBatch sb)
 	{
-		base.DrawSelf(sb);
 		StringDrawer.Draw(sb);
 		// SpriteBatchState sBS = GraphicsUtils.GetState(sb).Value;
 		// sb.End();

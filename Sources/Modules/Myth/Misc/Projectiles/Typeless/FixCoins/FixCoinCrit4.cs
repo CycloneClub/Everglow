@@ -7,11 +7,6 @@ public class FixCoinCrit4 : FixCoinProjectile
 		return "HeatMap_Purple";
 	}
 
-	public override int PrefixID()
-	{
-		return 0;
-	}
-
 	public override int Level()
 	{
 		return 4;

@@ -1,19 +1,13 @@
 using Everglow.Myth.Misc.Dusts;
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace Everglow.Myth.Misc.Projectiles.Weapon.Melee;
 
 public class ComingGhost_Shimmer : ModProjectile
 {
-	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MiscsProjectiles;
+	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MeleeProjectiles;
 
 	public override string Texture => Commons.ModAsset.StabbingProjectile_Mod;
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		// Projectile.ai[1] = Main.player[Projectile.owner].direction;
-	}
 
 	public override void SetDefaults()
 	{
@@ -40,7 +34,7 @@ public class ComingGhost_Shimmer : ModProjectile
 		Color c0 = new Color(1f, 0, 0, 0);
 		float energyValue = Projectile.timeLeft / 300f;
 		energyValue *= energyValue;
-		Texture2D dark = Commons.ModAsset.StarSlash_black.Value;
+		Texture2D dark = Commons.ModAsset.StarSlash_Black.Value;
 		Main.spriteBatch.Draw(dark, Projectile.Center - Main.screenPosition, null, Color.White * 0.8f, 0 + Projectile.ai[0], dark.Size() / 2f, new Vector2(6f * energyValue, 2), SpriteEffects.None, 0);
 		Main.spriteBatch.Draw(dark, Projectile.Center - Main.screenPosition, null, Color.White * 0.8f, MathHelper.PiOver2 + Projectile.ai[0], dark.Size() / 2f, new Vector2(5f * energyValue, 3), SpriteEffects.None, 0);
 

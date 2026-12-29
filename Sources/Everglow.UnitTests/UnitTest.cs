@@ -5,10 +5,9 @@ using Terraria;
 namespace Everglow.UnitTests;
 
 [TestClass]
+[DoNotParallelize]
 public class UnitTest
 {
-	public TestContext TestContext { get; set; } = default!;
-
 	[TestInitialize]
 	public void Initialize()
 	{
@@ -24,7 +23,7 @@ public class UnitTest
 			new Vector2(10, 0),
 			11,
 			0.1f, 1f);
-		Assert.AreEqual(rope.Masses.Length, 11);
+		Assert.AreEqual(11, rope.Masses.Length);
 		for (int i = 0; i < rope.Masses.Length; i++)
 		{
 			var mass = rope.Masses[i];
@@ -35,12 +34,14 @@ public class UnitTest
 		system.AddMassSpringMesh(rope);
 
 		var solver = new EulerSolver(10);
-		Enumerable.Repeat(0, 60).ToList().ForEach(_ =>
+		for (int step = 0; step < 60; step++)
 		{
 			rope.ApplyForce_Gravity_Wind();
 			solver.Step(system, 1f);
-		});
+		}
 
-		TestContext.WriteLine(string.Join(", ", from mass in rope.Masses select mass.Position.Y));
+		Assert.AreEqual(Vector2.Zero, rope.Masses[0].Position);
+		Assert.AreEqual(new Vector2(10, 0), rope.Masses[^1].Position);
+		Assert.IsTrue(rope.Masses[5].Position.Y > 0);
 	}
 }

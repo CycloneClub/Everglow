@@ -1,4 +1,4 @@
-using Everglow.Commons.Utilities.BackgroundHelper;
+using Everglow.Commons.Mechanics.CustomBackground;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Background;
@@ -89,14 +89,9 @@ public class YggdrasilTown_Construct : BackgroundSlideBase
 		};
 		Texture = ModAsset.YggdrasilTown_Construct.Value;
 		Distance = 1;
-		UseColorStyle = 1;
+		UseColorStyle = BackgroundColorStyle.TileMap;
 		LayerPriority = 0;
 		Shader = Effects.XWrap_YWrap_Shader;
-	}
-
-	public override void Update()
-	{
-		base.Update();
 	}
 
 	public override void Draw()
@@ -120,7 +115,7 @@ public class YggdrasilTown_Construct : BackgroundSlideBase
 		}
 		foreach (var rectangle in WindowFrames)
 		{
-			if ((Main.time + TileUtils.GetFixedRandomNumber_SingleSeed(rectangle.X - rectangle.Y)) * 10 % 10240 > 5120)
+			if ((Main.timeForVisualEffects + TileUtils.GetFixedRandomNumber_SingleSeed(rectangle.X - rectangle.Y)) * 10 % 10240 > 5120)
 			{
 				if (VFXManager.InScreen(rectangle.Center() + topLeft, rectangle.Size().Length()))
 				{

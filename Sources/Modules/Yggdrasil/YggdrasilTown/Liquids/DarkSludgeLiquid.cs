@@ -58,7 +58,8 @@ public class DarkSludgeLiquid : ModLiquid
 			Tile tile = Main.tile[topPos.ToPoint()];
 			if (tile.LiquidType == LiquidLoader.LiquidType<DarkSludgeLiquid>() && tile.LiquidAmount > 100)
 			{
-				player.KillMe(PlayerDeathReason.ByCustomReason(NetworkText.FromKey("KilledBySludge")), 1000f, 0);
+				var reason = NetworkText.FromKey("Mods.Everglow.Status.Death.DarkSludge", player.name);
+				player.KillMe(PlayerDeathReason.ByCustomReason(reason), 1000f, 0);
 			}
 		}
 		return true;
@@ -88,6 +89,5 @@ public class DarkSludgeLiquid : ModLiquid
 		}
 		var destRect = new Rectangle((int)(i * 16 - Main.screenPosition.X + zero.X), (int)(j * 16 - Main.screenPosition.Y + zero.Y), 16, 16);
 		Main.spriteBatch.Draw(ModContent.Request<Texture2D>(Texture).Value, destRect, liquidDrawCache.SourceRectangle, Color.Black);
-		base.PostDraw(i, j, liquidDrawCache, drawOffset, isBackgroundDraw);
 	}
 }

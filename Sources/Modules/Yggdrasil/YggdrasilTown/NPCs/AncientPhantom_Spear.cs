@@ -1,3 +1,6 @@
+using Everglow.Commons.Utilities;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
 using Everglow.Commons.Templates.Enemies;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.YggdrasilTown.Dusts.TwilightForest;
@@ -14,11 +17,15 @@ public class AncientPhantom_Spear : Fighter
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
 		Main.npcFrameCount[NPC.type] = 14;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<TwilightForsetAndRelic>().Type];
+		Banner = Type;
+		BannerItem = ModContent.ItemType<AncientPhantom_SpearBanner>();
 		NPC.width = 30;
 		NPC.height = 40;
 		NPC.lifeMax = 110;
@@ -48,7 +55,7 @@ public class AncientPhantom_Spear : Fighter
 			NPC.frameCounter = 0;
 			frameNumber = 0;
 		}
-		if (!NPC.collideY)
+		if (!NPC.IsABestiaryIconDummy && !NPC.collideY)
 		{
 			frameNumber = Main.npcFrameCount[NPC.type] - 4;
 		}
@@ -86,7 +93,7 @@ public class AncientPhantom_Spear : Fighter
 			{
 				var target = Main.player[NPC.target];
 				Vector2 distance = (target.Center - NPC.Center).NormalizeSafe().RotatedBy(Main.rand.NextFloat(-0.3f, 0.3f));
-				var proj = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, 8), distance, ModContent.ProjectileType<AncientPhantom_Spear_Spear>(), NPC.damage, 2, Main.maxPlayers, NPC.whoAmI);
+				var proj = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, 8), distance, ModContent.ProjectileType<AncientPhantom_Spear_Spear>(), 24, 2, -1, NPC.whoAmI);
 				AncientPhantom_Spear_Spear aPSS = proj.ModProjectile as AncientPhantom_Spear_Spear;
 				if (aPSS is not null)
 				{
@@ -207,7 +214,6 @@ public class AncientPhantom_Spear : Fighter
 	public override void HitEffect(NPC.HitInfo hit)
 	{
 		HurtValue = 60f;
-		base.HitEffect(hit);
 	}
 
 	public override void OnKill()
@@ -235,16 +241,11 @@ public class AncientPhantom_Spear : Fighter
 		}
 	}
 
-	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		return true;
-	}
-
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		SpriteEffects flip = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 		float fade = (255 - NPC.alpha) / 255f;
-		Texture2D body_glow = ModAsset.AncientPhantom_Spear_glow.Value;
+		Texture2D body_glow = ModAsset.AncientPhantom_Spear_Glow.Value;
 		spriteBatch.Draw(body_glow, NPC.Center + new Vector2(0, NPC.gfxOffY - 7) - screenPos, NPC.frame, Color.White, 0, NPC.frame.Size() * 0.5f, NPC.scale, flip, 0);
 
 		Texture2D body_Shape = ModAsset.AncientPhantom_Spear_Shape.Value;
@@ -252,9 +253,5 @@ public class AncientPhantom_Spear : Fighter
 		hurtColor *= HurtValue / 60f;
 
 		spriteBatch.Draw(body_Shape, NPC.Center + new Vector2(0, NPC.gfxOffY - 7) - screenPos, NPC.frame, hurtColor, 0, NPC.frame.Size() * 0.5f, NPC.scale, flip, 0);
-	}
-
-	public override void ModifyNPCLoot(NPCLoot npcLoot)
-	{
 	}
 }

@@ -26,6 +26,4 @@ public class JadeFruitHorsetail : ModTile
 		DustType = ModContent.DustType<JadeFruitDust>();
 		AddMapEntry(new Color(22, 71, 62));
 	}
-
-	public override IEnumerable<Item> GetItemDrops(int i, int j) => base.GetItemDrops(i, j);
 }

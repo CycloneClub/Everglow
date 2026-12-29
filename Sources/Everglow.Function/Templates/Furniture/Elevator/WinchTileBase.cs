@@ -94,8 +94,4 @@ public abstract class WinchTileBase<TElevator> : ModTile
 		spriteBatch.Draw(mainTex, position + new Vector2(0, 6), null, color * 0.5f, 0f, mainTex.Size() * 0.5f, 1f, spriteEffects, 0f);
 		return false;
 	}
-
-	public override void PostDrawPlacementPreview(int i, int j, SpriteBatch spriteBatch, Rectangle frame, Vector2 position, Color color, bool validPlacement, SpriteEffects spriteEffects)
-	{
-	}
 }

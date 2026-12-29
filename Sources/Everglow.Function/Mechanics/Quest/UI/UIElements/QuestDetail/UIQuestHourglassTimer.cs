@@ -17,11 +17,6 @@ public class UIQuestHourglassTimer : UIBlock
 		? 0f
 		: Math.Clamp(Timer / MaxTime, 0f, 1f);
 
-	public override void Draw(SpriteBatch sb)
-	{
-		base.Draw(sb);
-	}
-
 	protected override void DrawSelf(SpriteBatch sb)
 	{
 		if (MaxTime <= 0)

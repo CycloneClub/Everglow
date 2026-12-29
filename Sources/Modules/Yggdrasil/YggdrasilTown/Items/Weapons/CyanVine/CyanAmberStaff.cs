@@ -1,7 +1,8 @@
 using Everglow.Yggdrasil.Common.Items;
-using Everglow.Yggdrasil.YggdrasilTown.Items.Materials;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
 using Terraria.DataStructures;
+using EldamberItem = Everglow.Yggdrasil.YggdrasilTown.Items.Materials.Eldamber;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Items.Weapons.CyanVine;
 
@@ -24,7 +25,7 @@ public class CyanAmberStaff : ModItem
 		Item.value = 4000;
 		Item.autoReuse = false;
 		Item.DamageType = DamageClass.Magic;
-		Item.mana = 8;
+		Item.mana = 7;
 		Item.noMelee = true;
 		Item.shoot = ModContent.ProjectileType<AmberLiquidProj>();
 		Item.shootSpeed = 6;
@@ -34,15 +35,10 @@ public class CyanAmberStaff : ModItem
 	{
 		CreateRecipe()
 			.AddIngredient(ModContent.ItemType<CyanVineStaff>())
-			.AddIngredient(ModContent.ItemType<YggdrasilAmber>(), 3)
-			.AddIngredient(ModContent.ItemType<YggdrasilGrayRock_Item>(), 20)
+			.AddIngredient(ModContent.ItemType<EldamberItem>(), 3)
+			.AddIngredient(ModContent.ItemType<StoneDragonScaleWood>(), 20)
 			.AddTile(TileID.Anvils)
 			.Register();
-	}
-
-	public override bool CanUseItem(Player player)
-	{
-		return base.CanUseItem(player);
 	}
 
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)

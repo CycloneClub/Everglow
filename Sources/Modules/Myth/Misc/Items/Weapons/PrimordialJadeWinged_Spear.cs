@@ -156,7 +156,7 @@ public class PrimordialJadeWinged_Spear : ModItem
 				NewVelocity = Vector2.Normalize(Main.npc[MaxD].Center + Main.npc[MaxD].velocity * 2 - player.Center) * velocity.Length();
 			}
 
-			Projectile.NewProjectile(source, position, NewVelocity, ModContent.ProjectileType<Projectiles.Weapon.Melee.PrimordialJadeWinged_Spear.PrimordialJadeWinged_Spear_thrust>(), damage * 2, knockback, player.whoAmI, 0f, 0f);
+			Projectile.NewProjectile(source, position, NewVelocity, ModContent.ProjectileType<Projectiles.Weapon.Melee.PrimordialJadeWinged_Spear.PrimordialJadeWinged_Spear_Thrust>(), damage * 2, knockback, player.whoAmI, 0f, 0f);
 
 			player.velocity += NewVelocity * 4;
 			PrimordialJadeWinged_SpearOwner.MouseCooling = 30;
@@ -191,10 +191,6 @@ public class PrimordialJadeWinged_Spear : ModItem
 				spriteBatch.Draw(RArr, drawPos + new Vector2(6) * scale, null, new Color(255, 255, 255, 0), 0f, new Vector2(8), scale * 3, SpriteEffects.None, 0f);
 			}
 		}
-	}
-
-	public override void HoldItem(Player player)
-	{
 	}
 
 	public override bool? UseItem(Player player)
@@ -234,10 +230,5 @@ public class PrimordialJadeWinged_SpearOwner : ModPlayer
 		{
 			MouseCooling = 0;
 		}
-		base.PostUpdate();
-	}
-
-	public override void UpdateEquips()
-	{
 	}
 }

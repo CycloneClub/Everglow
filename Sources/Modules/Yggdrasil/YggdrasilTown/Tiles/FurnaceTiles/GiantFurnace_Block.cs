@@ -42,9 +42,4 @@ public class GiantFurnace_Block : ModTile, ISceneTile
 	public override bool CanExplode(int i, int j) => false;
 
 	public override bool CanKillTile(int i, int j, ref bool blockDamaged) => false;
-
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		return base.PreDraw(i, j, spriteBatch);
-	}
 }

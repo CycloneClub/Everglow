@@ -1,7 +1,6 @@
 using Everglow.Commons.DataStructures;
 using Everglow.Yggdrasil.Common.BackgroundManager;
 using Everglow.Yggdrasil.YggdrasilTown.Biomes;
-using SubworldLibrary;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Background;
 
@@ -29,9 +28,8 @@ public class YggdrasilTownBackground : ModSystem
 
 	public static bool BackgroundStratum1Active()
 	{
-		return Main.screenPosition.Y > Stratum1Center.Y - 18000 && SubworldSystem.IsActive<YggdrasilWorld>()
-			? true
-			: YggdrasilTownCentralSystem.InYggdrasilTown(Main.screenPosition + new Vector2(Main.screenWidth, Main.screenHeight) * 0.5f);
+		Vector2 screenCenter = Main.screenPosition + new Vector2(Main.screenWidth, Main.screenHeight) * 0.5f;
+		return YggdrasilTownBiome.IsTownLayer(screenCenter) || YggdrasilTownCentralSystem.InYggdrasilTown(screenCenter);
 	}
 
 	public override void PostUpdateEverything()

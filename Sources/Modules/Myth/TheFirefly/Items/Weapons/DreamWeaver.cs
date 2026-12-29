@@ -22,7 +22,7 @@ public class DreamWeaver : SpellTomeItem// TODO:织梦丝雨
 		Item.rare = ItemRarityID.Green;
 		Item.UseSound = SoundID.Item42;
 		Item.autoReuse = true;
-		Item.shoot = ModContent.ProjectileType<Projectiles.DreamWeaver_proj>();
+		Item.shoot = ModContent.ProjectileType<Projectiles.DreamWeaver_Proj>();
 		Item.shootSpeed = 12f;
 		DecorativeProjectileTypes.Add(ModContent.ProjectileType<TheFirefly.Projectiles.DreamWeaver.DreamWeaverBook>());
 		DecorativeProjectileTypes.Add(ModContent.ProjectileType<TheFirefly.Projectiles.DreamWeaver.DreamWeaverArray>());
@@ -39,12 +39,10 @@ public class DreamWeaver : SpellTomeItem// TODO:织梦丝雨
 
 	public override void HoldItem(Player player)
 	{
-		if (player.ownedProjectileCounts[ModContent.ProjectileType<DreamWeaverBall>()] < 1 && player.GetModPlayer<SpellAndSkull.GlobalItems.MagicBookPlayer>().MagicBookLevel > 0)
+		if (player.whoAmI == Main.myPlayer && player.ownedProjectileCounts[ModContent.ProjectileType<DreamWeaverBall>()] < 1 && player.GetModPlayer<SpellAndSkull.GlobalItems.MagicBookPlayer>().MagicBookLevel > 0)
 		{
-			var p0 = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center + new Vector2(0, 300), Vector2.zeroVector, ModContent.ProjectileType<DreamWeaverBall>(), player.HeldItem.damage * 3 / 2, player.HeldItem.knockBack, player.whoAmI);
-			p0.CritChance = player.GetWeaponCrit(player.HeldItem);
+			var p0 = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center + new Vector2(0, 300), Vector2.zeroVector, ModContent.ProjectileType<DreamWeaverBall>(), player.GetWeaponDamage(Item) * 3 / 2, player.GetWeaponKnockback(Item), player.whoAmI);
 			p0.scale = 0;
 		}
-		base.HoldItem(player);
 	}
 }

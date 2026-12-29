@@ -1,19 +1,29 @@
-using System.Reflection;
 using Everglow.Commons.Mechanics.Miscs;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
+using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Commons.Mechanics;
 
 public class EverglowGlobalNPC : GlobalNPC
 {
+	public override void SetStaticDefaults()
+	{
+		// 原版在 ApplyDifficultyAndPlayerScaling 之前就会检查困难模式强化。
+		foreach (ModNPC npc in Mod.GetContent<ModNPC>())
+		{
+			if (npc.GetType().IsDefined(typeof(NoGameModeScaleAttribute), inherit: true))
+			{
+				NPCID.Sets.DontDoHardmodeScaling[npc.Type] = true;
+			}
+		}
+	}
+
 	public override void ApplyDifficultyAndPlayerScaling(NPC npc, int numPlayers, float balance, float bossAdjustment)
 	{
 		// Rejection of base value tampering by vanilla due to mode change.
-		Type type = npc.ModNPC?.GetType();
-		if (type != null && type.GetCustomAttribute<NoGameModeScaleAttribute>() != null)
+		if (npc.ModNPC?.GetType().IsDefined(typeof(NoGameModeScaleAttribute), inherit: true) == true)
 		{
-			NPCID.Sets.DontDoHardmodeScaling[npc.type] = true;
 			npc.lifeMax = (int)(npc.lifeMax / Main.GameModeInfo.EnemyMaxLifeMultiplier);
 			npc.damage = (int)(npc.damage / Main.GameModeInfo.EnemyDamageMultiplier);
 			npc.defense = (int)(npc.defense / Main.GameModeInfo.EnemyDefenseMultiplier);
@@ -103,6 +113,14 @@ public class EverglowGlobalNPC : GlobalNPC
 
 			c.EmitCall(typeof(CombatText).GetMethod("NewText", new[] { typeof(Rectangle), typeof(Color), typeof(int), typeof(bool), typeof(bool) }));
 			c.EmitPop();
+		}
+	}
+
+	public override void SetBestiary(NPC npc, BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+	{
+		if (npc.ModNPC is { } modNPC && modNPC.Mod == Mod)
+		{
+			bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(modNPC.GetLocalizationKey("Bestiary.Description")));
 		}
 	}
 }

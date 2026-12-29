@@ -10,6 +10,8 @@ public class Badr : ModItem
 	public override void SetDefaults()
 	{
 		Item.CloneDefaults(ItemID.WispinaBottle);
+		Item.width = 20;
+		Item.height = 32;
 		Item.UseSound = SoundID.Item83;
 		Item.shoot = ModContent.ProjectileType<BadrProj>();
 		Item.buffType = ModContent.BuffType<BadrBuff>();

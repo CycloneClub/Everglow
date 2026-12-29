@@ -73,12 +73,12 @@ AuburnBell: {
 }
 
 AuburnSelfReinforcing: {
-	DisplayName: 金棕之力
-	Description: 生命缓慢枯萎以换取+1召唤栏位
+	DisplayName: 金棕自蛊
+	Description: 生命缓慢减少以换取+1召唤栏位
 }
 
 B_52Buff: {
-	DisplayName: B_52
+	DisplayName: B-52
 	Description:
 		'''
 		+100%远程攻速，+25%远程暴击率，+50%远程伤害（手持发射器时）
@@ -475,11 +475,6 @@ ElderberryBuff: {
 		'''
 }
 
-ElementalResistanceReductionDebuffTest: {
-	DisplayName: 元素抗性降低
-	Description: ""
-}
-
 EscargotBuff: {
 	DisplayName: 食用蜗牛
 	Description:
@@ -578,7 +573,7 @@ GoldenDelightBuff: {
 }
 
 GoldenLotusStaff_Buff: {
-	DisplayName: Golden Lotus Staff_ Buff
+	DisplayName: 金莲法杖·增益
 	Description: ""
 }
 
@@ -812,7 +807,7 @@ MangosteenBuff: {
 
 MapoTofuBuff: {
 	DisplayName: 麻婆豆腐
-	Description: TODO
+	Description: 提高生命再生速度
 }
 
 MarshmallowBuff: {
@@ -973,7 +968,7 @@ Photolysis: {
 	Description: 暴露在光线下会燃烧血液
 }
 
-Photophore_lightPetBuff: {
+Photophore_LightPetBuff: {
 	DisplayName: 灵灯
 	Description: 灵灯为你照明
 }
@@ -1521,11 +1516,6 @@ YggdrasilStoneGyroscopeBuff: {
 	Description: 用鞭子抽打陀螺可以充能
 }
 
-JumpBuff: {
-	DisplayName: 跳跃
-	Description: 提高跳跃高度
-}
-
 JumpPotionBuff: {
 	DisplayName: 跳跃
 	Description: 跳跃高度提高20%，摔落伤害降低25%
@@ -1533,5 +1523,5 @@ JumpPotionBuff: {
 
 ScalePotionBuff: {
 	DisplayName: "鳞片"
-	Description: "受到敌人的接触伤害降低5%"
+	Description: "受到敌人的接触伤害降低15%"
 }

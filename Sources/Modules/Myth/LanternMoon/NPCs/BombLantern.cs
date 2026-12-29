@@ -1,3 +1,5 @@
+using Everglow.Commons.Utilities;
+using Everglow.Myth.LanternMoon.Items.Banners;
 using Everglow.Commons.DataStructures;
 using Everglow.Myth.LanternMoon.Gores;
 using Everglow.Myth.LanternMoon.Projectiles.LanternKing;
@@ -11,11 +13,15 @@ public class BombLantern : LanternMoonNPC
 {
 	public override void SetStaticDefaults()
 	{
-		Main.npcFrameCount[NPC.type] = 4;
+		ContentSamples.NpcBestiaryRarityStars[Type] = 3;
+		Main.npcFrameCount[Type] = 4;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.65f, PortraitScale = 1f };
 	}
 
 	public override void SetDefaults()
 	{
+		Banner = Type;
+		BannerItem = ModContent.ItemType<BombLanternBanner>();
 		NPC.damage = 44;
 		NPC.lifeMax = 515;
 		NPC.npcSlots = 0.5f;
@@ -34,7 +40,6 @@ public class BombLantern : LanternMoonNPC
 
 	public override void OnSpawn(IEntitySource source)
 	{
-		NPC.frame.Y = 0;
 		NPC.ai[0] = 0;
 		NPC.ai[1] = 0;
 		NPC.ai[2] = 0;
@@ -46,19 +51,18 @@ public class BombLantern : LanternMoonNPC
 
 	public override void FindFrame(int frameHeight)
 	{
-		if (DizzyTime <= 0)
+		if (DizzyTime > 0)
 		{
-			NPC.frameCounter++;
+			NPC.frame.Y = (Main.npcFrameCount[Type] - 1) * frameHeight;
+			return;
 		}
-		else
-		{
-			NPC.frame.Y = 432;
-		}
-		if (NPC.frameCounter > 4)
+
+		NPC.frameCounter++;
+		if (NPC.frameCounter >= 5)
 		{
 			NPC.frameCounter = 0;
-			NPC.frame.Y += 144;
-			if (NPC.frame.Y >= 576)
+			NPC.frame.Y += frameHeight;
+			if (NPC.frame.Y >= frameHeight * Main.npcFrameCount[Type])
 			{
 				NPC.frame.Y = 0;
 			}
@@ -74,7 +78,7 @@ public class BombLantern : LanternMoonNPC
 		}
 		NPC.TargetClosest(false);
 		Player player = Main.player[NPC.target];
-		float timeValue = (float)(Main.time * 0.12f + NPC.whoAmI * 0.428571f) * 0.3f;
+		float timeValue = (float)(Main.timeForVisualEffects * 0.12f + NPC.whoAmI * 0.428571f) * 0.3f;
 		if (DizzyTime <= 120)
 		{
 			float value = 1f;
@@ -138,7 +142,7 @@ public class BombLantern : LanternMoonNPC
 				}
 				if (NPC.ai[0] == 30)
 				{
-					NPC.velocity += Vector2.Normalize(toPlayer) * 20f;
+					NPC.velocity += toPlayer.SafeNormalize(Vector2.Zero) * 20f;
 					NPC.rotation = NPC.velocity.X * 0.02f;
 					NPC.direction = -1;
 					if (NPC.velocity.X < 0)
@@ -191,7 +195,7 @@ public class BombLantern : LanternMoonNPC
 					Vector2 v0 = NPC.Center - npc.Center;
 					if (v0.Length() < 400)
 					{
-						NPC.velocity += Vector2.Normalize(v0) * 2.5f;
+						NPC.velocity += v0.SafeNormalize(Vector2.Zero) * 2.5f;
 						break;
 					}
 				}
@@ -288,10 +292,6 @@ public class BombLantern : LanternMoonNPC
 	public int DizzyLightUpTime = 0;
 	public int ExplosionTimer = -1;
 
-	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-	{
-	}
-
 	public override void HitEffect(NPC.HitInfo hit)
 	{
 		if (NPC.life <= 0)
@@ -306,7 +306,7 @@ public class BombLantern : LanternMoonNPC
 	{
 		ScreenShaker Gsplayer = Main.player[NPC.target].GetModPlayer<ScreenShaker>();
 		Gsplayer.FlyCamPosition = new Vector2(0, 33).RotatedByRandom(6.283);
-		var p = Projectile.NewProjectileDirect(NPC.GetSource_Death(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<DarkLanternBombExplosion>(), 55, 0.6f, Main.maxPlayers, 1);
+		var p = Projectile.NewProjectileDirect(NPC.GetSource_Death(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<DarkLanternBombExplosion>(), 55, 0.6f, -1, 1);
 
 		SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact.WithVolumeScale(0.4f), NPC.Center);
 
@@ -342,45 +342,42 @@ public class BombLantern : LanternMoonNPC
 		NPC.active = false;
 	}
 
-	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		return false;
-	}
-
 	public Vector2 Tail0 = Vector2.zeroVector;
 	public Vector2 Tail1 = Vector2.zeroVector;
 	public Vector2 Tail2 = Vector2.zeroVector;
 	public Vector2 Tail3 = Vector2.zeroVector;
 
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		var texture = (Texture2D)ModContent.Request<Texture2D>(Texture);
-		float timeValue = (float)(Main.time * 0.12f + NPC.whoAmI * 0.428571f);
+		Texture2D texture = TextureAssets.Npc[Type].Value;
+		Vector2 center = NPC.Center - screenPos;
+		Vector2 origin = NPC.frame.Size() * 0.5f;
+		SpriteEffects effects = NPC.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-		SpriteEffects effects = SpriteEffects.None;
-		NPC.spriteDirection = NPC.direction;
-		if (NPC.spriteDirection == 1)
+		spriteBatch.Draw(texture, center, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, effects, 0);
+		if (!NPC.IsABestiaryIconDummy)
 		{
-			effects = SpriteEffects.FlipHorizontally;
+			Texture2D tail = ModAsset.BombLantern_Tail.Value;
+			spriteBatch.Draw(tail, Tail1 - screenPos, new Rectangle(0, 0, 16, 24), drawColor, (Tail1 - Tail0).ToRotation() - MathHelper.PiOver2, new Vector2(8, 12), NPC.scale, effects, 0);
+			spriteBatch.Draw(tail, Tail2 - screenPos, new Rectangle(0, 26, 16, 22), drawColor, (Tail2 - Tail1).ToRotation() - MathHelper.PiOver2, new Vector2(8, 11), NPC.scale, effects, 0);
+			spriteBatch.Draw(tail, Tail3 - screenPos, new Rectangle(0, 46, 18, 20), drawColor, (Tail3 - Tail2).ToRotation() - MathHelper.PiOver2, new Vector2(9, 10), NPC.scale, effects, 0);
 		}
 
-		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, new Vector2(72), NPC.scale, effects, 0);
-		Texture2D tail = ModAsset.BombLantern_tail.Value;
-		spriteBatch.Draw(tail, Tail1 - Main.screenPosition, new Rectangle(0, 0, 16, 24), drawColor, (Tail1 - Tail0).ToRotation() - MathHelper.PiOver2, new Vector2(8, 12), NPC.scale, effects, 0);
-		spriteBatch.Draw(tail, Tail2 - Main.screenPosition, new Rectangle(0, 26, 16, 22), drawColor, (Tail2 - Tail1).ToRotation() - MathHelper.PiOver2, new Vector2(8, 11), NPC.scale, effects, 0);
-		spriteBatch.Draw(tail, Tail3 - Main.screenPosition, new Rectangle(0, 46, 18, 20), drawColor, (Tail3 - Tail2).ToRotation() - MathHelper.PiOver2, new Vector2(9, 10), NPC.scale, effects, 0);
+		spriteBatch.Draw(ModAsset.BombLantern_Glow.Value, center, NPC.frame, new Color(1f, 0.6f, 0.2f, 0), NPC.rotation, origin, NPC.scale, effects, 0);
+		if (NPC.IsABestiaryIconDummy)
+		{
+			return false;
+		}
 
-		Texture2D glow0 = ModAsset.BombLantern_glow.Value;
-
-		spriteBatch.Draw(glow0, NPC.Center - Main.screenPosition, NPC.frame, new Color(1f, 0.6f, 0.2f, 0), NPC.rotation, new Vector2(72), NPC.scale, effects, 0);
-		Texture2D glow1 = ModAsset.BombLantern_glow2.Value;
+		float timeValue = (float)(Main.timeForVisualEffects * 0.12f + NPC.whoAmI * 0.428571f);
+		Texture2D glow1 = ModAsset.BombLantern_Glow2.Value;
 		if (ExplosionTimer > 0)
 		{
 			float deathValue = 1 - ExplosionTimer / 30f;
 			Color glow1C = new Color(deathValue, deathValue * deathValue, deathValue * deathValue * deathValue, 0);
 			for (int t = 0; t < deathValue * 6; t++)
 			{
-				spriteBatch.Draw(glow1, NPC.Center - Main.screenPosition, NPC.frame, glow1C, NPC.rotation, new Vector2(72), NPC.scale, effects, 0);
+				spriteBatch.Draw(glow1, center, NPC.frame, glow1C, NPC.rotation, origin, NPC.scale, effects, 0);
 			}
 		}
 
@@ -390,7 +387,7 @@ public class BombLantern : LanternMoonNPC
 			Color glow1C = new Color(deathValue, deathValue * deathValue, deathValue * deathValue * deathValue, 0);
 			for (int t = 0; t < deathValue * 6; t++)
 			{
-				spriteBatch.Draw(glow1, NPC.Center - Main.screenPosition, NPC.frame, glow1C, NPC.rotation, new Vector2(72), NPC.scale, effects, 0);
+				spriteBatch.Draw(glow1, center, NPC.frame, glow1C, NPC.rotation, origin, NPC.scale, effects, 0);
 			}
 		}
 
@@ -401,9 +398,9 @@ public class BombLantern : LanternMoonNPC
 			{
 				mulSize = DizzyTime / 15f;
 			}
-			SpriteBatchState sBS = GraphicsUtils.GetState(Main.spriteBatch).Value;
-			Main.spriteBatch.End();
-			Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+			SpriteBatchState sBS = GraphicsUtils.GetState(spriteBatch).Value;
+			spriteBatch.End();
+			spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 			Color c0 = drawColor;
 			c0.B = 0;
 			c0.A = 0;
@@ -416,7 +413,7 @@ public class BombLantern : LanternMoonNPC
 					Vector2 v0 = new Vector2(0, 50 - j * 17).RotatedBy(i / 20f * MathHelper.TwoPi) * mulSize;
 					v0.Y *= 0.3f;
 					v0 = v0.RotatedBy(MathF.Sin(timeValue + j * 1.8f) * 0.5f * (1 - j * 0.4f));
-					Vector2 drawCenter = NPC.Center - Main.screenPosition + new Vector2(0, -50);
+					Vector2 drawCenter = center + new Vector2(0, -50);
 					bars.Add(drawCenter + v0, c0, new Vector3(i / 20f + timeValue, 0.2f, 0));
 					bars.Add(drawCenter + v0 * 0.7f, c0, new Vector3(i / 20f + timeValue, 0.8f, 0));
 					if (i % 4 == (int)(timeValue * 3) % 4)
@@ -432,12 +429,13 @@ public class BombLantern : LanternMoonNPC
 				}
 			}
 
-			Main.spriteBatch.End();
-			Main.spriteBatch.Begin(sBS);
+			spriteBatch.End();
+			spriteBatch.Begin(sBS);
 		}
 		else
 		{
-			spriteBatch.Draw(glow1, NPC.Center - Main.screenPosition, NPC.frame, new Color(1f, 0.6f, 0.2f, 0) * (MathF.Sin(timeValue) * 0.4f + 0.6f), NPC.rotation, new Vector2(72), NPC.scale, effects, 0);
+			spriteBatch.Draw(glow1, center, NPC.frame, new Color(1f, 0.6f, 0.2f, 0) * (MathF.Sin(timeValue) * 0.4f + 0.6f), NPC.rotation, origin, NPC.scale, effects, 0);
 		}
+		return false;
 	}
 }

@@ -1,3 +1,5 @@
+using Everglow.Commons.FeatureFlags;
+
 namespace Everglow.Commons.UI.UIContainers.Sidebar.SidebarElements;
 
 public class SlashAllTheItem : ISidebarElement
@@ -5,6 +7,8 @@ public class SlashAllTheItem : ISidebarElement
 	public Texture2D Icon => ModAsset.SlashAllTheItem.Value;
 
 	public string Tooltip => "清理背包";
+
+	public bool IsVisible() => EverglowConfig.DebugMode;
 
 	public void Invoke()
 	{

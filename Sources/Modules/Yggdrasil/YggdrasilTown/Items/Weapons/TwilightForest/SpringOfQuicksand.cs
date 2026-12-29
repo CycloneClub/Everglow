@@ -18,7 +18,7 @@ public class SpringOfQuicksand : ModItem
 		Item.height = 48;
 
 		Item.DamageType = DamageClass.Magic;
-		Item.damage = 20;
+		Item.damage = 30;
 		Item.knockBack = 0.5f;
 		Item.mana = 9;
 

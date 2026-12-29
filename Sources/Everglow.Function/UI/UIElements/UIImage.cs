@@ -57,8 +57,6 @@ public class UIImage : BaseElement
 
 	protected override void DrawSelf(SpriteBatch sb)
 	{
-		base.DrawSelf(sb);
-
 		if (texture != null)
 		{
 			sb.Draw(texture, Info.TotalHitBox, SourceRectangle, color, Rotation, Origin, SpriteEffects, 0f);

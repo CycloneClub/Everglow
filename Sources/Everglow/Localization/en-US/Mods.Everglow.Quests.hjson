@@ -1,52 +1,473 @@
-{
-	"TestExplore": {
-		"Objectives": [
-			{
-				"ObjectiveText": "Explore the Jungle"
-			}
-		]
-	},
-	"TestReach": {
-		"Objectives": [
-			{
-				"ObjectiveText": "Reach the Desert"
-			}
-		]
-	},
-	"TestNewObj": {
-		"Objectives": [
-			{},
-			{},
-			{
-				"ObjectiveText": "Reach the Desert"
-			},
-			{}
-		]
-	},
-	"TestStructure": {
-		"Objectives": [
-			{
-				"ObjectiveText": "Reach the Dungeon"
-			},
-			{},
-			{},
-			{},
-			{},
-			{},
-			{
-				"ObjectiveText": "Reach the Jungle"
-			},
-			{
-				"ObjectiveText": "Reach the Cavern layer"
-			}
-		]
-	},
-	"GiveItemQuestTest": {
-		"Objectives": [
-			{
-				"StartText": "Please bring me ten Dirt Blocks.",
-				"EndText": "Thank you."
-			}
-		]
+TownAccessCard_Quest: {
+	DisplayName: "Town Access Card"
+	Objectives: [
+		{
+			ObjectiveText: "Speak to the guild receptionist to receive an access card."
+		}
+	]
+	Dialogue: {
+		Intro: "Welcome to Yggdrasil Town! I can give you an access card if you want one."
+		Complete: "Here's your access card!"
 	}
+}
+
+FurnaceGuide_Quest: {
+	DisplayName: "Furnace Area Operating Guide"
+	Description: "Use the floor scale and a Furnace Melting Chest to earn furnace points. Spend these points at the furnace shop."
+	Hint: "Enter the Furnace Area in Yggdrasil Town."
+	Objectives: [
+		{
+			ObjectiveText: "Stand on the floor scale."
+			Description: "Check your total on the contribution board and collect one piece of wood for practice."
+		}
+		{
+			ObjectiveText: "Stay on the scale, open a melting chest, place the wood inside, and check the estimated points."
+			Description: "Any item worth at least one point can be used. The estimate covers only the open chest."
+		}
+		{
+			ObjectiveText: "Earn at least 1 furnace point in total. Previously earned points count."
+			Description: "If you need points, remove any items you want to keep, then confirm the meltdown. It clears all melting chests within 15 tiles of the activation point."
+		}
+	]
+	Credited: "Total furnace contribution: {0} points."
+}
+
+KingJellyBall_Quest: {
+	DisplayName: "King Jelly Ball"
+	Description: "Explore the Jelly Ball Hotbed, craft a Jelly Ball Daifuku, and challenge King Jelly Ball."
+	Hint: "Explore Yggdrasil"
+	Objectives: [
+		{ Description: "Find and explore the hotbed where jelly balls gather." }
+		{ Description: "Collect 60 Jelly Ball Cubes to make a Jelly Ball Daifuku." }
+		{ Description: "Craft a Jelly Ball Daifuku at a work bench." }
+		{ Description: "Use the Jelly Ball Daifuku to summon King Jelly Ball and defeat it." }
+	]
+}
+
+SquamousShell_Quest: {
+	DisplayName: "Stone Cage of Challenges"
+	Description: "Find the seal, awaken the Squamous Shell, and defeat it."
+	Hint: "Complete the King Jelly Ball main quest"
+	Objectives: [
+		{ Description: "An ancient shelled creature lies sealed in the space at the top of the stone pillar." }
+		{ Description: "Awaken the Squamous Shell and defeat it." }
+		{ Description: "Return to the guild counter and tell the receptionist you defeated the Squamous Shell." }
+	]
+	Dialogue: {
+		Counter: "Welcome back!"
+		Report: "Report victory"
+		Complete: "Well done! The guild has a special access card for you. With it, you can now pass through the gate beyond the Stone Cage."
+	}
+}
+
+Herm_Quest: {
+	DisplayName: "The Lost Miner"
+	Description: "Herm is stranded far from his fellow miners and needs you to take word back to the guild."
+	Hint: "Meet Herm in the shallow Tangled Submine"
+	Objectives: [
+		{
+			Description: "Hear Herm's request and accept his commuter card."
+		}
+		{
+			Description: "Deliver the commuter card to the climbing guild's front desk."
+		}
+		{
+			Description: "You delivered the message to the climbing guild. Herm is still in the mine."
+			ObjectiveText: "Find Herm in the deep Tangled Submine."
+		}
+		{
+			Description: "Say farewell to Herm and take the lamp that stayed with him."
+		}
+		{
+			Description: "You delivered the message to the climbing guild, but Herm did not return."
+			ObjectiveText: "Find Herm's remains in the deep Tangled Submine."
+		}
+		{
+			Description: "Pick up the extinguished lamp beside Herm."
+		}
+		{
+			Description: "Herm will remain in the mine. Return to the guild and report his fate."
+		}
+	]
+	Dialogue: {
+		Intro0: "Ah, a new face."
+		Intro1: "You can call me Herm. As you can see, I seem to have lost my way."
+		Intro2: "I'm running low on supplies. Could you take word of me back to the guild?"
+		Intro3: "Take my [i:Everglow/HermCommuterCard] and follow the tunnels back to town. Give it to the lady at the guild's front desk. My fellow miners will come find me."
+		Intro4: "Worried about me? This lamp will keep me company. Wherever I go, it stays with me."
+		Waiting: "{$Mods.Everglow.NPCs.TownNPCs.Herm.Waiting}"
+		Farewell0: "Ahahaha, it's you."
+		Farewell1: "As you can see, Balder has been right here beside me all along."
+		Farewell2: "Through its light, I can almost see the furnace glowing..."
+		Farewell3: "My friend..."
+		Corpse: "Herm is no longer breathing. A shattered stalactite pins his leg. An extinguished mining lamp lies quietly beside him."
+		Silence: "{$Mods.Everglow.NPCs.TownNPCs.Herm.Silence}"
+		TakeLamp: "Take"
+		DeliverCard: "Deliver"
+		CounterCard: "Is that Herm's [i:Everglow/HermCommuterCard]? Please tell me where he is."
+		MissingCard: "Please bring Herm's [i:Everglow/HermCommuterCard]."
+		CounterSearch: "Thank you for bringing word. Please search the deep Tangled Submine for Herm. I hope there's still time."
+		Report: "Report"
+		Report0: "Herm..."
+		Report1: "He was a devoted worker and a kind friend."
+		CounterThanks: "Thank you for bringing word of Herm. Please look after Balder for him."
+	}
+}
+
+BloodTusk_Quest: {
+	DisplayName: "Tusk Plateau"
+	Description: "Find the entrance to the Tusk Plateau and explore its challenges."
+	Objectives: [
+		{ Description: "Reach the blood tusk ruins, where a strange puzzle seems to be hidden." }
+		{ Description: "Solve the wheel puzzle and enter the Tusk Plateau." }
+		{ Description: "Defeat Blood Tusk." }
+	]
+}
+
+CorruptMoth_Quest: {
+	DisplayName: "Firefly Cocoon"
+	Description: "Find the entrance to the Firefly Cocoon and explore its challenges."
+	Hint: "Defeat the Eater of Worlds or the Brain of Cthulhu"
+	Objectives: [
+		{
+			Description: "The broken pylon has repaired itself. Go take a look."
+			ObjectiveText: "Approach the Shabby Pylon near spawn."
+		}
+		{
+			Description: "The pylon smells of jungle growth and decay."
+			ObjectiveText: "Open the map and teleport from the Shabby Pylon to the Firefly Pylon."
+		}
+		{
+			Description: "Travel to the firefly area."
+			ObjectiveText: "Right-click the doorway to enter the Firefly Cocoon."
+		}
+		{
+			Description: "The pulse of life can be heard from the deepest part of the passage. There seems to be a strange cocoon there."
+			ObjectiveText: "Follow the passage and approach the cocoon at its end."
+		}
+		{ Description: "Strike the cocoon to summon the Corrupt Moth." }
+	]
+}
+
+Guard_Quest1: {
+	Dialogue: {
+		Request: "Hey, you. Since you're asking, have you got any [i/s5:Ale]? Bring me a little, just a little. Make sure the higher-ups don't see."
+		Success: "Shh, keep it down. Don't let the higher-ups see. Thanks! Take these coins and gel for your trouble."
+	}
+	DisplayName: "Smuggled Ale"
+	Description: "Anna has a small request she would rather keep from her superiors."
+	Hint: "Reach Yggdrasil"
+	Objectives: [
+		{
+			Description: "Anna would like a quiet drink. Bring her some ale, and keep it out of sight of her superiors."
+		}
+	]
+}
+
+Guard_Quest2: {
+	Dialogue: {
+		Objective0: "Have you heard of the monster they call the Blood Moon Cultist? He's real trouble. If you run into him, be careful."
+		Objective2: "I didn't expect you to deal with that monster yourself. You've solved a problem for us. Dinner is on me tonight."
+	}
+	DisplayName: "She Worries About You"
+	Description: "Rumors of the Blood Moon Cultist have Anna worried."
+	Hint: "Complete Smuggled Ale"
+	Objectives: [
+		{
+			Description: "Anna has heard some troubling news and seems to have a warning for you. Go and speak to her."
+		}
+		{
+			Description: "After hearing Anna's warning, kill a Blood Moon Cultist and give her one less reason to worry."
+		}
+		{
+			Description: "You have killed a Blood Moon Cultist. Return to Anna and put her mind at ease."
+		}
+	]
+}
+
+Guard_Quest3: {
+	Dialogue: {
+		Objective0: "This little one got hurt, but I can't leave my post. Could you get me some gel? It might help."
+	}
+	DisplayName: "Slime Doctor"
+	Description: "A little creature is hurt, and Anna needs help looking after it."
+	Hint: "Repel the first invasion in Howard's quest"
+	Objectives: [
+		{
+			Description: "Anna cannot leave her post to care for the injured little creature. Bring her some gel; it might help."
+		}
+	]
+}
+
+Warden_Quest1: {
+	Dialogue: {
+		Objective0: "What's troubling me? I heard you recently defeated the Squamous Shell. Good. That proves you can handle yourself. Some troublemakers have been stirring things up in town, and the residents are complaining. Go teach them a lesson."
+		Objective2: "Good work. Those zombies have finally settled down. But a gang of thieves is still causing trouble in town. I'm afraid we'll need your help again."
+	}
+	Hint: "Defeat the Squamous Shell"
+	DisplayName: "Defend Yggdrasil Town I"
+	Description: "Repeated disturbances trouble Yggdrasil Town. Howard needs help keeping the peace."
+	Objectives: [
+		{
+			Description: "Howard seems troubled by the disturbances in town. Go and ask him about them."
+		}
+		{
+			Description: "Zombies are disturbing the peace. Help Howard bring the trouble to an end."
+			ObjectiveText: "Head to Yggdrasil Town, wait for nightfall, and repel twelve attacking zombies."
+		}
+		{
+			Description: "The zombies have been dealt with for now. Report back to Howard."
+		}
+	]
+}
+
+Restauranteur_Quest1: {
+	Dialogue: {
+		Objective0: "Ah, you're new here. Since you asked, business has been so good these past few days that we haven't had time to restock. Bring me some [i/s5:Everglow/GrassCarp] and I will pay you."
+		Objective1Request: "Ah, you're new here. Since you asked, business has been so good these past few days that we haven't had time to restock. Bring me some [i/s5:Everglow/GrassCarp] and I will pay you."
+		Objective1Success: "These fish are nice and plump. Here is your payment, as promised."
+	}
+	DisplayName: "Restocking Ingredients I"
+	Description: "Business has been so good that Rolle has run short of fish."
+	Hint: "Reach Yggdrasil"
+	Objectives: [
+		{
+			Description: "Ask Rolle at the restaurant whether he needs any help."
+		}
+		{
+			Description: "Bring Rolle five grass carp to restock the restaurant."
+		}
+	]
+}
+
+Restauranteur_Quest2: {
+	Dialogue: {
+		Objective0: "Still looking for work at this hour? I don't want to see you too hungry to lift your sword. You seem willing to learn, so I'll teach you to make grass carp marinated in lampfruit juice. Then you can feed yourself."
+		Objective2: "Got the [i/s12:Everglow/LampFruit]? Preparing your own ingredients is the first step. They'll come in handy for marinated grass carp."
+	}
+	DisplayName: "Self-Reliance"
+	Description: "Rolle wants to teach you how to prepare a filling meal."
+	Hint: "Complete Restocking Ingredients I and defeat King Jelly Ball or the Squamous Shell"
+	Objectives: [
+		{
+			Description: "Rolle has some cooking advice to share."
+		}
+		{
+			Description: "Bring twelve lampfruits. Rolle only needs to see them, and they stay yours."
+		}
+		{
+			Description: "You have enough lampfruits. Return to Rolle."
+		}
+	]
+}
+
+Restauranteur_Quest3: {
+	Dialogue: {
+		Objective0: "I heard you've encountered Mossy Thorn Turtles. Get me one. Perhaps we can come up with a new dish."
+		Objective2: "Very fresh! You have a good eye. That wasn't so hard, was it? I have to go. The ideas are pouring in!"
+	}
+	DisplayName: "Restocking Ingredients II"
+	Description: "Rolle hopes the Mossy Thorn Turtle will inspire a new dish."
+	Hint: "Enter Kelp Curtain"
+	Objectives: [
+		{
+			Description: "Ask Rolle about his idea for a new ingredient."
+		}
+		{
+			Description: "Defeat one Mossy Thorn Turtle in Kelp Curtain."
+		}
+		{
+			Description: "You defeated the turtle. Report back to Rolle."
+		}
+	]
+}
+
+CanteenMaid_Quest1: {
+	Dialogue: {
+		Objective0: "The boss hurt his back while trying out a new dish. You two seem to be old friends now. Could you bring me the ingredients for his medicinal oil so he can recover sooner?"
+		Objective3: "That's everything. Thank you! I hope he recovers soon. We'll have to make sure he rests."
+	}
+	DisplayName: "An Aching Back"
+	Description: "Rolle hurt his back while experimenting with a new dish. Betty needs ingredients for his medicine."
+	Hint: "Complete Self-Reliance"
+	Objectives: [
+		{
+			Description: "Ask Betty what is troubling her."
+		}
+		{
+			Description: "Give Betty the Unstable Pollen for the medicinal oil."
+		}
+		{
+			Description: "Give Betty the Caterpillar Juice for the medicinal oil."
+		}
+		{
+			Description: "Both ingredients have been delivered. Check back with Betty."
+		}
+	]
+}
+
+CanteenMaid_Quest2: {
+	Dialogue: {
+		Objective0: "You know those Umbrella Tail Thieves? They stole the restaurant's takings. Get the money back for me and you'll get a share."
+		Objective2: "Thank you. I hope that works. The fewer troublesome customers, the better."
+	}
+	DisplayName: "Troublesome Guests"
+	Description: "Some Umbrella Tail Thieves stole the restaurant's takings. Betty wants someone to deal with them."
+	Hint: "Complete An Aching Back"
+	Objectives: [
+		{
+			Description: "Find out what is troubling Betty."
+		}
+		{
+			Description: "Look for the Umbrella Tail Thieves in Lampwood Forest during the day and recover the money they stole from Betty."
+		}
+		{
+			Description: "Tell Betty the theft has been dealt with."
+		}
+	]
+}
+
+TeahouseLady_Quest1: {
+	Dialogue: {
+		Objective0: "You're an adventurer, aren't you? I've heard of Rock Elementals in the Tangled Submine. Would you investigate this Rock Elemental for me, then take care of it?"
+		Objective2: "What an interesting story! Well done. How about a little pat of my tail as your reward?"
+	}
+	DisplayName: "Teahouse Tales I"
+	Description: "Schorl is curious about rumors of an Rock Elemental."
+	Hint: "Reach Yggdrasil"
+	Objectives: [
+		{
+			Description: "Schorl has heard a strange rumor."
+		}
+		{
+			Description: "Investigate the Rock Elemental in the Tangled Submine and deal with it."
+		}
+		{
+			Description: "Bring the story back to Schorl at the teahouse."
+		}
+	]
+}
+
+TeahouseLady_Quest2: {
+	Dialogue: {
+		Objective0: "Do you remember that monster? Visit Death Jade Lake on the second layer and come back to tell me about it."
+		Objective2: "It's been a long time since I've heard such good news. Shall we celebrate tonight?"
+	}
+	DisplayName: "Teahouse Tales II"
+	Description: "Schorl is curious about Death Jade Lake in Kelp Curtain."
+	Hint: "Complete Teahouse Tales I and enter Kelp Curtain"
+	Objectives: [
+		{
+			Description: "Visit Schorl to hear her latest lead."
+		}
+		{
+			Description: "Head to Kelp Curtain and find Death Jade Lake, the place Schorl mentioned."
+			ObjectiveText: "Reach Death Jade Lake."
+		}
+		{
+			Description: "Return to the teahouse with your findings."
+		}
+	]
+}
+
+InnKeeper_Quest1: {
+	Dialogue: {
+		Intro: "You seem to have something I need. My prosthetic limb needs maintenance, but I'm short of Cyan Vine Ore. Could you bring me some? There will be a reward."
+		Complete: "Well done! I knew you could help me."
+	}
+	DisplayName: "Prosthetic Maintenance"
+	Description: "Georg needs materials to maintain his prosthetic limb."
+	Hint: "Bring Georg Cyan Vine Ore or Bars, or wear Cyan Vine armor"
+	Objectives: [
+		{
+			Description: "Find Cyan Vine Ore to help Georg maintain his prosthetic limb."
+		}
+	]
+}
+
+InnKeeper_Quest2: {
+	Dialogue: {
+		Objective0: "To be honest, many guests say the inn feels too stern. I'd like to brighten it up with some plants, but they only grow in Kelp Curtain. You're always helpful. Could you bring me some?"
+		Objective2: "Thank you so much. I'll put these plants to good use."
+	}
+	DisplayName: "Changing the Inn I"
+	Description: "Georg wants plants from Kelp Curtain to make his inn more welcoming."
+	Hint: "Complete Prosthetic Maintenance and enter Kelp Curtain"
+	Objectives: [
+		{
+			Description: "Ask Georg about his plans for the inn."
+		}
+		{
+			Description: "Bring Georg plants to decorate his inn. Jade Lake Red Algae grows in Death Jade Lake in Kelp Curtain."
+		}
+		{
+			Description: "Return to Georg to discuss his decorating plans."
+		}
+	]
+}
+
+Warden_Quest2: {
+	DisplayName: "Defend Yggdrasil Town II"
+	Description: "Umbrella Tail Thieves are causing trouble in town, and Howard needs your help again."
+	Hint: "Complete Defend Yggdrasil Town I"
+	Dialogue: {
+		Objective0: "Good work last time. But a gang of Umbrella Tail Thieves is causing trouble in town. I am afraid we need your help again."
+		Objective2: "The thieves are no longer causing trouble. Well done. Here is your payment."
+	}
+	Objectives: [
+		{
+			Description: "Howard seems troubled by the disturbances in town. Go and ask him about them."
+		}
+		{
+			Description: "Umbrella Tail Thieves are causing trouble again. Return to Yggdrasil Town at night and put a stop to it."
+			ObjectiveText: "Repel ten attacking Umbrella Tail Thieves."
+		}
+		{
+			Description: "The disturbance has been dealt with. Report back to Howard."
+		}
+	]
+}
+
+Warden_Quest3: {
+	DisplayName: "Defend Yggdrasil Town III"
+	Description: "The thieves have been dealt with, but Ancient Phantoms are disturbing the town once more."
+	Hint: "Complete Defend Yggdrasil Town II"
+	Dialogue: {
+		Objective0: "I heard you dealt with the thieves. Well done. But the peace did not last: spear-wielding and bow-wielding Ancient Phantoms have appeared. Go see what you can do."
+		Objective2: "I heard you dealt with the phantoms. Thank you. The townsfolk can finally breathe a little easier."
+	}
+	Objectives: [
+		{
+			Description: "Howard seems troubled by the disturbances in town. Go and ask him about them."
+		}
+		{
+			Description: "Spear-wielding and bow-wielding Ancient Phantoms threaten the town. Head to Yggdrasil Town at night and help Howard repel them."
+			ObjectiveText: "Repel four spear-wielding and four bow-wielding Ancient Phantoms."
+		}
+		{
+			Description: "The disturbance has been dealt with. Report back to Howard."
+		}
+	]
+}
+
+Warden_Quest4: {
+	DisplayName: "Defend Yggdrasil Town IV"
+	Description: "Blood Moon Cultists have appeared in town, and Howard fears for the residents."
+	Hint: "Complete Defend Yggdrasil Town III"
+	Dialogue: {
+		Objective0: "The trouble with the phantoms has settled down. But now Blood Moon Cultists are causing trouble in town. We cannot let that continue. Stop them!"
+		Objective2: "You stopped those cultists in time. On behalf of everyone in Yggdrasil Town, thank you."
+	}
+	Objectives: [
+		{
+			Description: "Howard seems troubled by the disturbances in town. Go and ask him about them."
+		}
+		{
+			Description: "Howard is worried about the Blood Moon Cultists. Head to Yggdrasil Town at night and stop them from causing more trouble."
+			ObjectiveText: "Repel three attacking Blood Moon Cultists."
+		}
+		{
+			Description: "The disturbance has been dealt with. Report back to Howard."
+		}
+	]
 }

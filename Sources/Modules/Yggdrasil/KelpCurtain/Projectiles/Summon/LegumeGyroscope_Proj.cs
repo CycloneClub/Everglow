@@ -134,7 +134,7 @@ public class LegumeGyroscope_Proj : GyroscopeProjectile
 		}
 		else
 		{
-			float targetRot = (1.5f - Power / 100f) * MathF.Sin((float)Main.time * 0.24f + Projectile.whoAmI);
+			float targetRot = (1.5f - Power / 100f) * MathF.Sin((float)Main.timeForVisualEffects * 0.24f + Projectile.whoAmI);
 			Projectile.rotation = targetRot * 0.1f + Projectile.rotation * 0.9f;
 		}
 	}
@@ -206,7 +206,7 @@ public class LegumeGyroscope_Proj : GyroscopeProjectile
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Texture2D texture = ModAsset.LegumeGyroscope_Proj.Value;
-		Texture2D textureBloom = ModAsset.LegumeGyroscope_bloom.Value;
+		Texture2D textureBloom = ModAsset.LegumeGyroscope_Bloom.Value;
 		var frame = new Rectangle(0, 28 * Projectile.frame, 38, 28);
 		if (Projectile.frame >= 6)
 		{

@@ -34,7 +34,7 @@ public class MeatLantern : ModItem
 			{
 				if (player.altFunctionUse != 2)
 				{
-					Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<MeatLantern_Proj>(), player.GetWeaponDamage(Item), Item.knockBack, player.whoAmI);
+					Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<MeatLantern_Proj>(), player.GetWeaponDamage(Item), player.GetWeaponKnockback(Item), player.whoAmI);
 				}
 				else// 右键
 				{

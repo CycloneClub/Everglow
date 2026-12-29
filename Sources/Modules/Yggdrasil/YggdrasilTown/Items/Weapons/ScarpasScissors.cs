@@ -10,8 +10,8 @@ public class ScarpasScissors : ModItem
 
 	public override void SetDefaults()
 	{
-		Item.width = 52;
-		Item.height = 52;
+		Item.width = 44;
+		Item.height = 44;
 
 		Item.DamageType = DamageClass.Melee;
 		Item.damage = 17;

@@ -62,7 +62,10 @@ public class MothBackground : ModSystem
 	private void TileLightScanner_GetTileLight(Terraria.Graphics.Light.On_TileLightScanner.orig_GetTileLight orig, Terraria.Graphics.Light.TileLightScanner self, int x, int y, out Vector3 outputColor)
 	{
 		orig(self, x, y, out outputColor);
-		outputColor += ambient;
+		if (BiomeActive())
+		{
+			outputColor += ambient;
+		}
 	}
 
 	public override void PostUpdateEverything()// 开启地下背景
@@ -138,7 +141,7 @@ public class MothBackground : ModSystem
 	/// <exception cref="Exception"> </exception>
 	public void GetGlowPos(string Shapepath)
 	{
-		var imageData = ImageReader.Read<SixLabors.ImageSharp.PixelFormats.Rgb24>("Everglow/Myth/TheFirefly/Backgrounds/" + Shapepath);
+		var imageData = ImageReader.Read("Everglow/Myth/TheFirefly/Backgrounds/" + Shapepath);
 		imageData.ProcessPixelRows(accessor =>
 		{
 			for (int y = 0; y < accessor.Height; y++)
@@ -163,7 +166,7 @@ public class MothBackground : ModSystem
 	/// <exception cref="Exception"> </exception>
 	public void GetGlowPosSec(string Shapepath)
 	{
-		var imageData = ImageReader.Read<SixLabors.ImageSharp.PixelFormats.Rgb24>("Everglow/Myth/TheFirefly/Backgrounds/" + Shapepath);
+		var imageData = ImageReader.Read("Everglow/Myth/TheFirefly/Backgrounds/" + Shapepath);
 		imageData.ProcessPixelRows(accessor =>
 		{
 			for (int y = 0; y < accessor.Height; y++)

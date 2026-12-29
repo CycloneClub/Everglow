@@ -13,7 +13,6 @@ public class BloodLightCrystal : ModTile
 
 	public override void SetStaticDefaults()
 	{
-		base.SetStaticDefaults();
 		TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
 		TileObjectData.newTile.HookPostPlaceMyPlayer = new PlacementHook(ModContent.GetInstance<BloodLightCrystalEntity>().Hook_AfterPlacement, -1, 0, false);
 		TileObjectData.addTile(Type);
@@ -93,10 +92,7 @@ public class BloodLightCrystal : ModTile
 		return base.PreDraw(i, j, spriteBatch);
 	}
 
-	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
-	{
-		// 待定
-	}
+	// 血光结晶被破坏时的效果待定。
 
 	public static void SummonDust(int i, int j)
 	{

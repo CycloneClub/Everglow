@@ -1,5 +1,3 @@
-using Terraria.DataStructures;
-
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs.Fevens;
 
 public class Fevens_DefenseEffect : ModProjectile
@@ -7,10 +5,6 @@ public class Fevens_DefenseEffect : ModProjectile
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.TownNPCProjectiles;
 
 	public override string Texture => ModAsset.Fevens_Wing_Mod;
-
-	public override void OnSpawn(IEntitySource source)
-	{
-	}
 
 	public override void SetDefaults()
 	{
@@ -25,17 +19,6 @@ public class Fevens_DefenseEffect : ModProjectile
 		Projectile.localNPCHitCooldown = 60;
 		Projectile.timeLeft = 120;
 		ProjectileID.Sets.PlayerHurtDamageIgnoresDifficultyScaling[Projectile.type] = true;
-	}
-
-	public override void AI()
-	{
-	}
-
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) => base.Colliding(projHitbox, targetHitbox);
-
-	public override void OnHitPlayer(Player target, Player.HurtInfo info)
-	{
-		base.OnHitPlayer(target, info);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

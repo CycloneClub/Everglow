@@ -1,3 +1,6 @@
+using Everglow.Commons.Utilities;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
 using Everglow.Commons.Coroutines;
 using Everglow.Commons.Templates.Enemies;
 using Everglow.Yggdrasil.Common;
@@ -10,9 +13,20 @@ namespace Everglow.Yggdrasil.YggdrasilTown.NPCs;
 
 public class CarapaceCaterpillar : Caterpillar
 {
+	protected override int BestiaryBodyStyle => 2;
+
+	public override void SetStaticDefaults()
+	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 3;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.34f, PortraitScale = 0.94f };
+	}
+
 	public override void SetDefaults()
 	{
 		base.SetDefaults();
+		SpawnModBiomes = [ModContent.GetInstance<TangledSubmineBiome>().Type, ModContent.GetInstance<JellyBallHotbedBiome>().Type];
+		Banner = Type;
+		BannerItem = ModContent.ItemType<CarapaceCaterpillarBanner>();
 		SegmentBehavioralSize = 16;
 		SegmentHitBoxSize = 30;
 		SegmentCount = 10;
@@ -97,18 +111,18 @@ public class CarapaceCaterpillar : Caterpillar
 		for (int j = 0; j < Segments.Count; j++)
 		{
 			Vector2 v0 = new Vector2(0, Main.rand.NextFloat(0, 6f)).RotatedByRandom(MathHelper.TwoPi);
-			int type = ModContent.Find<ModGore>("Everglow/CarapaceCaterpillar_gore2").Type;
+			int type = ModContent.Find<ModGore>("Everglow/CarapaceCaterpillar_Gore2").Type;
 			if (j == 0)
 			{
-				type = ModContent.Find<ModGore>("Everglow/CarapaceCaterpillar_gore0").Type;
+				type = ModContent.Find<ModGore>("Everglow/CarapaceCaterpillar_Gore0").Type;
 			}
 			if (j == 1)
 			{
-				type = ModContent.Find<ModGore>("Everglow/CarapaceCaterpillar_gore1").Type;
+				type = ModContent.Find<ModGore>("Everglow/CarapaceCaterpillar_Gore1").Type;
 			}
 			if (j == Segments.Count - 1)
 			{
-				type = ModContent.Find<ModGore>("Everglow/CarapaceCaterpillar_gore3").Type;
+				type = ModContent.Find<ModGore>("Everglow/CarapaceCaterpillar_Gore3").Type;
 			}
 			Gore.NewGore(NPC.GetSource_Death(), NPC.Center + Segments[j].SelfPosition, v0, type, NPC.scale);
 		}

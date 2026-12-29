@@ -1,3 +1,5 @@
+using Everglow.Commons.Mechanics.Quest.Core.Dialogue;
+using Terraria.ModLoader.IO;
 using Everglow.Commons.Mechanics.Quest.Core;
 using Everglow.Commons.Mechanics.Quest.PlayerSide.Abstractions;
 using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
@@ -5,7 +7,7 @@ using Everglow.Commons.UI.StringDrawerSystem.DrawerItems.ImageDrawers;
 
 namespace Everglow.Commons.Mechanics.Quest.PlayerSide.Objectives;
 
-public class GiveItemObjective : PlayerObjectiveBase
+public class GiveItemObjective : PlayerObjectiveBase, IQuestDialogueObjective
 {
 	public GiveItemObjective()
 	{
@@ -19,31 +21,19 @@ public class GiveItemObjective : PlayerObjectiveBase
 			: throw new InvalidDataException($"NPC type should more than 0.");
 	}
 
+	private bool dialogueSubmitted;
+
+	public ObjectiveDialogue Dialogue { get; set; }
+
 	public int NPCType { get; set; }
-
-	public string StartText => GetText("StartText");
-
-	public string EndText => GetText("EndText");
 
 	public List<int> ItemTypes { get; private set; } = [];
 
 	public int ItemCount { get; private set; }
 
-	public override float Progress => GetInventoryProgress(Main.LocalPlayer.inventory);
+	public override float Progress => dialogueSubmitted ? 1f : GetInventoryProgress(Main.LocalPlayer.inventory);
 
-	public bool IsTalkingToNPC => NPCType == NPCID.None || (NPCType > NPCID.None && Main.LocalPlayer.talkNPC >= NPCID.None && Main.npc[Main.LocalPlayer.talkNPC].type == NPCType);
-
-	public override bool CheckCompletion() => IsTalkingToNPC && GetInventoryProgress(Main.LocalPlayer.inventory) >= 1f;
-
-	public override void Update()
-	{
-		base.Update();
-
-		if (IsTalkingToNPC && !string.IsNullOrEmpty(StartText))
-		{
-			Main.npcChatText = StartText;
-		}
-	}
+	public override bool CheckCompletion() => dialogueSubmitted;
 
 	/// <summary>
 	/// Remove required items from player inventory.
@@ -71,47 +61,74 @@ public class GiveItemObjective : PlayerObjectiveBase
 		}
 	}
 
-	public override void Complete()
+	public virtual string GetChat()
 	{
-		// Make sure the items can only be removed once.
-		if (!Completed)
-		{
-			RemoveItem(Main.LocalPlayer.inventory);
-		}
-
-		if (IsTalkingToNPC && !string.IsNullOrEmpty(EndText))
-		{
-			Main.npcChatText = EndText;
-		}
-
-		base.Complete();
+		string items = ItemTypes.Count > 1
+			? string.Join(QuestText.Get("Common.ListSeparator"), ItemTypes.Select(type => QuestText.ItemTag(type)))
+			: QuestText.ItemTag(ItemTypes[0], ItemCount);
+		string progress = $"({Main.LocalPlayer.inventory.Where(i => ItemTypes.Contains(i.type)).Sum(i => i.stack)}/{ItemCount})";
+		return QuestText.Get(
+			ItemTypes.Count > 1 ? "Objectives.GiveAny" : "Objectives.Give",
+			Lang.GetNPCNameValue(NPCType), items, ItemCount, progress);
 	}
 
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup)
+	public bool TrySubmitObjective(Player player)
 	{
-		var npc = new NPC();
-		npc.SetDefaults(NPCType);
-		iconGroup.Add(NPCQuestIcon.Create(NPCType, npc.TypeName));
+		if (!CanProgress || !QuestChat.CanSubmitObjective(player, NPCType))
+		{
+			return false;
+		}
+		if (!dialogueSubmitted)
+		{
+			if (GetInventoryProgress(player.inventory) < 1f)
+			{
+				return false;
+			}
+			RemoveItem(player.inventory);
+			dialogueSubmitted = true;
+		}
+		return true;
+	}
+
+	public override void ResetProgress()
+	{
+		base.ResetProgress();
+		dialogueSubmitted = false;
+	}
+
+	public override void SaveData(TagCompound tag)
+	{
+		base.SaveData(tag);
+		tag["DialogueSubmitted"] = dialogueSubmitted;
+	}
+
+	public override void LoadData(TagCompound tag)
+	{
+		base.LoadData(tag);
+		dialogueSubmitted = tag.GetBool("DialogueSubmitted");
+	}
+
+	public override IEnumerable<QuestIconBase> GetObjectiveIcons()
+	{
+		yield return NPCQuestIcon.Create(NPCType);
 
 		foreach (var item in ItemTypes)
 		{
-			iconGroup.Add(ItemQuestIcon.Create(item, new Item(item).Name));
+			yield return ItemQuestIcon.Create(item);
 		}
 	}
 
 	public override string GetObjectiveText()
 	{
-		var npc = new NPC();
-		npc.SetDefaults(NPCType);
-
+		var npcName = QuestText.NPCTypeName(NPCType);
 		var progress = $"({Main.LocalPlayer.inventory.Where(i => ItemTypes.Contains(i.type)).Sum(i => i.stack)}/{ItemCount})";
 		if (ItemTypes.Count > 1)
 		{
 			var itemString = string.Join(' ', ItemTypes.ConvertAll(i => ItemDrawer.Create(i)));
-			return QuestText.Get("Objectives.GiveAny", npc.TypeName, itemString, ItemCount, progress);
+			return QuestText.Get("Objectives.GiveAny", npcName, itemString, ItemCount, progress);
 		}
 
-		return QuestText.Get("Objectives.Give", npc.TypeName, ItemDrawer.Create(ItemTypes.First()), ItemCount, progress);
+		return QuestText.Get("Objectives.GiveItem", npcName, ItemDrawer.Create(ItemTypes.First(), ItemCount), progress);
 	}
 
 	private float GetInventoryProgress(IEnumerable<Item> inventory) => Math.Clamp(inventory.Where(x => ItemTypes.Contains(x.type)).Sum(x => x.stack) / (float)ItemCount, 0f, 1f);

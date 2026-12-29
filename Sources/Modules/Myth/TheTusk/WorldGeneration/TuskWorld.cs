@@ -12,8 +12,6 @@ internal class TuskWorld : Subworld
 
 	public override bool NormalUpdates => true;
 
-	public override bool ShouldSave => false;
-
 	public override List<GenPass> Tasks => new List<GenPass>()
 	{
 		new TuskGen.SubWorldTuskLandGenPass(),
@@ -34,7 +32,7 @@ internal class TuskWorld : Subworld
 	public override void OnLoad()
 	{
 		Main.worldSurface = 250;
-		Main.rockLayer = 300;
+		Main.rockLayer = Main.maxTilesY - 42;
 		GenVars.waterLine = 260;
 	}
 }

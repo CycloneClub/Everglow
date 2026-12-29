@@ -38,8 +38,6 @@ public class CurrentEnergyTube : ModTile, ISceneTile
 		AddMapEntry(new Color(240, 115, 0));
 	}
 
-	public override void NearbyEffects(int i, int j, bool closer) => base.NearbyEffects(i, j, closer);
-
 	public override bool CanExplode(int i, int j) => false;
 
 	public override bool CanKillTile(int i, int j, ref bool blockDamaged) => false;

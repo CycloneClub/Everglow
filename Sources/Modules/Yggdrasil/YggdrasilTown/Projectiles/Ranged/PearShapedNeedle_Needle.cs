@@ -110,10 +110,6 @@ public class PearShapedNeedle_Needle : ModProjectile
 		}
 	}
 
-	public override void AI() => base.AI();
-
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) => base.Colliding(projHitbox, targetHitbox);
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		return false;

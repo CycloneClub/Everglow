@@ -32,7 +32,7 @@ public class NewWaterBolt : TrailingProjectile
 		TrailWidth = 30f;
 		SelfLuminous = true;
 		TrailTexture = Commons.ModAsset.Trail_5.Value;
-		TrailTextureBlack = Commons.ModAsset.Trail_5_black.Value;
+		TrailTextureBlack = Commons.ModAsset.Trail_5_Black.Value;
 	}
 
 	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
@@ -69,8 +69,6 @@ public class NewWaterBolt : TrailingProjectile
 		}
 	}
 
-	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0) => base.GetTrailColor(style, worldPos, index, ref factor, extraValue0, extraValue1);
-
 	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue)
 	{
 		float x = factor - timeValue * 0.2f;
@@ -93,7 +91,7 @@ public class NewWaterBolt : TrailingProjectile
 		for (int i = 0; i < 4; ++i)
 		{
 			float factor = i / 3f;
-			float timeValue = -(float)Main.time * 0.06f;
+			float timeValue = -(float)Main.timeForVisualEffects * 0.06f;
 
 			Vector2 normalizedVel = Vector2.Normalize(Projectile.velocity);
 			Vector2 drawPos = Projectile.Center + normalizedVel * 20f * (i - 2.4f);

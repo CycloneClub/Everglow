@@ -6,11 +6,6 @@ public class MeleeHit2 : ModProjectile
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MeleeProjectiles;
 
-	public override void SetStaticDefaults()
-	{
-		// DisplayName.SetDefault("Null");
-	}
-
 	public override void SetDefaults()
 	{
 		Projectile.width = 40;
@@ -25,9 +20,5 @@ public class MeleeHit2 : ModProjectile
 		Projectile.alpha = 0;
 		Projectile.penetrate = 1;
 		Projectile.scale = 1;
-	}
-
-	public override void AI()
-	{
 	}
 }

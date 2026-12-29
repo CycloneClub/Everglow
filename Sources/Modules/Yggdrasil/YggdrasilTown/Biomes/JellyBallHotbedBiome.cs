@@ -1,4 +1,6 @@
 using Everglow.Yggdrasil.Common;
+using Everglow.Yggdrasil.YggdrasilTown.Dusts;
+using Spine;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Biomes;
 
@@ -12,16 +14,11 @@ public class JellyBallHotbedBiome : ModBiome
 
 	public override string BackgroundPath => ModAsset.YggdrasilTown_MapBackground_Mod;
 
+	public override Color? BackgroundColor => new Color(166, 222, 255);
+
 	public override string MapBackground => ModAsset.YggdrasilTown_MapBackground_Mod;
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<Water.YggdrasilTownWaterStyle>();
-
-	public override Color? BackgroundColor => base.BackgroundColor;
-
-	public override void Load()
-	{
-		base.Load();
-	}
 
 	public override bool IsBiomeActive(Player player)
 	{
@@ -30,6 +27,15 @@ public class JellyBallHotbedBiome : ModBiome
 
 	public override void OnInBiome(Player player)
 	{
-		base.OnInBiome(player);
+		if (Main.rand.NextBool(10))
+		{
+			Dust d = Dust.NewDustDirect(Main.screenPosition, Main.screenWidth, Main.screenHeight, ModContent.DustType<TinyJellyball>());
+			if (Collision.IsWorldPointSolid(d.position))
+			{
+				d.active = false;
+			}
+			d.alpha = 255;
+			d.scale = Main.rand.NextFloat(1.5f, 3f);
+		}
 	}
 }

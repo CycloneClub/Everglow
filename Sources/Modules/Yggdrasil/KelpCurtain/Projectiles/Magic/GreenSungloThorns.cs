@@ -258,7 +258,6 @@ internal class GreenSungloThorns : ModProjectile
 		var thorn2 = new List<Vertex2D>();
 		thorn1.Clear();
 		thorn2.Clear();
-		Main.NewText(t);
 
 		for (float i = 0; i <= t; i++)
 		{

@@ -34,7 +34,6 @@ public class FurnaceLavaLamp_V : ModTile
 		r = 1f;
 		g = 0.5f;
 		b = 0.1f;
-		base.ModifyLight(i, j, ref r, ref g, ref b);
 	}
 
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)

@@ -8,19 +8,10 @@ public class Freeze : ModBuff
 		Main.pvpBuff[Type] = true;
 		Main.buffNoSave[Type] = true;
 	}
-
-	public override void Update(NPC npc, ref int buffIndex)
-	{
-		base.Update(npc, ref buffIndex);
-	}
 }
 
 public class FrozenNPC : GlobalNPC
 {
-	public override void UpdateLifeRegen(NPC npc, ref int damage)
-	{
-	}
-
 	public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		if (npc.HasBuff(ModContent.BuffType<Freeze>()))
@@ -44,7 +35,6 @@ public class FrozenNPC : GlobalNPC
 			spriteBatch.End();
 			spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 		}
-		base.PostDraw(npc, spriteBatch, screenPos, drawColor);
 	}
 
 	public override void FindFrame(NPC npc, int frameHeight)
@@ -53,7 +43,6 @@ public class FrozenNPC : GlobalNPC
 		{
 			npc.frameCounter = 0;
 		}
-		base.FindFrame(npc, frameHeight);
 	}
 
 	public override bool PreAI(NPC npc)
@@ -74,11 +63,6 @@ public class FrozenNPC : GlobalNPC
 		if (npc.HasBuff(ModContent.BuffType<Freeze>()))
 		{
 			npc.velocity *= 0;
-			return;
-		}
-		else
-		{
-			base.AI(npc);
 		}
 	}
 }

@@ -6,15 +6,9 @@ public class OsmoticPressureMonitor : ModItem
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.Accessories;
 
-	public override void SetStaticDefaults()
-	{
-		// DisplayName.SetDefault("渗透压检测仪");
-		// Tooltip.SetDefault("显示渴觉状态");
-	}
-
 	public override void SetDefaults()
 	{
-		Item.value = Item.buyPrice(50000);
+		Item.value = Item.buyPrice(gold: 5);
 		Item.rare = ItemRarityID.Green;
 		Item.accessory = true;
 	}

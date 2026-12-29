@@ -35,6 +35,5 @@ public class FurnaceLavaband : ModTile
 		r = 0.4f;
 		g = 0.07f;
 		b = 0.01f;
-		base.ModifyLight(i, j, ref r, ref g, ref b);
 	}
 }

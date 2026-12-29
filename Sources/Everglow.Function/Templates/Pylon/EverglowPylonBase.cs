@@ -20,7 +20,7 @@ public abstract class EverglowPylonBase<T> : ModPylon
 
 	public virtual int CrystalFrameHeight => 64;
 
-	public virtual string MapEntryNameKey => null;
+	public virtual string MapEntryNameKey => CreateMapEntryName().Key;
 
 	public virtual int DropItemType => 0;
 
@@ -82,7 +82,7 @@ public abstract class EverglowPylonBase<T> : ModPylon
 	public override void DrawMapIcon(ref MapOverlayDrawContext context, ref string mouseOverText, TeleportPylonInfo pylonInfo, bool isNearPylon, Color drawColor, float deselectedScale, float selectedScale)
 	{
 		bool mouseOver = DefaultDrawMapIcon(ref context, MapIcon, pylonInfo.PositionInTiles.ToVector2() + new Vector2(1.5f, 2f), drawColor, deselectedScale, selectedScale);
-		DefaultMapClickHandle(mouseOver, pylonInfo, $"Mods.Everglow.ItemName.{GetType().Name}Item", ref mouseOverText);
+		DefaultMapClickHandle(mouseOver, pylonInfo, MapEntryNameKey, ref mouseOverText);
 	}
 
 	/// <summary>

@@ -9,20 +9,6 @@ public class FurnacePlayer : ModPlayer
 
 	public List<bool> ReceivedReward = new List<bool> { false, false, false, false, false, false, false, false, false, false, false, false, false, false };
 
-	public override void Load()
-	{
-		base.Load();
-	}
-
-	public override void SyncPlayer(int toWho, int fromWho, bool newPlayer)
-	{
-		// ModPacket packet = Mod.GetPacket();
-		// packet.Write(MessageID.PlayerLifeMana);
-		// packet.Write((byte)Player.whoAmI);
-		// packet.Write((byte)TotalFurnaceScore);
-		// packet.Send(toWho, fromWho);
-	}
-
 	// Called in ExampleMod.Networking.cs
 	public void ReceivePlayerSync(BinaryReader reader)
 	{

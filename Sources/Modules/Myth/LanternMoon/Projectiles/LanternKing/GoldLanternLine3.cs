@@ -19,7 +19,7 @@ public class GoldLanternLine3 : TrailingProjectile
 		TrailBackgroundDarkness = 0.1f;
 		SelfLuminous = true;
 		TrailTexture = Commons.ModAsset.Trail.Value;
-		TrailTextureBlack = Commons.ModAsset.Trail_black.Value;
+		TrailTextureBlack = Commons.ModAsset.Trail_Black.Value;
 		TrailShader = Commons.ModAsset.Trailing.Value;
 		Projectile.timeLeft = 300;
 		Projectile.hostile = true;
@@ -31,11 +31,6 @@ public class GoldLanternLine3 : TrailingProjectile
 		Lighting.AddLight(Projectile.Center, new Vector3(1f, 1f, 0) * TrailWidth / 7f);
 	}
 
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return base.PreDraw(ref lightColor);
-	}
-
 	public override void DrawSelf()
 	{
 		Texture2D star = Commons.ModAsset.StarSlash.Value;
@@ -44,7 +39,7 @@ public class GoldLanternLine3 : TrailingProjectile
 		{
 			width *= Projectile.timeLeft / 150f;
 		}
-		width *= 1 + (MathF.Sin((float)Main.time * 0.23f + Projectile.whoAmI) + 0.5f) * 0.7f;
+		width *= 1 + (MathF.Sin((float)Main.timeForVisualEffects * 0.23f + Projectile.whoAmI) + 0.5f) * 0.7f;
 		Main.spriteBatch.Draw(star, Projectile.Center - Main.screenPosition, null, new Color(1f, 0.75f, 0, 0), MathHelper.PiOver2, star.Size() / 2f, new Vector2(width / 3.5f, 0.5f), SpriteEffects.None, 0);
 		Main.spriteBatch.Draw(star, Projectile.Center - Main.screenPosition, null, new Color(1f, 0.75f, 0, 0), 0, star.Size() / 2f, new Vector2(width / 3.5f, 0.5f), SpriteEffects.None, 0);
 
@@ -54,10 +49,6 @@ public class GoldLanternLine3 : TrailingProjectile
 		Texture2D spot = Commons.ModAsset.LightPoint2.Value;
 		Main.spriteBatch.Draw(spot, Projectile.Center - Main.screenPosition, null, new Color(1f, 1f, 0.7f, 0), (float)Main.timeForVisualEffects * 0.04f, spot.Size() / 2f, width, SpriteEffects.None, 0);
 	}
-
-	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0) => base.GetTrailColor(style, worldPos, index, ref factor, extraValue0, extraValue1);
-
-	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue) => base.ModifyTrailTextureCoordinate(factor, timeValue, phase, widthValue);
 
 	public override void DestroyEntityEffect()
 	{

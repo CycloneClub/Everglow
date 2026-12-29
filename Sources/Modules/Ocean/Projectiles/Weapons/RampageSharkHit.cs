@@ -8,7 +8,7 @@ public class RampageSharkHit : ModProjectile, IWarpProjectile, IBloomProjectile
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.RangedProjectiles;
 
-	public override string Texture => ModAsset.RampageShark_gun_Mod;
+	public override string Texture => ModAsset.RampageShark_Gun_Mod;
 
 	public override void SetDefaults()
 	{
@@ -21,10 +21,6 @@ public class RampageSharkHit : ModProjectile, IWarpProjectile, IBloomProjectile
 		Projectile.timeLeft = 200;
 		Projectile.tileCollide = false;
 		Projectile.extraUpdates = 24;
-	}
-
-	public override void AI()
-	{
 	}
 
 	private static void DrawWarpTexCircle_VFXBatch(VFXBatch spriteBatch, float radious, float width, Color color, Vector2 center, Texture2D tex, double addRot = 0)

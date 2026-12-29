@@ -11,16 +11,4 @@ public class YggdrasilElevator : ElevatorBase
 		base.SetDefaults();
 		LightSourceRelativePos = new Vector2(10, -57);
 	}
-
-	public override int ElevatorCableJointOffset => 125;
-
-	public override void DrawAuxiliaryStructure(Color lightColor)
-	{
-		base.DrawAuxiliaryStructure(lightColor);
-	}
-
-	public override bool PreDrawElevatorCable(Color lightColor)
-	{
-		return true;
-	}
 }

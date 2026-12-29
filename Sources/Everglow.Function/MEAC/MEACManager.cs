@@ -18,14 +18,6 @@ internal class MEACManager : ILoadable
 			hookManager.AddHook(CodeLayer.ResolutionChanged, Main_OnResolutionChanged);
 			hookManager.AddHook(CodeLayer.PreDrawFilter, FilterManager_EndCapture);
 			screenWarp = ModAsset.ScreenWarp.Value;
-			ModIns.OnUnload += () =>
-			{
-				Ins.MainThread.AddTask(() =>
-				{
-					bloomTarget1?.Dispose();
-					bloomTarget2?.Dispose();
-				});
-			};
 		}
 	}
 
@@ -210,7 +202,7 @@ internal class MEACManager : ILoadable
 						break;
 					}
 				}
-				if (proj.ModProjectile is IWarpProjectile_warpStyle2)
+				if (proj.ModProjectile is IWarpProjectile_WarpStyle2)
 				{
 					if (result == WarpStyle.None)
 					{
@@ -256,7 +248,7 @@ internal class MEACManager : ILoadable
 		{
 			if (proj.active)
 			{
-				if (proj.ModProjectile is IWarpProjectile_warpStyle2 modProj2)
+				if (proj.ModProjectile is IWarpProjectile_WarpStyle2 modProj2)
 				{
 					modProj2.DrawWarp(Ins.Batch);
 				}
@@ -280,5 +272,13 @@ internal class MEACManager : ILoadable
 
 	public void Unload()
 	{
+		if (!Main.dedServ)
+		{
+			Main.QueueMainThreadAction(() =>
+			{
+				bloomTarget1?.Dispose();
+				bloomTarget2?.Dispose();
+			});
+		}
 	}
 }

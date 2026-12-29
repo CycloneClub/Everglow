@@ -45,6 +45,5 @@ public class MothScaleDust : ModItem
 			}
 		}
 		Item.oldVelocity = Item.velocity;
-		base.Update(ref gravity, ref maxFallSpeed);
 	}
 }

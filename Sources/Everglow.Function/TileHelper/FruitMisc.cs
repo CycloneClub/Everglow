@@ -18,11 +18,6 @@ public class ShakeTreeTweak
 			}
 			return base.CanUseItem(player);
 		}
-
-		public override bool? UseItem(Player player)
-		{
-			return base.UseItem(player);
-		}
 	}
 
 	private class ShakeTreeItem : GlobalItem

@@ -6,7 +6,7 @@ public class DivineAscend : MeleeItem_3D
 {
 	public override void SetCustomDefaults()
 	{
-		Item.damage = 24;
+		Item.damage = 48;
 		Item.useTime = Item.useAnimation = 26;
 		Item.knockBack = 3;
 		Item.width = 84;

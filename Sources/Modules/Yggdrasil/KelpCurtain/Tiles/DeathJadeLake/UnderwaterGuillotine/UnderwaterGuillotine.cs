@@ -54,13 +54,12 @@ public class UnderwaterGuillotine : ShapeDataTile
 				}
 			}
 		}
-		var projectile = Projectile.NewProjectileDirect(WorldGen.GetProjectileSource_PlayerOrWires(i, j, true, Main.LocalPlayer), (topLeft + new Point(4, 0)).ToWorldCoordinates(), Vector2.zeroVector, ModContent.ProjectileType<UnderwaterGuillotine_Projectile>(), 1000, 5, Main.maxPlayers);
+		var projectile = Projectile.NewProjectileDirect(WorldGen.GetProjectileSource_PlayerOrWires(i, j, true, Main.LocalPlayer), (topLeft + new Point(4, 0)).ToWorldCoordinates(), Vector2.zeroVector, ModContent.ProjectileType<UnderwaterGuillotine_Projectile>(), 1000, 5, -1);
 		UnderwaterGuillotine_Projectile uGP0 = projectile.ModProjectile as UnderwaterGuillotine_Projectile;
 		if (uGP0 != null)
 		{
 			uGP0.TileTopLeft = topLeft;
 		}
-		base.HitWire(i, j);
 	}
 
 	public override void PlaceOriginAtTopLeft(int x, int y)
@@ -97,6 +96,5 @@ public class UnderwaterGuillotine : ShapeDataTile
 		}
 		Texture2D tex = ModAsset.UnderwaterGuillotine.Value;
 		spriteBatch.Draw(tex, new Point(i, j).ToWorldCoordinates() - Main.screenPosition + zero, new Rectangle(tile.TileFrameX, tile.TileFrameY, 16, 16), Lighting.GetColor(i, j), 0, new Vector2(8), 1f, SpriteEffects.None, 0);
-		base.PostDraw(i, j, spriteBatch);
 	}
 }

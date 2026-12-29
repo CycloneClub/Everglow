@@ -47,11 +47,6 @@ public class ToothKnife : MeleeProj, IWarpProjectile
 		Projectile.NewProjectile(Projectile.GetSource_OnHit(target), target.Center - v * 3, v, ModContent.ProjectileType<TuskSlash>(), Projectile.damage / 4, Projectile.knockBack, player.whoAmI, Main.rand.NextFloat(-0.05f, 0.05f));
 	}
 
-	public override string TrailShapeTex()
-	{
-		return Commons.ModAsset.Melee_Mod;
-	}
-
 	public override string TrailColorTex()
 	{
 		return ModAsset.Tusk_Knife_Melee_Color_Mod;
@@ -385,17 +380,12 @@ public class ToothKnife : MeleeProj, IWarpProjectile
 
 		Effect MeleeTrail = Commons.ModAsset.MeleeTrail.Value;
 		MeleeTrail.Parameters["uTransform"].SetValue(model * projection);
-		Main.graphics.GraphicsDevice.Textures[0] = ModAsset.Wave_slash.Value;
+		Main.graphics.GraphicsDevice.Textures[0] = ModAsset.Wave_Slash.Value;
 		MeleeTrail.Parameters["tex1"].SetValue(ModContent.Request<Texture2D>(TrailColorTex(), ReLogic.Content.AssetRequestMode.ImmediateLoad).Value);
 		MeleeTrail.CurrentTechnique.Passes["ArcBladeAffectByEnvironmentLight"].Apply();
 
 		Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars.ToArray(), 0, bars.Count - 2);
 		Main.spriteBatch.End();
 		Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-	}
-
-	public override void DrawWarp(VFXBatch spriteBatch)
-	{
-		base.DrawWarp(spriteBatch);
 	}
 }

@@ -53,31 +53,6 @@ DragonScaleHammer: {
 	Tooltip: ""
 }
 
-ExampleBackgroundTool: {
-	DisplayName: Example Background Tool
-	Tooltip: ""
-}
-
-ExampleRopeItem: {
-	DisplayName: Example Rope Item
-	Tooltip: ""
-}
-
-ExampleTrailingProjectile_Emit: {
-	DisplayName: Example Trailing Projectile_ Emit
-	Tooltip: ""
-}
-
-ExampleUndergroundBackgroundTool: {
-	DisplayName: Example Underground Background Tool
-	Tooltip: ""
-}
-
-ExampleVirtualWallLightBlocker: {
-	DisplayName: Example Virtual Wall Light Blocker
-	Tooltip: ""
-}
-
 FireflyImpression: {
 	DisplayName: Firefly Impression
 	Tooltip: ""
@@ -122,6 +97,11 @@ HarvestingClaw: {
 	Tooltip: ""
 }
 
+JellyBallNutritionBucket: {
+	DisplayName: Jelly Ball Nutrient Solution Bucket
+	Tooltip: ""
+}
+
 LampWoodHammer: {
 	DisplayName: Lampwood Hammer
 	Tooltip: "'The first light to guide your way here'"
@@ -132,8 +112,8 @@ MiningPowerPickaxe: {
 	Tooltip: ""
 }
 
-NormalCableCar_item: {
-	DisplayName: Normal Cable Car_item
+NormalCableCar_Item: {
+	DisplayName: Normal Cable Car
 	Tooltip: ""
 }
 
@@ -181,16 +161,6 @@ ScreenPositionPrintItem: {
 	Tooltip: ""
 }
 
-SoundIDPlayItem: {
-	DisplayName: Sound I D Play Item
-	Tooltip: ""
-}
-
-TestOpenQuestPanelWithSelectQuestItem: {
-	DisplayName: Test Open Quest Panel With Select Quest Item
-	Tooltip: ""
-}
-
 TileDataReader: {
 	DisplayName: Tile Data Reader
 	Tooltip: ""
@@ -221,6 +191,11 @@ UnderWaterDungeon: {
 	Tooltip: ""
 }
 
+UnderwaterFlareLauncher: {
+	DisplayName: Underwater Flare Launcher
+	Tooltip: ""
+}
+
 VFXGenerator: {
 	DisplayName: V F X Generator
 	Tooltip: ""
@@ -237,7 +212,7 @@ YggdrasilImpression: {
 }
 
 YggdrasilTown_TradeUnionGate: {
-	DisplayName: Yggdrasil Town_ Trade Union Gate
+	DisplayName: Yggdrasil Town Guild Gate
 	Tooltip: ""
 }
 
@@ -256,6 +231,11 @@ EldamberPickaxe: {
 	Tooltip: ""
 }
 
+TwilightCrystalPickaxe: {
+	DisplayName: Twilight Crystal Pickaxe
+	Tooltip: ""
+}
+
 MiningPowerPickaxe_2: {
 	DisplayName: Mining Power Pickaxe Mk II
 	Tooltip: Hold right-click to charge; mining consumes charge to mine connected ore
@@ -264,4 +244,39 @@ MiningPowerPickaxe_2: {
 MiningPowerPickaxe_3: {
 	DisplayName: Mining Power Pickaxe Mk III
 	Tooltip: Hold right-click to charge; mining consumes charge to mine connected ore
+}
+
+ElectroProbe: {
+	DisplayName: Electro Probe
+	Tooltip: ""
+}
+
+SkeletonSight: {
+	DisplayName: Skeleton Sight
+	Tooltip: ""
+}
+
+FurnaceScoreClear: {
+	DisplayName: Furnace Score Clear
+	Tooltip: ""
+}
+
+MetroHelper: {
+	DisplayName: Metro Helper
+	Tooltip: ""
+}
+
+SightOfTile: {
+	DisplayName: Sight Of Tile
+	Tooltip:
+		'''
+		A tool for developers and builders to edit tile maps
+		Includes an editor with built-in guidance
+		Warning: Do not use it to cut out chests
+		'''
+}
+
+VineRepairWand: {
+	DisplayName: Vine Repair Wand
+	Tooltip: ""
 }

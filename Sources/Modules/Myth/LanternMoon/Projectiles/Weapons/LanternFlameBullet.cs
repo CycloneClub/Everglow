@@ -6,6 +6,7 @@ public class LanternFlameBullet : ModProjectile
 
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = DamageClass.Ranged;
 		Projectile.timeLeft = 3600;
 		Projectile.width = 10;
 		Projectile.height = 10;
@@ -33,18 +34,19 @@ public class LanternFlameBullet : ModProjectile
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		target.AddBuff(BuffID.OnFire3, 300);
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public override void OnKill(int timeLeft)
 	{
-		base.OnKill(timeLeft);
-		Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<Lantern_ExplosionEffect>(), Projectile.damage, 2, Projectile.owner, 3);
+		if (Projectile.owner == Main.myPlayer)
+		{
+			Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<LanternFlameBullet_Explosion>(), Projectile.damage, 2, Projectile.owner, 3);
+		}
 	}
 
 	public override bool PreDraw(ref Color lightColor)
 	{
-		Texture2D black = ModAsset.LanternBullet_black.Value;
+		Texture2D black = ModAsset.LanternBullet_Black.Value;
 		Texture2D bullet = ModContent.Request<Texture2D>(Texture).Value;
 
 		Main.EntitySpriteDraw(black, Projectile.Center - Main.screenPosition, null, Color.White * 0.5f, Projectile.rotation, black.Size() * 0.5f, 1f, SpriteEffects.None, 0);

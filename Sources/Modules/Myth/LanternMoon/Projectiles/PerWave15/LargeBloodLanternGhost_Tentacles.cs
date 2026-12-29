@@ -185,7 +185,6 @@ public class LargeBloodLanternGhost_Tentacles : ModProjectile
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCs.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public override bool PreDraw(ref Color lightColor)
@@ -213,7 +212,7 @@ public class LargeBloodLanternGhost_Tentacles : ModProjectile
 							float value = timeValue * MathF.Sin(j * 0.75f) * (5f / (j + 5f));
 							if (ent.Timer < StretchTime * 1.5)
 							{
-								value *= MathF.Sin((float)Main.time * 0.12f);
+								value *= MathF.Sin((float)Main.timeForVisualEffects * 0.12f);
 							}
 							joint2[j] += dir * value;
 						}

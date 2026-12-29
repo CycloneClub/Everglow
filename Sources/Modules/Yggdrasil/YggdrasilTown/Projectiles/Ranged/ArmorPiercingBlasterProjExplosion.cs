@@ -138,10 +138,7 @@ public class ArmorPiercingBlasterProjExplosion : ModProjectile, IWarpProjectile
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{
 		target.AddBuff(ModContent.BuffType<Armor15Cracked>(), 600);
-		base.OnHitNPC(target, hit, damageDone);
 	}
-
-	public override void OnKill(int timeLeft) => base.OnKill(timeLeft);
 
 	public override bool PreDraw(ref Color lightColor)
 	{

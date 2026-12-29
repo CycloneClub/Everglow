@@ -1,38 +1,247 @@
 AdvancedMirror: {
-	Name: Advanced Mirror Wall Demo
-	Tooltip: "Tintable translucent mirror reflecting tiles, players, NPCs and dropped items\nHold to tune; ordinary mirrors do not flip by default\nRequires Color/White lighting; settings affect only this client"
+	Name: "Advanced Mirror Wall Demo"
+	Tooltip:
+		'''
+		Tintable translucent mirror reflecting tiles, players, NPCs and dropped items
+		Hold to tune; ordinary mirrors do not flip by default
+		Requires Color/White lighting; settings affect only this client
+		'''
 	Panel: {
-		Title: Advanced mirror — drag to move
-		OffsetX: X offset
-		OffsetY: Y offset
-		Scale: Scale
-		Blur: Blur spacing
-		Sigma: Gaussian sigma
-		NormalPattern: Funhouse (click to cycle)
-		PatternWave: Original ripples
-		PatternHorizontalWave: Wide / narrow
-		PatternVerticalWave: Tall / short
-		PatternBulge: Bulge
-		PatternPinch: Pinch
-		PatternTwist: Swirl
-		NormalStrength: Normal strength
-		NormalPeriod: Normal period
-		Pitch: Pitch (degrees)
-		Yaw: Yaw (degrees)
-		Roll: Roll (degrees)
-		Distance: Perspective depth
-		SurfaceRed: Surface R
-		SurfaceGreen: Surface G
-		SurfaceBlue: Surface B
-		SurfaceOpacity: Surface opacity
-		ReflectionRed: Reflection R
-		ReflectionGreen: Reflection G
-		ReflectionBlue: Reflection B
-		ReflectionOpacity: Reflection strength
-		Flip: Flip entire foreground
-		On: On
-		Off: Off
-		Reset: Reset
-		ScrollHint: Scroll here for more parameters
+		Title: "Advanced mirror — drag to move"
+		OffsetX: "X offset"
+		OffsetY: "Y offset"
+		Scale: "Scale"
+		Blur: "Blur spacing"
+		Sigma: "Gaussian sigma"
+		NormalPattern: "Funhouse (click to cycle)"
+		PatternWave: "Original ripples"
+		PatternHorizontalWave: "Wide / narrow"
+		PatternVerticalWave: "Tall / short"
+		PatternBulge: "Bulge"
+		PatternPinch: "Pinch"
+		PatternTwist: "Swirl"
+		NormalStrength: "Normal strength"
+		NormalPeriod: "Normal period"
+		Pitch: "Pitch (degrees)"
+		Yaw: "Yaw (degrees)"
+		Roll: "Roll (degrees)"
+		Distance: "Perspective depth"
+		SurfaceRed: "Surface R"
+		SurfaceGreen: "Surface G"
+		SurfaceBlue: "Surface B"
+		SurfaceOpacity: "Surface opacity"
+		ReflectionOpacity: "Reflection strength"
+		Flip: "Flip entire foreground"
+		On: "On"
+		Off: "Off"
+		Reset: "Reset"
+		ScrollHint: "Scroll here for more parameters"
 	}
 }
+
+ExampleDialogueQuest: {
+	Dialogue: {
+		Intro: "This conversation is defined directly in the quest objective chain."
+		Request: "Please bring ten Dirt Blocks, then press Deliver when ready."
+		Accept: "Accept"
+		Accepted: "Thank you. Open Quest again when you are ready to deliver."
+		Deliver: "Deliver"
+		Missing: "You need more Dirt Blocks. Confirm again when you are ready."
+		Thanks: "Received! Here is a Silver Coin for your help."
+		Goodbye: "The objective has completed, but this reply stays until you finish reading."
+	}
+}
+
+TestExplore: {
+	Objectives: [
+		{
+			ObjectiveText: "Explore the Jungle"
+		}
+	]
+}
+
+TestReach: {
+	Objectives: [
+		{
+			ObjectiveText: "Reach the Desert"
+		}
+	]
+}
+
+TestNewObj: {
+	Objectives: [
+		{}
+		{}
+		{
+			ObjectiveText: "Reach the Desert"
+		}
+		{}
+	]
+}
+
+TestStructure: {
+	Objectives: [
+		{
+			ObjectiveText: "Reach the Dungeon"
+		}
+		{}
+		{}
+		{}
+		{}
+		{}
+		{
+			ObjectiveText: "Reach the Jungle"
+		}
+		{
+			ObjectiveText: "Reach the Cavern layer"
+		}
+	]
+}
+
+GiveItemQuestTest: {
+	Dialogue: {
+		Missing: "You need more Dirt Blocks. Confirm again when you are ready."
+		Request: "Please bring me ten Dirt Blocks."
+		Success: "Thank you."
+	}
+	Objectives: [
+		{}
+	]
+}
+
+TestCooldown: {
+	DisplayName: Test Cooldown
+	Description: This is a test cooldown for demonstration purposes.
+}
+
+TestCooldown2: {
+	DisplayName: Test Cooldown2
+	Description: ""
+}
+
+TestCooldown3: {
+	DisplayName: Test Cooldown3
+	Description: ""
+}
+
+TestCooldown4: {
+	DisplayName: Test Cooldown4
+	Description: ""
+}
+
+PlayerPenetrationTest: {
+	DisplayName: Player Penetration Test
+	Tooltip: Developer item
+}
+
+ElementalResistanceReductionDebuffTest: {
+	DisplayName: Elemental Resistance Reduction Debuff Test
+	Description: ""
+}
+
+TestSkeletonOwl: {
+	DisplayName: Test Skeleton Owl
+	Tooltip: ""
+}
+
+TestOpenQuestPanelWithSelectQuestItem: {
+	DisplayName: Test Open Quest Panel With Select Quest Item
+	Tooltip: ""
+}
+
+ElevatorManual: {
+	DisplayName: Elevator Manual
+	Tooltip: ""
+}
+
+ExampleElevator_Indicator_Lamp_Item: {
+	DisplayName: Example Elevator Indicator Lamp
+	Tooltip: ""
+}
+
+ExampleElevator_Item: {
+	DisplayName: Example Elevator
+	Tooltip: ""
+}
+
+ExamplePylon.MapEntry: "{$Mods.Everglow.Examples.ExamplePylon_Item.DisplayName}"
+
+ExamplePylon_Item: {
+	DisplayName: Example Pylon
+	Tooltip: ""
+}
+
+ExampleBackgroundTool: {
+	DisplayName: Example Background Tool
+	Tooltip: ""
+}
+
+ExampleRopeItem: {
+	DisplayName: Example Rope Item
+	Tooltip: ""
+}
+
+ExampleTrailingProjectile_Emit: {
+	DisplayName: Example Trail Emitter
+	Tooltip: ""
+}
+
+ExampleUndergroundBackgroundTool: {
+	DisplayName: Example Underground Background Tool
+	Tooltip: ""
+}
+
+ExampleVirtualWallLightBlocker: {
+	DisplayName: Example Virtual Wall Light Blocker
+	Tooltip: ""
+}
+
+SoundIDPlayItem: {
+	DisplayName: Sound I D Play Item
+	Tooltip: ""
+}
+
+HandholdItem: {
+	DisplayName: Handhold Item
+	Tooltip: ""
+}
+
+ExampleClub: {
+	DisplayName: Example Club
+	Tooltip: ""
+}
+
+ExampleEverglowYoyo: {
+	DisplayName: Example Everglow Yoyo
+	Tooltip: ""
+}
+
+ExampleMeleeItem: {
+	DisplayName: Example Melee Item
+	Tooltip: ""
+}
+
+ExampleStabbingSword: {
+	DisplayName: Example Stabbing Sword
+	Tooltip: ""
+}
+
+ExamplePerson.DisplayName: Example Person
+
+ExampleClubProj.DisplayName: Example Club Proj
+
+ExampleClubSmash.DisplayName: Example Club Smash
+
+ExampleEverglowYoyo_Projectile.DisplayName: Example Everglow Yoyo
+
+ExampleMeleeProjectile.DisplayName: Example Melee Projectile
+
+ExampleStabbingSword_Pro.DisplayName: Example Stabbing Sword
+
+ExampleStabbingSword_Pro_Stab.DisplayName: Example Stabbing Sword Thrust
+
+ExampleTrailingProjectile.DisplayName: Example Trailing Projectile
+
+HandholdProj.DisplayName: Handhold Proj
+
+HandholdProj2.DisplayName: Handhold Proj2

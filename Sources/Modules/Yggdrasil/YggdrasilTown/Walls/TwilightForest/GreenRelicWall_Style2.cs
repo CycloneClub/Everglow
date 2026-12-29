@@ -7,13 +7,8 @@ public class GreenRelicWall_Style2 : ModWall
 	public override void SetStaticDefaults()
 	{
 		Main.wallHouse[Type] = true;
-		DustType = ModContent.DustType<GreenRelicBrick_dust>();
+		DustType = ModContent.DustType<GreenRelicBrick_Dust>();
 		AddMapEntry(new Color(10, 31, 31));
-	}
-
-	public override bool WallFrame(int i, int j, bool randomizeFrame, ref int style, ref int frameNumber)
-	{
-		return base.WallFrame(i, j, randomizeFrame, ref style, ref frameNumber);
 	}
 
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)

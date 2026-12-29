@@ -1,25 +1,83 @@
 using Everglow.Commons.Coroutines;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Food.Items.ModFood;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs;
 using SubworldLibrary;
+using Terraria.Localization;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.NPCs.TownNPCs;
 
 [AutoloadHead]
 public class Restauranteur : TownNPC_LiveInYggdrasil
 {
+	private bool showingDialogueActions;
+
 	public override string HeadTexture => ModAsset.Restauranteur_Head_Mod;
 
 	public bool Attacking = false;
 
 	public bool CanDespawn = false;
 
+	public override void AddShops()
+	{
+		var shop = new NPCShop(Type);
+		shop.Add<BakedMussel>();
+		shop.Add<BakedOyster>();
+		shop.Add<SalmonInPepper>();
+		shop.Add<BoiledBullfrog>();
+		shop.Add<SeafoodPizza>();
+		shop.Add<ArcticshellfishWarship>();
+		shop.Add<CrabseedWarship>();
+		shop.Add<SalmonWarship>();
+		shop.Add<WakameWarship>();
+		shop.Add<SweetshrimpSushi>();
+		shop.Add<TamakoSushi>();
+		shop.Register();
+	}
+
+	public override string GetChat()
+	{
+		showingDialogueActions = false;
+		return base.GetChat();
+	}
+
+	public override void SetChatButtons(ref string button, ref string button2)
+	{
+		base.SetChatButtons(ref button, ref button2);
+		if (!showingDialogueActions)
+		{
+			button2 = $"{button} / {button2}";
+			button = Language.GetTextValue("LegacyInterface.28");
+		}
+	}
+
+	public override void OnChatButtonClicked(bool firstButton, ref string shopName)
+	{
+		if (showingDialogueActions)
+		{
+			base.OnChatButtonClicked(firstButton, ref shopName);
+			return;
+		}
+
+		if (firstButton)
+		{
+			shopName = "Shop";
+			return;
+		}
+
+		showingDialogueActions = true;
+	}
+
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 0.8f };
 		Main.npcFrameCount[NPC.type] = 15;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		StandFrame = new Rectangle(0, 0, 32, 56);
 		SitFrame = new Rectangle(0, 784, 32, 56);
 		NPC.frame = StandFrame;
@@ -180,6 +238,14 @@ public class Restauranteur : TownNPC_LiveInYggdrasil
 		}
 		Attacking = false;
 		EndAIPiece();
+	}
+
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			WalkFrame();
+		}
 	}
 
 	public override void WalkFrame()

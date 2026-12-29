@@ -9,9 +9,8 @@ using Everglow.Myth.TheTusk.Items.BossDrops;
 using Everglow.Myth.TheTusk.Items.Weapons;
 using Everglow.Myth.TheTusk.Projectiles;
 using Terraria.DataStructures;
-using Terraria.GameContent.Bestiary;
+using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
-using Terraria.Localization;
 using static Everglow.Myth.TheTusk.NPCs.BloodTusk.BloodTuskAtlas;
 
 namespace Everglow.Myth.TheTusk.NPCs.BloodTusk;
@@ -22,6 +21,14 @@ public class BloodTusk : ModNPC
 {
 	// Full body height when the boss is standing.
 	private const int StandingHeight = 184;
+
+	private static readonly DrawPiece[] Phase2Pieces =
+	[
+		Gum_Middle, SubTusk3_2, SubTusk5_2, Tusk_Black, Tusk1, SubTusk0_2, SubTusk1_2,
+		SubTusk6_2, SubTusk7_2, Gum_Bottom, Gum_Surface, SubTusk2_2, SubTusk4_2, Gum_Surface_Center,
+	];
+
+	private int fightingMusic;
 
 	/// <summary>
 	/// MapIcon Slot.
@@ -127,36 +134,15 @@ public class BloodTusk : ModNPC
 
 	public override void SetStaticDefaults()
 	{
-		var drawModifier = new NPCID.Sets.NPCBestiaryDrawModifiers()
-		{
-			CustomTexturePath = Texture,
-			Position = new Vector2(40f, 24f),
-			PortraitPositionXOverride = 0f,
-			PortraitPositionYOverride = 12f,
-			Scale = 0.4f,
-		};
-		NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, drawModifier);
-	}
-
-	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-	{
-		string tex = "It was just a wolf tooth, dropped to the Crimson when its owner was defeated by a hero, gradually corrupted by the power of Cthulhu and granted mentality.";
-		if (Language.ActiveCulture.Name == "zh-Hans")
-		{
-			tex = "原本只是一颗狼牙,在它的主人被勇士讨伐时掉落至猩红之地,逐渐为克苏鲁的力量所沾染,有了自己的意识";
-		}
-		bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[]
-		{
-			BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Surface,
-			BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.TheCrimson,
-			new FlavorTextBestiaryInfoElement(tex),
-		});
+		ContentSamples.NpcBestiaryRarityStars[Type] = 5;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.3f, PortraitScale = 0.48f };
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<TuskBiome>().Type];
 		NPC.behindTiles = true;
-		NPC.damage = 0;
+		NPC.damage = GetDamage(32);
 		NPC.width = 40;
 		NPC.height = 40;
 		NPC.defense = 10;
@@ -188,6 +174,7 @@ public class BloodTusk : ModNPC
 		NPC.DeathSound = SoundID.DD2_SkeletonDeath;
 		NPC.dontTakeDamage = false;
 		Music = MusicLoader.GetMusicSlot(ModIns.Mod, ModAsset.TuskBiome_Path);
+		fightingMusic = MusicLoader.GetMusicSlot(ModIns.Mod, ModAsset.TuskFighting_Path);
 	}
 
 	public override void OnSpawn(IEntitySource source)
@@ -211,33 +198,23 @@ public class BloodTusk : ModNPC
 			 SubTusk6, SubTusk7, Gum_Bottom, Gum_Surface, SubTusk2, SubTusk4, Gum_Surface_Center,
 		};
 		State = (int)States.Sleep;
-		Projectile proj = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<BloodTusk_Sleep_Crack>(), 0, 0, owner: Main.maxPlayers);
+		NPC.damage = 0;
+		Projectile proj = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<BloodTusk_Sleep_Crack>(), 0, 0, owner: -1);
 		BloodTusk_Sleep_Crack crack = proj.ModProjectile as BloodTusk_Sleep_Crack;
 		crack.Tusk = NPC;
 		BottomDissolvePoint = NPC.Bottom;
 	}
 
-	public override void BossHeadSlot(ref int index)
-	{
-		// if (firstIcon == 9999999)
-		// {
-		// firstIcon = index;
-		// }
-		// int slot = SecondStageHeadSlot;
-		// if (NPC.alpha == 0 && slot != -1)
-		// {
-		// index = slot;
-		// }
-		// if (NPC.alpha > 0)
-		// {
-		// index = firstIcon;
-		// }
-	}
+	// 客户端不执行 OnSpawn，初次同步和中途加入都需要当前接触伤害。
+	public override void SendExtraAI(BinaryWriter writer) => writer.Write(NPC.damage);
+
+	public override void ReceiveExtraAI(BinaryReader reader) => NPC.damage = reader.ReadInt32();
 
 	public override void AI()
 	{
 		if (State != (int)States.Sleep)
 		{
+			Music = fightingMusic;
 			NPC.TargetClosest();
 			BloodTuskCoroutine.Update();
 			if (CoroutineList.Count <= 1)
@@ -255,11 +232,11 @@ public class BloodTusk : ModNPC
 					{
 						if (Main.rand.NextBool(135))
 						{
-							Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), new Vector2((Main.maxTilesX * 0.94f) * 16, (Main.maxTilesY * 0.9f) * 16), new Vector2(-21, -Main.rand.NextFloat(25, 30)), ModContent.ProjectileType<Living_Jawbone_Huge>(), 70, 10, Main.maxPlayers);
+							Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), new Vector2((Main.maxTilesX * 0.94f) * 16, (Main.maxTilesY * 0.9f) * 16), new Vector2(-21, -Main.rand.NextFloat(25, 30)), ModContent.ProjectileType<Living_Jawbone_Huge>(), 70, 10, -1);
 						}
 						if (Main.rand.NextBool(135))
 						{
-							Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), new Vector2((Main.maxTilesX * 0.1f) * 16, (Main.maxTilesY * 0.9f) * 16), new Vector2(21, -Main.rand.NextFloat(25, 30)), ModContent.ProjectileType<Living_Jawbone_Huge>(), 70, 10, Main.maxPlayers);
+							Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), new Vector2((Main.maxTilesX * 0.1f) * 16, (Main.maxTilesY * 0.9f) * 16), new Vector2(21, -Main.rand.NextFloat(25, 30)), ModContent.ProjectileType<Living_Jawbone_Huge>(), 70, 10, -1);
 						}
 						break;
 					}
@@ -379,7 +356,11 @@ public class BloodTusk : ModNPC
 			}
 			yield return new SkipThisFrame();
 		}
-		NPC.damage = GetDamage(32);
+		if (Main.netMode != NetmodeID.MultiplayerClient)
+		{
+			NPC.damage = NPC.defDamage;
+			NPC.netUpdate = true;
+		}
 		NPC.height = StandingHeight;
 		NPC.Bottom = vector;
 	}
@@ -403,7 +384,11 @@ public class BloodTusk : ModNPC
 			}
 			yield return new SkipThisFrame();
 		}
-		NPC.damage = 0;
+		if (Main.netMode != NetmodeID.MultiplayerClient)
+		{
+			NPC.damage = 0;
+			NPC.netUpdate = true;
+		}
 		NPC.height = 10;
 		NPC.alpha = 255;
 		NPC.Bottom = vector;
@@ -429,7 +414,11 @@ public class BloodTusk : ModNPC
 			}
 			yield return new SkipThisFrame();
 		}
-		NPC.damage = 0;
+		if (Main.netMode != NetmodeID.MultiplayerClient)
+		{
+			NPC.damage = 0;
+			NPC.netUpdate = true;
+		}
 		NPC.height = 10;
 		NPC.alpha = 255;
 		NPC.Bottom = vector;
@@ -474,7 +463,7 @@ public class BloodTusk : ModNPC
 						break;
 					}
 				}
-				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), leftSpikePos, Vector2.zeroVector, GetTusk_groundType(), GetDamage(18), 1, Main.maxPlayers);
+				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), leftSpikePos, Vector2.zeroVector, GetTusk_groundType(), GetDamage(18), 1, -1);
 				leftSpikePos += TileUtils.GetTopographicGradient(leftSpikePos, 8).RotatedBy(-MathHelper.PiOver2) * distance * 4;
 
 				Vector2 rightNormal = -TileUtils.GetTopographicGradient(rightSpikePos, 8);
@@ -493,7 +482,7 @@ public class BloodTusk : ModNPC
 						break;
 					}
 				}
-				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), rightSpikePos, Vector2.zeroVector, GetTusk_groundType(), GetDamage(18), 1, Main.maxPlayers);
+				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), rightSpikePos, Vector2.zeroVector, GetTusk_groundType(), GetDamage(18), 1, -1);
 				rightSpikePos += TileUtils.GetTopographicGradient(rightSpikePos, 8).RotatedBy(MathHelper.PiOver2) * distance * 4;
 			}
 			uint waitTime = 110;
@@ -544,7 +533,7 @@ public class BloodTusk : ModNPC
 					break;
 				}
 			}
-			Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), leftSpikePos, Vector2.zeroVector, GetTusk_groundType(), GetDamage(18), 1, Main.maxPlayers);
+			Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), leftSpikePos, Vector2.zeroVector, GetTusk_groundType(), GetDamage(18), 1, -1);
 			p0.timeLeft = Main.rand.Next(101, 110);
 			leftSpikePos += TileUtils.GetTopographicGradient(leftSpikePos, 8).RotatedBy(-MathHelper.PiOver2) * 30;
 
@@ -564,7 +553,7 @@ public class BloodTusk : ModNPC
 					break;
 				}
 			}
-			Projectile p1 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), rightSpikePos, Vector2.zeroVector, GetTusk_groundType(), GetDamage(18), 1, Main.maxPlayers);
+			Projectile p1 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), rightSpikePos, Vector2.zeroVector, GetTusk_groundType(), GetDamage(18), 1, -1);
 			p1.timeLeft = Main.rand.Next(101, 110);
 			rightSpikePos += TileUtils.GetTopographicGradient(rightSpikePos, 8).RotatedBy(MathHelper.PiOver2) * 30;
 			yield return new WaitForFrames(waitTime);
@@ -606,7 +595,7 @@ public class BloodTusk : ModNPC
 					break;
 				}
 			}
-			Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), leftSpikePos, Vector2.zeroVector, GetTusk_groundType(), GetDamage(18), 1, Main.maxPlayers);
+			Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), leftSpikePos, Vector2.zeroVector, GetTusk_groundType(), GetDamage(18), 1, -1);
 			p0.timeLeft = Main.rand.Next(101, 110);
 			leftSpikePos += TileUtils.GetTopographicGradient(leftSpikePos, 8).RotatedBy(-MathHelper.PiOver2) * distance;
 
@@ -626,7 +615,7 @@ public class BloodTusk : ModNPC
 					break;
 				}
 			}
-			Projectile p1 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), rightSpikePos, Vector2.zeroVector, GetTusk_groundType(), GetDamage(18), 1, Main.maxPlayers);
+			Projectile p1 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), rightSpikePos, Vector2.zeroVector, GetTusk_groundType(), GetDamage(18), 1, -1);
 			p1.timeLeft = Main.rand.Next(101, 110);
 			rightSpikePos += TileUtils.GetTopographicGradient(rightSpikePos, 8).RotatedBy(MathHelper.PiOver2) * distance;
 			yield return new WaitForFrames(2);
@@ -653,7 +642,7 @@ public class BloodTusk : ModNPC
 			}
 			if (i == 40)
 			{
-				Projectile fountain = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), Vector2.zeroVector, ModContent.ProjectileType<BloodFountain>(), GetDamage(10), 1, Main.maxPlayers, maxTime + 60);
+				Projectile fountain = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), Vector2.zeroVector, ModContent.ProjectileType<BloodFountain>(), GetDamage(10), 1, -1, maxTime + 60);
 				fountain.scale = 1.5f;
 			}
 			yield return new SkipThisFrame();
@@ -709,7 +698,7 @@ public class BloodTusk : ModNPC
 			speed *= mulSpeed;
 			if (i % timeInterval == 0 && speed > 0.5f)
 			{
-				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), new Vector2(0, -speed * 35).RotatedBy(Main.rand.NextFloat(-0.3f, 0.3f)) * Main.rand.NextFloat(0.8f, 1.2f), ModContent.ProjectileType<TuskSpice_WithGravity>(), GetDamage(16), 1, Main.maxPlayers);
+				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), new Vector2(0, -speed * 35).RotatedBy(Main.rand.NextFloat(-0.3f, 0.3f)) * Main.rand.NextFloat(0.8f, 1.2f), ModContent.ProjectileType<TuskSpice_WithGravity>(), GetDamage(16), 1, -1);
 			}
 			yield return new SkipThisFrame();
 		}
@@ -747,8 +736,8 @@ public class BloodTusk : ModNPC
 				{
 					speed = 0.4f;
 				}
-				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom, new Vector2(speed, 0), ModContent.ProjectileType<BloodTusk_Tentacle>(), GetDamage(28), 2, Main.maxPlayers, 0, 1);
-				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom, new Vector2(-speed, 0), ModContent.ProjectileType<BloodTusk_Tentacle>(), GetDamage(28), 2, Main.maxPlayers, 0, -1);
+				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom, new Vector2(speed, 0), ModContent.ProjectileType<BloodTusk_Tentacle>(), GetDamage(28), 2, -1, 0, 1);
+				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom, new Vector2(-speed, 0), ModContent.ProjectileType<BloodTusk_Tentacle>(), GetDamage(28), 2, -1, 0, -1);
 			}
 			StandBottomOffset = startBottom - NPC.Bottom;
 			yield return new SkipThisFrame();
@@ -782,19 +771,14 @@ public class BloodTusk : ModNPC
 		NPC.defense = 16;
 		if (Main.expertMode)
 		{
-			NPC.defense = 20;
+			NPC.defense = 18;
 		}
 		if (Main.masterMode)
 		{
-			NPC.defense = 24;
+			NPC.defense = 20;
 		}
 		ShaderDrawPieceSequence = [.. DrawPieceSequence];
-		DrawPieceSequence.Clear();
-		DrawPieceSequence = new List<DrawPiece>
-		{
-			 Gum_Middle, SubTusk3_2, SubTusk5_2, Tusk_Black, Tusk1, SubTusk0_2, SubTusk1_2,
-			 SubTusk6_2, SubTusk7_2, Gum_Bottom, Gum_Surface, SubTusk2_2, SubTusk4_2, Gum_Surface_Center,
-		};
+		DrawPieceSequence = [.. Phase2Pieces];
 
 		var rightWall = ColliderManager.Instance.Add<TuskWall>(new(1000 + Main.maxTilesX * 8, NPC.Center.Y - 760));
 		rightWall.Flip = false;
@@ -828,7 +812,7 @@ public class BloodTusk : ModNPC
 		}
 		if (Main.masterMode)
 		{
-			cowerTime = 10;
+			cowerTime = 15;
 		}
 		for (int i = 0; i <= cowerTime; i++)
 		{
@@ -921,7 +905,7 @@ public class BloodTusk : ModNPC
 				{
 					if ((player.Center - NPC.Center).Length() < 1500)
 					{
-						Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), player.Center, Vector2.zeroVector, GetTusk_groundType(), GetDamage(18), 1, Main.maxPlayers);
+						Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), player.Center, Vector2.zeroVector, GetTusk_groundType(), GetDamage(18), 1, -1);
 						p0.timeLeft = Main.rand.Next(101, 110);
 					}
 				}
@@ -950,7 +934,7 @@ public class BloodTusk : ModNPC
 			}
 			if (i == 40)
 			{
-				Projectile fountain = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), Vector2.zeroVector, ModContent.ProjectileType<BloodFountain>(), GetDamage(10), 1, Main.maxPlayers, maxTime + 60);
+				Projectile fountain = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), Vector2.zeroVector, ModContent.ProjectileType<BloodFountain>(), GetDamage(10), 1, -1, maxTime + 60);
 				fountain.scale = 1.5f;
 			}
 			yield return new SkipThisFrame();
@@ -1018,7 +1002,7 @@ public class BloodTusk : ModNPC
 				float rotation = Main.rand.NextFloat(-0.6f, 0.6f);
 				for (int t = -maxCount; t < maxCount + 1; t++)
 				{
-					Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), new Vector2(0, -speed * 24).RotatedBy(rotation + t / (float)maxCount * 0.6f), ModContent.ProjectileType<TuskSpice_WithGravity>(), GetDamage(16), 1, Main.maxPlayers);
+					Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), new Vector2(0, -speed * 24).RotatedBy(rotation + t / (float)maxCount * 0.6f), ModContent.ProjectileType<TuskSpice_WithGravity>(), GetDamage(16), 1, -1);
 				}
 			}
 			yield return new SkipThisFrame();
@@ -1055,7 +1039,7 @@ public class BloodTusk : ModNPC
 			}
 			if (i == 40)
 			{
-				Projectile fountain = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), Vector2.zeroVector, ModContent.ProjectileType<BloodFountain>(), GetDamage(10), 1, Main.maxPlayers, maxTime + 60);
+				Projectile fountain = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), Vector2.zeroVector, ModContent.ProjectileType<BloodFountain>(), GetDamage(10), 1, -1, maxTime + 60);
 				fountain.scale = 1.5f;
 			}
 			yield return new SkipThisFrame();
@@ -1111,7 +1095,7 @@ public class BloodTusk : ModNPC
 			speed *= mulSpeed;
 			if (i % timeInterval == 0 && speed >= 0.6f)
 			{
-				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), new Vector2(0, -speed * 28).RotatedBy(MathF.Sin((float)Main.time * 0.1f) * 0.7f), ModContent.ProjectileType<TuskSpice_WithGravity>(), GetDamage(16), 1, Main.maxPlayers);
+				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), new Vector2(0, -speed * 28).RotatedBy(MathF.Sin((float)Main.time * 0.1f) * 0.7f), ModContent.ProjectileType<TuskSpice_WithGravity>(), GetDamage(16), 1, -1);
 			}
 			yield return new SkipThisFrame();
 		}
@@ -1178,19 +1162,19 @@ public class BloodTusk : ModNPC
 			Ins.VFXManager.Add(bloodSplash);
 			if (i == 15)
 			{
-				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), new Vector2(0, -speed * 65).RotatedBy(-0.8f), ModContent.ProjectileType<TuskCurse>(), GetDamage(10), 1, Main.maxPlayers);
+				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), new Vector2(0, -speed * 65).RotatedBy(-0.8f), ModContent.ProjectileType<TuskCurse>(), GetDamage(10), 1, -1);
 			}
 			if (i == 35)
 			{
-				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), new Vector2(0, -speed * 44).RotatedBy(0.7f), ModContent.ProjectileType<TuskCurse>(), GetDamage(10), 1, Main.maxPlayers);
+				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), new Vector2(0, -speed * 44).RotatedBy(0.7f), ModContent.ProjectileType<TuskCurse>(), GetDamage(10), 1, -1);
 			}
 			if (i == 50 && Main.expertMode)
 			{
-				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), new Vector2(0, -speed * 40).RotatedBy(-0.3f), ModContent.ProjectileType<TuskCurse>(), GetDamage(10), 1, Main.maxPlayers);
+				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), new Vector2(0, -speed * 40).RotatedBy(-0.3f), ModContent.ProjectileType<TuskCurse>(), GetDamage(10), 1, -1);
 			}
 			if (i == 65 && Main.masterMode)
 			{
-				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), new Vector2(0, -speed * 72).RotatedBy(0.2f), ModContent.ProjectileType<TuskCurse>(), GetDamage(10), 1, Main.maxPlayers);
+				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom + new Vector2(4, -34), new Vector2(0, -speed * 72).RotatedBy(0.2f), ModContent.ProjectileType<TuskCurse>(), GetDamage(10), 1, -1);
 			}
 			yield return new SkipThisFrame();
 		}
@@ -1213,14 +1197,14 @@ public class BloodTusk : ModNPC
 	public IEnumerator<ICoroutineInstruction> GiantJaw()
 	{
 		Player player = Main.player[NPC.target];
-		Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom - TileUtils.GetTopographicGradient(NPC.Bottom, 6) * 10, Vector2.zeroVector, ModContent.ProjectileType<Living_Jawbone_Huge_ground_Wave>(), GetDamage(40), 1, Main.maxPlayers);
+		Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom - TileUtils.GetTopographicGradient(NPC.Bottom, 6) * 10, Vector2.zeroVector, ModContent.ProjectileType<Living_Jawbone_Huge_Ground_Wave>(), GetDamage(40), 1, -1);
 		yield return new WaitForFrames(30);
 	}
 
 	public void GenerateLongSpice(DrawPiece drawPiece)
 	{
 		Vector2 offset = drawPiece.Offset1 - drawPiece.Offset0;
-		Projectile projectile = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + drawPiece.Offset0 + new Vector2(0, -50) - offset * 0.5f, Vector2.zeroVector, ModContent.ProjectileType<BloodTuskLongSpice>(), GetDamage(32), 0.2f, Main.maxPlayers, offset.X, offset.Y);
+		Projectile projectile = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + drawPiece.Offset0 + new Vector2(0, -50) - offset * 0.5f, Vector2.zeroVector, ModContent.ProjectileType<BloodTuskLongSpice>(), GetDamage(32), 0.2f, -1, offset.X, offset.Y);
 		BloodTuskLongSpice bTLS = projectile.ModProjectile as BloodTuskLongSpice;
 		bTLS.Tusk = NPC;
 	}
@@ -1286,36 +1270,36 @@ public class BloodTusk : ModNPC
 	public uint GetWatingTime(int time_orig)
 	{
 		uint waitTime = (uint)time_orig;
-		if (Main.expertMode)
-		{
-			waitTime = (uint)(waitTime * 0.8f);
-		}
 		if (Main.masterMode)
 		{
-			waitTime = (uint)(waitTime * 0.5f);
+			waitTime = (uint)(waitTime * 0.6f);
+		}
+		else if (Main.expertMode)
+		{
+			waitTime = (uint)(waitTime * 0.8f);
 		}
 		return waitTime;
 	}
 
 	public int GetTusk_groundType()
 	{
-		int type = ModContent.ProjectileType<Tusk_ground_little>();
+		int type = ModContent.ProjectileType<Tusk_Ground_Little>();
 		if (Main.rand.NextBool(3))
 		{
-			type = ModContent.ProjectileType<Tusk_ground>();
+			type = ModContent.ProjectileType<Tusk_Ground>();
 		}
 		return type;
 	}
 
 	public int GetDamage(int origValue)
 	{
-		if (Main.expertMode)
-		{
-			return (int)(origValue * 1.6f);
-		}
 		if (Main.masterMode)
 		{
 			return (int)(origValue * 2.4f);
+		}
+		if (Main.expertMode)
+		{
+			return (int)(origValue * 1.6f);
 		}
 		return origValue;
 	}
@@ -1360,8 +1344,35 @@ public class BloodTusk : ModNPC
 		}
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter = (NPC.frameCounter + 1) % 120;
+		}
+	}
+
+	private void DrawBestiary(SpriteBatch spriteBatch, Vector2 center, Color color)
+	{
+		Texture2D atlas = ModAsset.BloodTusk_Atlas.Value;
+		float phase = (float)NPC.frameCounter * MathHelper.TwoPi / 120f;
+		foreach (DrawPiece piece in Phase2Pieces)
+		{
+			// 主牙与阴影同步伸缩，两侧的小牙依次跟随。
+			float cower = 0.06f * (1f - MathF.Cos(phase - MathF.Abs(piece.Offset0.X) * 0.025f));
+			Vector2 offset = Vector2.Lerp(piece.Offset0, piece.Offset1, cower) - Phase2.Offset0;
+			spriteBatch.Draw(atlas, center + offset * NPC.scale, piece.DrawRectangle, color, 0f, piece.DrawRectangle.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0f);
+		}
+	}
+
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			DrawBestiary(spriteBatch, NPC.Center - screenPos, NPC.GetAlpha(drawColor));
+			return false;
+		}
+
 		SpriteBatchState sBS = GraphicsUtils.GetState(spriteBatch).Value;
 		Texture2D tuskAtlas = ModAsset.BloodTusk_Atlas.Value;
 		spriteBatch.End();
@@ -1378,7 +1389,7 @@ public class BloodTusk : ModNPC
 		result1 *= new Vector2(Main.screenWidth, Main.screenHeight) / 2f;
 		effect.Parameters["drawOrigin"].SetValue(result1);
 		effect.Parameters["uNoise"].SetValue(Commons.ModAsset.Noise_RGB.Value);
-		effect.Parameters["noiseCoord"].SetValue(new Vector2(0, (float)Main.time * 0.0005f));
+		effect.Parameters["noiseCoord"].SetValue(new Vector2(0, (float)Main.timeForVisualEffects * 0.0005f));
 
 		effect.CurrentTechnique.Passes[0].Apply();
 
@@ -1469,7 +1480,7 @@ public class BloodTusk : ModNPC
 		{
 			spriteBatch.End();
 			spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, default, RasterizerState.CullNone, null);
-			Effect dissolve = ModAsset.BloodTusk_dissolve.Value;
+			Effect dissolve = ModAsset.BloodTusk_Dissolve.Value;
 			float dissolveDuration = FadeValue_ToPhase2;
 			var projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, 0, 1);
 			var model = Matrix.CreateTranslation(new Vector3(-Main.screenPosition, 0)) * Main.GameViewMatrix.TransformationMatrix;
@@ -1491,11 +1502,6 @@ public class BloodTusk : ModNPC
 		bars.Add(position, Lighting.GetColor(position.ToTileCoordinates()) * alpha, coord);
 	}
 
-	public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
-	{
-		return base.DrawHealthBar(hbPosition, ref scale, ref position);
-	}
-
 	public override void ModifyHoverBoundingBox(ref Rectangle boundingBox)
 	{
 		Rectangle rectangle = NPC.Hitbox;
@@ -1515,7 +1521,7 @@ public class BloodTusk : ModNPC
 		}
 		for (int i = 0; i < 20; i++)
 		{
-			Gore.NewGore(NPC.GetSource_FromAI(), NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height)), new Vector2(0, -Main.rand.NextFloat(3, 16)).RotatedBy(Main.rand.NextFloat(-1.2f, 1.2f)), ModContent.Find<ModGore>("Everglow/BloodTusk_gore" + i).Type);
+			Gore.NewGore(NPC.GetSource_FromAI(), NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height)), new Vector2(0, -Main.rand.NextFloat(3, 16)).RotatedBy(Main.rand.NextFloat(-1.2f, 1.2f)), ModContent.Find<ModGore>("Everglow/BloodTusk_Gore" + i).Type);
 		}
 	}
 
@@ -1531,6 +1537,5 @@ public class BloodTusk : ModNPC
 		rule.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<ToothStaff>(), ModContent.ItemType<ToothBow>(), ModContent.ItemType<ToothSpear>(), ModContent.ItemType<TuskLace>(), ModContent.ItemType<ToothMagicBall>(), ModContent.ItemType<BloodyBoneYoyo>(), ModContent.ItemType<SpineGun>(), ModContent.ItemType<ToothKnife>()));
 
 		npcLoot.Add(rule);
-		base.ModifyNPCLoot(npcLoot);
 	}
 }

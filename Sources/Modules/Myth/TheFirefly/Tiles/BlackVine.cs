@@ -22,10 +22,6 @@ public class BlackVine : ModTile
 		HitSound = SoundID.Grass;
 	}
 
-	public override void PlaceInWorld(int i, int j, Item item)
-	{
-	}
-
 	public override IEnumerable<Item> GetItemDrops(int i, int j)
 	{
 		yield return new Item(ModContent.ItemType<Items.BlackVine>());
@@ -63,12 +59,6 @@ public class BlackVine : ModTile
 				}
 			}
 		}
-		base.RandomUpdate(i, j);
-	}
-
-	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
-	{
-		base.KillTile(i, j, ref fail, ref effectOnly, ref noItem);
 	}
 
 	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)

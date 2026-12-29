@@ -54,9 +54,4 @@ public class UnionLampPost_Style2 : ModTile
 			b = 0f;
 		}
 	}
-
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		return true;
-	}
 }

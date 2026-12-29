@@ -1,24 +1,29 @@
 CorruptMothTreasureBag: {
 	DisplayName: 腐檀巨蛾宝藏袋
-	Tooltip: ""
+	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
+KingJellyBallTreasureBag: {
+	DisplayName: 球冻王宝藏袋
+	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 SquamousShellTreasureBag: {
 	DisplayName: 龙鳞古壳宝藏袋
-	Tooltip: ""
+	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 TreasureBag_LanternGhostKing: {
-	DisplayName: Treasure Bag_ Lantern Ghost King
-	Tooltip: ""
+	DisplayName: 灯笼鬼王宝藏袋
+	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 TuskTreasureBag: {
 	DisplayName: 鲜血獠牙宝藏袋
-	Tooltip: ""
+	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 VampireMatTreasureBag: {
-	DisplayName: Vampire Mat Treasure Bag
-	Tooltip: ""
+	DisplayName: 吸血魔毯宝藏袋
+	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }

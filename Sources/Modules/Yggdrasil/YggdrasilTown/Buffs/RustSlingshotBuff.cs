@@ -2,7 +2,7 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Buffs;
 
 public abstract class RustSlingshotBuff : ModBuff
 {
-	public override string Texture => Commons.ModAsset.BuffTemplate_Mod;
+	public override string Texture => ModAsset.RustSlingshotBuff_Mod;
 
 	public override void SetStaticDefaults()
 	{

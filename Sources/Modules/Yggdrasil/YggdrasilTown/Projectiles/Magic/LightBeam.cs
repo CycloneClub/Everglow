@@ -15,6 +15,7 @@ internal class LightBeam : ModProjectile
 
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = DamageClass.Magic;
 		Projectile.magic = true;
 		Projectile.width = 8;
 		Projectile.height = 8;
@@ -34,7 +35,7 @@ internal class LightBeam : ModProjectile
 			{
 				Vector2 newVelocity = new Vector2(0, 0.7f).RotatedBy(i / 60f * MathHelper.TwoPi);
 				newVelocity.X *= 0.6f * MathF.Sin(i / 45f * MathHelper.TwoPi) + 0.2f;
-				newVelocity = newVelocity.RotatedBy(-Main.time * 0.05f + Projectile.whoAmI + j * MathHelper.TwoPi / 3f);
+				newVelocity = newVelocity.RotatedBy(-Main.timeForVisualEffects * 0.05f + Projectile.whoAmI + j * MathHelper.TwoPi / 3f);
 				var somg = new LightFruitParticleDust
 				{
 					Velocity = newVelocity * 0.4f,
@@ -136,19 +137,19 @@ internal class LightBeam : ModProjectile
 	{
 		for (int i = 0; i < 20; i++)
 		{
-			var dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, ModContent.DustType<LampWood_Dust_fluorescent_appear>());
+			var dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, ModContent.DustType<LampWood_Dust_Fluorescent_Appear>());
 			dust.alpha = 0;
 			dust.rotation = Main.rand.NextFloat(0.3f, 0.7f);
 			dust.scale *= 2f;
 		}
-		Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.oldPosition + new Vector2(4), Vector2.zeroVector, ModContent.ProjectileType<LightStartEffect_beam>(), 0, 0, Projectile.owner);
+		Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.oldPosition + new Vector2(4), Vector2.zeroVector, ModContent.ProjectileType<LightStartEffect_Beam>(), 0, 0, Projectile.owner);
 
 		var lightStartEffectProjectiles = new List<Projectile>();
 
-		// Collect all active LightStartEffect_beam projectiles
+		// Collect all active LightStartEffect_Beam projectiles
 		foreach (Projectile proj in Main.projectile)
 		{
-			if (proj.active && proj.type == ModContent.ProjectileType<LightStartEffect_beam>())
+			if (proj.active && proj.type == ModContent.ProjectileType<LightStartEffect_Beam>())
 			{
 				lightStartEffectProjectiles.Add(proj);
 			}
@@ -167,7 +168,7 @@ internal class LightBeam : ModProjectile
 		// Set timeLeft to 150 for other projectiles with timeLeft > 150
 		foreach (Projectile proj in Main.projectile)
 		{
-			if (proj.active && proj.type == ModContent.ProjectileType<LightStartEffect_beam>() && proj.timeLeft > 150 && !topFiveProjectiles.Contains(proj))
+			if (proj.active && proj.type == ModContent.ProjectileType<LightStartEffect_Beam>() && proj.timeLeft > 150 && !topFiveProjectiles.Contains(proj))
 			{
 				proj.timeLeft = 150;
 			}

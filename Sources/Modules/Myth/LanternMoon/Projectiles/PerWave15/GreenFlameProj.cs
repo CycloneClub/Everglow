@@ -19,7 +19,7 @@ public class GreenFlameProj : TrailingProjectile
 		SelfLuminous = true;
 		TrailLength = 24;
 		TrailTexture = Commons.ModAsset.Trail_10.Value;
-		TrailTextureBlack = Commons.ModAsset.Trail_10_black.Value;
+		TrailTextureBlack = Commons.ModAsset.Trail_10_Black.Value;
 		TrailShader = Commons.ModAsset.Trailing.Value;
 		Projectile.timeLeft = 300;
 		Projectile.width = 10;
@@ -126,7 +126,7 @@ public class GreenFlameProj : TrailingProjectile
 		Main.spriteBatch.Draw(texMain, Projectile.Center - Main.screenPosition, null, color, Projectile.rotation, texMain.Size() / 2f, fade, SpriteEffects.None, 0);
 		Texture2D star = Commons.ModAsset.StarSlash.Value;
 		float star_scale = 1f;
-		float timeValue = MathF.Sin((float)Main.time * 0.07f + Projectile.whoAmI) * 0.5f + 0.5f;
+		float timeValue = MathF.Sin((float)Main.timeForVisualEffects * 0.07f + Projectile.whoAmI) * 0.5f + 0.5f;
 		Color c0 = new Color(0f, 0.75f * timeValue, 0.75f, 0) * fade;
 		var drawPos = Projectile.Center - Main.screenPosition;
 		Main.spriteBatch.Draw(star, drawPos, null, c0, MathHelper.PiOver2, star.Size() / 2f, new Vector2(star_scale / 1.5f, 0.5f), SpriteEffects.None, 0);
@@ -138,8 +138,6 @@ public class GreenFlameProj : TrailingProjectile
 		Texture2D spot = Commons.ModAsset.LightPoint2.Value;
 		Main.spriteBatch.Draw(spot, drawPos, null, new Color(1f, 1f, 0.7f, 0), 0, spot.Size() / 2f, star_scale * fade, SpriteEffects.None, 0);
 	}
-
-	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue) => base.ModifyTrailTextureCoordinate(factor, timeValue, phase, widthValue);
 
 	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0)
 	{

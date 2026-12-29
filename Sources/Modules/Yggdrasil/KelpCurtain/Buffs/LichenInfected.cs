@@ -17,8 +17,6 @@ public class LichenInfected : ModBuff
 
 		npc.lifeRegen = -buffDamage;
 		npc.SetLifeRegenExpectedLossPerSecond((int)(1 + npc.velocity.Length() * 2.4f));
-
-		base.Update(npc, ref buffIndex);
 	}
 }
 
@@ -29,7 +27,6 @@ public class LichenInfectedNPC : GlobalNPC
 		if (npc.HasBuff(ModContent.BuffType<LichenInfected>()))
 		{
 		}
-		base.OnHitPlayer(npc, target, hurtInfo);
 	}
 
 	public override void OnHitByItem(NPC npc, Player player, Item item, NPC.HitInfo hit, int damageDone)
@@ -38,7 +35,6 @@ public class LichenInfectedNPC : GlobalNPC
 		{
 			AddProjectile(npc, player.GetSource_OnHit(npc), player.whoAmI);
 		}
-		base.OnHitByItem(npc, player, item, hit, damageDone);
 	}
 
 	public override void OnHitByProjectile(NPC npc, Projectile projectile, NPC.HitInfo hit, int damageDone)
@@ -47,7 +43,6 @@ public class LichenInfectedNPC : GlobalNPC
 		{
 			AddProjectile(npc, projectile.GetSource_OnHit(npc), projectile.owner);
 		}
-		base.OnHitByProjectile(npc, projectile, hit, damageDone);
 	}
 
 	public void AddProjectile(NPC npc, IEntitySource source, int owner)

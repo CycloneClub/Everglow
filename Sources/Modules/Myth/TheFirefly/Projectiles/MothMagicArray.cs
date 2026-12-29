@@ -284,11 +284,6 @@ public class MothMagicArray : ModProjectile
 		}
 	}
 
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return true;
-	}
-
 	private static void DrawCircle(VFXBatch spriteBatch, float radius, float width, Color color, Vector2 center, bool Black = false)
 	{
 		var circle = new List<Vertex2D>();

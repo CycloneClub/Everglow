@@ -318,9 +318,4 @@ internal class VFXGenerator : ModItem
 
 		return true;
 	}
-
-	public override bool? UseItem(Player player)
-	{
-		return base.UseItem(player);
-	}
 }

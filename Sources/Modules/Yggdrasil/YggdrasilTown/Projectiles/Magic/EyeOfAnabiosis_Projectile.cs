@@ -127,9 +127,9 @@ public class EyeOfAnabiosis_Projectile : ModProjectile
 		var texture = ModContent.Request<Texture2D>(Texture).Value;
 		var frame = texture.Frame(horizontalFrames: Main.projFrames[Type], frameX: Projectile.frame);
 		var origin = new Vector2(texture.Width / 8, texture.Height / 2);
-		var textureGlow = ModAsset.EyeOfAnabiosis_Projectile_glow.Value;
+		var textureGlow = ModAsset.EyeOfAnabiosis_Projectile_Glow.Value;
 		Main.spriteBatch.Draw(textureGlow, Projectile.Center - Main.screenPosition, frame, new Color(0.5f, 0.5f, 0.5f, 0.5f), 0, origin, 1, SpriteEffects.None, 0);
-		float glow = MathF.Sin((float)Main.time * 0.3f + Projectile.whoAmI) + 1;
+		float glow = MathF.Sin((float)Main.timeForVisualEffects * 0.3f + Projectile.whoAmI) + 1;
 		glow *= 0.5f;
 		Main.spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, frame, new Color(glow, glow, glow, 0), 0, origin, 1, SpriteEffects.None, 0);
 		return false;
@@ -138,6 +138,5 @@ public class EyeOfAnabiosis_Projectile : ModProjectile
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		overPlayers.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 }

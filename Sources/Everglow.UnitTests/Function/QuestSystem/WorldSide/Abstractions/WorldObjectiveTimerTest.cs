@@ -1,4 +1,3 @@
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
 using Terraria.ModLoader.IO;
 
@@ -11,10 +10,6 @@ public class WorldObjectiveTimerTest
 	private sealed class StubObjective : WorldObjectiveBase
 	{
 		public override bool CheckCompletion() => false;
-
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-		{
-		}
 
 		public override string GetObjectiveText() => string.Empty;
 	}

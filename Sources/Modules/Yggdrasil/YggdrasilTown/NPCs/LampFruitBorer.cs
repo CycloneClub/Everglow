@@ -1,3 +1,7 @@
+using Everglow.Commons.Utilities;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
+using Terraria.GameContent.Bestiary;
 using Everglow.Commons.Coroutines;
 using Everglow.Commons.Mechanics.Miscs;
 using Everglow.Commons.Templates.Enemies;
@@ -10,9 +14,23 @@ namespace Everglow.Yggdrasil.YggdrasilTown.NPCs;
 [NoGameModeScale]
 public class LampFruitBorer : Caterpillar
 {
+	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+	{
+		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.DayTime);
+	}
+
+	public override void SetStaticDefaults()
+	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.55f, PortraitScale = 1.5f };
+	}
+
 	public override void SetDefaults()
 	{
 		base.SetDefaults();
+		SpawnModBiomes = [ModContent.GetInstance<LampWoodForest>().Type];
+		Banner = Type;
+		BannerItem = ModContent.ItemType<LampFruitBorerBanner>();
 		NPC.defense = 4;
 
 		SegmentBehavioralSize = 10;
@@ -205,14 +223,14 @@ public class LampFruitBorer : Caterpillar
 		for (int j = 0; j < Segments.Count; j++)
 		{
 			Vector2 v0 = new Vector2(0, Main.rand.NextFloat(0, 6f)).RotatedByRandom(MathHelper.TwoPi);
-			int type = ModContent.Find<ModGore>("Everglow/LampFruitBorer_gore1").Type;
+			int type = ModContent.Find<ModGore>("Everglow/LampFruitBorer_Gore1").Type;
 			if (j == 0)
 			{
-				type = ModContent.Find<ModGore>("Everglow/LampFruitBorer_gore0").Type;
+				type = ModContent.Find<ModGore>("Everglow/LampFruitBorer_Gore0").Type;
 			}
 			if (j == Segments.Count - 1)
 			{
-				type = ModContent.Find<ModGore>("Everglow/LampFruitBorer_gore2").Type;
+				type = ModContent.Find<ModGore>("Everglow/LampFruitBorer_Gore2").Type;
 			}
 			Gore.NewGore(NPC.GetSource_Death(), NPC.Center + Segments[j].SelfPosition, v0, type, NPC.scale);
 		}
@@ -222,6 +240,11 @@ public class LampFruitBorer : Caterpillar
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		base.PreDraw(spriteBatch, screenPos, drawColor);
+		if (NPC.IsABestiaryIconDummy)
+		{
+			return false;
+		}
+
 		Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
 		Color glowColor = new Color(0.5f, 0.5f, 0.5f, 0f);
 		for (int i = 1; i < Segments.Count; i++)
@@ -268,6 +291,6 @@ public class LampFruitBorer : Caterpillar
 
 	public override void ModifyNPCLoot(NPCLoot npcLoot)
 	{
-		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<LampBorerHoney>(), 10));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<LampBorerHoney>(), 3));
 	}
 }

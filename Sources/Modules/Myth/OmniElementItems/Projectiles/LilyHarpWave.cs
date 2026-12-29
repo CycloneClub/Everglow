@@ -29,9 +29,4 @@ internal class LilyHarpWave : ModProjectile
 			Projectile.Kill();
 		}
 	}
-
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return true;
-	}
 }

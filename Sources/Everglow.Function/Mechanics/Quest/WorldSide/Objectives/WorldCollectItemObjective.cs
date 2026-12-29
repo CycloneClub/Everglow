@@ -37,10 +37,9 @@ public class WorldCollectItemObjective : WorldObjectiveBase
 
 	public override bool CheckCompletion() => Reached;
 
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup) =>
-		iconGroup.Add(ItemQuestIcon.Create(ItemType, new Item(ItemType).Name));
+	public override IEnumerable<QuestIconBase> GetObjectiveIcons() => [ItemQuestIcon.Create(ItemType)];
 
-	public override string GetObjectiveText() => QuestText.Get("Objectives.Have", ItemDrawer.Create(ItemType), ItemCount, $"({globalMax}/{ItemCount})");
+	public override string GetObjectiveText() => QuestText.Get("Objectives.Have", ItemDrawer.Create(ItemType, ItemCount), $"({globalMax}/{ItemCount})");
 
 	public override void Update()
 	{

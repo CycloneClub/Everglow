@@ -28,8 +28,6 @@ public class GenerateMazeRoom : ModItem
 
 	public List<Point> SeedMap = new List<Point>();
 
-	public override void HoldItem(Player player) => base.HoldItem(player);
-
 	public override bool CanUseItem(Player player)
 	{
 		BuildMazeRoom(Main.MouseWorld);
@@ -104,7 +102,7 @@ public class GenerateMazeRoom : ModItem
 					if (!tile.HasTile)
 					{
 						tile.TileType = (ushort)ModContent.TileType<YggdrasilBlackRock>();
-						tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall>();
+						tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall_Unsafe>();
 						tile.HasTile = true;
 					}
 				}

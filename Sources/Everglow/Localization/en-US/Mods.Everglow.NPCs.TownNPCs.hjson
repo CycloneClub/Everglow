@@ -1,5 +1,38 @@
 CanteenMaid: {
 	DisplayName: Canteen Maid
+	Bestiary.Description: <No Description>
+	Greeting: "hello"
+
+	TownNPCMood: {
+		Content: I am content.
+		DislikeBiome: I dislike {BiomeName}.
+		DislikeCrowded: I dislike how crowded I am.
+		DislikeNPC: "\"{NPCName} keeps rambling on about \"paid mods\"... Wish I could convince him how terrible of an idea that is.\""
+		FarFromHome: I am too far from home.
+		HateBiome: It's kind of hard to mod while being attacked by monsters in {BiomeName}.
+		HateCrowded: I hate how crowded I am.
+		HateNPC: I hate all the loud noises caused by {NPCName} and his explosives! I just want peace and quiet.
+		LikeBiome: I like {BiomeName}.
+		LikeNPC: I can respect {NPCName} as a fellow guide and educator!
+		LikeNPC_Princess: I like {NPCName}.
+		LoveBiome: I love {BiomeName}.
+		LoveNPC: Do you think {NPCName} notices me?
+		LoveSpace: I love having so much space.
+		NoHome: I hate not having a home.
+		Princess_LovesNPC: I like {NPCName}.
+	}
+}
+
+Fevens: {
+	DisplayName: Fevens
+	Bestiary.Description: <No Description>
+	Greeting: "hello"
+}
+
+Guard_Of_YggdrasilTown: {
+	DisplayName: Guide of Yggdrasil Town
+	Bestiary.Description: <No Description>
+	Greeting: "hello"
 
 	TownNPCMood: {
 		Content: I am content.
@@ -15,10 +48,37 @@ CanteenMaid: {
 	}
 }
 
-Fevens.DisplayName: Fevens
+Herm: {
+	DisplayName: "Herm"
+	Bestiary.Description: <No Description>
+	Greeting: "Hello, friend."
+	Waiting: "Please take my card to the guild. Balder will keep me company."
+	Silence: "..."
+}
 
-Guard_of_YggdrasilTown: {
-	DisplayName: Guard_of_ Yggdrasil Town
+Howard_Warden: {
+	DisplayName: Warden Howard
+	Bestiary.Description: <No Description>
+	Greeting: "hello"
+}
+InnKeeper: {
+	DisplayName: Inn Keeper
+	Bestiary.Description: <No Description>
+	Greeting: "hello"
+}
+Restauranteur: {
+	DisplayName: Restauranteur
+	Bestiary.Description: <No Description>
+	Greeting: "hello"
+}
+TeahouseLady: {
+	DisplayName: Teahouse Lady
+	Bestiary.Description: <No Description>
+	Greeting: "hello"
+}
+
+Acytaea: {
+	DisplayName: Acytaea
 
 	TownNPCMood: {
 		Content: I am content.
@@ -34,7 +94,8 @@ Guard_of_YggdrasilTown: {
 	}
 }
 
-Howard_Warden.DisplayName: Howard_ Warden
-InnKeeper.DisplayName: Inn Keeper
-Restauranteur.DisplayName: Restauranteur
-TeahouseLady.DisplayName: Teahouse Lady
+QuestCounter_Consultant: {
+	DisplayName: Guild Receptionist
+	Bestiary.Description: <No Description>
+	Greeting: "Welcome to the climbing guild."
+}

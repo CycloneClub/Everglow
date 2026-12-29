@@ -24,7 +24,6 @@ internal class DreamWeaverBook : MagicBookProjectile
 		BackGlowTexture = ModAsset.DreamWeaverBackGlow.Value;
 		PaperTexture = ModAsset.DreamWeaverPaper.Value;
 		FrontTexture = ModAsset.DreamWeaverFront.Value;
-		base.OnSpawn(source);
 	}
 
 	public int UseCount = 0;
@@ -39,7 +38,7 @@ internal class DreamWeaverBook : MagicBookProjectile
 				Projectile.Kill();
 			}
 		}
-		if (player.itemTime == 2 && player.HeldItem.type == ItemType)
+		if (Projectile.owner == Main.myPlayer && player.itemTime == Math.Min(2, player.itemTimeMax) && player.itemTime > 0 && player.HeldItem.type == ItemType)
 		{
 			Vector2 velocity = (Main.MouseWorld - Projectile.Center).SafeNormalize(Vector2.Zero) * player.HeldItem.shootSpeed * 3.3f;
 			UseCount++;
@@ -47,7 +46,7 @@ internal class DreamWeaverBook : MagicBookProjectile
 			{
 				UseCount = 0;
 			}
-			Projectile.NewProjectileDirect(player.GetSource_ItemUse(player.HeldItem), Projectile.Center + velocity * -2 + new Vector2(0, -10), velocity, ModContent.ProjectileType<DreamWeaverII>(), player.GetWeaponDamage(player.HeldItem) * 3 / 2, player.HeldItem.knockBack, player.whoAmI);
+			Projectile.NewProjectileDirect(player.GetSource_ItemUse(player.HeldItem), Projectile.Center + velocity * -2 + new Vector2(0, -10), velocity, ModContent.ProjectileType<DreamWeaverII>(), player.GetWeaponDamage(player.HeldItem) * 3 / 2, player.GetWeaponKnockback(player.HeldItem), player.whoAmI);
 		}
 	}
 }

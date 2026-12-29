@@ -17,6 +17,5 @@ public class ClothesShopBonsai_Feature_Nature_Item : ModItem
 	public override void HoldItem(Player player)
 	{
 		Item.placeStyle = Math.Max(player.direction, 0);
-		base.HoldItem(player);
 	}
 }

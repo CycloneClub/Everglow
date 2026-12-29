@@ -66,8 +66,6 @@ public abstract class ClubProjSmash : MeleeProj
 		slashTrail = new Queue<Vector2>(maxSlashTrailLength + 1);
 	}
 
-	public override string TrailShapeTex() => ModAsset.Melee_Mod;
-
 	public override string TrailColorTex() => Texture;
 
 	public override float TrailAlpha(float factor) => base.TrailAlpha(factor) * 1.15f;

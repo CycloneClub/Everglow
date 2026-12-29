@@ -1,6 +1,9 @@
+using Everglow.Commons.Utilities;
 using Everglow.Myth.Common;
 using Everglow.Myth.LanternMoon.Projectiles.DashCore;
 using Terraria.Audio;
+using Terraria.GameContent;
+using Terraria.GameContent.Bestiary;
 
 namespace Everglow.Myth.LanternMoon.NPCs.FlamingDashCore;
 
@@ -9,7 +12,13 @@ public class FlamingDashCore : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
-		// DisplayName.SetDefault("Spiritual Fiery Core");
+		ContentSamples.NpcBestiaryRarityStars[Type] = 5;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 1f, PortraitScale = 1.5f };
+	}
+
+	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+	{
+		bestiaryEntry.Info.Add(LanternMoonNPC.DefaultBackground);
 	}
 
 	public override void SetDefaults()
@@ -29,10 +38,12 @@ public class FlamingDashCore : ModNPC
 		NPC.HitSound = SoundID.NPCHit3;
 		NPCID.Sets.TrailingMode[NPC.type] = 0;
 		NPCID.Sets.TrailCacheLength[NPC.type] = 60;
+		if (!Main.dedServ)
+		{
+			Music = MusicLoader.GetMusicSlot(ModIns.Mod, ModAsset.DashCore_Path);
+		}
 	}
 
-	public static bool CheckNewBoss = true;
-	public static int PauseCool = 120;
 	public static int Shine = 0;
 	public static Color ColorShine = new Color(0, 0, 0, 0);
 	private Vector2 pos960;
@@ -62,7 +73,7 @@ public class FlamingDashCore : ModNPC
 			nPCOldColor[f] = nPCOldColor[f - 1];
 		}
 		Vector2 Vadd = NPC.velocity - NPC.oldVelocity;
-		float theta = (Vadd.X * NPC.velocity.X + Vadd.Y * NPC.velocity.Y) / (Vadd.Length() * NPC.velocity.Length()) + 1;
+		float theta = Vector2.Dot(Vadd.SafeNormalize(Vector2.Zero), NPC.velocity.SafeNormalize(Vector2.Zero)) + 1f;
 		nPCOldWidth[0] = 20 * theta;
 		for (int f = nPCOldWidth.Length - 1; f > 0; f--)
 		{
@@ -79,7 +90,7 @@ public class FlamingDashCore : ModNPC
 		if (NPC.localAI[0] <= 150)
 		{
 			aimcolor = Color.Red;
-			if (NPC.localAI[0] == 100)
+			if (Main.netMode != NetmodeID.MultiplayerClient && NPC.localAI[0] == 100)
 			{
 				NPC.NewNPC(null, (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<RedCore>());
 			}
@@ -87,7 +98,7 @@ public class FlamingDashCore : ModNPC
 		if (NPC.localAI[0] > 180 && NPC.localAI[0] <= 360)
 		{
 			aimcolor = new Color(0, 255, 17);
-			if (NPC.localAI[0] == 250)
+			if (Main.netMode != NetmodeID.MultiplayerClient && NPC.localAI[0] == 250)
 			{
 				NPC.NewNPC(null, (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<GreenCore>());
 			}
@@ -166,22 +177,25 @@ public class FlamingDashCore : ModNPC
 				// mplayer.DirFlyCamPosStrength = Str; //Using Direct FlyCamPosition because FlyCamPosition itself being used causes errors (see ScreenShaker ModPlayer) ~Setnour6
 				ShakerManager.AddShaker(UndirectedShakerInfo.Create(Main.LocalPlayer.Center, Str));
 				SoundEngine.PlaySound(SoundID.Item36, NPC.Center); // 特效
-				Vector2 vn = new Vector2(0, -20).RotatedBy(NPC.localAI[0] / 90d);
-				for (int h = 0; h < 6; h++)
+				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
-					Vector2 vm = vn.RotatedBy(h / 3d * Math.PI);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<RedFlame0>(), dam, 0f, Main.maxPlayers, 0, 0);
-				}
-				for (int h = 0; h < 6; h++)
-				{
-					Vector2 vm = vn.RotatedBy(h / 3d * Math.PI + 0.15);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm * 0.7f, ModContent.ProjectileType<GreenFlame0Little>(), dam, 0f, Main.maxPlayers, 0, 0);
-					vm = vn.RotatedBy(h / 3d * Math.PI - 0.15);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm * 0.7f, ModContent.ProjectileType<GreenFlame0Little>(), dam, 0f, Main.maxPlayers, 0, 0);
-					vm = vn.RotatedBy(h / 3d * Math.PI + 0.25);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm * 0.6f, ModContent.ProjectileType<GreenFlame0Little>(), dam, 0f, Main.maxPlayers, 0, 0);
-					vm = vn.RotatedBy(h / 3d * Math.PI - 0.25);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm * 0.6f, ModContent.ProjectileType<GreenFlame0Little>(), dam, 0f, Main.maxPlayers, 0, 0);
+					Vector2 vn = new Vector2(0, -20).RotatedBy(NPC.localAI[0] / 90d);
+					for (int h = 0; h < 6; h++)
+					{
+						Vector2 vm = vn.RotatedBy(h / 3d * Math.PI);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<RedFlame0>(), dam, 0f, -1, 0, 0);
+					}
+					for (int h = 0; h < 6; h++)
+					{
+						Vector2 vm = vn.RotatedBy(h / 3d * Math.PI + 0.15);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm * 0.7f, ModContent.ProjectileType<GreenFlame0Little>(), dam, 0f, -1, 0, 0);
+						vm = vn.RotatedBy(h / 3d * Math.PI - 0.15);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm * 0.7f, ModContent.ProjectileType<GreenFlame0Little>(), dam, 0f, -1, 0, 0);
+						vm = vn.RotatedBy(h / 3d * Math.PI + 0.25);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm * 0.6f, ModContent.ProjectileType<GreenFlame0Little>(), dam, 0f, -1, 0, 0);
+						vm = vn.RotatedBy(h / 3d * Math.PI - 0.25);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm * 0.6f, ModContent.ProjectileType<GreenFlame0Little>(), dam, 0f, -1, 0, 0);
+					}
 				}
 			}
 			if (NPC.localAI[0] == 760)
@@ -200,22 +214,25 @@ public class FlamingDashCore : ModNPC
 
 				mplayer.DirFlyCamPosStrength = Str;
 				SoundEngine.PlaySound(SoundID.Item36, NPC.Center); // 特效
-				Vector2 vn = new Vector2(0, -20).RotatedBy(NPC.localAI[0] / 90d);
-				for (int h = 0; h < 6; h++)
+				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
-					Vector2 vm = vn.RotatedBy(h / 3d * Math.PI);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<RedFlame0Split>(), dam, 0f, Main.maxPlayers, 0, 0);
-				}
-				for (int h = 0; h < 6; h++)
-				{
-					Vector2 vm = vn.RotatedBy(h / 3d * Math.PI + 0.15);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm * 0.7f, ModContent.ProjectileType<RedFlame0Little>(), dam, 0f, Main.maxPlayers, 0, 0);
-					vm = vn.RotatedBy(h / 3d * Math.PI - 0.15);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm * 0.7f, ModContent.ProjectileType<GreenFlame0Little>(), dam, 0f, Main.maxPlayers, 0, 0);
-					vm = vn.RotatedBy(h / 3d * Math.PI + 0.25);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm * 0.6f, ModContent.ProjectileType<RedFlame0Little>(), dam, 0f, Main.maxPlayers, 0, 0);
-					vm = vn.RotatedBy(h / 3d * Math.PI - 0.25);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm * 0.6f, ModContent.ProjectileType<GreenFlame0Little>(), dam, 0f, Main.maxPlayers, 0, 0);
+					Vector2 vn = new Vector2(0, -20).RotatedBy(NPC.localAI[0] / 90d);
+					for (int h = 0; h < 6; h++)
+					{
+						Vector2 vm = vn.RotatedBy(h / 3d * Math.PI);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<RedFlame0Split>(), dam, 0f, -1, 0, 0);
+					}
+					for (int h = 0; h < 6; h++)
+					{
+						Vector2 vm = vn.RotatedBy(h / 3d * Math.PI + 0.15);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm * 0.7f, ModContent.ProjectileType<RedFlame0Little>(), dam, 0f, -1, 0, 0);
+						vm = vn.RotatedBy(h / 3d * Math.PI - 0.15);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm * 0.7f, ModContent.ProjectileType<GreenFlame0Little>(), dam, 0f, -1, 0, 0);
+						vm = vn.RotatedBy(h / 3d * Math.PI + 0.25);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm * 0.6f, ModContent.ProjectileType<RedFlame0Little>(), dam, 0f, -1, 0, 0);
+						vm = vn.RotatedBy(h / 3d * Math.PI - 0.25);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm * 0.6f, ModContent.ProjectileType<GreenFlame0Little>(), dam, 0f, -1, 0, 0);
+					}
 				}
 			}
 			if (NPC.localAI[0] == 820)
@@ -234,16 +251,19 @@ public class FlamingDashCore : ModNPC
 
 				mplayer.DirFlyCamPosStrength = Str;
 				SoundEngine.PlaySound(SoundID.Item36, NPC.Center); // 特效
-				Vector2 vn = new Vector2(0, -14).RotatedBy(NPC.localAI[0] / 90d);
-				for (int h = 0; h < 3; h++)
+				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
-					Vector2 vm = vn.RotatedBy(h / 1.5d * Math.PI);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<RedFlame1Split>(), dam, 0f, Main.maxPlayers, 0, 0);
-				}
-				for (int h = 0; h < 3; h++)
-				{
-					Vector2 vm = vn.RotatedBy((h + 0.5) / 1.5d * Math.PI);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<GreenFlame1Split>(), dam, 0f, Main.maxPlayers, 0, 0);
+					Vector2 vn = new Vector2(0, -14).RotatedBy(NPC.localAI[0] / 90d);
+					for (int h = 0; h < 3; h++)
+					{
+						Vector2 vm = vn.RotatedBy(h / 1.5d * Math.PI);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<RedFlame1Split>(), dam, 0f, -1, 0, 0);
+					}
+					for (int h = 0; h < 3; h++)
+					{
+						Vector2 vm = vn.RotatedBy((h + 0.5) / 1.5d * Math.PI);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<GreenFlame1Split>(), dam, 0f, -1, 0, 0);
+					}
 				}
 			}
 			if (NPC.localAI[0] == 880)
@@ -262,16 +282,19 @@ public class FlamingDashCore : ModNPC
 
 				mplayer.DirFlyCamPosStrength = Str;
 				SoundEngine.PlaySound(SoundID.Item36, NPC.Center); // 特效
-				Vector2 vn = new Vector2(0, -17).RotatedBy(NPC.localAI[0] / 90d);
-				for (int h = 0; h < 12; h++)
+				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
-					Vector2 vm = vn.RotatedBy(h / 12d * Math.PI);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<GreenFlame0Little>(), dam, 0f, Main.maxPlayers, 0, 0);
-				}
-				for (int h = 12; h < 24; h++)
-				{
-					Vector2 vm = vn.RotatedBy(h / 12d * Math.PI);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<RedFlame0Little>(), dam, 0f, Main.maxPlayers, 0, 0);
+					Vector2 vn = new Vector2(0, -17).RotatedBy(NPC.localAI[0] / 90d);
+					for (int h = 0; h < 12; h++)
+					{
+						Vector2 vm = vn.RotatedBy(h / 12d * Math.PI);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<GreenFlame0Little>(), dam, 0f, -1, 0, 0);
+					}
+					for (int h = 12; h < 24; h++)
+					{
+						Vector2 vm = vn.RotatedBy(h / 12d * Math.PI);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<RedFlame0Little>(), dam, 0f, -1, 0, 0);
+					}
 				}
 			}
 			if (NPC.localAI[0] == 894)
@@ -290,12 +313,15 @@ public class FlamingDashCore : ModNPC
 
 				mplayer.DirFlyCamPosStrength = Str; // 特效
 				SoundEngine.PlaySound(SoundID.Item36, NPC.Center);
-				for (int h = 0; h < 36; h++)
+				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
-					Vector2 vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 14f), 24f)).RotatedByRandom(6.283);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<YellowFlame0>(), dam, 0f, Main.maxPlayers, 0, 0);
-					vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 14f), 24f)).RotatedByRandom(6.283);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<BrownFlame0>(), dam, 0f, Main.maxPlayers, 0, 0);
+					for (int h = 0; h < 36; h++)
+					{
+						Vector2 vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 14f), 24f)).RotatedByRandom(6.283);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<YellowFlame0>(), dam, 0f, -1, 0, 0);
+						vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 14f), 24f)).RotatedByRandom(6.283);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<BrownFlame0>(), dam, 0f, -1, 0, 0);
+					}
 				}
 			}
 
@@ -360,20 +386,20 @@ public class FlamingDashCore : ModNPC
 					pos960 = NPC.Center;
 				}
 
-				if (NPC.localAI[0] % 8 == 2 && NPC.localAI[0] > 960 && NPC.localAI[0] < 1400)
+				if (Main.netMode != NetmodeID.MultiplayerClient && NPC.localAI[0] % 8 == 2 && NPC.localAI[0] > 960 && NPC.localAI[0] < 1400)
 				{
 					for (int h = 0; h < 6; h++)
 					{
 						Vector2 vm = vn.RotatedBy(h / 3d * Math.PI);
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), pos960 + vm, Vector2.Zero, ModContent.ProjectileType<BlueFlame1Boom>(), dam, 0f, Main.maxPlayers, (float)(h / 3d * Math.PI + NPC.localAI[0] / 35d), 0);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), pos960 + vm, Vector2.Zero, ModContent.ProjectileType<BlueFlame1Boom>(), dam, 0f, -1, (float)(h / 3d * Math.PI + NPC.localAI[0] / 35d), 0);
 					}
 				}
-				if (NPC.localAI[0] == 934)
+				if (Main.netMode != NetmodeID.MultiplayerClient && NPC.localAI[0] == 934)
 				{
 					for (int h = 0; h < 4; h++)
 					{
 						Vector2 vm = vn.RotatedBy(h / 2d * Math.PI);
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<RedFlame2Split>(), dam, 0f, Main.maxPlayers, 0, 0);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<RedFlame2Split>(), dam, 0f, -1, 0, 0);
 					}
 				}
 				if (NPC.localAI[0] == 934)
@@ -437,23 +463,23 @@ public class FlamingDashCore : ModNPC
 			}
 
 			// 动作
-			if (NPC.localAI[0] == 1940)
+			if (Main.netMode != NetmodeID.MultiplayerClient && NPC.localAI[0] == 1940)
 			{
 				Vector2 vn = new Vector2(0, -6).RotatedBy(NPC.localAI[0] / 90d);
 				for (int h = 0; h < 6; h++)
 				{
 					Vector2 vm = vn.RotatedBy(h / 3d * Math.PI);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-100, 0), vm, ModContent.ProjectileType<YellowFlame0Little>(), dam, 0f, Main.maxPlayers, 0, 0);
+					Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(-100, 0), vm, ModContent.ProjectileType<YellowFlame0Little>(), dam, 0f, -1, 0, 0);
 				}
 				for (int h = 0; h < 6; h++)
 				{
 					Vector2 vm = vn.RotatedBy(h / 3d * Math.PI);
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(100, 0), vm, ModContent.ProjectileType<BlueFlame0Little>(), dam, 0f, Main.maxPlayers, 0, 0);
+					Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center + new Vector2(100, 0), vm, ModContent.ProjectileType<BlueFlame0Little>(), dam, 0f, -1, 0, 0);
 				}
 				NPC.NewNPC(null, (int)(player.Center.X + 100), (int)player.Center.Y, ModContent.NPCType<BlueCore>());
 				NPC.NewNPC(null, (int)(player.Center.X - 100), (int)player.Center.Y, ModContent.NPCType<YellowCore>());
 			}
-			if (NPC.localAI[0] > 1990)
+			if (Main.netMode != NetmodeID.MultiplayerClient && NPC.localAI[0] > 1990)
 			{
 				if (NPC.localAI[0] % 5 == 0)
 				{
@@ -464,13 +490,13 @@ public class FlamingDashCore : ModNPC
 					for (int h = 0; h < 5; h++)
 					{
 						Vector2 vm = vn.RotatedBy(h / 2.5d * Math.PI);
-						int f = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<YellowFlame0Little>(), dam, 0f, Main.maxPlayers, 15, 0);
+						int f = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<YellowFlame0Little>(), dam, 0f, -1, 15, 0);
 						Main.projectile[f].timeLeft = 100;
 					}
 					for (int h = 0; h < 5; h++)
 					{
 						Vector2 vm = vn2.RotatedBy(h / 2.5d * Math.PI);
-						int f = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<BlueFlame0Little>(), dam, 0f, Main.maxPlayers, 15, 0);
+						int f = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<BlueFlame0Little>(), dam, 0f, -1, 15, 0);
 						Main.projectile[f].timeLeft = 100;
 					}
 				}
@@ -485,12 +511,12 @@ public class FlamingDashCore : ModNPC
 						for (int h = 0; h < 5; h++)
 						{
 							Vector2 vm = vn.RotatedBy(h / 2.5d * Math.PI);
-							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<YellowFlame0>(), dam, 0f, Main.maxPlayers, 15, 0);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<YellowFlame0>(), dam, 0f, -1, 15, 0);
 						}
 						for (int h = 0; h < 5; h++)
 						{
 							Vector2 vm = vn2.RotatedBy(h / 2.5d * Math.PI);
-							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<BlueFlame0>(), dam, 0f, Main.maxPlayers, 15, 0);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<BlueFlame0>(), dam, 0f, -1, 15, 0);
 						}
 					}
 				}
@@ -564,68 +590,71 @@ public class FlamingDashCore : ModNPC
 
 				mplayer.DirFlyCamPosStrength = Str;
 				SoundEngine.PlaySound(SoundID.Item36, NPC.Center); // 特效
-				if (NPC.localAI[0] >= 2550 && NPC.localAI[0] <= 2610)
+				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
-					for (int h = 0; h < 72; h++)
+					if (NPC.localAI[0] >= 2550 && NPC.localAI[0] <= 2610)
 					{
-						Vector2 vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 14f), 24f)).RotatedByRandom(6.283);
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<BrownFlame0>(), dam, 0f, Main.maxPlayers, 0, 0);
+						for (int h = 0; h < 72; h++)
+						{
+							Vector2 vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 14f), 24f)).RotatedByRandom(6.283);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<BrownFlame0>(), dam, 0f, -1, 0, 0);
+						}
+						for (int h = 0; h < 24; h++)
+						{
+							Vector2 vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 7f), 12f)).RotatedByRandom(6.283);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<RedFlame0Little>(), dam, 0f, -1, 0, 0);
+						}
 					}
-					for (int h = 0; h < 24; h++)
+					if (NPC.localAI[0] >= 2610 && NPC.localAI[0] <= 2670)
 					{
-						Vector2 vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 7f), 12f)).RotatedByRandom(6.283);
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<RedFlame0Little>(), dam, 0f, Main.maxPlayers, 0, 0);
+						for (int h = 0; h < 72; h++)
+						{
+							Vector2 vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 14f), 24f)).RotatedByRandom(6.283);
+							int d = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<PurpleGreenFlame0>(), dam, 0f, -1, 0, 0);
+							Main.projectile[d].timeLeft = Main.rand.Next(170, 190);
+						}
 					}
-				}
-				if (NPC.localAI[0] >= 2610 && NPC.localAI[0] <= 2670)
-				{
-					for (int h = 0; h < 72; h++)
+					if (NPC.localAI[0] >= 2670 && NPC.localAI[0] <= 2730)
 					{
-						Vector2 vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 14f), 24f)).RotatedByRandom(6.283);
-						int d = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<PurpleGreenFlame0>(), dam, 0f, Main.maxPlayers, 0, 0);
-						Main.projectile[d].timeLeft = Main.rand.Next(170, 190);
+						float SqY = Main.rand.NextFloat(0.3f, 1f);
+						float RandomA = Main.rand.NextFloat(0, 6.283f);
+						for (int h = 0; h < 30; h++)
+						{
+							float Fx = (float)(Math.Sin(h / 30d * Math.PI) * (1 - SqY) + 0.5f);
+							Vector2 vm = new Vector2(0, 30).RotatedBy(h / 15d * Math.PI);
+							Vector2 vn = (vm * SqY).RotatedBy(RandomA);
+							int f = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vn, ModContent.ProjectileType<GreenFlame0>(), dam, 0f, -1, 0, 0);
+							Main.projectile[f].scale = Fx;
+						}
+						for (int h = 0; h < 24; h++)
+						{
+							Vector2 vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 7f), 12f)).RotatedByRandom(6.283);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<PinkFlame0>(), dam, 0f, -1, 0, 0);
+						}
 					}
-				}
-				if (NPC.localAI[0] >= 2670 && NPC.localAI[0] <= 2730)
-				{
-					float SqY = Main.rand.NextFloat(0.3f, 1f);
-					float RandomA = Main.rand.NextFloat(0, 6.283f);
-					for (int h = 0; h < 30; h++)
+					if (NPC.localAI[0] >= 2730 && NPC.localAI[0] <= 2790)
 					{
-						float Fx = (float)(Math.Sin(h / 30d * Math.PI) * (1 - SqY) + 0.5f);
-						Vector2 vm = new Vector2(0, 30).RotatedBy(h / 15d * Math.PI);
-						Vector2 vn = (vm * SqY).RotatedBy(RandomA);
-						int f = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vn, ModContent.ProjectileType<GreenFlame0>(), dam, 0f, Main.maxPlayers, 0, 0);
-						Main.projectile[f].scale = Fx;
+						for (int h = 0; h < 72; h++)
+						{
+							Vector2 vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 14f), 24f)).RotatedByRandom(6.283);
+							int d = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<YellowFlame0Shine>(), dam, 0f, -1, 0, 0);
+							Main.projectile[d].timeLeft = Main.rand.Next(170, 190);
+						}
 					}
-					for (int h = 0; h < 24; h++)
+					if (NPC.localAI[0] >= 2790 && NPC.localAI[0] <= 2850)
 					{
-						Vector2 vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 7f), 12f)).RotatedByRandom(6.283);
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<PinkFlame0>(), dam, 0f, Main.maxPlayers, 0, 0);
-					}
-				}
-				if (NPC.localAI[0] >= 2730 && NPC.localAI[0] <= 2790)
-				{
-					for (int h = 0; h < 72; h++)
-					{
-						Vector2 vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 14f), 24f)).RotatedByRandom(6.283);
-						int d = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<YellowFlame0Shine>(), dam, 0f, Main.maxPlayers, 0, 0);
-						Main.projectile[d].timeLeft = Main.rand.Next(170, 190);
-					}
-				}
-				if (NPC.localAI[0] >= 2790 && NPC.localAI[0] <= 2850)
-				{
-					for (int h = 0; h < 8; h++)
-					{
-						Vector2 vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 14f), 24f)).RotatedByRandom(6.283);
-						int d = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<GreenFlame0Split>(), dam, 0f, Main.maxPlayers, 0, 0);
-						Main.projectile[d].timeLeft = Main.rand.Next(170, 190);
-					}
-					for (int h = 0; h < 8; h++)
-					{
-						Vector2 vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 14f), 24f)).RotatedByRandom(6.283);
-						int d = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<RedFlame0Split>(), dam, 0f, Main.maxPlayers, 0, 0);
-						Main.projectile[d].timeLeft = Main.rand.Next(170, 190);
+						for (int h = 0; h < 8; h++)
+						{
+							Vector2 vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 14f), 24f)).RotatedByRandom(6.283);
+							int d = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<GreenFlame0Split>(), dam, 0f, -1, 0, 0);
+							Main.projectile[d].timeLeft = Main.rand.Next(170, 190);
+						}
+						for (int h = 0; h < 8; h++)
+						{
+							Vector2 vm = new Vector2(0, Main.rand.NextFloat(Main.rand.NextFloat(0f, 14f), 24f)).RotatedByRandom(6.283);
+							int d = Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vm, ModContent.ProjectileType<RedFlame0Split>(), dam, 0f, -1, 0, 0);
+							Main.projectile[d].timeLeft = Main.rand.Next(170, 190);
+						}
 					}
 				}
 			}
@@ -752,331 +781,165 @@ public class FlamingDashCore : ModNPC
 	private Color aimcolor = new Color(0, 0, 0, 0);
 	private Color[] nPCOldColor = new Color[70];
 	private float[] nPCOldWidth = new float[70];
-	private float oldH = 0;
+	private float sca;
+	private DashCoreVertexInfo[] rainbowTrail;
+	private Vertex2D[] lightTrail;
 
-	private Effect ef2;
+	private void DrawBestiary(SpriteBatch spriteBatch, Vector2 center)
+	{
+		var light = ModAsset.LightEffect.Value;
+		var core = ModAsset.FlamingDashCore_Head_Boss.Value;
+		float time = (float)NPC.frameCounter * 0.04f;
+		float pulse = 1f + MathF.Sin(time * 2f) * 0.1f;
+		float scale = NPC.scale * pulse;
+		spriteBatch.Draw(core, center, null, Color.White, 0f, core.Size() * 0.5f, scale, SpriteEffects.None, 0f);
+		for (int i = 0; i < 4; i++)
+		{
+			float angle = i * MathHelper.PiOver4 + time * 0.5f;
+			var color = i % 2 == 0 ? new Color(255, 105, 30, 0) : new Color(255, 210, 85, 0);
+			spriteBatch.Draw(light, center, null, color * 0.65f, angle, light.Size() * 0.5f, scale * 0.32f, SpriteEffects.None, 0f);
+		}
+	}
+
+	public override void FindFrame(int frameHeight)
+	{
+		NPC.frameCounter++;
+	}
+
+	private int GetTrailLength()
+	{
+		int length = 0;
+		while (length + 1 < NPC.oldPos.Length && NPC.oldPos[length + 1] != Vector2.Zero)
+		{
+			length++;
+		}
+		return length;
+	}
+
+	public override void PostAI()
+	{
+		int length = GetTrailLength();
+		float brightness = (255 - NPC.alpha) / 50f * Math.Min(NPC.localAI[0] / 100f, 1f);
+		for (int i = 1; i <= length; i++)
+		{
+			float intensity = brightness * (1f - i / (float)length);
+			Lighting.AddLight(NPC.oldPos[i], 1.2f * intensity, 0.7f * intensity, 0f);
+		}
+	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.ZoomMatrix);
-		var bars = new List<DashCoreVertexInfo>();
-		ef2 = ModAsset.TrailRainbow.Value;
-
-		// 把所有的点都生成出来，按照顺序
-		for (int i = 1; i < NPC.oldPos.Length; ++i)
+		Vector2 center = NPC.Center - screenPos;
+		if (NPC.IsABestiaryIconDummy)
 		{
-			float width = nPCOldWidth[i];
-			if (tokill > 0)
-			{
-				if (tokill < 60)
-				{
-					width = nPCOldWidth[i] * tokill / 60f;
-				}
-			}
-			if (NPC.oldPos[i] == Vector2.Zero)
-			{
-				break;
-			}
-
-			// spriteBatch.Draw(Main.magicPixel, NPC.oldPos[i] - Main.screenPosition,
-			//    new Rectangle(0, 0, 1, 1), Color.White, 0f, new Vector2(0.5f, 0.5f), 5f, SpriteEffects.None, 0f);
-			var normalDir = NPC.oldPos[i - 1] - NPC.oldPos[i];
-			normalDir = Vector2.Normalize(new Vector2(-normalDir.Y, normalDir.X));
-
-			var factor = i / (float)NPC.oldPos.Length;
-			var color = Color.Lerp(Color.White, Color.Red, factor);
-			var w = MathHelper.Lerp(1f, 0.05f, factor);
-
-			// HSV[i - 1] = RGBtoHSV(NPCOldColor[i]);
-			float min, max, tmp, H;
-			float R = nPCOldColor[i].R * 1.0f / 255f, G = nPCOldColor[i].G * 1.0f / 255f, B = nPCOldColor[i].B * 1.0f / 255f;
-			tmp = Math.Min(R, G);
-			min = Math.Min(tmp, B);
-			tmp = Math.Max(R, G);
-			max = Math.Max(tmp, B);
-			H = 0;
-			if (max == min)
-			{
-				H = 0;
-			}
-			else if (max == R && G > B)
-			{
-				H = 60 * (G - B) * 1f / (max - min) + 0;
-			}
-			else if (max == R && G < B)
-			{
-				H = 60 * (G - B) * 1f / (max - min) + 360;
-			}
-			else if (max == G)
-			{
-				H = 60 * (B - R) * 1f / (max - min) + 120;
-			}
-			else if (max == B)
-			{
-				H = 60 * (R - G) * 1f / (max - min) + 240;
-			}
-			if (Math.Abs(H - oldH) > 200)
-			{
-				bars.Add(new DashCoreVertexInfo(NPC.oldPos[i] + normalDir * width + new Vector2(20, 20), color, new Vector4((float)Math.Sqrt(factor), 1, w, oldH / 360f)));
-			}
-			else
-			{
-				bars.Add(new DashCoreVertexInfo(NPC.oldPos[i] + normalDir * width + new Vector2(20, 20), color, new Vector4((float)Math.Sqrt(factor), 1, w, (float)H / 360f)));
-			}
-			bars.Add(new DashCoreVertexInfo(NPC.oldPos[i] + normalDir * -width + new Vector2(20, 20), color, new Vector4((float)Math.Sqrt(factor), 0, w, (float)H / 360f)));
-			oldH = H;
+			DrawBestiary(spriteBatch, center);
+			return false;
 		}
 
-		var triangleList = new List<DashCoreVertexInfo>();
-
-		if (bars.Count > 2)
+		int length = GetTrailLength();
+		if (length < 2)
 		{
-			// 按照顺序连接三角形
-			triangleList.Add(bars[0]);
-			var vertex = new DashCoreVertexInfo((bars[0].Position + bars[1].Position) * 0.5f + Vector2.Normalize(NPC.velocity) * 30, Color.White, new Vector4(0, 0.5f, 1, oldH / 360f));
-			triangleList.Add(bars[1]);
-			triangleList.Add(vertex);
-			for (int i = 0; i < bars.Count - 2; i += 2)
-			{
-				triangleList.Add(bars[i]);
-				triangleList.Add(bars[i + 2]);
-				triangleList.Add(bars[i + 1]);
-
-				triangleList.Add(bars[i + 1]);
-				triangleList.Add(bars[i + 2]);
-				triangleList.Add(bars[i + 3]);
-			}
-			RasterizerState originalState = Main.graphics.GraphicsDevice.RasterizerState;
-
-			// 干掉注释掉就可以只显示三角形栅格
-			// RasterizerState rasterizerState = new RasterizerState();
-			// rasterizerState.CullMode = CullMode.None;
-			// rasterizerState.FillMode = FillMode.WireFrame;
-			// Main.graphics.GraphicsDevice.RasterizerState = rasterizerState;
-			var projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, 0, 1);
-			var model = Matrix.CreateTranslation(new Vector3(-Main.screenPosition.X, -Main.screenPosition.Y, 0)) * Main.GameViewMatrix.ZoomMatrix;
-
-			// 把变换和所需信息丢给shader
-			ef2.Parameters["uTransform"].SetValue(model * projection);
-			ef2.Parameters["uTime"].SetValue(-(float)Main.time * 0.012f);
-			Main.graphics.GraphicsDevice.Textures[0] = ModAsset.HeatMap_Rainbow.Value;
-			Main.graphics.GraphicsDevice.Textures[1] = ModAsset.FogTraceGamma2.Value;
-			Main.graphics.GraphicsDevice.Textures[2] = ModAsset.FogTraceBeta3.Value;
-			Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
-			Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.PointWrap;
-			Main.graphics.GraphicsDevice.SamplerStates[2] = SamplerState.PointWrap;
-
-			// Main.graphics.GraphicsDevice.Textures[0] = Main.magicPixel;
-			// Main.graphics.GraphicsDevice.Textures[1] = Main.magicPixel;
-			// Main.graphics.GraphicsDevice.Textures[2] = Main.magicPixel;
-			ef2.CurrentTechnique.Passes[0].Apply();
-
-			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleList, triangleList.ToArray(), 0, triangleList.Count / 3);
-
-			Main.graphics.GraphicsDevice.RasterizerState = originalState;
-			Main.spriteBatch.End();
-			Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+			DrawCore(spriteBatch, center);
+			return false;
 		}
+
+		BuildTrailVertices(screenPos, length);
+		int primitiveCount = length * 2 - 1;
+		var state = spriteBatch.GetState().Value;
+		var device = spriteBatch.GraphicsDevice;
+		var texture1 = device.Textures[1];
+		var texture2 = device.Textures[2];
+		var sampler1 = device.SamplerStates[1];
+		var sampler2 = device.SamplerStates[2];
+		spriteBatch.End();
+		spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.ZoomMatrix);
+		DrawRainbowTrail(device, screenPos, primitiveCount);
+		spriteBatch.End();
+		device.Textures[1] = texture1;
+		device.Textures[2] = texture2;
+		device.SamplerStates[1] = sampler1;
+		device.SamplerStates[2] = sampler2;
+
+		spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+		DrawCore(spriteBatch, center);
+		device.Textures[0] = Commons.ModAsset.Metero.Value;
+		device.DrawUserPrimitives(PrimitiveType.TriangleStrip, lightTrail, 0, primitiveCount);
+		spriteBatch.End();
+		spriteBatch.Begin(state);
 		return false;
 	}
 
-	private int trueL = 1;
-	private float x = 0;
-	private float sca = 0;
-	private int tokill = -10;
-	private float ka = 0;
-	private bool checkAutoPause = false;
-	private bool hasCheckAutoPause = false;
-
-	private float vagueStre = 0;
-
-	private Color RGBtoHSV(Color color)
+	private void BuildTrailVertices(Vector2 screenPos, int length)
 	{
-		float min, max, tmp, H;
-		float R = color.R * 1.0f / 255f, G = color.G * 1.0f / 255f, B = color.B * 1.0f / 255f;
-		tmp = Math.Min(R, G);
-		min = Math.Min(tmp, B);
-		tmp = Math.Max(R, G);
-		max = Math.Max(tmp, B);
-		H = 0;
-		if (max == min)
+		// 两条拖尾共用尖端和法线，各自保留原有的宽度和纹理坐标。
+		rainbowTrail ??= new DashCoreVertexInfo[NPC.oldPos.Length * 2 - 1];
+		lightTrail ??= new Vertex2D[NPC.oldPos.Length * 2 - 1];
+		Vector2 offset = NPC.Size * 0.5f;
+		Vector2 tip = NPC.oldPos[1] + offset + NPC.velocity.SafeNormalize(Vector2.Zero) * 30f;
+		float previousHue = Main.rgbToHsl(nPCOldColor[length]).X;
+		rainbowTrail[0] = new DashCoreVertexInfo(tip, Color.White, new Vector4(0, 0.5f, 1, previousHue));
+		lightTrail[0] = new Vertex2D(tip - screenPos, new Color(NPC.color.R, NPC.color.G, NPC.color.B, 0), new Vector3(0, 0.5f, 1));
+
+		for (int i = 1; i <= length; i++)
 		{
-			H = 0;
+			int index = i * 2 - 1;
+			Vector2 position = NPC.oldPos[i] + offset;
+			Vector2 delta = NPC.oldPos[i - 1] - NPC.oldPos[i];
+			Vector2 normal = new Vector2(-delta.Y, delta.X).SafeNormalize(Vector2.Zero);
+			Color color = nPCOldColor[i];
+			float hue = Main.rgbToHsl(color).X;
+			float edgeHue = Math.Abs(hue - previousHue) > 200f / 360f ? previousHue : hue;
+			previousHue = hue;
+
+			float factor = i / (float)NPC.oldPos.Length;
+			float u = MathF.Sqrt(factor);
+			float w = MathHelper.Lerp(1f, 0.05f, factor);
+			Color tint = Color.Lerp(Color.White, Color.Red, factor);
+			Vector2 edge = normal * nPCOldWidth[i];
+			rainbowTrail[index] = new DashCoreVertexInfo(position + edge, tint, new Vector4(u, 1, w, edgeHue));
+			rainbowTrail[index + 1] = new DashCoreVertexInfo(position - edge, tint, new Vector4(u, 0, w, hue));
+
+			factor = i / (float)length;
+			w = MathHelper.Lerp(1f, 0.05f, factor);
+			color.A = 0;
+			edge = normal * 12f;
+			lightTrail[index] = new Vertex2D(position + edge - screenPos, color, new Vector3(factor, 1, w));
+			lightTrail[index + 1] = new Vertex2D(position - edge - screenPos, color, new Vector3(factor, 0, w));
 		}
-		else if (max == R && G > B)
-		{
-			H = 60 * (G - B) * 1f / (max - min) + 0;
-		}
-		else if (max == R && G < B)
-		{
-			H = 60 * (G - B) * 1f / (max - min) + 360;
-		}
-		else if (max == G)
-		{
-			H = 60 * (B - R) * 1f / (max - min) + 120;
-		}
-		else if (max == B)
-		{
-			H = 60 * (R - G) * 1f / (max - min) + 240;
-		}
-		return new Color(H, 0, 0, 0);
 	}
 
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+	private void DrawRainbowTrail(GraphicsDevice device, Vector2 screenPos, int primitiveCount)
 	{
-		if (CheckNewBoss)
-		{
-			if (Main.netMode != NetmodeID.SinglePlayer)
-			{
-				CheckNewBoss = false;
-				return;
-			}
-			if (!hasCheckAutoPause)
-			{
-				checkAutoPause = Main.autoPause;
-				hasCheckAutoPause = true;
-			}
-			Main.autoPause = true;
-			Main.InGameUI.IsVisible = true;
-			Main.gamePaused = true;
-			if (vagueStre < 0.08f)
-			{
-				vagueStre += 0.001f;
-			}
-			else
-			{
-				vagueStre = 0.08f;
-			}
-			if (PauseCool > 0)
-			{
-				PauseCool--;
-			}
-			else
-			{
-				if (Main.mouseLeft)
-				{
-					CheckNewBoss = false;
-					Main.gamePaused = false;
-					Main.autoPause = checkAutoPause;
-				}
-			}
-		}
-		if (!CheckNewBoss)
-		{
-			if (!Main.dedServ)
-			{
-				Music = MusicLoader.GetMusicSlot(ModIns.Mod, ModAsset.DashCore_Path);
-			}
+		var effect = ModAsset.TrailRainbow.Value;
+		var projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, 0, 1);
+		var model = Matrix.CreateTranslation(new Vector3(-screenPos, 0)) * Main.GameViewMatrix.ZoomMatrix;
+		effect.Parameters["uTransform"].SetValue(model * projection);
+		effect.Parameters["uTime"].SetValue(-(float)Main.timeForVisualEffects * 0.012f);
+		device.Textures[0] = ModAsset.HeatMap_Rainbow.Value;
+		device.Textures[1] = ModAsset.FogTraceGamma2.Value;
+		device.Textures[2] = ModAsset.FogTraceBeta3.Value;
+		device.SamplerStates[0] = SamplerState.PointWrap;
+		device.SamplerStates[1] = SamplerState.PointWrap;
+		device.SamplerStates[2] = SamplerState.PointWrap;
+		effect.CurrentTechnique.Passes[0].Apply();
+		device.DrawUserPrimitives(PrimitiveType.TriangleStrip, rainbowTrail, 0, primitiveCount);
+	}
 
-			if (vagueStre > 0f)
-			{
-				vagueStre -= 0.001f;
-			}
-			else
-			{
-				vagueStre = 0;
-			}
-		}
-		x += 0.01f;
-		float K = (float)(Math.Sin(x + Math.Sin(x) * 6) * (0.95 + Math.Sin(x + 0.24 + Math.Sin(x))) + 3) / 30f;
-		float M = (float)(Math.Sin(x + Math.Tan(x) * 6) * (0.95 + Math.Cos(x + 0.24 + Math.Sin(x))) + 3) / 30f;
-		spriteBatch.Draw(ModAsset.LightEffect.Value, NPC.Center - Main.screenPosition, null, new Color(NPC.color.R, NPC.color.G, NPC.color.B, 0) * 0.4f, 0, new Vector2(128f, 128f), K * 2.4f * sca, SpriteEffects.None, 0f);
-		spriteBatch.Draw(ModAsset.LightEffect.Value, NPC.Center - Main.screenPosition, null, new Color(NPC.color.R, NPC.color.G, NPC.color.B, 0) * 0.4f, (float)(Math.PI * 0.5), new Vector2(128f, 128f), K * 2.4f * sca, SpriteEffects.None, 0f);
-		spriteBatch.Draw(ModAsset.LightEffect.Value, NPC.Center - Main.screenPosition, null, new Color(NPC.color.R, NPC.color.G, NPC.color.B, 0) * 0.4f, (float)(Math.PI * 0.75), new Vector2(128f, 128f), M * 2.4f * sca, SpriteEffects.None, 0f);
-		spriteBatch.Draw(ModAsset.LightEffect.Value, NPC.Center - Main.screenPosition, null, new Color(NPC.color.R, NPC.color.G, NPC.color.B, 0) * 0.4f, (float)(Math.PI * 0.25), new Vector2(128f, 128f), M * 2.4f * sca, SpriteEffects.None, 0f);
-		spriteBatch.Draw(ModAsset.LightEffect.Value, NPC.Center - Main.screenPosition, null, new Color(NPC.color.R, NPC.color.G, NPC.color.B, 0) * 0.4f, x * 6f, new Vector2(128f, 128f), (M + K) * 2.4f * sca, SpriteEffects.None, 0f);
-		spriteBatch.Draw(ModAsset.LightEffect.Value, NPC.Center - Main.screenPosition, null, new Color(NPC.color.R, NPC.color.G, NPC.color.B, 0) * 0.4f, -x * 6f, new Vector2(128f, 128f), (float)Math.Sqrt(M * M + K * K) * 2.4f * sca, SpriteEffects.None, 0f);
-		spriteBatch.End();
-		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-		var bars = new List<Vertex2D>();
-		float width = 12;
-		if (tokill > 0)
-		{
-			if (tokill < 60)
-			{
-				width = tokill / 5f;
-			}
-		}
-		if (tokill > 0)
-		{
-			if (tokill < 100)
-			{
-				if (ka > 0.005)
-				{
-					ka *= 0.96f;
-				}
-				else
-				{
-					ka = 0;
-				}
-			}
-		}
-		else
-		{
-			if (ka < 1)
-			{
-				ka += 0.01f;
-			}
-			else
-			{
-				ka = 1;
-			}
-		}
-		trueL = 0;
-		for (int i = 1; i < NPC.oldPos.Length; ++i)
-		{
-			if (NPC.oldPos[i] == Vector2.Zero)
-			{
-				break;
-			}
-
-			trueL++;
-		}
-		for (int i = 1; i < NPC.oldPos.Length; ++i)
-		{
-			if (NPC.oldPos[i] == Vector2.Zero)
-			{
-				break;
-			}
-
-			var normalDir = NPC.oldPos[i - 1] - NPC.oldPos[i];
-			normalDir = Vector2.Normalize(new Vector2(-normalDir.Y, normalDir.X));
-
-			// width *= (float)((Math.Log((i + 6)) / 6) / (double)(i + 6) * 24d - 12.7 * (i / 2000f));
-			var factor = i / (float)trueL;
-			var w = MathHelper.Lerp(1f, 0.05f, factor);
-			var NewFac = (float)Math.Sqrt(i + 1) / trueL * 24 - NPC.localAI[0] / 30f;
-			var NewFac2 = (float)Math.Sqrt(i) / trueL * 24 - NPC.localAI[0] / 30f;
-			Lighting.AddLight(NPC.oldPos[i], (255 - NPC.alpha) * 1.2f / 50f * ka * (1 - factor), (255 - NPC.alpha) * 0.7f / 50f * ka * (1 - factor), 0);
-
-			// bars.Add(new Vertex2D(NPC.oldPos[i] + normalDir * width + new Vector2(20, 20) - Main.screenPosition, new Color(254, 254, 254, 0), new Vector3(NewFac % 1f + 0.5f, 1, w)));
-			// bars.Add(new Vertex2D(NPC.oldPos[i] + normalDir * -width + new Vector2(20, 20) - Main.screenPosition, new Color(254, 254, 254, 0), new Vector3(NewFac % 1f + 0.5f, 0, w)));
-			bars.Add(new Vertex2D(NPC.oldPos[i] + normalDir * width + new Vector2(20, 20) - Main.screenPosition, new Color(nPCOldColor[i].R, nPCOldColor[i].G, nPCOldColor[i].B, 0), new Vector3(factor, 1, w)));
-			bars.Add(new Vertex2D(NPC.oldPos[i] + normalDir * -width + new Vector2(20, 20) - Main.screenPosition, new Color(nPCOldColor[i].R, nPCOldColor[i].G, nPCOldColor[i].B, 0), new Vector3(factor, 0, w)));
-		}
-		var Vx = new List<Vertex2D>();
-		if (bars.Count > 2)
-		{
-			Vx.Add(bars[0]);
-			var vertex = new Vertex2D((bars[0].position + bars[1].position) * 0.5f + Vector2.Normalize(NPC.velocity) * 30, new Color(NPC.color.R, NPC.color.G, NPC.color.B, 0), new Vector3(0, 0.5f, 1));
-			Vx.Add(bars[1]);
-			Vx.Add(vertex);
-			for (int i = 0; i < bars.Count - 2; i += 2)
-			{
-				Vx.Add(bars[i]);
-				Vx.Add(bars[i + 2]);
-				Vx.Add(bars[i + 1]);
-
-				Vx.Add(bars[i + 1]);
-				Vx.Add(bars[i + 2]);
-				Vx.Add(bars[i + 3]);
-			}
-		}
-		Texture2D t = Commons.ModAsset.Metero.Value;
-		t = Commons.ModAsset.Metero.Value;
-		Main.graphics.GraphicsDevice.Textures[0] = t; // GlodenBloodScaleMirror
-		Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleList, Vx.ToArray(), 0, Vx.Count / 3);
+	private void DrawCore(SpriteBatch spriteBatch, Vector2 center)
+	{
+		float x = (float)NPC.frameCounter * 0.01f;
+		float k = (float)(Math.Sin(x + Math.Sin(x) * 6) * (0.95 + Math.Sin(x + 0.24 + Math.Sin(x))) + 3) / 30f;
+		float m = (float)(Math.Sin(x + Math.Tan(x) * 6) * (0.95 + Math.Cos(x + 0.24 + Math.Sin(x))) + 3) / 30f;
+		var light = ModAsset.LightEffect.Value;
+		var origin = light.Size() * 0.5f;
+		var color = new Color(NPC.color.R, NPC.color.G, NPC.color.B, 0) * 0.4f;
+		float scale = 2.4f * sca;
+		spriteBatch.Draw(light, center, null, color, 0f, origin, k * scale, SpriteEffects.None, 0f);
+		spriteBatch.Draw(light, center, null, color, MathHelper.PiOver2, origin, k * scale, SpriteEffects.None, 0f);
+		spriteBatch.Draw(light, center, null, color, MathHelper.PiOver4 * 3f, origin, m * scale, SpriteEffects.None, 0f);
+		spriteBatch.Draw(light, center, null, color, MathHelper.PiOver4, origin, m * scale, SpriteEffects.None, 0f);
+		spriteBatch.Draw(light, center, null, color, x * 6f, origin, (m + k) * scale, SpriteEffects.None, 0f);
+		spriteBatch.Draw(light, center, null, color, -x * 6f, origin, MathF.Sqrt(m * m + k * k) * scale, SpriteEffects.None, 0f);
 	}
 
 	public struct DashCoreVertexInfo : IVertexType

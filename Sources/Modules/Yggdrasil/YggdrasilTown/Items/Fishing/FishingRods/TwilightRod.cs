@@ -7,10 +7,6 @@ public class TwilightRod : ModItem
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.Fishing;
 
-	public override void SetStaticDefaults()
-	{
-	}
-
 	public override void SetDefaults()
 	{
 		Item.CloneDefaults(ItemID.WoodFishingPole);

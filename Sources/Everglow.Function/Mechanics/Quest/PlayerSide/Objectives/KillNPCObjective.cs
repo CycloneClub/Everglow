@@ -43,13 +43,11 @@ public class KillNPCObjective : PlayerObjectiveBase
 		? KilledCount
 		: PlayerQuestManager.Instance.NPCKillCounter.Where(x => NPCTypes.Contains(x.Key)).Sum(x => x.Value)) / (float)NPCCount, 0f, 1f);
 
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup)
+	public override IEnumerable<QuestIconBase> GetObjectiveIcons()
 	{
 		foreach (var npcType in NPCTypes)
 		{
-			var npc = new NPC();
-			npc.SetDefaults(npcType);
-			iconGroup.Add(NPCQuestIcon.Create(npcType, npc.TypeName));
+			yield return NPCQuestIcon.Create(npcType);
 		}
 	}
 
@@ -61,18 +59,11 @@ public class KillNPCObjective : PlayerObjectiveBase
 
 		if (NPCTypes.Count > 1)
 		{
-			var npcString = string.Join(QuestText.Get("Common.ListSeparator"), NPCTypes.ConvertAll(npcType =>
-			{
-				var npc = new NPC();
-				npc.SetDefaults(npcType);
-				return npc.TypeName;
-			}));
+			var npcString = string.Join(QuestText.Get("Common.ListSeparator"), NPCTypes.ConvertAll(QuestText.NPCTypeName));
 			return QuestText.Get("Objectives.KillAny", npcString, NPCCount, progress);
 		}
 
-		var npc = new NPC();
-		npc.SetDefaults(NPCTypes.First());
-		return QuestText.Get("Objectives.Kill", npc.TypeName, NPCCount, progress);
+		return QuestText.Get("Objectives.Kill", QuestText.NPCTypeName(NPCTypes.First()), NPCCount, progress);
 	}
 
 	public override void Activate(PlayerQuestBase sourceQuest)

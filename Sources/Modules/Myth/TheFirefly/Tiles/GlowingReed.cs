@@ -32,7 +32,6 @@ public class GlowingReed : ModTile
 		{
 			tile.TileFrameX += 90;
 		}
-		base.RandomUpdate(i, j);
 	}
 
 	public override void PlaceInWorld(int i, int j, Item item)
@@ -40,7 +39,6 @@ public class GlowingReed : ModTile
 		Tile tile = Main.tile[i, j];
 		short frameXStyle = (short)(Main.rand.Next(5) * 18);
 		tile.TileFrameX = frameXStyle;
-		base.PlaceInWorld(i, j, item);
 	}
 
 	public override IEnumerable<Item> GetItemDrops(int i, int j)
@@ -49,10 +47,5 @@ public class GlowingReed : ModTile
 		{
 			yield return new Item(ModContent.ItemType<Items.GlowingReedSeed>(), Main.rand.Next(1, 4));
 		}
-	}
-
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		return true;
 	}
 }

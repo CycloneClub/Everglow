@@ -25,6 +25,8 @@ public class Acytaea : VisualNPC
 	public int TextureStyle = 0;
 	public int Attack0Cooling = 0;
 
+	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.TownNPCs;
+
 	public override string HeadTexture => NPC.boss ?
 		ModAsset.Acytaea_Head_Boss_Mod :
 		ModAsset.Acytaea_Head_Mod;
@@ -72,7 +74,6 @@ public class Acytaea : VisualNPC
 
 	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
 	{
-		// TODO hjson
 		string tx1 = "我很喜欢这种鸟语花香的绿色树林";
 		string tx2 = "去抓蝴蝶吗?";
 		if (Language.ActiveCulture.Name == "en-US")
@@ -105,15 +106,9 @@ public class Acytaea : VisualNPC
 		});
 	}
 
-	public override float SpawnChance(NPCSpawnInfo spawnInfo)
-	{
-		return 0;
-	}
-
 	public override void OnSpawn(IEntitySource source)
 	{
 		_townNPCGeneralCoroutine.StartCoroutine(new Coroutine(AI_Main()));
-		base.OnSpawn(source);
 	}
 
 	public override bool PreAI()
@@ -439,7 +434,7 @@ public class Acytaea : VisualNPC
 			NPC.frameCounter += 1;
 			if (t == 6)
 			{
-				Projectile proj = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<AcytaeaSword_projectile_TownNPC>(), 150, 3, Main.netMode == NetmodeID.SinglePlayer ? Main.myPlayer : Main.maxPlayers, NPC.whoAmI);
+				Projectile proj = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<AcytaeaSword_Projectile_TownNPC>(), 150, 3, Main.netMode == NetmodeID.SinglePlayer ? Main.myPlayer : Main.maxPlayers, NPC.whoAmI);
 				proj.npcProj = true;
 			}
 			if (NPC.frameCounter > 6)
@@ -497,7 +492,6 @@ public class Acytaea : VisualNPC
 	{
 		Talking = true;
 
-		// TODO Hjson 重写
 		IList<string> list = new List<string>();
 		if (Language.ActiveCulture.Name == "zh-Hans")
 		{
@@ -688,7 +682,6 @@ public class Acytaea : VisualNPC
 
 	public override void SetChatButtons(ref string button, ref string button2)
 	{
-		// TODO Hjson
 		if (Language.ActiveCulture.Name == "zh-Hans")
 		{
 			button = Language.GetTextValue("挑战");
@@ -726,11 +719,6 @@ public class Acytaea : VisualNPC
 				NPC.frame.Y = 0;
 			}
 		}
-		base.FindFrame(frameHeight);
-	}
-
-	public override void Draw()
-	{
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
@@ -753,11 +741,6 @@ public class Acytaea : VisualNPC
 	public override bool CheckActive()
 	{
 		return canDespawn;
-	}
-
-	public override bool PreKill()
-	{
-		return base.PreKill();
 	}
 
 	public override void OnKill()

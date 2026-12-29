@@ -28,8 +28,4 @@ public class BloodDrenchedRobe : ModItem
 	{
 		player.GetCritChance(DamageClass.Magic) += 5f;
 	}
-
-	public override void AddRecipes()
-	{
-	}
 }

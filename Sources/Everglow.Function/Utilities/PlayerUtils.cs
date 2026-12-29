@@ -24,8 +24,8 @@ public static class PlayerUtils
 		"Slime1024", "Slime_1024", "凝胶", "TheGelatum",
 		/*Omnielement | 万象元素*/
 		"Omnielement", "Element Of All", "万象元素",
-		/*yiyang223*/
-		"yiyang223", "yiyang",
+		/*yiyang233*/
+		"yiyang233", "yiyang",
 		/*Lacewing*/
 		"Lacewing", "lyc-lacewing",
 		/*JSDA Ling*/
@@ -50,8 +50,12 @@ public static class PlayerUtils
 		"Plantare", "世纪小花",
 		/*Drawn_Lemon | Cloudea*/
 		"Drawn_Lemon", "DrawnLemon", "Drawn",
+		/* SquidSine */
+		"SquidSine", "正弦鱿", "鱿鱼", "波鱿",
+		/*古祠 | unanmed | AncTe*/
+		"古祠", "unanmed", "AncTe",
 		/* Others */
-		"青枫", "陌林", "京墨", "鸭子ceo",
+		"青枫", "陌林", "京墨", "鸭子ceo", "als2336"
 	];
 
 	#region Generic
@@ -73,6 +77,12 @@ public static class PlayerUtils
 		player = Main.player[whoAmI];
 		return player is not null && player.active;
 	}
+
+	/// <summary>
+	/// Checks whether a living, active player is currently talking to an active NPC of the specified type.
+	/// </summary>
+	public static bool IsTalkingTo(this Player player, int npcType) => player.active && !player.dead
+		&& player.TalkNPC is { active: true } npc && npc.type == npcType;
 
 	/// <summary>
 	/// Get mouse position of player.

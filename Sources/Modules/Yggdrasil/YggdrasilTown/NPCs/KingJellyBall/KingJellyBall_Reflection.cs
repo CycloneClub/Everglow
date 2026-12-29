@@ -15,10 +15,6 @@ public class KingJellyBall_Reflection : Visual
 
 	public float Scale;
 
-	public override void OnSpawn()
-	{
-	}
-
 	public override void Update()
 	{
 		if (MyKingJellyBallOwner == null || !MyKingJellyBallOwner.active || MyKingJellyBallOwner.type != ModContent.NPCType<KingJellyBall>() || MyKingJellyBallOwner.life <= 0 || Ins.VisualQuality.Low)
@@ -55,8 +51,8 @@ public class KingJellyBall_Reflection : Visual
 		List<MirrorFaceVertex> jellyBallBodyInner = new List<MirrorFaceVertex>();
 
 		// adjust center base on the polar funtion graph.
-		Vector2 offset = new Vector2(0, -60) + new Vector2(0, -120 * (Scale - 0.3f));
-		Vector2 offsetedCenter = Position + offset;
+		Scale = MyKingJellyBallOwner.scale;
+		Vector2 offsetedCenter = kingJellyBall.BodyCenter + new Vector2(0, -60);
 		Effect reflection = ModAsset.KingJellyBall_SurfaceReflection.Value;
 		float bodyAsymmetry = 110 + 10 * MathF.Sin(timeValue);
 		reflection.Parameters["uSurfaceCenter"].SetValue(offsetedCenter + new Vector2(0, 1.3f * bodyAsymmetry * Scale) - Main.screenPosition);

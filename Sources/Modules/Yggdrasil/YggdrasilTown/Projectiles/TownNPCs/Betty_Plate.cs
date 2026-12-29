@@ -90,7 +90,6 @@ public class Betty_Plate : ModProjectile
 			gore.velocity -= Projectile.velocity.RotatedByRandom(MathHelper.PiOver2) * Main.rand.NextFloat() * 0.1f;
 		}
 		SoundEngine.PlaySound(SoundID.Shatter, Projectile.Center);
-		base.OnKill(timeLeft);
 	}
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

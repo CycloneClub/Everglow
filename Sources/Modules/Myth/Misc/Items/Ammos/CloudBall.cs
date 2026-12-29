@@ -4,6 +4,11 @@ public class CloudBall : ModItem
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.RangedWeapons;
 
+	public override void SetStaticDefaults()
+	{
+		Item.ResearchUnlockCount = 99;
+	}
+
 	public override void SetDefaults()
 	{
 		Item.damage = 3;
@@ -13,6 +18,7 @@ public class CloudBall : ModItem
 		Item.useTime = 20;
 		Item.useAnimation = 20;
 		Item.useStyle = ItemUseStyleID.Swing;
+		Item.UseSound = SoundID.Item1;
 		Item.noUseGraphic = true;
 		Item.noMelee = true;
 		Item.knockBack = 1;
@@ -23,7 +29,7 @@ public class CloudBall : ModItem
 		Item.shootSpeed = 4;
 		Item.crit = 2;
 		Item.ammo = Item.type;
-		Item.maxStack = 999;
+		Item.maxStack = Item.CommonMaxStack;
 		Item.consumable = true;
 	}
 

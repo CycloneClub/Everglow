@@ -2,7 +2,6 @@ using Everglow.Yggdrasil.KelpCurtain.VFXs;
 using Everglow.Yggdrasil.YggdrasilTown.Buffs;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
 
@@ -25,15 +24,6 @@ public class HexaCrystalStaff_Proj : ModProjectile
 	}
 
 	public int Timer = 0;
-
-	public override bool OnTileCollide(Vector2 oldVelocity)
-	{
-		return true;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
-	}
 
 	public override void AI()
 	{
@@ -89,7 +79,6 @@ public class HexaCrystalStaff_Proj : ModProjectile
 		{
 			modifiers.FinalDamage *= 1.75f;
 		}
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public override void OnKill(int timeLeft)
@@ -138,7 +127,6 @@ public class HexaCrystalStaff_Proj : ModProjectile
 			Ins.VFXManager.Add(dustVFX);
 		}
 		SoundEngine.PlaySound(SoundID.Shatter.WithVolume(0.4f), Projectile.Center);
-		base.OnKill(timeLeft);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

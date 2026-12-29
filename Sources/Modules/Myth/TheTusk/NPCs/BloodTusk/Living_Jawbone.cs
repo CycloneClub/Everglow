@@ -2,6 +2,7 @@ using Everglow.Commons.Mechanics.Miscs;
 using Everglow.Commons.VFX.CommonVFXDusts;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 
 namespace Everglow.Myth.TheTusk.NPCs.BloodTusk;
 
@@ -10,12 +11,28 @@ public class Living_Jawbone : ModNPC
 {
 	public bool OpenMouth = false;
 
+	public override void SetStaticDefaults()
+	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
+		{
+			Scale = 0.8f,
+			Position = new Vector2(-20, -11),
+			PortraitScale = 1.25f,
+			PortraitPositionXOverride = -31f,
+			PortraitPositionYOverride = -31f,
+			SpriteDirection = 1,
+		};
+	}
+
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<TuskBiome>().Type];
 		NPC.width = 30;
 		NPC.height = 30;
 		NPC.friendly = false;
 		NPC.noTileCollide = false;
+		NPC.damage = Main.masterMode ? 48 : Main.expertMode ? 36 : 24;
 		NPC.lifeMax = Main.masterMode ? 240 : Main.expertMode ? 160 : 80;
 		NPC.behindTiles = true;
 		NPC.HitSound = SoundID.DD2_SkeletonHurt;
@@ -94,28 +111,41 @@ public class Living_Jawbone : ModNPC
 		}
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter = (NPC.frameCounter + 1) % 60;
+			float time = (float)NPC.frameCounter;
+			float opening = MathF.Min(time / 36f, (42f - time) / 6f);
+			NPC.ai[0] = MathHelper.SmoothStep(0f, 0.45f, MathHelper.Clamp(opening, 0f, 1f));
+		}
+	}
+
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		Texture2D upJaw = ModAsset.Living_Jawbone_up.Value;
-		Texture2D downJaw = ModAsset.Living_Jawbone_down.Value;
-		SpriteEffects spriteEffects = SpriteEffects.None;
-		if (NPC.spriteDirection == -1)
+		if (NPC.IsABestiaryIconDummy)
 		{
-			spriteEffects = SpriteEffects.FlipVertically;
+			drawColor = NPC.GetAlpha(drawColor);
 		}
-		spriteBatch.Draw(upJaw, NPC.Center - Main.screenPosition, null, Lighting.GetColor(NPC.Center.ToTileCoordinates()), NPC.rotation + NPC.ai[0], new Vector2(8f, 18f), NPC.scale, spriteEffects, 0);
-		spriteBatch.Draw(downJaw, NPC.Center - Main.screenPosition, null, Lighting.GetColor(NPC.Center.ToTileCoordinates()), NPC.rotation - NPC.ai[0], new Vector2(8f, 18f), NPC.scale, spriteEffects, 0);
+
+		float angle = NPC.ai[0];
+		Vector2 center = NPC.Center - screenPos;
+		Vector2 hinge = new Vector2(8f, 18f);
+		SpriteEffects effects = NPC.spriteDirection == -1 ? SpriteEffects.FlipVertically : SpriteEffects.None;
+		spriteBatch.Draw(ModAsset.Living_Jawbone_Up.Value, center, null, drawColor, NPC.rotation + angle, hinge, NPC.scale, effects, 0f);
+		spriteBatch.Draw(ModAsset.Living_Jawbone_Down.Value, center, null, drawColor, NPC.rotation - angle, hinge, NPC.scale, effects, 0f);
 		return false;
 	}
 
 	public override void OnKill()
 	{
-		Gore.NewGore(NPC.GetSource_FromAI(), NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height)), new Vector2(0, -Main.rand.NextFloat(2, 4)).RotatedByRandom(MathHelper.TwoPi) + NPC.velocity, ModContent.Find<ModGore>("Everglow/Living_Jawbone_gore0").Type);
-		Gore.NewGore(NPC.GetSource_FromAI(), NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height)), new Vector2(0, -Main.rand.NextFloat(2, 4)).RotatedByRandom(MathHelper.TwoPi) + NPC.velocity, ModContent.Find<ModGore>("Everglow/Living_Jawbone_gore1").Type);
+		Gore.NewGore(NPC.GetSource_FromAI(), NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height)), new Vector2(0, -Main.rand.NextFloat(2, 4)).RotatedByRandom(MathHelper.TwoPi) + NPC.velocity, ModContent.Find<ModGore>("Everglow/Living_Jawbone_Gore0").Type);
+		Gore.NewGore(NPC.GetSource_FromAI(), NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height)), new Vector2(0, -Main.rand.NextFloat(2, 4)).RotatedByRandom(MathHelper.TwoPi) + NPC.velocity, ModContent.Find<ModGore>("Everglow/Living_Jawbone_Gore1").Type);
 		for (int i = 0; i < 16; i++)
 		{
 			Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height));
-			Dust dust = Dust.NewDustDirect(pos, 0, 0, ModContent.DustType<Dusts.TuskBreak_small>());
+			Dust dust = Dust.NewDustDirect(pos, 0, 0, ModContent.DustType<Dusts.TuskBreak_Small>());
 			dust.velocity = NPC.velocity + new Vector2(0, -Main.rand.NextFloat(0.7f, 1.2f)).RotatedByRandom(MathHelper.TwoPi);
 		}
 	}

@@ -19,6 +19,7 @@ public class TwilightEucalyptusChest : ModTile
 		Main.tileOreFinderPriority[Type] = 500;
 		TileID.Sets.HasOutlines[Type] = true;
 		TileID.Sets.BasicChest[Type] = true;
+		TileID.Sets.CanBeClearedDuringGeneration[Type] = false;
 		TileID.Sets.DisableSmartCursor[Type] = true;
 		TileID.Sets.AvoidedByNPCs[Type] = true;
 		TileID.Sets.InteractibleByNPCs[Type] = true;
@@ -46,7 +47,7 @@ public class TwilightEucalyptusChest : ModTile
 		TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop | AnchorType.SolidSide, TileObjectData.newTile.Width, 0);
 		TileObjectData.addTile(Type);
 
-		AddMapEntry(new Color(85, 72, 126));
+		AddMapEntry(new Color(85, 72, 126), ModContent.GetInstance<Items.Placeables.Furniture.TwilightForest.TwilightEucalyptusChest>().DisplayName, MapChestName);
 	}
 
 	public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)

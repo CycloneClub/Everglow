@@ -1,4 +1,3 @@
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Everglow.Commons.Mechanics.Quest.WorldSide;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Structure;
@@ -47,10 +46,6 @@ public class WorldObjectiveContainerTimerTest
 		public override void Activate(WorldQuestBase sourceQuest) => Activations++;
 
 		public override void Deactivate() => Deactivations++;
-
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-		{
-		}
 
 		public override string GetObjectiveText() => string.Empty;
 	}

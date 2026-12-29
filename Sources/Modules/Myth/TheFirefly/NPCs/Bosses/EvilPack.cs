@@ -1,5 +1,6 @@
 using Everglow.Myth.TheFirefly.Dusts;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.Localization;
 
 namespace Everglow.Myth.TheFirefly.NPCs.Bosses;
@@ -8,13 +9,24 @@ public class EvilPack : ModNPC
 {
 	public List<string> devPlayerNames = PlayerUtils.GetDevPlayerNames();
 
+	public override string Texture => ModAsset.EvilHive_Mod;
+
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 4;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
+		{
+			Scale = 0.30f,
+			Position = new Vector2(0f, -6f),
+			PortraitScale = 0.48f,
+			PortraitPositionYOverride = -10f,
+		};
 		Main.npcFrameCount[NPC.type] = 7;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<FireflyBiome>().Type];
 		NPC.damage = 0;
 		NPC.width = 150;
 		NPC.height = 180;
@@ -41,14 +53,6 @@ public class EvilPack : ModNPC
 		NPC.rotation += omega;
 		omega -= NPC.rotation * 0.03f;
 		omega *= 0.97f;
-		int valueTime = (int)(Main.timeForVisualEffects * 0.13) % 7;
-		NPC.frame = new Rectangle(186 * valueTime, 0, 186, 278);
-		float ValueLight = MathUtils.Sin((float)(Main.timeForVisualEffects * 0.26 * Math.PI / 7d + 0.5)) * 0.2f + 0.2f;
-		if (ValueLight > 1)
-		{
-			ValueLight *= ValueLight;
-		}
-		// Lighting.AddLight((int)(NPC.Center.X / 16f), (int)(NPC.Center.Y / 16f),0.2f * ValueLight, 0.2f * ValueLight, 0.4f * ValueLight);
 		if (NPC.ai[0] < 10)
 		{
 		}
@@ -89,13 +93,13 @@ public class EvilPack : ModNPC
 						}
 						else
 						{
-							Main.NewText($"{Language.GetTextValue("Mods.Everglow.NPCName.CorruptMoth")} {Language.GetTextValue("Mods.Everglow.Common.Message.HasAwoken")}", 175, 75, 255);
+							Main.NewText($"{Lang.GetNPCNameValue(ModContent.NPCType<CorruptMoth>())} {Language.GetTextValue("Mods.Everglow.Common.Message.HasAwoken")}", 175, 75, 255);
 						}
 						int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.position.X + 26, (int)NPC.position.Y + 106, ModContent.NPCType<CorruptMoth>());
 						Main.npc[n].velocity = new Vector2(-1, 1);
 						for (int t = 0; t < 24; t++)
 						{
-							Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, new Vector2(-35, 35).RotateRandom(Main.rand.NextFloat(-0.5f, 0.5f) * Main.rand.NextFloat(0.75f, 1.25f)) + new Vector2(0, Main.rand.NextFloat(0.75f, 12.5f)).RotateRandom(6.283), ModContent.ProjectileType<MothSummonEffect>(), 0, 0, Main.maxPlayers, Main.rand.NextFloat(-0.2f, 0.2f));
+							Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, new Vector2(-35, 35).RotateRandom(Main.rand.NextFloat(-0.5f, 0.5f) * Main.rand.NextFloat(0.75f, 1.25f)) + new Vector2(0, Main.rand.NextFloat(0.75f, 12.5f)).RotateRandom(6.283), ModContent.ProjectileType<MothSummonEffect>(), 0, 0, -1, Main.rand.NextFloat(-0.2f, 0.2f));
 						}
 					}
 
@@ -170,43 +174,48 @@ public class EvilPack : ModNPC
 		}
 	}
 
-	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+	public override void FindFrame(int frameHeight)
 	{
-		return false;
+		NPC.frame.Y = (int)(NPC.frameCounter++ / 8) % Main.npcFrameCount[Type] * frameHeight;
 	}
 
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		Texture2D mainTex = ModAsset.EvilHive.Value;
+		Texture2D mainTex = TextureAssets.Npc[Type].Value;
+		if (NPC.IsABestiaryIconDummy)
+		{
+			Vector2 origin = NPC.frame.Size() * 0.5f;
+			spriteBatch.Draw(mainTex, NPC.Center - screenPos, NPC.frame, NPC.GetAlpha(drawColor), NPC.rotation, origin, NPC.scale, SpriteEffects.None, 0f);
+			spriteBatch.Draw(ModAsset.EvilHiveGlow.Value, NPC.Center - screenPos, NPC.frame, new Color(235, 235, 235, 0), NPC.rotation, origin, NPC.scale, SpriteEffects.None, 0f);
+			return false;
+		}
 
-		float frameX = (float)NPC.frame.X / mainTex.Width;
-
-		if (NPC.ai[1] > 90)
+		bool cracked = NPC.ai[1] > 90;
+		if (cracked)
 		{
 			mainTex = ModAsset.EvilPack_Cracked.Value;
-			frameX = 0;
 		}
-		float frameX1 = (float)NPC.frame.Width / mainTex.Width;
+		float top = cracked ? 0f : (float)NPC.frame.Top / mainTex.Height;
+		float bottom = cracked ? 1f : (float)NPC.frame.Bottom / mainTex.Height;
 		List<Vertex2D> vertices = new();
 
 		Vector2 center = NPC.position + new Vector2(67, -90);
 		Vector2 offset = new Vector2(-NPC.frame.Width / 2, 0).RotatedBy(NPC.rotation);
-		vertices.Add(new(center + offset - Main.screenPosition, Lighting.GetColor((center + offset).ToTileCoordinates()), new Vector3(frameX, 0, 0)));
+		vertices.Add(new(center + offset - screenPos, Lighting.GetColor((center + offset).ToTileCoordinates()), new Vector3(0, top, 0)));
 
 		offset = new Vector2(+NPC.frame.Width / 2, 0).RotatedBy(NPC.rotation);
-		vertices.Add(new(center + offset - Main.screenPosition, Lighting.GetColor((center + offset).ToTileCoordinates()), new Vector3(frameX + frameX1, 0, 0)));
+		vertices.Add(new(center + offset - screenPos, Lighting.GetColor((center + offset).ToTileCoordinates()), new Vector3(1, top, 0)));
 
 		offset = new Vector2(-NPC.frame.Width / 2, +NPC.frame.Height).RotatedBy(NPC.rotation);
-		vertices.Add(new(center + offset - Main.screenPosition, Lighting.GetColor((center + offset).ToTileCoordinates()), new Vector3(frameX, 1, 0)));
+		vertices.Add(new(center + offset - screenPos, Lighting.GetColor((center + offset).ToTileCoordinates()), new Vector3(0, bottom, 0)));
 
 		offset = new Vector2(+NPC.frame.Width / 2, +NPC.frame.Height).RotatedBy(NPC.rotation);
-		vertices.Add(new(center + offset - Main.screenPosition, Lighting.GetColor((center + offset).ToTileCoordinates()), new Vector3(frameX + frameX1, 1, 0)));
+		vertices.Add(new(center + offset - screenPos, Lighting.GetColor((center + offset).ToTileCoordinates()), new Vector3(1, bottom, 0)));
 
 		Main.graphics.GraphicsDevice.Textures[0] = mainTex;
 		Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, vertices.ToArray(), 0, 2);
 
-		var drawOffset = new Vector2(67, -90);
-		if (NPC.ai[1] <= 90)
+		if (!cracked)
 		{
 			SpriteEffects effects = SpriteEffects.None;
 			if (NPC.spriteDirection == 1)
@@ -218,21 +227,20 @@ public class EvilPack : ModNPC
 			float C = (float)Math.Sqrt(Math.Max((90 - NPC.ai[1]) / 90f, 0)) * 0.6f + Math.Abs(omega * 15);
 			C = 0.8f + C * 0.2f;
 			var color = new Color(C, C, C, 0);
-			var drawOrigin = new Vector2(glowTex.Width / 2f / Main.npcFrameCount[NPC.type], 0);
+			var drawOrigin = new Vector2(NPC.frame.Width * 0.5f, 0);
 
-			Main.spriteBatch.Draw(glowTex, NPC.position + drawOffset - Main.screenPosition, new Rectangle?(NPC.frame), color, NPC.rotation, drawOrigin, 1f, effects, 0f);
+			spriteBatch.Draw(glowTex, center - screenPos, NPC.frame, color, NPC.rotation, drawOrigin, 1f, effects, 0f);
+
+			Vector2 crackCenter = center - screenPos + new Vector2(-24, 196).RotatedBy(NPC.rotation);
+			DrawCrack(crackCenter, Math.Clamp(NPC.ai[1], 0, 15), 0);
+			DrawCrack(crackCenter, Math.Clamp(NPC.ai[1] - 8, 0, 15), 1);
+			DrawCrack(crackCenter, Math.Clamp(NPC.ai[1] - 16, 0, 15), 2);
+			DrawCrack(crackCenter, Math.Clamp(NPC.ai[1] - 24, 0, 15), 3);
+			DrawCrack(crackCenter, Math.Clamp(NPC.ai[1] - 30, 0, 15), 4);
+			DrawCrack(crackCenter, Math.Clamp(NPC.ai[1] - 36, 0, 15), 5);
+			DrawCrack(crackCenter, Math.Clamp(NPC.ai[1] - 24, 0, 15), 6, (int)Math.Clamp((NPC.ai[1] - 36) / 2f, 1, 50));
 		}
-		Vector2 CrackCenter = new Vector2(-24, 196).RotatedBy(NPC.rotation) + drawOffset;
-		if (NPC.ai[1] <= 90)
-		{
-			DrawCrack(CrackCenter + NPC.position - Main.screenPosition, Math.Clamp(NPC.ai[1], 0, 15), 0);
-			DrawCrack(CrackCenter + NPC.position - Main.screenPosition, Math.Clamp(NPC.ai[1] - 8, 0, 15), 1);
-			DrawCrack(CrackCenter + NPC.position - Main.screenPosition, Math.Clamp(NPC.ai[1] - 16, 0, 15), 2);
-			DrawCrack(CrackCenter + NPC.position - Main.screenPosition, Math.Clamp(NPC.ai[1] - 24, 0, 15), 3);
-			DrawCrack(CrackCenter + NPC.position - Main.screenPosition, Math.Clamp(NPC.ai[1] - 30, 0, 15), 4);
-			DrawCrack(CrackCenter + NPC.position - Main.screenPosition, Math.Clamp(NPC.ai[1] - 36, 0, 15), 5);
-			DrawCrack(CrackCenter + NPC.position - Main.screenPosition, Math.Clamp(NPC.ai[1] - 24, 0, 15), 6, (int)Math.Clamp((NPC.ai[1] - 36) / 2f, 1, 50));
-		}
+		return false;
 	}
 
 	public void DrawCrack(Vector2 DrawCenter, float Radius, int type, int Power = 1)

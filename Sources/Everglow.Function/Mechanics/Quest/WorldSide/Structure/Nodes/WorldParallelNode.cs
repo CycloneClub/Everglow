@@ -1,5 +1,4 @@
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Terraria.ModLoader.IO;
 
 namespace Everglow.Commons.Mechanics.Quest.WorldSide.Structure.Nodes;
@@ -58,14 +57,6 @@ public class WorldParallelNode : WorldObjectiveNodeBase
 		foreach (var o in _objectives)
 		{
 			o.ResetProgress();
-		}
-	}
-
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-	{
-		foreach (WorldObjectiveBase objective in _objectives)
-		{
-			objective.GetObjectivesIcon(iconGroup);
 		}
 	}
 

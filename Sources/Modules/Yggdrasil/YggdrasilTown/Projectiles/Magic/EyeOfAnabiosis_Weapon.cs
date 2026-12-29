@@ -26,7 +26,7 @@ public class EyeOfAnabiosis_Weapon : ModProjectile
 
 	private Player Owner => Main.player[Projectile.owner];
 
-	private Item HeldItem => Main.mouseItem.IsAir ? Owner.HeldItem : Main.mouseItem;
+	private Item HeldItem => Projectile.owner == Main.myPlayer && !Main.mouseItem.IsAir ? Main.mouseItem : Owner.HeldItem;
 
 	private Vector2 OwnerMouseWorld => Owner.MouseWorld();
 
@@ -51,12 +51,16 @@ public class EyeOfAnabiosis_Weapon : ModProjectile
 
 	public override void AI()
 	{
-		if (Main.time % Main.projFrames[Type] == 0)
+		if (Main.timeForVisualEffects % Main.projFrames[Type] == 0)
 		{
 			Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
 		}
 
 		KillHoldout();
+		if (!Projectile.active)
+		{
+			return;
+		}
 		ManageHoldout();
 		HoldoutAI();
 		UpdateRotationSuspension();
@@ -156,22 +160,24 @@ public class EyeOfAnabiosis_Weapon : ModProjectile
 			return;
 		}
 
-		if (Owner.itemTime == 0)
+		if (Projectile.owner == Main.myPlayer && Owner.itemTime == 0)
 		{
 			bool manaCostPaid = Owner.CheckMana(HeldItem, pay: true);
 			if (manaCostPaid)
 			{
 				Vector2 projVelocity = Vector2.Normalize(OwnerMouseWorld - HangingItemPos) * HeldItem.shootSpeed;
+				int damage = Owner.GetWeaponDamage(HeldItem);
+				float knockback = Owner.GetWeaponKnockback(HeldItem);
 
 				for (int i = 0; i < MaxTargetCount; i++)
 				{
-					var proj = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse(HeldItem), HangingItemPos, projVelocity.RotatedBy(Main.rand.NextFloat(-ProjectileRandomRotation, ProjectileRandomRotation)), ModContent.ProjectileType<EyeOfAnabiosis_Projectile>(), HeldItem.damage, HeldItem.knockBack, Projectile.owner);
+					var proj = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse(HeldItem), HangingItemPos, projVelocity.RotatedBy(Main.rand.NextFloat(-ProjectileRandomRotation, ProjectileRandomRotation)), ModContent.ProjectileType<EyeOfAnabiosis_Projectile>(), damage, knockback, Projectile.owner);
 					proj.frame = Main.rand.Next(4);
 				}
 
 				SoundEngine.PlaySound(SoundID.DD2_BetsysWrathShot, Projectile.Center);
 				Owner.ItemCheck_ApplyManaRegenDelay(HeldItem);
-				Owner.itemTime = HeldItem.useTime;
+				Owner.SetItemTime(CombinedHooks.TotalUseTime(HeldItem.useTime, Owner, HeldItem));
 			}
 		}
 

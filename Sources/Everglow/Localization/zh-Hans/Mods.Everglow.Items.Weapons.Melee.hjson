@@ -3,7 +3,7 @@ AcroporaSpear: {
 	Tooltip: ""
 }
 
-Acytaea_sword_Item: {
+Acytaea_Sword_Item: {
 	DisplayName: 雅斯塔亚的剑
 	Tooltip: ""
 }
@@ -81,8 +81,12 @@ BorealWoodClub_Item: {
 }
 
 CactusBall: {
-	DisplayName: 仙人掌链球
-	Tooltip: ""
+	DisplayName: 滚动的仙人掌
+	Tooltip:
+		'''
+		旋转并掷出你的仙人掌球！
+		击碎敌人护甲，并让它们流血
+		'''
 }
 
 CactusClub_Item: {
@@ -233,26 +237,6 @@ EvilHalbertBarnacle: {
 		'''
 }
 
-ExampleClub: {
-	DisplayName: Example Club
-	Tooltip: ""
-}
-
-ExampleEverglowYoyo: {
-	DisplayName: Example Everglow Yoyo
-	Tooltip: ""
-}
-
-ExampleMeleeItem: {
-	DisplayName: Example Melee Item
-	Tooltip: ""
-}
-
-ExampleStabbingSword: {
-	DisplayName: Example Stabbing Sword
-	Tooltip: ""
-}
-
 FryingPanItem: {
 	DisplayName: 平底锅
 	Tooltip: 右键可以重击
@@ -266,6 +250,8 @@ Glow: {
 GlowWoodSword: {
 	DisplayName: 流萤木剑
 	Tooltip: ""
+	MothEyeProjectileSize: 增大发光弹幕的尺寸
+	MothEyeDamage: 武器伤害提高 5%
 }
 
 GoldClub_Item: {
@@ -385,6 +371,7 @@ MeteorClub_Item: {
 MothYoyo: {
 	DisplayName: 夜蛾球
 	Tooltip: 悠悠球附近会有荧光飞蛾幻方
+	MothEyeBonus: 额外生成八枚范围更大的环绕弹幕
 }
 
 MythrilClub_Item: {
@@ -503,6 +490,7 @@ ScaleWingBlade: {
 		右键可以重击
 		装备蛾眼且处于流萤群系时，蝴蝶弹幕加速追踪目标，困难模式前也可生效
 		'''
+	MothEyeBonus: 蝴蝶弹幕加速追踪目标
 }
 
 ScarpasScissors: {
@@ -659,7 +647,7 @@ World: {
 }
 
 YoenLeZed: {
-	DisplayName: 陨雷之劫刺剑
+	DisplayName: 陨雷之劫
 	Tooltip:
 		'''
 		攻击附带雷电，水中雷电伤害翻三倍且更容易传导

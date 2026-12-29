@@ -48,7 +48,7 @@ public class WaterErodedChestInlaidWithGold : ModTile
 		TileObjectData.newTile.LavaDeath = false;
 		TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop | AnchorType.SolidSide, TileObjectData.newTile.Width, 0);
 		TileObjectData.addTile(Type);
-		AddMapEntry(new Color(127, 96, 104));
+		AddMapEntry(new Color(127, 96, 104), ModContent.GetInstance<Items.Placeables.WaterErodedChestInlaidWithGold_Item>().DisplayName, MapChestName);
 	}
 
 	public override ushort GetMapOption(int i, int j)
@@ -157,10 +157,5 @@ public class WaterErodedChestInlaidWithGold : ModTile
 			player.cursorItemIconEnabled = false;
 			player.cursorItemIconID = ItemID.None;
 		}
-	}
-
-	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		base.PostDraw(i, j, spriteBatch);
 	}
 }

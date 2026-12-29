@@ -7,10 +7,6 @@ public class AmberStick : ModBuff
 		Main.debuff[Type] = true;
 		Main.buffNoSave[Type] = true;
 	}
-
-	public override void Update(NPC npc, ref int buffIndex)
-	{
-	}
 }
 
 public class AmberStickNPC : GlobalNPC
@@ -21,6 +17,5 @@ public class AmberStickNPC : GlobalNPC
 		{
 			npc.position -= npc.velocity * 0.9f;
 		}
-		base.PostAI(npc);
 	}
 }

@@ -9,7 +9,7 @@ public class VampireMat_Attack_Proj_Tusk : ModProjectile
 
 	public int ParentNPCIndex => (int)Projectile.ai[1];
 
-	public override string LocalizationCategory => LocalizationUtils.Categories.MagicProjectiles;
+	public override string LocalizationCategory => LocalizationUtils.Categories.BossProjectiles;
 
 	public int Timer = 0;
 
@@ -74,13 +74,12 @@ public class VampireMat_Attack_Proj_Tusk : ModProjectile
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		VampireMat.OnVampireMatHitPlayer(target, info.Damage);
-		base.OnHitPlayer(target, info);
 	}
 
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Texture2D tex = ModContent.Request<Texture2D>(Texture).Value;
-		Texture2D bloom = ModAsset.VampireMat_Attack_Proj_Tusk_bloom.Value;
+		Texture2D bloom = ModAsset.VampireMat_Attack_Proj_Tusk_Bloom.Value;
 		Texture2D white = ModAsset.VampireMat_Attack_Proj_Tusk_White.Value;
 		float drawScale = Projectile.scale;
 		lightColor = Lighting.GetColor(Projectile.Center.ToTileCoordinates());

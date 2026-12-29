@@ -3,18 +3,18 @@ AuburnRodSkeleton: {
 	Tooltip: ""
 }
 
-BellPepper_green: {
-	DisplayName: Bell Pepper_green
+BellPepper_Green: {
+	DisplayName: 青椒
 	Tooltip: ""
 }
 
-BellPepper_red: {
-	DisplayName: Bell Pepper_red
+BellPepper_Red: {
+	DisplayName: 红甜椒
 	Tooltip: ""
 }
 
-BellPepper_yellow: {
-	DisplayName: Bell Pepper_yellow
+BellPepper_Yellow: {
+	DisplayName: 黄甜椒
 	Tooltip: ""
 }
 
@@ -34,7 +34,7 @@ BluePedal: {
 }
 
 Broccoli: {
-	DisplayName: Broccoli
+	DisplayName: 西兰花
 	Tooltip: ""
 }
 
@@ -44,7 +44,7 @@ BrokenMiningLamp: {
 }
 
 Carrot: {
-	DisplayName: Carrot
+	DisplayName: 胡萝卜
 	Tooltip: ""
 }
 
@@ -59,12 +59,12 @@ CelticKeyStone: {
 }
 
 ChoppedPoultry: {
-	DisplayName: Chopped Poultry
+	DisplayName: 切碎的禽肉
 	Tooltip: ""
 }
 
 ChoppedScallion: {
-	DisplayName: Chopped Scallion
+	DisplayName: 葱花
 	Tooltip: ""
 }
 
@@ -79,12 +79,12 @@ CrystalNucleusOfJellyKing: {
 }
 
 Cucumber: {
-	DisplayName: Cucumber
+	DisplayName: 黄瓜
 	Tooltip: ""
 }
 
 CucumberPieces: {
-	DisplayName: Cucumber Pieces
+	DisplayName: 黄瓜块
 	Tooltip: ""
 }
 
@@ -109,17 +109,17 @@ DevilHeartIronBar_Item: {
 }
 
 Doubanjiang: {
-	DisplayName: Doubanjiang
+	DisplayName: 豆瓣酱
 	Tooltip: ""
 }
 
 Eggplant: {
-	DisplayName: Eggplant
+	DisplayName: 茄子
 	Tooltip: ""
 }
 
 EggplantCubes: {
-	DisplayName: Eggplant Cubes
+	DisplayName: 茄丁
 	Tooltip: ""
 }
 
@@ -139,27 +139,27 @@ FleshOfVampireMat: {
 }
 
 Flour: {
-	DisplayName: Flour
+	DisplayName: 面粉
 	Tooltip: ""
 }
 
 FlowerBrochure: {
 	DisplayName: 野花收集指南
-	Tooltip: 携带后可以收集野花
+	Tooltip: 装备后可以收集野花
 }
 
 FrogMeat: {
-	DisplayName: Frog Meat
+	DisplayName: 蛙肉
 	Tooltip: ""
 }
 
 Garlic: {
-	DisplayName: Garlic
+	DisplayName: 大蒜
 	Tooltip: ""
 }
 
 Gelatin_Sheet: {
-	DisplayName: Gelatin_ Sheet
+	DisplayName: 吉利丁片
 	Tooltip: ""
 }
 
@@ -179,22 +179,27 @@ GoldWhip: {
 }
 
 GreenCrab: {
-	DisplayName: Green Crab
+	DisplayName: 青蟹
 	Tooltip: ""
 }
 
 GroundMeat: {
-	DisplayName: Ground Meat
+	DisplayName: 肉末
 	Tooltip: ""
 }
 
 GroundPotato: {
-	DisplayName: Ground Potato
+	DisplayName: 土豆泥
 	Tooltip: ""
 }
 
 HotPinkTulip: {
 	DisplayName: 粉酒杯花
+	Tooltip: ""
+}
+
+JellyBallNerveCrystal_Item: {
+	DisplayName: 球冻神经结晶
 	Tooltip: ""
 }
 
@@ -229,7 +234,7 @@ MagicosCrystal: {
 }
 
 MincedGarlic: {
-	DisplayName: Minced Garlic
+	DisplayName: 蒜末
 	Tooltip: ""
 }
 
@@ -259,12 +264,12 @@ PinkSun: {
 }
 
 Potato: {
-	DisplayName: Potato
+	DisplayName: 土豆
 	Tooltip: ""
 }
 
 Poultry: {
-	DisplayName: Poultry
+	DisplayName: 禽肉
 	Tooltip: ""
 }
 
@@ -279,22 +284,22 @@ PurpleTail: {
 }
 
 Radish: {
-	DisplayName: Radish
+	DisplayName: 萝卜
 	Tooltip: ""
 }
 
 RawEgg: {
-	DisplayName: Raw Egg
+	DisplayName: 生鸡蛋
 	Tooltip: ""
 }
 
 RawSteak: {
-	DisplayName: Raw Steak
+	DisplayName: 生牛排
 	Tooltip: ""
 }
 
 RawXiaoLongBao: {
-	DisplayName: Raw Xiao Long Bao
+	DisplayName: 生小笼包
 	Tooltip: ""
 }
 
@@ -304,7 +309,7 @@ RedFlame: {
 }
 
 Rice: {
-	DisplayName: Rice
+	DisplayName: 大米
 	Tooltip: ""
 }
 
@@ -314,7 +319,7 @@ RodWing: {
 }
 
 Scallion: {
-	DisplayName: Scallion
+	DisplayName: 葱
 	Tooltip: ""
 }
 
@@ -324,7 +329,7 @@ ShallowNight: {
 }
 
 SichuanPepper: {
-	DisplayName: Sichuan Pepper
+	DisplayName: 花椒
 	Tooltip: ""
 }
 
@@ -334,12 +339,12 @@ SilverClock: {
 }
 
 SpicyPepperRing: {
-	DisplayName: Spicy Pepper Ring
+	DisplayName: 辣椒圈
 	Tooltip: ""
 }
 
 Spinach: {
-	DisplayName: Spinach
+	DisplayName: 菠菜
 	Tooltip: ""
 }
 
@@ -349,27 +354,27 @@ StoneTusk: {
 }
 
 Tofu: {
-	DisplayName: Tofu
+	DisplayName: 豆腐
 	Tooltip: ""
 }
 
 TofuCubes: {
-	DisplayName: Tofu Cubes
+	DisplayName: 豆腐块
 	Tooltip: ""
 }
 
 Tomato: {
-	DisplayName: Tomato
+	DisplayName: 番茄
 	Tooltip: ""
 }
 
 TomatoPieces: {
-	DisplayName: Tomato Pieces
+	DisplayName: 番茄块
 	Tooltip: ""
 }
 
 TwilightCrystal: {
-	DisplayName: 暮光水晶
+	DisplayName: 暮光蓝晶
 	Tooltip: 蕴含了魔能的蓝色晶体
 }
 
@@ -398,11 +403,6 @@ WindMoveSeed: {
 	Tooltip: ""
 }
 
-YggdrasilAmber: {
-	DisplayName: 天穹琥珀
-	Tooltip: ""
-}
-
 GiantBeetleAntennae: {
 	DisplayName: 巨型甲虫的触角
 	Tooltip: ""
@@ -411,4 +411,9 @@ GiantBeetleAntennae: {
 ManaSpringOre: {
 	DisplayName: 魔泉矿
 	Tooltip: 蕴含魔力的极稀有矿石
+}
+
+Eldamber: {
+	DisplayName: 古珀
+	Tooltip: ""
 }

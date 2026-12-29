@@ -4,6 +4,6 @@ public class EggTartBuff : ModBuff
 {
 	public override void Update(Player player, ref int buffIndex)
 	{
-		FoodBuffModPlayer.AddCritDamage += 1.05f;
+		player.GetModPlayer<FoodBuffModPlayer>().BonusCritDamage += 0.05f;
 	}
 }

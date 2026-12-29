@@ -11,7 +11,7 @@ public class RampageShark : ModProjectile
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.RangedProjectiles;
 
-	public override string Texture => ModAsset.RampageShark_gun_Mod;
+	public override string Texture => ModAsset.RampageShark_Gun_Mod;
 
 	public override void SetDefaults()
 	{
@@ -61,8 +61,7 @@ public class RampageShark : ModProjectile
 					SoundEngine.PlaySound(new SoundStyle(ModAsset.SharkGun0_Mod).WithVolumeScale(0.4f), Projectile.Center);
 				}
 				Vector2 newvelocity = velocity.RotatedBy(Main.rand.NextFloat(-Power / 244f, Power / 244f));
-				Projectile p = Projectile.NewProjectileDirect(shootSource, Projectile.Center + offset + velocity * 0.0f + random, newvelocity, rampage.ShootType, item.damage, item.knockBack, player.whoAmI);
-				p.CritChance = (int)(item.crit + player.GetCritChance(DamageClass.Generic));
+				Projectile.NewProjectileDirect(shootSource, Projectile.Center + offset + velocity * 0.0f + random, newvelocity, rampage.ShootType, item.damage, item.knockBack, player.whoAmI);
 
 				Dust d = Dust.NewDustDirect(Projectile.Center + offset + velocity * 0.7f - new Vector2(4, 8) + random, 0, 0, ModContent.DustType<BulletShell>(), velocity.X, velocity.Y, 0, default, 1f);
 				d.velocity = velocity.RotatedBy(-1.57 * player.direction - Main.rand.NextFloat(1.25f, 1.75f) * player.direction) * 0.4f * (24 + Power) / 54f;
@@ -82,8 +81,7 @@ public class RampageShark : ModProjectile
 				for (int i = 0; i < Times; i++)
 				{
 					Vector2 newvelocity = velocity.RotatedBy(Main.rand.NextFloat(-Power / 66f, Power / 66f));
-					Projectile p = Projectile.NewProjectileDirect(shootSource, Projectile.Center + offset + velocity * 0.0f + random, newvelocity, rampage.ShootType, item.damage, item.knockBack, player.whoAmI);
-					p.CritChance = (int)(item.crit + player.GetCritChance(DamageClass.Generic));
+					Projectile.NewProjectileDirect(shootSource, Projectile.Center + offset + velocity * 0.0f + random, newvelocity, rampage.ShootType, item.damage, item.knockBack, player.whoAmI);
 					Dust d = Dust.NewDustDirect(Projectile.Center + offset + velocity * 0.7f - new Vector2(4, 8) + random, 0, 0, ModContent.DustType<BulletShell>(), velocity.X, velocity.Y, 0, default, 1f);
 					d.velocity = velocity.RotatedBy(-1.57 * player.direction - Main.rand.NextFloat(1.25f, 1.75f) * player.direction) * 0.4f * (24 + Power) / 54f;
 					d.noGravity = false;
@@ -113,6 +111,7 @@ public class RampageShark : ModProjectile
 		else
 		{
 			Projectile.Kill();
+			return;
 		}
 
 		Vector2 toMouse = Main.MouseWorld - player.MountedCenter;
@@ -124,12 +123,12 @@ public class RampageShark : ModProjectile
 			{
 			}
 			Projectile.velocity *= 0;
-			if (Projectile.timeLeft % player.HeldItem.useTime == 0)
+			if (Projectile.owner == Main.myPlayer && Projectile.timeLeft % player.HeldItem.useTime == 0)
 			{
 				Shoot();
 			}
 
-			if (Projectile.timeLeft % player.HeldItem.useTime == player.HeldItem.useTime / 2 && Power == 16)
+			if (Projectile.owner == Main.myPlayer && Projectile.timeLeft % player.HeldItem.useTime == player.HeldItem.useTime / 2 && Power == 16)
 			{
 				Shoot();
 			}
@@ -155,9 +154,9 @@ public class RampageShark : ModProjectile
 			player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, (float)(Math.Atan2(toMouse.Y, toMouse.X) - Math.PI / 2d));
 		}
 
-		Texture2D texMain = ModAsset.RampageShark_gun.Value;
-		Texture2D texMainG = ModAsset.RampageShark_glow.Value;
-		Texture2D TexEye = ModAsset.RampageShark_redEye.Value;
+		Texture2D texMain = ModAsset.RampageShark_Gun.Value;
+		Texture2D texMainG = ModAsset.RampageShark_Glow.Value;
+		Texture2D TexEye = ModAsset.RampageShark_RedEye.Value;
 		Texture2D TexStar = ModAsset.HitStar.Value;
 		var gunTexRectangle = new Rectangle(0, 0, 72, 34);
 		if (Main.timeForVisualEffects % 6 >= 3)

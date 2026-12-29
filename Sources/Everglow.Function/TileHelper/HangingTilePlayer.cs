@@ -17,7 +17,6 @@ public class HangingTile_Player : ModPlayer
 		{
 			OldGraspPos = Player.Center;
 		}
-		base.PostUpdate();
 	}
 
 	public void PreventMapFalling()

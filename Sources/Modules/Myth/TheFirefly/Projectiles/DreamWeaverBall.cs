@@ -33,6 +33,12 @@ public class DreamWeaverBall : ModProjectile
 	public float PosLerpValue = 0;
 	public Vector2 HitPoint = Vector2.Zero;
 
+	private float GetRainSpawnRadius()
+	{
+		float phase = (float)(Main.timeForVisualEffects * 0.008f) * 5f + Projectile.whoAmI;
+		return 30f * (1f + MathF.Sin(phase) * 0.05f) * Projectile.scale;
+	}
+
 	public override void AI()
 	{
 		Player player = Main.player[Projectile.owner];
@@ -66,13 +72,11 @@ public class DreamWeaverBall : ModProjectile
 			}
 		}
 		Projectile.ai[0] += 1;
-		if (Projectile.ai[0] > 12 - BallPower * 5)
+		if (Projectile.owner == Main.myPlayer && Projectile.ai[0] > 12 - BallPower * 5)
 		{
 			Projectile.ai[0] = 0;
 
-			float timeValue = (float)(Main.time * 0.008f);
-			float mulSize = 1f + MathF.Sin(timeValue * 5f + Projectile.whoAmI) * 0.05f;
-			float radius = 30 * mulSize * Projectile.scale;
+			float radius = GetRainSpawnRadius();
 			Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center + new Vector2(0, radius).RotatedBy(Main.rand.NextFloat(-1.4f, 1.4f)), new Vector2(0, 20), ModContent.ProjectileType<DreamWeaver_Rain>(), Projectile.damage / 3, Projectile.knockBack, Projectile.owner);
 		}
 	}
@@ -86,7 +90,7 @@ public class DreamWeaverBall : ModProjectile
 
 	public override bool PreDraw(ref Color lightColor)
 	{
-		float timeValue = (float)(Main.time * 0.008f);
+		float timeValue = (float)(Main.timeForVisualEffects * 0.008f);
 		SpriteBatchState sBS = GraphicsUtils.GetState(Main.spriteBatch).Value;
 		Main.spriteBatch.End();
 		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
@@ -95,8 +99,8 @@ public class DreamWeaverBall : ModProjectile
 		Effect antiSphere = ModAsset.AntiSpherePerspective_DreamWeaverBall.Value;
 		List<Vertex2D> triangleList = new List<Vertex2D>();
 
-		float mulSize = 1f + MathF.Sin(timeValue * 5f + Projectile.whoAmI) * 0.05f;
-		float radius = 120 * mulSize * Projectile.scale;
+		float shellRadius = 4f * GetRainSpawnRadius();
+		float radius = shellRadius;
 		var baseColor = Color.Black;
 
 		triangleList.Add(new Vertex2D(Projectile.Center - new Vector2(radius, radius), baseColor, new Vector3(-1, 1, timeValue)));
@@ -118,7 +122,7 @@ public class DreamWeaverBall : ModProjectile
 
 		antiSphere.CurrentTechnique.Passes[0].Apply();
 
-		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_black_thick.Value;
+		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_Black_Thick.Value;
 		Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.LinearWrap;
 		Main.graphics.GraphicsDevice.Textures[1] = Commons.ModAsset.Noise_RGB.Value;
 		Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
@@ -127,7 +131,7 @@ public class DreamWeaverBall : ModProjectile
 		Main.spriteBatch.End();
 		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
-		mulSize = 1f + MathF.Sin(timeValue * 15f + Projectile.whoAmI) * 0.07f;
+		float mulSize = 1f + MathF.Sin(timeValue * 15f + Projectile.whoAmI) * 0.07f;
 		radius = 80 * mulSize * Projectile.scale;
 		baseColor = new Color(0.05f, 0.35f, 1, 0);
 
@@ -210,8 +214,7 @@ public class DreamWeaverBall : ModProjectile
 		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
 		triangleList = new List<Vertex2D>();
-		mulSize = 1f + MathF.Sin(timeValue * 5f + Projectile.whoAmI) * 0.05f;
-		radius = 120 * mulSize * Projectile.scale;
+		radius = shellRadius;
 		baseColor = Color.Black;
 
 		triangleList.Add(new Vertex2D(Projectile.Center - new Vector2(radius, radius), baseColor, new Vector3(-1, 1, timeValue)));
@@ -230,7 +233,7 @@ public class DreamWeaverBall : ModProjectile
 
 		sphere.CurrentTechnique.Passes[0].Apply();
 
-		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_black_thick.Value;
+		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_Black_Thick.Value;
 		Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.LinearWrap;
 		Main.graphics.GraphicsDevice.Textures[1] = Commons.ModAsset.Noise_RGB.Value;
 		Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
@@ -252,14 +255,6 @@ public class DreamWeaverBall : ModProjectile
 			var d0 = Dust.NewDustDirect(BasePos, 0, 0, DustID.Electric, 0, 0, 0, default, 0.6f);
 			d0.velocity = new Vector2(0, Main.rand.NextFloat(1.65f, 5.5f)).RotatedByRandom(6.283) * 3;
 		}
-	}
-
-	public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
-	{
-	}
-
-	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
-	{
 	}
 
 	public override bool OnTileCollide(Vector2 oldVelocity)

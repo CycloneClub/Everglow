@@ -5,6 +5,7 @@ using Everglow.Minortopography.GiantPinetree.TilesAndWalls;
 using Everglow.Minortopography.GiantPinetree.TilesAndWalls.Elevator;
 using Terraria.DataStructures;
 using Terraria.IO;
+using Terraria.Localization;
 using Terraria.WorldBuilding;
 
 namespace Everglow.Minortopography.GiantPinetree;
@@ -20,7 +21,7 @@ public class GiantPinetree : ModSystem
 
 		public override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
 		{
-			// TODO:翻译：建造巨大的雪松
+			progress.Message = Language.GetTextValue("Mods.Everglow.WorldGen.GiantPinetree");
 			BuildGiantPinetree();
 			HasBeenLootChest = new List<int>();
 		}
@@ -892,10 +893,10 @@ public class GiantPinetree : ModSystem
 				type = ModContent.TileType<TilesAndWalls.SnowPineChest>();
 				break;
 			case 1:
-				type = ModContent.TileType<TilesAndWalls.SnowPineChest_fresh>();
+				type = ModContent.TileType<TilesAndWalls.SnowPineChest_Fresh>();
 				break;
 			case 2:
-				type = ModContent.TileType<TilesAndWalls.SnowPineChest_gold>();
+				type = ModContent.TileType<TilesAndWalls.SnowPineChest_Gold>();
 				break;
 		}
 
@@ -1045,7 +1046,7 @@ public class GiantPinetree : ModSystem
 				if (direction.Count > 0)
 				{
 					int frameType = direction[WorldGen.genRand.Next(direction.Count)];
-					tile.TileType = (ushort)ModContent.TileType<PineCone_little>();
+					tile.TileType = (ushort)ModContent.TileType<PineCone_Little>();
 					tile.HasTile = true;
 					switch (frameType)
 					{

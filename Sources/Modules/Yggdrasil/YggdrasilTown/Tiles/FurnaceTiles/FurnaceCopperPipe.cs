@@ -15,6 +15,4 @@ public class FurnaceCopperPipe : ModTile
 
 		AddMapEntry(new Color(132, 84, 58));
 	}
-
-	public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak) => base.TileFrame(i, j, ref resetFrame, ref noBreak);
 }

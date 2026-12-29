@@ -27,6 +27,7 @@ public class GlowWoodDoorOpened : ModTile
 		DustType = ModContent.DustType<BlueGlow>();
 		AdjTiles = new int[] { TileID.OpenDoor };
 		TileID.Sets.CloseDoorID[Type] = ModContent.TileType<GlowWoodDoorClosed>();
+		RegisterItemDrop(ModContent.ItemType<GlowWoodDoor>());
 
 		TileObjectData.newTile.Width = 2;
 		TileObjectData.newTile.Height = 3;
@@ -101,7 +102,5 @@ public class GlowWoodDoorOpened : ModTile
 
 		Texture2D tex = ModAsset.GlowWoodDoorOpenedGlow.Value;
 		spriteBatch.Draw(tex, new Vector2(i * 16, j * 16) - Main.screenPosition + zero, new Rectangle(tile.TileFrameX, tile.TileFrameY, 16, 16), new Color(0.2f, 0.2f, 0.2f, 0), 0, new Vector2(0), 1, SpriteEffects.None, 0);
-
-		base.PostDraw(i, j, spriteBatch);
 	}
 }

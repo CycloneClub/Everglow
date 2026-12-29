@@ -28,12 +28,6 @@ public class Guard_Attack_Spear : ModProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		NPCCenter = new Vector2(Projectile.Center.X, Projectile.Center.Y);
-		base.OnSpawn(source);
-	}
-
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-	{
-		return base.Colliding(projHitbox, targetHitbox);
 	}
 
 	public override bool PreAI()

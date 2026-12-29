@@ -8,13 +8,9 @@ public class BlackCorruptRain3Friendly : ModProjectile
 
 	public override string Texture => ModAsset.BlackCorruptRain3_Mod;
 
-	public override void SetStaticDefaults()
-	{
-		// DisplayName.SetDefault("Black Corrupt Ball");
-	}
-
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = DamageClass.Summon;
 		Projectile.width = 8;
 		Projectile.height = 8;
 		Projectile.aiStyle = -1;

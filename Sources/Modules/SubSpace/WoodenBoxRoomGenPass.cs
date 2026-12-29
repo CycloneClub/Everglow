@@ -1,5 +1,6 @@
 using Everglow.Commons.TileHelper;
 using Terraria.IO;
+using Terraria.Localization;
 using Terraria.WorldBuilding;
 
 namespace Everglow.SubSpace;
@@ -24,7 +25,7 @@ public class WoodenBoxRoomGenPass : GenPass
 
 	public override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
 	{
-		Main.statusText = "Test";
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.Room");
 		BuildWoodenRoom();
 		if (RoomWorld.SpawnPos != default)
 		{

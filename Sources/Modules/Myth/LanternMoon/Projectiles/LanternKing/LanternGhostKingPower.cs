@@ -79,8 +79,6 @@ public class LanternGhostKingPower : TrailingProjectile
 		}
 	}
 
-	public override void DestroyEntityEffect() => base.DestroyEntityEffect();
-
 	public override void DrawSelf()
 	{
 	}

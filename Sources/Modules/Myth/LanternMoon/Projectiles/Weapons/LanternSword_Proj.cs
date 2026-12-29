@@ -58,7 +58,7 @@ public class LanternSword_Proj : MeleeProj_3D
 					}
 					Owner.immune = true;
 					Owner.immuneTime = 30;
-					var lanternPlayer = Owner.GetModPlayer<LanternSword_player>();
+					var lanternPlayer = Owner.GetModPlayer<LanternSword_Player>();
 					if (lanternPlayer is not null)
 					{
 						lanternPlayer.Active = true;
@@ -151,7 +151,7 @@ public class LanternSword_Proj : MeleeProj_3D
 				drawColor.B = (byte)(lightC.B * drawColor.B / 255f);
 			}
 			drawColor *= 1.7f;
-			float rot = (worldPos - Projectile.Center).ToRotation() - (float)Main.time * 0.01f;
+			float rot = (worldPos - Projectile.Center).ToRotation() - (float)Main.timeForVisualEffects * 0.01f;
 			float factorHighlight = factor * 3;
 			float mulValue = MathF.Max(MathF.Pow(Math.Max(0, 0.5f + 0.5f * MathF.Cos(rot * 2)), 16) * 0.4f * ReflectionSharpValue * MathF.Pow(extraValue0, 2), factorHighlight);
 			drawColor *= mulValue;
@@ -206,7 +206,7 @@ public class LanternSword_Proj : MeleeProj_3D
 			if (!Collision.SolidCollision(des - new Vector2(8, 16), 16, 16))
 			{
 				Texture2D mark = ModAsset.LanternSword_NextTargetMark.Value;
-				Texture2D mark_black = ModAsset.LanternSword_NextTargetMark_black.Value;
+				Texture2D mark_black = ModAsset.LanternSword_NextTargetMark_Black.Value;
 				float timeValue = (float)Main.timeForVisualEffects % 30;
 				float fade = 1f;
 				if (NextTargetAvailableTimer < 60)
@@ -278,7 +278,7 @@ public class LanternSword_Proj : MeleeProj_3D
 				if (bars_b.Count > 0)
 				{
 					Main.graphics.GraphicsDevice.Textures[1] = Commons.ModAsset.Noise_Perlin.Value;
-					Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Star_black.Value;
+					Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Star_Black.Value;
 					Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars_b.ToArray(), 0, bars_b.Count - 2);
 				}
 
@@ -294,7 +294,6 @@ public class LanternSword_Proj : MeleeProj_3D
 				Main.spriteBatch.Begin(sBS);
 			}
 		}
-		base.PostDraw(lightColor);
 	}
 
 	public override void AddDust(Vector3 oldAxisTip, Vector3 oldAxisTail, Vector3 rotationAxis, float rotationSpeed, float trailFade)

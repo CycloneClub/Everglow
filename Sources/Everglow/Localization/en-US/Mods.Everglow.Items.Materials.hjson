@@ -3,18 +3,18 @@ AuburnRodSkeleton: {
 	Tooltip: ""
 }
 
-BellPepper_green: {
-	DisplayName: Bell Pepper_green
+BellPepper_Green: {
+	DisplayName: Green Bell Pepper
 	Tooltip: ""
 }
 
-BellPepper_red: {
-	DisplayName: Bell Pepper_red
+BellPepper_Red: {
+	DisplayName: Red Bell Pepper
 	Tooltip: ""
 }
 
-BellPepper_yellow: {
-	DisplayName: Bell Pepper_yellow
+BellPepper_Yellow: {
+	DisplayName: Yellow Bell Pepper
 	Tooltip: ""
 }
 
@@ -24,12 +24,12 @@ BlackStarShrub: {
 }
 
 BlueFreeze: {
-	DisplayName: Blue Freeze
+	DisplayName: Icy Poker
 	Tooltip: ""
 }
 
 BluePedal: {
-	DisplayName: Blue Pedal
+	DisplayName: Blue Borage
 	Tooltip: ""
 }
 
@@ -55,7 +55,7 @@ CaterpillarJuice: {
 
 CelticKeyStone: {
 	DisplayName: Celtic Key Stone
-	Tooltip: ""
+	Tooltip: Place it at the base of the green castle in the Twilight Forest to open a hidden chamber
 }
 
 ChoppedPoultry: {
@@ -99,7 +99,7 @@ CyanVineBar: {
 }
 
 DarkPoppy: {
-	DisplayName: Dark Poppy
+	DisplayName: Poppy
 	Tooltip: ""
 }
 
@@ -144,8 +144,8 @@ Flour: {
 }
 
 FlowerBrochure: {
-	DisplayName: Flower Brochure
-	Tooltip: ""
+	DisplayName: Wild-flower-collecting Handbook
+	Tooltip: Allows you to collect wild flowers while equipped
 }
 
 FrogMeat: {
@@ -159,7 +159,7 @@ Garlic: {
 }
 
 Gelatin_Sheet: {
-	DisplayName: Gelatin_ Sheet
+	DisplayName: Gelatin Sheet
 	Tooltip: ""
 }
 
@@ -169,12 +169,12 @@ GlowingPetal: {
 }
 
 GoldCup: {
-	DisplayName: Gold Cup
+	DisplayName: Golden Bell
 	Tooltip: ""
 }
 
 GoldWhip: {
-	DisplayName: Gold Whip
+	DisplayName: Banana of the Valley
 	Tooltip: ""
 }
 
@@ -194,7 +194,12 @@ GroundPotato: {
 }
 
 HotPinkTulip: {
-	DisplayName: Hot Pink Tulip
+	DisplayName: Pink Tulip
+	Tooltip: ""
+}
+
+JellyBallNerveCrystal_Item: {
+	DisplayName: Jelly Ball Nerve Crystal
 	Tooltip: ""
 }
 
@@ -214,12 +219,12 @@ LightBulbOvule: {
 }
 
 LightChrysanthemum: {
-	DisplayName: Light Chrysanthemum
+	DisplayName: Rounded Golden Chrysanthemum
 	Tooltip: ""
 }
 
 LightPurpleBalls: {
-	DisplayName: Light Purple Balls
+	DisplayName: "\"Purple Balls\""
 	Tooltip: ""
 }
 
@@ -244,7 +249,7 @@ NylonRope: {
 }
 
 OrangeSausage: {
-	DisplayName: Orange Sausage
+	DisplayName: Orange Pennisetum
 	Tooltip: ""
 }
 
@@ -254,7 +259,7 @@ OrangeTulip: {
 }
 
 PinkSun: {
-	DisplayName: Pink Sun
+	DisplayName: Pink Thistle
 	Tooltip: ""
 }
 
@@ -269,12 +274,12 @@ Poultry: {
 }
 
 PurplePhantom: {
-	DisplayName: Purple Phantom
+	DisplayName: Phantom Orchid
 	Tooltip: ""
 }
 
 PurpleTail: {
-	DisplayName: Purple Tail
+	DisplayName: Purple Reed
 	Tooltip: ""
 }
 
@@ -299,7 +304,7 @@ RawXiaoLongBao: {
 }
 
 RedFlame: {
-	DisplayName: Red Flame
+	DisplayName: Red Blossom
 	Tooltip: ""
 }
 
@@ -319,7 +324,7 @@ Scallion: {
 }
 
 ShallowNight: {
-	DisplayName: Shallow Night
+	DisplayName: Heavenly Bloom
 	Tooltip: ""
 }
 
@@ -329,7 +334,7 @@ SichuanPepper: {
 }
 
 SilverClock: {
-	DisplayName: Silver Clock
+	DisplayName: Nine Petals
 	Tooltip: ""
 }
 
@@ -384,7 +389,7 @@ UnstablePollen: {
 }
 
 WhiteStar: {
-	DisplayName: White Star
+	DisplayName: Silk Star
 	Tooltip: ""
 }
 
@@ -394,12 +399,7 @@ WhiteTulip: {
 }
 
 WindMoveSeed: {
-	DisplayName: Wind Move Seed
-	Tooltip: ""
-}
-
-YggdrasilAmber: {
-	DisplayName: Yggdrasil Amber
+	DisplayName: Aeolus' Seed
 	Tooltip: ""
 }
 
@@ -411,4 +411,9 @@ GiantBeetleAntennae: {
 ManaSpringOre: {
 	DisplayName: Mana Spring Ore
 	Tooltip: An exceptionally rare ore imbued with mana
+}
+
+Eldamber: {
+	DisplayName: Eldamber
+	Tooltip: ""
 }

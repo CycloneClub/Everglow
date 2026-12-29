@@ -23,26 +23,6 @@ public class BloodLamp : ModItem
 		Item.value = 10000;
 	}
 
-	public override void HoldItem(Player player)
-	{
-		// if (Main.mouseMiddle && Main.mouseMiddleRelease)
-		// {
-		// Projectile.NewProjectileDirect(Item.GetSource_FromAI(), Main.MouseWorld, Vector2.zeroVector, ModContent.ProjectileType<KillLanternMoonMobs>(), 75000, 0, Main.myPlayer);
-		// }
-		// if(Main.mouseRight && Main.mouseRightRelease)
-		// {
-		// var redWave = new LanternGhostKingPowerAbsorbWave
-		// {
-		// Position = Main.MouseWorld,
-		// Timer = 0,
-		// MaxTime = 60 * 8,
-		// Active = true,
-		// Visible = true,
-		// };
-		// Ins.VFXManager.Add(redWave);
-		// }
-	}
-
 	public override bool CanUseItem(Player player)
 	{
 		LanternMoonInvasionEvent LanternMoon = ModContent.GetInstance<LanternMoonInvasionEvent>();

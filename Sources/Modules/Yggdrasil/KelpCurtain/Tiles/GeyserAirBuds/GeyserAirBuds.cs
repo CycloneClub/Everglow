@@ -33,16 +33,6 @@ public class GeyserAirBuds : ModTile, ITileFluentlyDrawn // 继承ITileFluentlyD
 		AddMapEntry(new Color(89, 177, 255));
 	}
 
-	public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)
-	{
-		return base.TileFrame(i, j, ref resetFrame, ref noBreak);
-	}
-
-	public override bool CreateDust(int i, int j, ref int type)
-	{
-		return true;
-	}
-
 	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
 	{
 		Tile tile = Main.tile[i, j];
@@ -79,7 +69,6 @@ public class GeyserAirBuds : ModTile, ITileFluentlyDrawn // 继承ITileFluentlyD
 				geyser.StartFrame = 6;
 			}
 		}
-		base.PlaceInWorld(i, j, item);
 	}
 
 	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)

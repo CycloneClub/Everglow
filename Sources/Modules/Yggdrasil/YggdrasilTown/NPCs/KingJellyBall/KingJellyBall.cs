@@ -1,4 +1,5 @@
 using Everglow.Commons.DataStructures;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Commons.Mechanics.Miscs;
 using Everglow.Commons.Netcode;
 using Everglow.Commons.Utilities;
@@ -6,6 +7,7 @@ using Everglow.Yggdrasil.Netcode;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.YggdrasilTown.Dusts;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Accessories;
+using Everglow.Yggdrasil.YggdrasilTown.Items.BossDrops;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Armors.JellyBall;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Materials;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Mounts;
@@ -30,29 +32,30 @@ public class KingJellyBall : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 5;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.24f, PortraitScale = 0.42f };
 		Main.npcFrameCount[NPC.type] = 1;
 		NPCID.Sets.MPAllowedEnemies[Type] = true;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		NPC.width = 160;
 		NPC.height = 200;
 		NPC.aiStyle = -1;
 		NPC.damage = 30;
-		NPC.defense = 6;
-		NPC.lifeMax = 2200;
+		NPC.defense = 10;
+		NPC.lifeMax = 2600;
 		if (Main.expertMode)
 		{
 			NPC.damage = 40;
-			NPC.defense = 8;
-			NPC.lifeMax = 2600;
+			NPC.lifeMax = 3300;
 		}
 		if (Main.masterMode)
 		{
 			NPC.damage = 55;
-			NPC.defense = 10;
-			NPC.lifeMax = 3000;
+			NPC.lifeMax = 4200;
 		}
 		NPC.HitSound = SoundID.NPCHit3;
 		NPC.DeathSound = SoundID.NPCDeath3;
@@ -61,6 +64,7 @@ public class KingJellyBall : ModNPC
 		NPC.knockBackResist = 0.02f;
 		NPC.value = 10960;
 		NPC.boss = true;
+		NPC.hide = true;
 		if (!Main.dedServ)
 		{
 			Mod everglow = ModLoader.GetMod("Everglow");
@@ -77,6 +81,14 @@ public class KingJellyBall : ModNPC
 		BloomLightColor = new Vector3(0f, 0.5f, 1f);
 		State = (int)NPCState.Sleep;
 
+		if (!Main.dedServ && Ins.VisualQuality.High)
+		{
+			AddReflection();
+		}
+	}
+
+	private void AddReflection()
+	{
 		var reflection = new KingJellyBall_Reflection
 		{
 			Active = true,
@@ -105,34 +117,18 @@ public class KingJellyBall : ModNPC
 		KillJellyBall,
 	}
 
-	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-	{
-	}
-
-	public override float SpawnChance(NPCSpawnInfo spawnInfo)
-	{
-		return 0f;
-	}
-
-	public override void FindFrame(int frameHeight)
-	{
-	}
+	private ref float AbsorbCooldown => ref NPC.ai[0];
 
 	public override void AI()
 	{
-		NoReflectionTime++;
-		if (NoReflectionTime > 15)
+		if (AbsorbCooldown > 0)
 		{
-			var reflection = new KingJellyBall_Reflection
-			{
-				Active = true,
-				Visible = true,
-				MyKingJellyBallOwner = NPC,
-				Position = NPC.Center,
-				Rotation = NPC.rotation,
-				Scale = NPC.scale,
-			};
-			Ins.VFXManager.Add(reflection);
+			AbsorbCooldown--;
+		}
+
+		if (!Main.dedServ && Ins.VisualQuality.High && ++NoReflectionTime > 15)
+		{
+			AddReflection();
 		}
 		Lighting.AddLight(NPC.Center, BloomLightColor);
 
@@ -143,7 +139,7 @@ public class KingJellyBall : ModNPC
 		{
 			ApproachTarget();
 			Vector2 toPlayer = player.Center - NPC.Center;
-			if (GetInteractableTargetCount(300, 1200) > 2 && Main.rand.NextBool((int)Math.Max(NPC.life / (float)NPC.lifeMax * 120, 10)) && NPC.life < NPC.lifeMax * 0.8f)
+			if (AbsorbCooldown <= 0 && GetInteractableTargetCount(300, 1200) > 2 && Main.rand.NextBool((int)Math.Max(NPC.life / (float)NPC.lifeMax * 120, 10)) && NPC.life < NPC.lifeMax * 0.8f)
 			{
 				State = (int)NPCState.AbsorbJellyBall;
 				NPC.localAI[0] = 0;
@@ -178,19 +174,9 @@ public class KingJellyBall : ModNPC
 		{
 			AbsorbJellyBall();
 			NPC.localAI[0]++;
-			int maxTime = 1440;
-			if (Main.expertMode)
+			if (NPC.localAI[0] >= JellyBallLifeAbsorb.DurationTicks + 60)
 			{
-				maxTime = 1230;
-			}
-			if (Main.masterMode)
-			{
-				maxTime = 1200;
-			}
-			maxTime += 60;
-			if (NPC.localAI[0] >= maxTime)
-			{
-				State = (int)NPCState.Approach;
+				EndAbsorption();
 			}
 		}
 
@@ -223,11 +209,6 @@ public class KingJellyBall : ModNPC
 		if (!player.active || player.dead)
 		{
 			NPC.velocity.Y += 0.25f;
-			NPC.noTileCollide = true;
-		}
-		else
-		{
-			NPC.noTileCollide = false;
 		}
 	}
 
@@ -263,7 +244,7 @@ public class KingJellyBall : ModNPC
 		{
 			if (NPC.localAI[0] % 10 == 0)
 			{
-				Projectile projectile = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<JellyBallElectricKill>(), (int)(NPC.damage * 0.5f * 1.1f), 0, Main.maxPlayers);
+				Projectile projectile = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<JellyBallElectricKill>(), (int)(NPC.damage * 0.5f * 1.1f), 0, -1);
 				JellyBallElectricKill jellyBallElectricKill = projectile.ModProjectile as JellyBallElectricKill;
 				if (jellyBallElectricKill != null)
 				{
@@ -313,7 +294,7 @@ public class KingJellyBall : ModNPC
 		{
 			if (NPC.localAI[0] % 10 == 0)
 			{
-				Projectile projectile = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<JellyBallLifeAbsorb>(), 0, 0, Main.maxPlayers);
+				Projectile projectile = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.zeroVector, ModContent.ProjectileType<JellyBallLifeAbsorb>(), 0, 0, -1);
 				JellyBallLifeAbsorb jellyBallLifeAbsorb = projectile.ModProjectile as JellyBallLifeAbsorb;
 				if (jellyBallLifeAbsorb != null)
 				{
@@ -326,9 +307,16 @@ public class KingJellyBall : ModNPC
 		{
 			if (AbsorbProjCount() <= 0)
 			{
-				State = (int)NPCState.Approach;
+				EndAbsorption();
 			}
 		}
+	}
+
+	private void EndAbsorption()
+	{
+		State = (int)NPCState.Approach;
+		AbsorbCooldown = 15 * 60;
+		NPC.netUpdate = true;
 	}
 
 	public int AbsorbProjCount()
@@ -421,7 +409,7 @@ public class KingJellyBall : ModNPC
 					}
 					if ((checkPos - player.Center).Length() < 24)
 					{
-						Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), startPos, origVel, ModContent.ProjectileType<JellyBallGelStream>(), (int)(NPC.damage * 0.375), 2, Main.maxPlayers);
+						Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), startPos, origVel, ModContent.ProjectileType<JellyBallGelStream>(), (int)(NPC.damage * 0.375), 2, -1);
 						return;
 					}
 				}
@@ -433,19 +421,11 @@ public class KingJellyBall : ModNPC
 	{
 		Player player = Main.player[NPC.target];
 		Vector2 toPlayer = player.Center - NPC.Center;
-		float speedLimit = 4f;
-		if (NPC.life < NPC.lifeMax * 0.5f)
-		{
-			speedLimit = 15f;
-		}
 		if (toPlayer.Length() > 240)
 		{
-			NPC.velocity += Vector2.Normalize(player.Center - NPC.Center) * 0.03f / NPC.scale;
-			if (NPC.velocity.Length() > speedLimit / NPC.scale)
-			{
-				NPC.velocity = Vector2.Normalize(NPC.velocity) * speedLimit / NPC.scale;
-			}
-			NPC.velocity *= 0.96f;
+			float lifeRatio = Math.Max(NPC.life / (float)NPC.lifeMax, 0.5f);
+			float chaseSpeed = 1.5f / lifeRatio;
+			NPC.velocity = Vector2.Lerp(NPC.velocity, Vector2.Normalize(toPlayer) * chaseSpeed, 0.04f);
 		}
 		else if (toPlayer.Length() > 90)
 		{
@@ -528,7 +508,7 @@ public class KingJellyBall : ModNPC
 		}
 		while (TotalDamageTakeIn > thresholdDamage)
 		{
-			Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, MathF.Sqrt(Main.rand.NextFloat(1f)) * 60f).RotatedByRandom(MathHelper.TwoPi), new Vector2(0, -Main.rand.NextFloat(4f, 8f)).RotatedBy(Main.rand.NextFloat(-1.2f, 1.2f)), ModContent.ProjectileType<JellyBallGelStream>(), (int)(NPC.damage * 0.375), 2, Main.maxPlayers);
+			Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, MathF.Sqrt(Main.rand.NextFloat(1f)) * 60f).RotatedByRandom(MathHelper.TwoPi), new Vector2(0, -Main.rand.NextFloat(4f, 8f)).RotatedBy(Main.rand.NextFloat(-1.2f, 1.2f)), ModContent.ProjectileType<JellyBallGelStream>(), (int)(NPC.damage * 0.375), 2, -1);
 			TotalDamageTakeIn -= thresholdDamage;
 		}
 		if (NPC.life < NPC.lifeMax * 0.5 && NPC.life + hit.Damage >= NPC.lifeMax * 0.5)
@@ -630,24 +610,24 @@ public class KingJellyBall : ModNPC
 			for (int i = 0; i < 4; i++)
 			{
 				Vector2 v0 = new Vector2(0, Main.rand.NextFloat(6, 12f)).RotatedByRandom(MathHelper.TwoPi);
-				int type = ModContent.Find<ModGore>("Everglow/KingJellyBall_gore" + i).Type;
+				int type = ModContent.Find<ModGore>("Everglow/KingJellyBall_Gore" + i).Type;
 				Gore.NewGore(NPC.GetSource_Death(), NPC.Center, v0, type, scaleGore);
 			}
 			for (int i = 0; i < 4; i++)
 			{
 				Vector2 v0 = new Vector2(0, Main.rand.NextFloat(6, 18f)).RotatedByRandom(MathHelper.TwoPi);
-				int type = ModContent.Find<ModGore>("Everglow/KingJellyBall_gore4").Type;
+				int type = ModContent.Find<ModGore>("Everglow/KingJellyBall_Gore4").Type;
 				Gore.NewGore(NPC.GetSource_Death(), NPC.Center, v0, type, scaleGore);
 				for (int j = 0; j < 3; j++)
 				{
 					v0 = new Vector2(0, Main.rand.NextFloat(2, 7f + j * 3)).RotatedByRandom(MathHelper.TwoPi);
-					type = ModContent.Find<ModGore>("Everglow/KingJellyBall_gore5").Type;
+					type = ModContent.Find<ModGore>("Everglow/KingJellyBall_Gore5").Type;
 					Gore.NewGore(NPC.GetSource_Death(), NPC.Center, v0, type, scaleGore);
 					v0 = new Vector2(0, Main.rand.NextFloat(2, 7f + j * 3)).RotatedByRandom(MathHelper.TwoPi);
-					type = ModContent.Find<ModGore>("Everglow/KingJellyBall_gore6").Type;
+					type = ModContent.Find<ModGore>("Everglow/KingJellyBall_Gore6").Type;
 					Gore.NewGore(NPC.GetSource_Death(), NPC.Center, v0, type, scaleGore);
 					v0 = new Vector2(0, Main.rand.NextFloat(2, 7f + j * 3)).RotatedByRandom(MathHelper.TwoPi);
-					type = ModContent.Find<ModGore>("Everglow/KingJellyBall_gore7").Type;
+					type = ModContent.Find<ModGore>("Everglow/KingJellyBall_Gore7").Type;
 					Gore.NewGore(NPC.GetSource_Death(), NPC.Center, v0, type, scaleGore);
 				}
 			}
@@ -666,7 +646,6 @@ public class KingJellyBall : ModNPC
 				Ins.VFXManager.Add(dustVFX);
 			}
 		}
-		base.HitEffect(hit);
 	}
 
 	public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
@@ -679,21 +658,72 @@ public class KingJellyBall : ModNPC
 		{
 			modifiers.FinalDamage *= 2.1f;
 		}
-		base.ModifyHitPlayer(target, ref modifiers);
+	}
+
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+		}
+	}
+
+	// 缓存批次不会像原版 DrawNPCs 那样临时应用联机位置修正。
+	internal Vector2 BodyCenter => NPC.Center + NPC.netOffset + new Vector2(0, -120 * (NPC.scale - 0.3f));
+
+	public override void DrawBehind(int index)
+	{
+		// 普通 NPC 画完后再画所有球冻王，给反光留出不含本体的取样时机。
+		if (VFXManager.InScreen(BodyCenter, 800))
+		{
+			Main.instance.DrawCacheNPCProjectiles.Add(index);
+		}
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		float timeValue = (float)Main.time * 0.03f;
+		Vector2 center = NPC.Center - screenPos;
+		Vector2 shellOffset = new Vector2(0, -60);
+		SpriteBatchState coreState = spriteBatch.GetState().Value;
+		SpriteBatchState bodyState = SpriteBatchState.Immediate with { SamplerState = SamplerState.PointWrap };
+		float timeValue;
+		float bodyScale;
+		Vector2 drawCenter;
+		Vector2 reflectionCenter;
+		float reflectionSize;
+		bool useWorldLighting;
+
+		if (NPC.IsABestiaryIconDummy)
+		{
+			// Keep the core at the icon center and scale the full-health shell with it.
+			timeValue = (float)NPC.frameCounter * 0.03f;
+			bodyScale = 1f;
+			drawCenter = Vector2.Zero;
+			Matrix model = Matrix.CreateScale(NPC.scale, NPC.scale, 1f) * Matrix.CreateTranslation(center.X, center.Y, 0f) * coreState.TransformMatrix;
+			coreState.TransformMatrix = model;
+			bodyState.TransformMatrix = model;
+			bodyState.RasterizerState = coreState.RasterizerState;
+			reflectionCenter = Vector2.Transform(shellOffset, model);
+			reflectionSize = 0.002f / model.M11;
+			useWorldLighting = false;
+		}
+		else
+		{
+			timeValue = (float)Main.time * 0.03f;
+			bodyScale = NPC.scale;
+			drawCenter = BodyCenter - screenPos;
+			bodyState.TransformMatrix = Main.GameViewMatrix.TransformationMatrix;
+			bodyState.DepthStencilState = DepthStencilState.Default;
+			reflectionCenter = drawCenter + shellOffset;
+			reflectionSize = 0.002f;
+			useWorldLighting = true;
+		}
+
+		Vector2 offsetedCenter = drawCenter + shellOffset;
+		const int step = 150;
+		using var scope = bodyState.BeginScope(spriteBatch);
 
 		// back
-		Vector2 drawCenter = NPC.Center - Main.screenPosition + new Vector2(0, -120 * (NPC.scale - 0.3f));
-		Vector2 offset = new Vector2(0, -60);
-		Vector2 offsetedCenter = drawCenter + offset;
-		int step = 150;
-		SpriteBatchState sBS = GraphicsUtils.GetState(Main.spriteBatch).Value;
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 		List<Vertex2D> jellyBallBodyBound = new List<Vertex2D>();
 		List<Vertex2D> jellyBallBodyBound_highLight = new List<Vertex2D>();
 		List<Vertex2D> jellyBallBodyBound_highLight_side = new List<Vertex2D>();
@@ -717,11 +747,11 @@ public class KingJellyBall : ModNPC
 				r += MathF.Sin((theta / (float)step * MathHelper.TwoPi - timeValue * 0.33f) * 8 * MathF.Pow(2, k)) / MathF.Pow(2f, k) * 2;
 				r += MathF.Sin((theta / (float)step * MathHelper.TwoPi + timeValue * 0.65f) * 8 * MathF.Pow(2, k)) / MathF.Pow(2f, k) * 1;
 			}
-			r *= NPC.scale;
+			r *= bodyScale;
 			Vector2 toDistance = new Vector2(-r, 0).RotatedBy(theta / (float)step * MathHelper.TwoPi);
 			toDistance.Y *= 1.3f;
 			Vector2 width = Vector2.Normalize(toDistance) * 8f;
-			Color sideColor = Lighting.GetColor((offsetedCenter + toDistance + Main.screenPosition).ToTileCoordinates());
+			Color sideColor = useWorldLighting ? Lighting.GetColor((offsetedCenter + toDistance + screenPos).ToTileCoordinates()) : drawColor;
 			jellyBallBodyBound.Add(offsetedCenter + toDistance - width, sideColor * 0.8f, new Vector3(theta / (float)step, 0.2f, 0));
 			jellyBallBodyBound.Add(offsetedCenter + toDistance, sideColor, new Vector3(theta / (float)step, 0, 0));
 
@@ -739,8 +769,8 @@ public class KingJellyBall : ModNPC
 			jellyBallBodyInner_back.Add(offsetedCenter + toDistance - width, Color.Lerp(sideColor, new Color(0f, 0f, 0.2f, 1f), 0.4f), new Vector3(theta / (float)step, 0.2f, 0));
 			jellyBallBodyInner_back.Add(offsetedCenter, Color.Lerp(drawColor, new Color(0f, 0f, 0.2f, 1f), 0.8f), new Vector3(theta / (float)step, 1, 0));
 
-			jellyBallBodyInner_shallowReflect.Add(offsetedCenter + toDistance - width, sideColor * 0.1f, new Vector3(offsetedCenter, 0));
-			jellyBallBodyInner_shallowReflect.Add(offsetedCenter, drawColor * 0.1f, new Vector3(offsetedCenter, 0));
+			jellyBallBodyInner_shallowReflect.Add(offsetedCenter + toDistance - width, sideColor * 0.1f, new Vector3(reflectionCenter, 0));
+			jellyBallBodyInner_shallowReflect.Add(offsetedCenter, drawColor * 0.1f, new Vector3(reflectionCenter, 0));
 
 			jellyBallBodyInner_healGlow.Add(offsetedCenter + toDistance - width, healGlow * 0.8f, new Vector3(theta / (float)step, 0.2f, 0));
 			jellyBallBodyInner_healGlow.Add(offsetedCenter, healGlow, new Vector3(theta / (float)step, 1, 0));
@@ -750,25 +780,19 @@ public class KingJellyBall : ModNPC
 			Main.graphics.graphicsDevice.Textures[0] = ModAsset.KingJellyBall_Color.Value;
 			Main.graphics.graphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, jellyBallBodyInner_back.ToArray(), 0, jellyBallBodyInner_back.Count - 2);
 		}
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(sBS);
 
 		// core
 		Texture2D texture = ModAsset.KingJellyBall_Core.Value;
-		spriteBatch.Draw(texture, drawCenter, null, Color.Lerp(drawColor * 0.7f, new Color(0.6f, 1f, 1f, 1f), 0.4f), NPC.rotation, texture.Size() * 0.5f, 1, SpriteEffects.None, 0);
-		if (HealLightValue > 0)
+		using (coreState.BeginScope(spriteBatch))
 		{
-			Texture2D texture_White = ModAsset.KingJellyBall_Core.Value;
-			Texture2D texture_Black = ModAsset.KingJellyBall_Core.Value;
-			spriteBatch.Draw(texture_White, drawCenter, null, Color.Lerp(Color.Cyan, Color.Transparent, HealLightValue), NPC.rotation, texture.Size() * 0.5f, 1, SpriteEffects.None, 0);
+			spriteBatch.Draw(texture, drawCenter, null, Color.Lerp(drawColor * 0.7f, new Color(0.6f, 1f, 1f, 1f), 0.4f), NPC.rotation, texture.Size() * 0.5f, 1, SpriteEffects.None, 0);
+			if (HealLightValue > 0)
+			{
+				spriteBatch.Draw(texture, drawCenter, null, Color.Lerp(Color.Cyan, Color.Transparent, HealLightValue), NPC.rotation, texture.Size() * 0.5f, 1, SpriteEffects.None, 0);
+			}
 		}
 
 		// front
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-
-		// adjust center base on the polar funtion graph.
-		// draw front (over core) structures.
 		if (jellyBallBodyBound.Count >= 2 && jellyBallBodyInner_front.Count >= 2 && jellyBallBodyBound_highLight.Count > 2 && jellyBallBodyBound_highLight_side.Count > 2)
 		{
 			Main.graphics.graphicsDevice.Textures[0] = ModAsset.KingJellyBall_Color.Value;
@@ -784,15 +808,13 @@ public class KingJellyBall : ModNPC
 			Main.graphics.graphicsDevice.Textures[0] = Commons.ModAsset.Noise_Flame_1.Value;
 			Main.graphics.graphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, jellyBallBodyBound_highLight_side.ToArray(), 0, jellyBallBodyBound_highLight_side.Count - 2);
 		}
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
 		Effect effect = ModAsset.KingJellyBall_ShallowReflection.Value;
 		var projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, 0, 1);
-		var model = Matrix.CreateTranslation(new Vector3(0)) * Main.GameViewMatrix.TransformationMatrix;
-		effect.Parameters["uTransform"].SetValue(model * projection);
+		Matrix transform = bodyState.TransformMatrix * projection;
+		effect.Parameters["uTransform"].SetValue(transform);
 		effect.Parameters["uTime"].SetValue(timeValue * 0.21f);
-		effect.Parameters["uSize"].SetValue(0.002f);
+		effect.Parameters["uSize"].SetValue(reflectionSize);
 		effect.Parameters["uThredshold"].SetValue(0.2f);
 		effect.CurrentTechnique.Passes["Test"].Apply();
 		if (jellyBallBodyInner_shallowReflect.Count >= 2)
@@ -803,16 +825,14 @@ public class KingJellyBall : ModNPC
 		}
 
 		// Draw crystal that over surface while scale descend.
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
 		Effect crystalOverBody = ModAsset.KingJellyBall_CoreCrystalOverSurface.Value;
-		crystalOverBody.Parameters["uTransform"].SetValue(model * projection);
+		crystalOverBody.Parameters["uTransform"].SetValue(transform);
 		crystalOverBody.Parameters["uHeatMap"].SetValue(ModAsset.King_Jelly_Ball_Zaxis.Value);
 		crystalOverBody.CurrentTechnique.Passes["Test"].Apply();
 		float sizeX = texture.Size().X * 0.5f;
 		float sizeY = texture.Size().Y * 0.5f;
-		float scaleZ = NPC.scale + 0.3f + 0.05f * MathF.Sin(timeValue * 0.6f);
+		float scaleZ = bodyScale + 0.3f + 0.05f * MathF.Sin(timeValue * 0.6f);
 		Color crystalColor = drawColor * 1.6f;
 		List<Vertex2D> bars = new List<Vertex2D>()
 		{
@@ -828,8 +848,6 @@ public class KingJellyBall : ModNPC
 			Main.graphics.graphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars.ToArray(), 0, bars.Count - 2);
 		}
 
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(sBS);
 		return false;
 	}
 
@@ -850,9 +868,16 @@ public class KingJellyBall : ModNPC
 
 	public override void ModifyNPCLoot(NPCLoot npcLoot)
 	{
-		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<CrystalNucleusOfJellyKing>(), 1, 4, 6));
-		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<JellyBallCube>(), 1, 24, 40));
-		npcLoot.Add(ItemDropRule.OneFromOptionsNotScalingWithLuck(1, ModContent.ItemType<JellyBallInhibitor>(), ModContent.ItemType<MysteriousTablet>(), ModContent.ItemType<JellyBallBathingCap>()));
-		npcLoot.Add(ItemDropRule.NormalvsExpertNotScalingWithLuck(ModContent.ItemType<JellyBubbleItem>(), 4, 2));
+		npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<KingJellyBallTreasureBag>()));
+		npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<KingJellyBallRelic>()));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<KingJellyBallTrophy>(), 10));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<JellyBallDashBubble>()));
+
+		var normal = new LeadingConditionRule(new Conditions.NotExpert());
+		normal.OnSuccess(ItemDropRule.Common(ModContent.ItemType<CrystalNucleusOfJellyKing>(), 1, 4, 6));
+		normal.OnSuccess(ItemDropRule.Common(ModContent.ItemType<JellyBallCube>(), 1, 24, 40));
+		normal.OnSuccess(ItemDropRule.OneFromOptionsNotScalingWithLuck(1, ModContent.ItemType<JellyBallInhibitor>(), ModContent.ItemType<MysteriousTablet>(), ModContent.ItemType<JellyBallBathingCap>()));
+		normal.OnSuccess(ItemDropRule.Common(ModContent.ItemType<JellyBubbleItem>(), 4));
+		npcLoot.Add(normal);
 	}
 }

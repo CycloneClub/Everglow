@@ -1,5 +1,4 @@
 using Everglow.Commons.Mechanics.Quest.PlayerSide.Abstractions;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Terraria.ModLoader.IO;
 
 namespace Everglow.Commons.Mechanics.Quest.PlayerSide.Structure.Nodes;
@@ -69,13 +68,5 @@ public class PlayerParallelNode : PlayerObjectiveNodeBase
 	{
 		PlayerQuestBase.LoadObjectives(tag, _objectives, useObjectiveID: false);
 		LoadCompletionStates(tag, _objectives);
-	}
-
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-	{
-		foreach (var objective in _objectives)
-		{
-			objective.GetObjectivesIcon(iconGroup);
-		}
 	}
 }

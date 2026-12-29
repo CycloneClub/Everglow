@@ -25,7 +25,7 @@ public class YggdrasilTownCentralSystem : ModSystem
 		return position_Orig - TownTopLeftWorldCoord;
 	}
 
-	public static List<int> YggdrasilTownNPCList => new List<int>() { ModContent.NPCType<InnKeeper>(), ModContent.NPCType<TeahouseLady>(), ModContent.NPCType<Guard_of_YggdrasilTown>(), ModContent.NPCType<Fevens>() };
+	public static List<int> YggdrasilTownNPCList => new List<int>() { ModContent.NPCType<InnKeeper>(), ModContent.NPCType<TeahouseLady>(), ModContent.NPCType<Guard_Of_YggdrasilTown>(), ModContent.NPCType<Fevens>() };
 
 	public static List<int> CanteenNPCList => new List<int>() { ModContent.NPCType<CanteenMaid>(), ModContent.NPCType<Restauranteur>() };
 
@@ -42,8 +42,8 @@ public class YggdrasilTownCentralSystem : ModSystem
 
 	public override void Load()
 	{
-		Ins.HookManager.AddHook(CodeLayer.PostDrawMapIcons, DrawMap_YggdrasilTown);
-		base.Load();
+		Ins.HookManager.AddHook(CodeLayer.PreDrawMinimapAndOverlayIcons, DrawMap_YggdrasilTown);
+		Ins.HookManager.AddHook(CodeLayer.PreDrawFullscreenMapIcons, DrawMap_YggdrasilTown);
 	}
 
 	private void DrawMap_YggdrasilTown(Vector2 mapTopLeft, Vector2 mapX2Y2AndOff, Rectangle? mapRect, float mapScale)
@@ -54,23 +54,49 @@ public class YggdrasilTownCentralSystem : ModSystem
 		}
 		Vector2 center = TownTopLeftWorldCoord + new Vector2(268, 162) * 16;
 		Vector2 position = (center / 16f - mapTopLeft) * mapScale + mapX2Y2AndOff;
-		var destination = new Rectangle((int)position.X - 1, (int)position.Y - 1, 2, 2);
-		if (mapRect != null ? destination.Intersects(mapRect.Value) : true)
+		Texture2D texture = ModAsset.TownMap.Value;
+		float scale = mapScale * 0.5f;
+		Vector2 topLeft = position - new Vector2(texture.Width * 0.5f, texture.Height) * scale;
+		if (mapRect is not Rectangle bounds)
 		{
-			Texture2D tex = ModAsset.TownMap.Value;
-			Main.spriteBatch.Draw(tex, position, null, Color.White * 0.5f, 0, tex.Size() * new Vector2(0.5f, 1f), mapScale * 0.5f, SpriteEffects.None, 0);
+			Main.spriteBatch.Draw(texture, topLeft, null, Color.White * 0.5f, 0, Vector2.Zero, scale, SpriteEffects.None, 0);
+			return;
+		}
+
+		int left = (int)MathF.Round(topLeft.X);
+		int top = (int)MathF.Round(topLeft.Y);
+		int right = (int)MathF.Round(topLeft.X + texture.Width * scale);
+		int bottom = (int)MathF.Round(topLeft.Y + texture.Height * scale);
+		Rectangle destination = new(left, top, right - left, bottom - top);
+		Rectangle visible = Rectangle.Intersect(destination, bounds);
+		if (visible.Width <= 0 || visible.Height <= 0)
+		{
+			return;
+		}
+
+		int sourceLeft = (visible.Left - left) * texture.Width / destination.Width;
+		int sourceTop = (visible.Top - top) * texture.Height / destination.Height;
+		int sourceRight = (int)Math.Ceiling((visible.Right - left) * (double)texture.Width / destination.Width);
+		int sourceBottom = (int)Math.Ceiling((visible.Bottom - top) * (double)texture.Height / destination.Height);
+		Rectangle source = new(sourceLeft, sourceTop, sourceRight - sourceLeft, sourceBottom - sourceTop);
+		Main.spriteBatch.Draw(texture, visible, source, Color.White * 0.5f);
+	}
+
+	// SubworldLibrary 在 OnWorldLoad 之后才读取 .twld 中的居民，等子世界 OnLoad 再补齐缺员。
+	internal static void RestoreTownResidents()
+	{
+		if (!YggdrasilWorld.InYggdrasil)
+		{
+			return;
+		}
+		foreach (var type in YggdrasilTownNPCList)
+		{
+			CheckNPC(type);
 		}
 	}
 
 	public override void OnWorldLoad()
 	{
-		if (SubworldSystem.Current is YggdrasilWorld)
-		{
-			foreach (var type in YggdrasilTownNPCList)
-			{
-				CheckNPC(type);
-			}
-		}
 		if (InCanteen_YggdrasilTown())
 		{
 			foreach (var type in CanteenNPCList)
@@ -85,20 +111,13 @@ public class YggdrasilTownCentralSystem : ModSystem
 				CheckNPC(type);
 			}
 		}
-		base.OnWorldLoad();
 	}
 
 	public override void PostUpdateNPCs()
 	{
 		if (Main.time == 0)
 		{
-			if (SubworldSystem.Current is YggdrasilWorld)
-			{
-				foreach (var type in YggdrasilTownNPCList)
-				{
-					CheckNPC(type);
-				}
-			}
+			RestoreTownResidents();
 			if (InCanteen_YggdrasilTown())
 			{
 				foreach (var type in CanteenNPCList)
@@ -119,7 +138,6 @@ public class YggdrasilTownCentralSystem : ModSystem
 			RoadSignPost_ToArenaVFX.BuildArenaGen();
 			ResetedArena = true;
 		}
-		base.PostUpdateNPCs();
 	}
 
 	public static void CheckNPC(int type)
@@ -278,7 +296,6 @@ public class ArenaPlayer : ModPlayer
 		{
 			ResetNPC();
 		}
-		base.OnRespawn();
 	}
 
 	public void ResetNPC()
@@ -388,7 +405,6 @@ public class ArenaPlayer : ModPlayer
 				Player.TickCooldown(ArenaShieldCooldown.ID);
 			}
 		}
-		base.PostUpdateEquips();
 	}
 
 	public override void GetHealLife(Item item, bool quickHeal, ref int healValue)
@@ -412,8 +428,6 @@ public class ArenaPlayer : ModPlayer
 				}
 			}
 		}
-
-		base.GetHealLife(item, quickHeal, ref healValue);
 	}
 
 	public override bool CanUseItem(Item item)
@@ -473,7 +487,6 @@ public class ArenaPlayer : ModPlayer
 				}
 			}
 		}
-		base.Kill(damage, hitDirection, pvp, damageSource);
 	}
 
 	public bool Dodge;
@@ -520,7 +533,6 @@ public class ArenaPlayer : ModPlayer
 			modifiers.DisableDust();
 			modifiers.DisableSound();
 		}
-		base.ModifyHurt(ref modifiers);
 	}
 }
 
@@ -531,8 +543,6 @@ public class ArenaShieldCooldown : CooldownBase
 	public override string TypeID => ID;
 
 	public override bool AutomaticTick => false;
-
-	public override bool CanTickDown => true;
 
 	public override bool PersistentCooldown => true;
 

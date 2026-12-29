@@ -46,7 +46,7 @@ public class DragonChest_DarkDragonRoom : ModTile
 		TileObjectData.newTile.LavaDeath = false;
 		TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop | AnchorType.SolidSide, TileObjectData.newTile.Width, 0);
 		TileObjectData.addTile(Type);
-		AddMapEntry(new Color(127, 96, 104));
+		AddMapEntry(new Color(127, 96, 104), ModContent.GetInstance<Items.Placeables.Furniture.TwilightForest.DragonChest_DarkDragonRoom_Item>().DisplayName, MapChestName);
 	}
 
 	public override ushort GetMapOption(int i, int j)
@@ -159,7 +159,6 @@ public class DragonChest_DarkDragonRoom : ModTile
 
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
 	{
-		base.PostDraw(i, j, spriteBatch);
 		Tile tile = Main.tile[i, j];
 		int left = i - tile.TileFrameX / 18;
 		int top = j - tile.TileFrameY / 18;
@@ -172,7 +171,7 @@ public class DragonChest_DarkDragonRoom : ModTile
 			{
 				zero = Vector2.Zero;
 			}
-			var texture = ModAsset.DragonChest_DarkDragonRoom_glow.Value;
+			var texture = ModAsset.DragonChest_DarkDragonRoom_Glow.Value;
 			spriteBatch.Draw(texture, new Vector2(i, j) * 16 - Main.screenPosition + zero, new Rectangle(tile.TileFrameX, tile.TileFrameY + chest.frame * 38, 16, 16), new Color(1f, 1f, 1f, 1f), 0, Vector2.zeroVector, 1, SpriteEffects.None, 0);
 			if (chest.frame > 0)
 			{

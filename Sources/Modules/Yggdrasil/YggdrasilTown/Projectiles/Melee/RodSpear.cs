@@ -10,6 +10,7 @@ public class RodSpear : ModProjectile
 
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = DamageClass.Melee;
 		Projectile.melee = true;
 		Projectile.friendly = true;
 		Projectile.hostile = false;
@@ -122,11 +123,6 @@ public class RodSpear : ModProjectile
 		HitTargetAngle = Projectile.rotation;
 		RelativePos = Projectile.Center - npc.Center;
 		HitTargetScale = npc.scale;
-	}
-
-	public override bool OnTileCollide(Vector2 oldVelocity)
-	{
-		return true;
 	}
 
 	public override bool PreDraw(ref Color lightColor)

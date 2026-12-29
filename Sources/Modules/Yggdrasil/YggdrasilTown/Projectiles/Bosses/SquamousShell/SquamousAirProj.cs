@@ -90,11 +90,6 @@ public class SquamousAirProj : ModProjectile
 		}
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-		base.OnKill(timeLeft);
-	}
-
 	public void GenerateSmog(int Frequency)
 	{
 		for (int g = 0; g < Frequency / 2 + 1; g++)
@@ -212,14 +207,14 @@ public class SquamousAirProj : ModProjectile
 
 			var factor = i / (float)trueL;
 			additiveFactor += (Projectile.oldPos[i - 1] - Projectile.oldPos[i]).Length() / 600f;
-			float timer = (float)Main.time * 0.02f + Projectile.whoAmI * 0.77f;
+			float timer = (float)Main.timeForVisualEffects * 0.02f + Projectile.whoAmI * 0.77f;
 			var color = Color.Lerp(new Color(drawC * light.R / 255f * 0.1f, drawC * light.G / 255f * 0.6f, drawC * light.B / 255f * 0.7f, 0), new Color(0, 0, 0, 0), factor);
 			bars.Add(new Vertex2D(Projectile.oldPos[i] + normalDir * -width + new Vector2(10) - Main.screenPosition, color, new Vector3(-additiveFactor * 2 + timer, 0, 0)));
 			bars.Add(new Vertex2D(Projectile.oldPos[i] + normalDir * width + new Vector2(10) - Main.screenPosition, color, new Vector3(-additiveFactor * 2 + timer, 1, 0)));
 		}
 		if (bars.Count > 2)
 		{
-			Texture2D t = Commons.ModAsset.Trail_2_thick.Value;
+			Texture2D t = Commons.ModAsset.Trail_2_Thick.Value;
 			Main.graphics.GraphicsDevice.Textures[0] = t;
 			Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars.ToArray(), 0, bars.Count - 2);

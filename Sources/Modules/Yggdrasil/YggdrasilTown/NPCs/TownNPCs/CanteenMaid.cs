@@ -1,11 +1,16 @@
 using Everglow.Commons.Coroutines;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Food.Items.ModFood;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs;
+using Terraria.Localization;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.NPCs.TownNPCs;
 
 [AutoloadHead]
 public class CanteenMaid : TownNPC_LiveInYggdrasil
 {
+	private bool showingDialogueActions;
+
 	public int AttackTimer = -1;
 
 	public bool CanDespawn = false;
@@ -14,14 +19,66 @@ public class CanteenMaid : TownNPC_LiveInYggdrasil
 
 	public override string HeadTexture => ModAsset.CanteenMaid_Head_Mod;
 
+	public override void AddShops()
+	{
+		var shop = new NPCShop(Type);
+		shop.Add<XiaoLongBao>();
+		shop.Add<MapoTofu>();
+		shop.Add<YuxiangEggplant>();
+		shop.Add<StinkyTofu>();
+		shop.Add<Watermelon>();
+		shop.Add<WatermelonPlate>();
+		shop.Add<Strawberry>();
+		shop.Add<Mangosteen>();
+		shop.Add<KiwiFruit>();
+		shop.Add<Durian>();
+		shop.Register();
+	}
+
+	public override string GetChat()
+	{
+		showingDialogueActions = false;
+		return base.GetChat();
+	}
+
+	public override void SetChatButtons(ref string button, ref string button2)
+	{
+		base.SetChatButtons(ref button, ref button2);
+		if (!showingDialogueActions)
+		{
+			button2 = $"{button} / {button2}";
+			button = Language.GetTextValue("LegacyInterface.28");
+		}
+	}
+
+	public override void OnChatButtonClicked(bool firstButton, ref string shopName)
+	{
+		if (showingDialogueActions)
+		{
+			base.OnChatButtonClicked(firstButton, ref shopName);
+			return;
+		}
+
+		if (firstButton)
+		{
+			shopName = "Shop";
+			return;
+		}
+
+		showingDialogueActions = true;
+	}
+
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 0.8f };
 		Main.npcFrameCount[NPC.type] = 13;
 	}
 
 	public override void SetDefaults()
 	{
 		base.SetDefaults();
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		StandFrame = new Rectangle(0, 0, 38, 52);
 		SitFrame = new Rectangle(0, 676, 38, 52);
 		NPC.frame = StandFrame;
@@ -38,6 +95,14 @@ public class CanteenMaid : TownNPC_LiveInYggdrasil
 				BehaviorsCoroutines.Enqueue(new Coroutine(Attack(attackIndex)));
 				return;
 			}
+		}
+	}
+
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			WalkFrame();
 		}
 	}
 

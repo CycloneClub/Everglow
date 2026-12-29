@@ -7,7 +7,6 @@ using Everglow.Commons.UI;
 using Everglow.Commons.UI.UIElements;
 using Microsoft.CodeAnalysis;
 using ReLogic.Graphics;
-using Spine;
 using Terraria.GameContent;
 
 namespace Everglow.Commons.Mechanics.Quest.UI;
@@ -33,6 +32,8 @@ public class QuestContainer : UIContainerElement
 
 	public int CurrentPanelHeight = 1024;
 
+	public int LeftPartOffsetWidth = 0;
+
 	// ==================== UI elements ==================== //
 	private UIBlock _panel;
 	private UIQuestBackground _panelBackground;
@@ -48,7 +49,17 @@ public class QuestContainer : UIContainerElement
 	private UIQuestFilter _questFilter;
 	private QuestSourceBase _sourceFilter;
 
-	private UIBlock _close;
+	private UIImage _maximize;
+	private UIImage _close;
+	private UIBlock _containerMiddle;
+	private bool _isMaximized;
+	private bool _isDraggingMiddle;
+	private float _middleDragStartX;
+	private int _restorePanelWidth;
+	private int _restorePanelHeight;
+	private int _oldLeftPartOffsetWidth;
+	private BaseElement.PositionStyle _restorePanelLeft;
+	private BaseElement.PositionStyle _restorePanelTop;
 
 	// ==================== Private data fields ==================== //
 	private float resolutionFactor = 1;
@@ -193,42 +204,117 @@ public class QuestContainer : UIContainerElement
 		_questList.BorderWidth = 0;
 		_panel.Register(_questList);
 
-		// Close button
-		_close = new UIBlock();
-		_close.PanelColor = Color.Transparent;
-		_close.BorderColor = Color.Transparent;
-		_close.Info.IsSensitive = true;
-		_close.Info.SetMargin(0);
-		_close.Events.OnLeftDown += e => Close();
-		_close.Events.OnMouseHover += e =>
+		// Window controls
+		_maximize = new UIImage(ModAsset.QuestBoard_Maximize.Value, Color.White);
+		ConfigureWindowButton(_maximize, TogglePanelSize, () => QuestText.Get(_isMaximized ? "UI.Restore" : "UI.Maximize"), () =>
 		{
-			MouseText = QuestText.Get("UI.Close");
-			_close.PanelColor = Color.Gray;
+			_maximize.SourceRectangle = new Rectangle(_isMaximized ? 0 : 80, 32, 80, 32);
+		}, () =>
+		{
+			_maximize.SourceRectangle = new Rectangle(_isMaximized ? 0 : 80, 32, 80, 32);
+		}, () =>
+		{
+			_maximize.SourceRectangle = new Rectangle(_isMaximized ? 0 : 80, 0, 80, 32);
+		});
+		_maximize.Info.Width.SetValue(80);
+		_maximize.Info.Height.SetValue(32);
+		_maximize.SourceRectangle = new Rectangle(0, 0, 80, 32);
+		_panel.Register(_maximize);
+
+		_close = new UIImage(ModAsset.QuestBoard_Close.Value, Color.White);
+		ConfigureWindowButton(_close, () => Close(), () => QuestText.Get("UI.Close"), () => _close.SourceRectangle = new Rectangle(0, 32, 80, 32), () => _close.SourceRectangle = new Rectangle(0, 32, 80, 32), () => _close.SourceRectangle = new Rectangle(0, 0, 80, 32));
+		_close.Info.Width.SetValue(80);
+		_close.Info.Height.SetValue(32);
+		_close.SourceRectangle = new Rectangle(0, 0, 80, 32);
+		_panel.Register(_close);
+
+		_containerMiddle = new UIBlock();
+		_containerMiddle.PanelColor = Color.Transparent;
+		_containerMiddle.BorderWidth = 0;
+		_containerMiddle.Info.Left.SetValue(690);
+		_containerMiddle.Info.Top.SetValue(0);
+		_containerMiddle.Info.Width.SetValue(50);
+		_containerMiddle.Info.Height.SetValue(0, 1);
+		_containerMiddle.Events.OnMouseHover += _ => UISystem.Instance.RightResizing = true;
+		_containerMiddle.Events.OnLeftDown += _ =>
+		{
+			_isDraggingMiddle = true;
+			_middleDragStartX = Main.MouseScreen.X;
+			_oldLeftPartOffsetWidth = LeftPartOffsetWidth;
 		};
-		_close.Events.OnMouseOver += e => _close.PanelColor = Color.Gray;
-		_close.Events.OnMouseOut += e =>
+		_containerMiddle.Events.OnLeftUp += _ =>
+		{
+			_isDraggingMiddle = false;
+		};
+		_panel.Register(_containerMiddle);
+	}
+
+	private void ConfigureWindowButton(UIImage button, Action onClick, Func<string> tooltip, Action onMouseHover = default, Action onMouseOver = default, Action onMouseOut = default)
+	{
+		button.Info.IsSensitive = true;
+		button.Info.SetMargin(0);
+		button.Events.OnLeftDown += _ => onClick();
+		button.Events.OnMouseHover += _ =>
+		{
+			MouseText = tooltip();
+			onMouseHover.Invoke();
+		};
+		button.Events.OnMouseOver += _ =>
+		{
+			onMouseOver.Invoke();
+		};
+		button.Events.OnMouseOut += _ =>
 		{
 			MouseText = string.Empty;
-			_close.PanelColor = Color.Transparent;
+			button.Color = Color.White;
+			onMouseOut.Invoke();
 		};
-		_panel.Register(_close);
+	}
+
+	private void TogglePanelSize()
+	{
+		if (_isMaximized)
+		{
+			_isMaximized = false;
+			CurrentPanelWidth = _restorePanelWidth;
+			CurrentPanelHeight = _restorePanelHeight;
+			_panel.Info.Width.SetValue(_restorePanelWidth, 0);
+			_panel.Info.Height.SetValue(_restorePanelHeight, 0);
+			_panel.Info.Left.SetValue(_restorePanelLeft);
+			_panel.Info.Top.SetValue(_restorePanelTop);
+		}
+		else
+		{
+			_restorePanelWidth = CurrentPanelWidth;
+			_restorePanelHeight = CurrentPanelHeight;
+			_restorePanelLeft = _panel.Info.Left;
+			_restorePanelTop = _panel.Info.Top;
+			_isMaximized = true;
+		}
+
+		Calculation();
 	}
 
 	public override void Calculation()
 	{
 		base.Calculation();
 		bool shouldSetToCenter = false;
-		if (CurrentPanelWidth > Main.screenWidth)
+		if (_isMaximized)
+		{
+			CurrentPanelWidth = Main.screenWidth;
+			CurrentPanelHeight = Main.screenHeight;
+		}
+		else if (CurrentPanelWidth > Main.screenWidth)
 		{
 			_panel.Info.Width.SetValue(Main.screenWidth, 0);
 			shouldSetToCenter = true;
 		}
-		if (CurrentPanelHeight > Main.screenHeight)
+		if (!_isMaximized && CurrentPanelHeight > Main.screenHeight)
 		{
 			_panel.Info.Height.SetValue(Main.screenHeight, 0);
 			shouldSetToCenter = true;
 		}
-		if (_panel.Info.Width.Pixel > 0 && _panel.Info.Height.Pixel > 0)
+		if (!_isMaximized && _panel.Info.Width.Pixel > 0 && _panel.Info.Height.Pixel > 0)
 		{
 			CurrentPanelWidth = (int)_panel.Info.Width.Pixel;
 			CurrentPanelHeight = (int)_panel.Info.Height.Pixel;
@@ -252,24 +338,36 @@ public class QuestContainer : UIContainerElement
 		{
 			_panel.Info.SetToCenter();
 		}
-
+		if (_isMaximized)
+		{
+			_panel.Info.Left.SetValue(-Main.screenWidth * 0.5f);
+			_panel.Info.Top.SetValue(-Main.screenHeight * 0.5f);
+		}
+		_panel.CanDrag = !_isMaximized;
 		_panelBackground.Info.Width.SetFull();
 		_panelBackground.Info.Height.SetFull();
 
-		int squzzeLeftLimit = 1500;
-		float leftPartWidth = 740;
-		float detailWidth = width - 800;
-		if (width < squzzeLeftLimit)
+		int widthBeginSquzze = 1500;
+		int originalLeftPartWidth = 740;
+		float leftPartWidth = originalLeftPartWidth + LeftPartOffsetWidth;
+		if (width < widthBeginSquzze)
 		{
-			leftPartWidth -= squzzeLeftLimit - width;
-			detailWidth = squzzeLeftLimit - 800;
+			leftPartWidth -= widthBeginSquzze - width;
+			originalLeftPartWidth -= (int)(widthBeginSquzze - width);
 		}
-		_questDetail.Info.Left.SetValue(leftPartWidth, 0);
+		if (leftPartWidth < 420)
+		{
+			LeftPartOffsetWidth += 420 - (int)leftPartWidth;
+			leftPartWidth = originalLeftPartWidth + LeftPartOffsetWidth;
+		}
+
+		float detailWidth = width - (leftPartWidth + 20);
+		_questDetail.Info.Left.SetValue(leftPartWidth - 40, 0);
 		_questDetail.Info.Top.SetValue(60);
 		_questDetail.Info.Width.SetValue(detailWidth);
 		_questDetail.Info.Height.SetValue(height - 120);
 
-		_questHint.Info.Left.SetValue(leftPartWidth, 0);
+		_questHint.Info.Left.SetValue(leftPartWidth - 40, 0);
 		_questHint.Info.Top.SetValue(60);
 		_questHint.Info.Width.SetValue(detailWidth);
 		_questHint.Info.Height.SetValue(height - 120);
@@ -284,36 +382,55 @@ public class QuestContainer : UIContainerElement
 		_questDetailTip.Info.Width.SetValue(detailWidth);
 		_questDetailTip.Info.Height.SetValue(height - 120);
 
-		float questListWidth = 660;
-		if (width < squzzeLeftLimit)
-		{
-			questListWidth = 660 - (squzzeLeftLimit - width);
-		}
+		float questListWidth = leftPartWidth - 130;
 
-		_questList.Info.Top.SetValue(410f * ResolutionFactor, 0);
+		_questList.Info.Top.SetValue(414f * ResolutionFactor, 0);
 		_questList.Info.Left.SetValue(40f * ResolutionFactor, 0);
 		_questList.Info.Width.SetValue(questListWidth, 0f);
-		_questList.Info.Height.SetValue(height - 480 * ResolutionFactor, 0f);
+		_questList.Info.Height.SetValue(height - 470 * ResolutionFactor, 0f);
 
 		_questFilter.Info.Top.SetValue(35);
 		_questFilter.Info.Left.SetValue(leftPartWidth * 0.5f - 350 * 0.5f);
 		_questFilter.Info.Width.SetValue(350);
 		_questFilter.Info.Height.SetValue(350);
 
-		_close.Info.Width.SetValue(88 * ResolutionFactor);
-		_close.Info.Height.SetValue(38 * ResolutionFactor);
-		_close.Info.Left.SetValue(PositionStyle.Full - _close.Info.Width + (1, 0));
+		float windowButtonWidth = 80 * ResolutionFactor;
+		float windowButtonHeight = 32 * ResolutionFactor;
+		_maximize.Info.Width.SetValue(windowButtonWidth);
+		_maximize.Info.Height.SetValue(windowButtonHeight);
+		_maximize.Info.Left.SetValue(-2 * windowButtonWidth, 1);
+		_maximize.Info.Top.SetValue(0);
+		if (_maximize.SourceRectangle is not null)
+		{
+			_maximize.SourceRectangle = new Rectangle(_isMaximized ? 0 : 80, _maximize.SourceRectangle.Value.Y, _maximize.SourceRectangle.Value.Width, _maximize.SourceRectangle.Value.Height);
+		}
 
-		// _panelCoverContainer.Info.Width.SetFull();
-		// _panelCoverContainer.Info.Height.SetFull();
-
-		// _panelCover.Info.Width.SetFull();
-		// _panelCover.Info.Height.SetFull();
-		// _panelCover.SourceRectangle = new Rectangle(0, 0, (int)(CurrentPanelWidth * ResolutionFactor), (int)(CurrentPanelHeight * ResolutionFactor));
+		_close.Info.Width.SetValue(windowButtonWidth);
+		_close.Info.Height.SetValue(windowButtonHeight);
+		_close.Info.Left.SetValue(-windowButtonWidth, 1);
+		_close.Info.Top.SetValue(0);
+		_close.Color = Color.White;
+		_containerMiddle.Info.Left.SetValue(_questList.Info.Left.Pixel + questListWidth, 0);
+		_containerMiddle.Info.Top.SetValue(58);
+		_containerMiddle.Info.Height.SetValue(-112, 1);
+		_containerMiddle.Info.Width.SetValue(50);
+		if (_isDraggingMiddle)
+		{
+			LeftPartOffsetWidth = (int)(Main.MouseScreen.X - _middleDragStartX) + _oldLeftPartOffsetWidth;
+		}
+		LeftPartOffsetWidth = Math.Clamp(LeftPartOffsetWidth, -originalLeftPartWidth + 420, (int)_panel.Info.Width.Pixel - 450 - originalLeftPartWidth);
 	}
+
+	public bool QuestListHasOverflow() => _questList.HasOverflow();
 
 	public override void Update(GameTime gt)
 	{
+		if (Main.playerInventory)
+		{
+			Close();
+			return;
+		}
+
 		// Available/Locked quests do not emit the periodic active-objective events.
 		if (++_entryRefreshTimer >= 20)
 		{
@@ -322,6 +439,10 @@ public class QuestContainer : UIContainerElement
 		}
 		base.Update(gt);
 		Calculation();
+		if (_isDraggingMiddle && Main.mouseLeft)
+		{
+			UISystem.Instance.RightResizing = true;
+		}
 	}
 
 	private void RefreshEntries()
@@ -361,6 +482,12 @@ public class QuestContainer : UIContainerElement
 	/// </exception>
 	public override void Show(params object[] args)
 	{
+		if (Main.playerInventory)
+		{
+			Close();
+			return;
+		}
+
 		// Open quest panel in different mode based on the arguments.
 		if (args.Length == 1) // Open NPC quest panel
 		{
@@ -395,6 +522,10 @@ public class QuestContainer : UIContainerElement
 	public void ShowWithQuest(string questName)
 	{
 		Show();
+		if (!IsVisible)
+		{
+			return;
+		}
 
 		foreach (var questItem in _questList.QuestItems)
 		{
@@ -409,9 +540,22 @@ public class QuestContainer : UIContainerElement
 	/// <summary>
 	/// 刷新任务列表
 	/// </summary>
-	public void RefreshList()
+	public void RefreshList(bool animateFilterChange = false)
 	{
 		QuestIdentity? selectedQuest = _selectedQuest;
+		Action refresh = () => RefreshListImmediately(selectedQuest);
+		if (animateFilterChange)
+		{
+			_questList.BeginFilterTransition(refresh);
+		}
+		else
+		{
+			_questList.QueueRefresh(refresh);
+		}
+	}
+
+	private void RefreshListImmediately(QuestIdentity? selectedQuest)
+	{
 		_questList.RefreshList(_questFilter.QuestStateValue, _questFilter.QuestTypeValue, _sourceFilter);
 
 		if (selectedQuest is QuestIdentity identity)
@@ -498,7 +642,6 @@ public class QuestContainer : UIContainerElement
 	public override void Draw(SpriteBatch sb)
 	{
 		base.Draw(sb);
-
 		// Draw tooltip
 		if (!string.IsNullOrEmpty(MouseText))
 		{

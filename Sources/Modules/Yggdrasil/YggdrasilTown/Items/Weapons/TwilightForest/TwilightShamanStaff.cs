@@ -11,10 +11,12 @@ public class TwilightShamanStaff : ModItem
 	{
 		Item.width = 36;
 		Item.height = 34;
+		Item.rare = ItemRarityID.Green;
+		Item.value = Item.sellPrice(silver: 20);
 
 		Item.DamageType = DamageClass.Magic;
 		Item.damage = 30;
-		Item.mana = 8;
+		Item.mana = 7;
 		Item.knockBack = 0.4f;
 		Item.crit = 4;
 
@@ -33,7 +35,7 @@ public class TwilightShamanStaff : ModItem
 		Recipe recipe = CreateRecipe();
 		recipe.AddIngredient<TwilightEucalyptusWood_Item>(10);
 		recipe.AddIngredient<TwilightCrystal>(12);
-		recipe.AddTile(TileID.WorkBenches);
+		recipe.AddTile(TileID.Anvils);
 		recipe.Register();
 	}
 }

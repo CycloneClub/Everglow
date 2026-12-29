@@ -101,7 +101,8 @@ public class MothBall : ModProjectile
 
 	public override void OnKill(int timeLeft)
 	{
-		Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<MothBallExplosion>(), 22, 3, Projectile.owner, 60f);
+		int explosionDamage = Main.masterMode ? 16 : Main.expertMode ? 18 : 22;
+		Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<MothBallExplosion>(), explosionDamage, 3, Projectile.owner, 60f);
 		if (Main.masterMode)
 		{
 			for (int h = 0; h < 6; h++)
@@ -172,7 +173,7 @@ public class MothBall : ModProjectile
 		}
 		for (int k = 0; k < 9; k++)
 		{
-			DrawCurrents(k - (float)Main.time * 0.03f, k, range);
+			DrawCurrents(k - (float)Main.timeForVisualEffects * 0.03f, k, range);
 		}
 
 		return false;
@@ -224,7 +225,7 @@ public class MothBall : ModProjectile
 		effect.Parameters["uTransform"].SetValue(model * projection);
 		effect.Parameters["uProcession"].SetValue(0.5f);
 		effect.CurrentTechnique.Passes[0].Apply();
-		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_thick.Value;
+		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_Thick.Value;
 		Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars.ToArray(), 0, bars.Count - 2);
 		Main.spriteBatch.End();
 		Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);

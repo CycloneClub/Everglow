@@ -41,11 +41,6 @@ public class TotalFurnaceScoreBoard : ModTile, ISceneTile
 
 	public override bool CanKillTile(int i, int j, ref bool blockDamaged) => false;
 
-	public override void MouseOver(int i, int j)
-	{
-		base.MouseOver(i, j);
-	}
-
 	public void AddScene(int i, int j)
 	{
 		Tile tile = Main.tile[i, j];

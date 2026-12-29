@@ -44,10 +44,6 @@ public class SquamousRockSpike_Falling_Predict : ModProjectile
 		ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 180000;
 	}
 
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) => base.Colliding(projHitbox, targetHitbox);
-
-	public override void OnHitPlayer(Player target, Player.HurtInfo info) => base.OnHitPlayer(target, info);
-
 	public override void AI()
 	{
 		Projectile.velocity *= 0;
@@ -60,7 +56,7 @@ public class SquamousRockSpike_Falling_Predict : ModProjectile
 	public override bool PreDraw(ref Color lightColor)
 	{
 		var toTarget = new Vector2(1, 0).RotatedBy(Projectile.rotation);
-		var timeValue = (float)Main.time * 0.04f;
+		var timeValue = (float)Main.timeForVisualEffects * 0.04f;
 		SpriteBatchState sBS = Main.spriteBatch.GetState().Value;
 		var projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, 0, 1);
 		var model = Matrix.CreateTranslation(new Vector3(-Main.screenPosition, 0)) * Main.GameViewMatrix.TransformationMatrix;
@@ -222,7 +218,7 @@ public class SquamousRockSpike_Falling_Predict : ModProjectile
 		}
 		EndPosition = checkPos;
 
-		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_10_black.Value;
+		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_10_Black.Value;
 		if (predictLineDark.Count > 3)
 		{
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, predictLineDark.ToArray(), 0, predictLineDark.Count - 2);

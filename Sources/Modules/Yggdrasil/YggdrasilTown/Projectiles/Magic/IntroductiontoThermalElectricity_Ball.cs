@@ -1,7 +1,6 @@
 using Everglow.Commons.DataStructures;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
 
@@ -17,10 +16,9 @@ public class IntroductiontoThermalElectricity_Ball : ModProjectile
 
 	public override string LocalizationCategory => LocalizationUtils.Categories.MagicProjectiles;
 
-	public override void OnSpawn(IEntitySource source) => base.OnSpawn(source);
-
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = DamageClass.Magic;
 		Projectile.friendly = true;
 		Projectile.timeLeft = 900;
 		Projectile.tileCollide = true;
@@ -41,10 +39,10 @@ public class IntroductiontoThermalElectricity_Ball : ModProjectile
 		switch (Main.rand.Next(2))
 		{
 			case 0:
-				SoundEngine.PlaySound(new SoundStyle(ModAsset.Introductiontothermalelectricity_explosion_1_Mod), Projectile.Center);
+				SoundEngine.PlaySound(new SoundStyle(ModAsset.Introductiontothermalelectricity_Explosion_1_Mod), Projectile.Center);
 				break;
 			case 1:
-				SoundEngine.PlaySound(new SoundStyle(ModAsset.Introductiontothermalelectricity_explosion_2_Mod), Projectile.Center);
+				SoundEngine.PlaySound(new SoundStyle(ModAsset.Introductiontothermalelectricity_Explosion_2_Mod), Projectile.Center);
 				break;
 		}
 		TimeToKill = TimeToKillMax;
@@ -156,7 +154,6 @@ public class IntroductiontoThermalElectricity_Ball : ModProjectile
 		{
 			HitTarget();
 		}
-		base.OnHitNPC(target, hit, damageDone);
 	}
 
 	public override bool OnTileCollide(Vector2 oldVelocity)
@@ -235,7 +232,7 @@ public class IntroductiontoThermalElectricity_Ball : ModProjectile
 
 		if (bars_outerRing_dark.Count > 2)
 		{
-			Main.graphics.graphicsDevice.Textures[0] = Commons.ModAsset.Trail_black.Value;
+			Main.graphics.graphicsDevice.Textures[0] = Commons.ModAsset.Trail_Black.Value;
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars_outerRing_dark.ToArray(), 0, bars_outerRing_dark.Count - 2);
 		}
 
@@ -253,9 +250,5 @@ public class IntroductiontoThermalElectricity_Ball : ModProjectile
 		Main.spriteBatch.End();
 		Main.spriteBatch.Begin(sBS);
 		return false;
-	}
-
-	public override void OnKill(int timeLeft)
-	{
 	}
 }

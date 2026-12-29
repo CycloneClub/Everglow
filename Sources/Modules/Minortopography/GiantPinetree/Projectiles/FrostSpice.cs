@@ -8,7 +8,7 @@ namespace Everglow.Minortopography.GiantPinetree.Projectiles;
 
 public class FrostSpice : ModProjectile
 {
-	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.RangedProjectiles;
+	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MagicProjectiles;
 
 	public override void SetDefaults()
 	{
@@ -16,7 +16,7 @@ public class FrostSpice : ModProjectile
 		Projectile.height = 20;
 		Projectile.friendly = true;
 		Projectile.hostile = false;
-		Projectile.DamageType = DamageClass.Ranged;
+		Projectile.DamageType = DamageClass.Magic;
 		Projectile.aiStyle = -1;
 		Projectile.penetrate = 6;
 		Projectile.timeLeft = 3600;

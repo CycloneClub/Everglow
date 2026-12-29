@@ -10,10 +10,6 @@ internal class EverglowModMenu : ModMenu
 
 	public List<Star> stars = new();
 
-	public override void Load()
-	{
-	}
-
 	public override void Unload()
 	{
 		stars = null;

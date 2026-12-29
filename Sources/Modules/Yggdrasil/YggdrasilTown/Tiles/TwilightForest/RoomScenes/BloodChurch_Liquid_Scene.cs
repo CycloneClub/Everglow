@@ -6,8 +6,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.TwilightForest.RoomScenes;
 [Pipeline(typeof(WCSPipeline_PointWrap))]
 public class BloodChurch_Liquid_Scene : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	/// <summary>
 	/// Cull by the center of the 640×336 room instead of the top-left anchor tile, so the piers are not killed while still visible.
 	/// </summary>
@@ -126,9 +124,9 @@ public class BloodChurch_Liquid_Scene : TileVFX
 		}
 
 		// Fountain blood liquid
-		Texture2D liquidTex = ModAsset.BloodChurch_Scene_FakeLiquid_dark.Value;
+		Texture2D liquidTex = ModAsset.BloodChurch_Scene_FakeLiquid_Dark.Value;
 		Texture2D liquidTex_highlight = ModAsset.BloodChurch_Scene_FakeLiquid.Value;
-		float timeValue = -(float)Main.time / 240f;
+		float timeValue = -(float)Main.timeForVisualEffects / 240f;
 		List<Vertex2D> bars = liquidBars;
 		List<Vertex2D> bars_highlight = liquidBarsHighlight;
 		bars.Clear();
@@ -194,7 +192,7 @@ public class BloodChurch_Liquid_Scene : TileVFX
 	public float GetRandomWave(float x)
 	{
 		float value = 0;
-		float timeValue = (float)Main.time * 0.06f;
+		float timeValue = (float)Main.timeForVisualEffects * 0.06f;
 		for (int i = 0; i < 8; i++)
 		{
 			float rate = MathF.Pow(2, i);

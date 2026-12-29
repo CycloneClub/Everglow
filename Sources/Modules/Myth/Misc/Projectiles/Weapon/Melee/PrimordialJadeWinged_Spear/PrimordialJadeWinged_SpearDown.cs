@@ -182,7 +182,7 @@ public class PrimordialJadeWinged_SpearDown : ModProjectile, IWarpProjectile
 						}
 					}
 					positionVFX.Y += 60 * player.gravDir;
-					var filthy = new FilthyLucreFlame_darkDust
+					var filthy = new FilthyLucreFlame_DarkDust
 					{
 						velocity = newVec,
 						Active = true,
@@ -261,7 +261,7 @@ public class PrimordialJadeWinged_SpearDown : ModProjectile, IWarpProjectile
 		Vector2 end = Projectile.Center - Vector2.Normalize(Projectile.velocity) * 750;
 		float value = Projectile.timeLeft / 135f;
 		Vector2 middle = Vector2.Lerp(end, start, MathF.Sqrt(value) * 0.5f);
-		float time = (float)(Main.time * 0.03);
+		float time = (float)(Main.timeForVisualEffects * 0.03);
 		Color alphaColor = Color.White;
 		alphaColor.A = 0;
 		alphaColor.R = (byte)(((Math.Atan2(Projectile.velocity.Y, Projectile.velocity.X) + 6.283 + Math.PI) % 6.283) / 6.283 * 255);
@@ -293,7 +293,7 @@ public class PrimordialJadeWinged_SpearDown : ModProjectile, IWarpProjectile
 			positionVFX = Projectile.Center + velocityLeft * Main.rand.NextFloat(-40f, 40f) + Vector2.Normalize(Projectile.velocity) * Main.rand.NextFloat(-480f, 0f);
 		}
 
-		var filthy = new FilthyLucreFlame_darkDust
+		var filthy = new FilthyLucreFlame_DarkDust
 		{
 			velocity = Vector2.Normalize(Projectile.velocity) * 15f + velocityLeft * Main.rand.NextFloat(-10f, 10f),
 			Active = true,
@@ -365,7 +365,7 @@ public class PrimordialJadeWinged_SpearDown : ModProjectile, IWarpProjectile
 			}
 		}
 
-		float timeEffectValue = (float)(Main.time * 0.03f);
+		float timeEffectValue = (float)(Main.timeForVisualEffects * 0.03f);
 		List<Vertex2D> bars = new List<Vertex2D>();
 		for (int x = 0; x < trailLength; x++)
 		{
@@ -413,7 +413,7 @@ public class PrimordialJadeWinged_SpearDown : ModProjectile, IWarpProjectile
 		effect.Parameters["uTransform"].SetValue(model * projection);
 		effect.Parameters["uProcession"].SetValue(0.5f);
 		effect.CurrentTechnique.Passes[0].Apply();
-		Main.graphics.graphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_black_thick.Value;
+		Main.graphics.graphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_Black_Thick.Value;
 		Main.graphics.graphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
 		Main.graphics.graphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, barsDark.ToArray(), 0, barsDark.Count - 2);
 

@@ -5,7 +5,7 @@ using Terraria.DataStructures;
 
 namespace Everglow.Commons.MEAC;
 
-public abstract partial class MeleeProj_3D : ModProjectile, IWarpProjectile_warpStyle2, IBloomProjectile
+public abstract partial class MeleeProj_3D : ModProjectile, IWarpProjectile_WarpStyle2, IBloomProjectile
 {
 	public struct SlashEffect
 	{
@@ -86,7 +86,7 @@ public abstract partial class MeleeProj_3D : ModProjectile, IWarpProjectile_warp
 		{
 			return 1;
 		}
-		return Owner.GetAttackSpeed(DamageClass.Melee);
+		return Owner.GetTotalAttackSpeed(DamageClass.Melee);
 	}
 
 	public override void OnSpawn(IEntitySource source)
@@ -134,7 +134,7 @@ public abstract partial class MeleeProj_3D : ModProjectile, IWarpProjectile_warp
 		float meleeSpeed = GetMeleeSpeed();
 		TrailSlashEffects();
 		RotateMainAxis(RotateSpeed * 0.35f, RotatedAxis, ref MainAxis);
-		RotateSpeed *= SolveB(BaseMeleeSpeed * Owner.meleeSpeed);
+		RotateSpeed *= SolveB(BaseMeleeSpeed * meleeSpeed);
 		BindWeaponAxis();
 		if (Owner.controlUseItem)
 		{
@@ -177,6 +177,15 @@ public abstract partial class MeleeProj_3D : ModProjectile, IWarpProjectile_warp
 
 	public virtual void NewAttack()
 	{
+		// The held projectile can outlive the bonuses active when the sword was equipped.
+		Item weapon = Owner.HeldItem;
+		if (weapon.type == WeaponItemType)
+		{
+			Projectile.damage = Owner.GetWeaponDamage(weapon);
+			Projectile.knockBack = Owner.GetWeaponKnockback(weapon);
+			Projectile.CritChance = Owner.GetWeaponCrit(weapon);
+			Projectile.ArmorPenetration = Owner.GetWeaponArmorPenetration(weapon);
+		}
 		CurrentAttackType++;
 		if (Main.MouseWorld.X > Owner.MountedCenter.X)
 		{
@@ -190,7 +199,7 @@ public abstract partial class MeleeProj_3D : ModProjectile, IWarpProjectile_warp
 		Vector2 mouseDir = Main.MouseWorld - Owner.MountedCenter;
 		mouseDir = mouseDir.SafeNormalize(Vector2.zeroVector);
 		AttackTimer = 0;
-		float meleeSpeed = Owner.meleeSpeed;
+		float meleeSpeed = GetMeleeSpeed();
 		Attack_RotativeSwing(mouseDir, meleeSpeed);
 
 		var ss = new SoundStyle(ModAsset.TrueMeleeSword_Mod);

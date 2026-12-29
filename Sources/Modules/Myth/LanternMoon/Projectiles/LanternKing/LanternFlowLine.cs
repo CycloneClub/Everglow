@@ -36,7 +36,7 @@ public class LanternFlowLine : ModProjectile
 		if (Projectile.timeLeft > 120 && Projectile.timeLeft < 600)
 		{
 			float mulScale = Main.rand.NextFloat(0.5f, 1.2f);
-			var gore2 = new LanternFlow_lantern2
+			var gore2 = new LanternFlow_Lantern2
 			{
 				Active = true,
 				Visible = true,
@@ -59,7 +59,7 @@ public class LanternFlowLine : ModProjectile
 		Main.spriteBatch.End();
 		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
-		float timeValue = (float)(-Main.time * 0.02f) + Projectile.whoAmI / 7f;
+		float timeValue = (float)(-Main.timeForVisualEffects * 0.02f) + Projectile.whoAmI / 7f;
 		Vector2 drawPoint = new Vector2(0, -2000) + Projectile.Center;
 		float mulColor = 1;
 		if (Projectile.timeLeft > 500)
@@ -75,9 +75,9 @@ public class LanternFlowLine : ModProjectile
 		var bars_left = new List<Vertex2D>();
 		for (int y = 0; y < 600; y++)
 		{
-			float value0 = MathF.Sin((drawPoint.X - 150 * Projectile.scale + drawPoint.Y - (float)Main.time * 30) * 0.01f) * 0.5f + 0.5f;
-			float value1 = MathF.Sin((drawPoint.X + drawPoint.Y - (float)Main.time * 30) * 0.01f) * 0.5f + 0.5f;
-			float value2 = MathF.Sin((drawPoint.X + 150 * Projectile.scale + drawPoint.Y - (float)Main.time * 30) * 0.01f) * 0.5f + 0.5f;
+			float value0 = MathF.Sin((drawPoint.X - 150 * Projectile.scale + drawPoint.Y - (float)Main.timeForVisualEffects * 30) * 0.01f) * 0.5f + 0.5f;
+			float value1 = MathF.Sin((drawPoint.X + drawPoint.Y - (float)Main.timeForVisualEffects * 30) * 0.01f) * 0.5f + 0.5f;
+			float value2 = MathF.Sin((drawPoint.X + 150 * Projectile.scale + drawPoint.Y - (float)Main.timeForVisualEffects * 30) * 0.01f) * 0.5f + 0.5f;
 			Color c0 = Color.Lerp(new Color(0.5f, 0f, 0.1f, 0f), new Color(1f, 0.3f, 0.04f, 0f), value0);
 			Color c1 = Color.Lerp(new Color(0.5f, 0f, 0.1f, 0f), new Color(1f, 0.3f, 0.04f, 0f), value1);
 			Color c2 = Color.Lerp(new Color(0.5f, 0f, 0.1f, 0f), new Color(1f, 0.3f, 0.04f, 0f), value2);
@@ -108,12 +108,12 @@ public class LanternFlowLine : ModProjectile
 		}
 		if (bars_left_Dark.Count > 2)
 		{
-			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_19_black.Value;
+			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_19_Black.Value;
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars_left_Dark.ToArray(), 0, bars_left_Dark.Count - 2);
 		}
 		if (bars_Dark.Count > 2)
 		{
-			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_19_black.Value;
+			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_19_Black.Value;
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars_Dark.ToArray(), 0, bars_Dark.Count - 2);
 		}
 		int lightValue = 1;
@@ -153,17 +153,12 @@ public class LanternFlowLine : ModProjectile
 		}
 		if (bars.Count > 2)
 		{
-			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_thick.Value;
+			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_Thick.Value;
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars.ToArray(), 0, bars.Count - 2);
 		}
 
 		Main.spriteBatch.End();
 		Main.spriteBatch.Begin(sBS);
 		return false;
-	}
-
-	public override void OnKill(int timeLeft)
-	{
-		base.OnKill(timeLeft);
 	}
 }

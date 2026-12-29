@@ -2,6 +2,7 @@ using Everglow.Commons.CustomTiles;
 using Everglow.Yggdrasil.Common.Elevator;
 using Everglow.Yggdrasil.Common.Elevator.Tiles;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Miscs;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ObjectData;
 
@@ -44,7 +45,6 @@ public class YggdrasilTownAccessGateNFCTrigger : ModTile
 			r = 0.25f;
 			g = 0;
 		}
-		base.ModifyLight(i, j, ref r, ref g, ref b);
 	}
 
 	public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)
@@ -86,7 +86,6 @@ public class YggdrasilTownAccessGateNFCTrigger : ModTile
 		{
 			tile.TileFrameX--;
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
@@ -121,7 +120,6 @@ public class YggdrasilTownAccessGateNFCTrigger : ModTile
 		tile.TileFrameX = 18;
 		string text = "[i:" + ModContent.ItemType<YggdrasilTownAccessCard>() + "]";
 		Main.instance.MouseText(text, ItemRarityID.White);
-		base.MouseOver(i, j);
 	}
 
 	public override bool RightClick(int i, int j)
@@ -129,12 +127,14 @@ public class YggdrasilTownAccessGateNFCTrigger : ModTile
 		bool canActive = false;
 		foreach (var item in Main.LocalPlayer.inventory)
 		{
-			if (item.type == ModContent.ItemType<YggdrasilTownAccessCard>())
+			if (item.ModItem is YggdrasilTownAccessCardItem)
 			{
 				canActive = true;
 				break;
 			}
 		}
+		var sound = canActive ? SoundID.MenuTick with { Pitch = 0.5f } : SoundID.MenuClose with { Pitch = -0.5f };
+		SoundEngine.PlaySound(sound, new Point(i, j).ToWorldCoordinates());
 		if (canActive)
 		{
 			for (int x = -5; x <= 5; x++)

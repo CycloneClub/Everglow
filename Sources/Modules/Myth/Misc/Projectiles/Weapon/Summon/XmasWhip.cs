@@ -13,11 +13,6 @@ public class XmasWhip : WhipProjectile
 		DustType = ModContent.DustType<PinePin>();
 	}
 
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return base.PreDraw(ref lightColor);
-	}
-
 	public override void DrawWhip(float foreStep = 0)
 	{
 		var list = new List<Vector2>();
@@ -102,7 +97,7 @@ public class XmasWhip : WhipProjectile
 				if (Main.rand.NextBool(2))
 				{
 					Vector2 v = new Vector2(0, Main.rand.NextFloat(6f, 8f)).RotatedBy(Math.PI * z / 15 + rot);
-					Projectile.NewProjectile(Projectile.GetSource_OnHit(target), target.Center + v * 7, v, ProjectileID.PineNeedleFriendly, Projectile.damage, 0.2f, player.whoAmI, player.GetCritChance(DamageClass.Summon), (int)(Projectile.damage * 0.3));
+					Projectile.NewProjectile(Projectile.GetSource_OnHit(target), target.Center + v * 7, v, ProjectileID.PineNeedleFriendly, Projectile.damage, Projectile.knockBack * 0.1f, player.whoAmI, player.GetCritChance(DamageClass.Summon), (int)(Projectile.damage * 0.3));
 				}
 			}
 		}

@@ -30,6 +30,5 @@ public class PlantSpecimen_Fern : ModTile
 	public override void NumDust(int i, int j, bool fail, ref int num)
 	{
 		num = fail ? 0 : 1;
-		base.NumDust(i, j, fail, ref num);
 	}
 }

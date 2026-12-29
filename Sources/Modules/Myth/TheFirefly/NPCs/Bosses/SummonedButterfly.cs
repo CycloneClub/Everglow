@@ -1,7 +1,11 @@
+using Terraria.GameContent;
+
 namespace Everglow.Myth.TheFirefly.NPCs.Bosses;
 
 public class SummonedButterfly : ModNPC
 {
+	private const int FrameDuration = 10;
+
 	public Vector2 targetPos;
 
 	private int Timer
@@ -14,11 +18,14 @@ public class SummonedButterfly : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 1f, PortraitScale = 1.5f };
 		Main.npcFrameCount[NPC.type] = 4;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<FireflyBiome>().Type];
 		NPC.width = 36;
 		NPC.height = 34;
 		NPC.friendly = false;
@@ -119,7 +126,7 @@ public class SummonedButterfly : ModNPC
 			if (Timer == 0)
 			{
 				NPC.ai[2] = Main.rand.Next(60, 200);
-				NPC.frame.Y = Main.rand.Next(3) * 34;
+				NPC.frameCounter = Main.rand.Next(3) * FrameDuration;
 				NPC.netUpdate2 = true;
 			}
 			if (++Timer > NPC.ai[2] && Timer < NPC.ai[2] + 350)// 追踪玩家
@@ -325,16 +332,12 @@ public class SummonedButterfly : ModNPC
 
 	public override void FindFrame(int frameHeight)
 	{
-		if (NPC.frame.Y > 102)
-		{
-			NPC.frame.Y = 0;
-		}
+		NPC.frame.Y = (int)NPC.frameCounter / FrameDuration * frameHeight;
+		NPC.frameCounter = (NPC.frameCounter + 1) % (Main.npcFrameCount[Type] * FrameDuration);
+	}
 
-		if (Timer % 10 == 0)
-		{
-			NPC.frame.Y += 34;
-		}
-
+	public override void PostAI()
+	{
 		if (Timer % 16 == 0 && NPC.alpha < 20)
 		{
 			int index = Dust.NewDust(NPC.position - new Vector2(8), NPC.width, NPC.height, ModContent.DustType<Dusts.BlueGlow>(), 0f, 0f, 100, default, Main.rand.NextFloat(0.7f, 1.9f));

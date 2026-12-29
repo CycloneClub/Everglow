@@ -1,5 +1,5 @@
+using Everglow.Commons.Mechanics.CustomBackground;
 using Everglow.Yggdrasil.Common;
-using Everglow.Commons.Utilities.BackgroundHelper;
 using Everglow.Yggdrasil.YggdrasilTown.Background;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Biomes;
@@ -14,13 +14,11 @@ public class LampWoodForest : ModBiome
 
 	public override string BackgroundPath => ModAsset.LampWood_MapBackground_Mod;
 
+	public override Color? BackgroundColor => new Color(226, 236, 255);
+
 	public override string MapBackground => ModAsset.LampWood_MapBackground_Mod;
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<Water.YggdrasilTownWaterStyle>();
-
-	public override ModUndergroundBackgroundStyle UndergroundBackgroundStyle => base.UndergroundBackgroundStyle;
-
-	public override Color? BackgroundColor => base.BackgroundColor;
 
 	/// <summary>
 	/// LampWoodAnchor Y
@@ -28,11 +26,6 @@ public class LampWoodForest : ModBiome
 	public float LampWoodCenterY = 0;
 
 	public int OldTileCount = 0;
-
-	public override void Load()
-	{
-		base.Load();
-	}
 
 	public override bool IsBiomeActive(Player player)
 	{
@@ -62,6 +55,7 @@ public class LampWoodForest : ModBiome
 		BackgroundSystem bgSystem = ModContent.GetInstance<BackgroundSystem>();
 		if (!bgSystem.HasBgSlide("Everglow.Yggdrasil.YggdrasilTown.Background.LampWoodSky"))
 		{
+			LampWoodCenterY = player.Center.Y - Main.screenHeight * 0.5f;
 			Vector2 lampWoodAnchor = new Vector2(YggdrasilTownBiome.GetBiomeCenter().X, LampWoodCenterY);
 
 			LampWoodSky sky = new LampWoodSky { WorldAnchor = lampWoodAnchor };
@@ -73,13 +67,11 @@ public class LampWoodForest : ModBiome
 			LampWoodMiddle middle = new LampWoodMiddle { WorldAnchor = lampWoodAnchor + new Vector2(0, -3000) };
 			bgSystem.AddBackgroundSlide(middle);
 
-			LampWoodClose_Middle closeMiddle = new LampWoodClose_Middle { WorldAnchor = lampWoodAnchor + new Vector2(4100, 3000) };
+			LampWoodClose_Middle closeMiddle = new LampWoodClose_Middle { WorldAnchor = lampWoodAnchor + new Vector2(4100, 2000) };
 			bgSystem.AddBackgroundSlide(closeMiddle);
 
 			LampWoodClose close = new LampWoodClose { WorldAnchor = lampWoodAnchor + new Vector2(0, 1000) };
 			bgSystem.AddBackgroundSlide(close);
 		}
-
-		base.OnInBiome(player);
 	}
 }

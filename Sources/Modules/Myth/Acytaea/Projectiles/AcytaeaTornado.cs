@@ -9,7 +9,7 @@ public class AcytaeaTornado : ModProjectile
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.BossProjectiles;
 
-	public override string Texture => ModAsset.AcytaeaSword_projectile_Mod;
+	public override string Texture => ModAsset.AcytaeaSword_Projectile_Mod;
 
 	public override void SetDefaults()
 	{
@@ -149,12 +149,11 @@ public class AcytaeaTornado : ModProjectile
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		target.AddBuff(ModContent.BuffType<AcytaeaInferno>(), 450);
-		base.OnHitPlayer(target, info);
 	}
 
 	public void DrawTornado(Texture2D tex, Color color, float width = 80, string pass = "", float dissolveRange = 0.2f, float deltaY = 0, float valueX = 13f, float valueY = 84f)
 	{
-		float uTime = (float)Main.time * 0.02f * Math.Abs(width) / 80f;
+		float uTime = (float)Main.timeForVisualEffects * 0.02f * Math.Abs(width) / 80f;
 		int tolerance = 3;
 		int length = (int)Timer;
 		if (length >= 40)

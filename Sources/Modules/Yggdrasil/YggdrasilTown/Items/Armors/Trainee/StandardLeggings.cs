@@ -29,8 +29,4 @@ public class StandardLeggings : ModItem
 		player.jumpSpeedBoost += 0.05f;
 		player.moveSpeed += 0.05f;
 	}
-
-	public override void AddRecipes()
-	{
-	}
 }

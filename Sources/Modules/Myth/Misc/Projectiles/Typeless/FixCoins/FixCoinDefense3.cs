@@ -7,11 +7,6 @@ public class FixCoinDefense3 : FixCoinProjectile
 		return "HeatMap_Blue";
 	}
 
-	public override int PrefixID()
-	{
-		return 0;
-	}
-
 	public override int Level()
 	{
 		return 3;

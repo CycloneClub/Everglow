@@ -57,16 +57,6 @@ public class AgedGardenMagicArray : ModTile, ITileFluentlyDrawn
 		return base.PreDraw(i, j, spriteBatch);
 	}
 
-	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		base.PostDraw(i, j, spriteBatch);
-	}
-
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
-		base.NearbyEffects(i, j, closer);
-	}
-
 	public void FluentDraw(Vector2 screenPosition, Point pos, SpriteBatch spriteBatch, TileDrawing tileDrawing)
 	{
 		DrawMagicStones(pos, pos.ToWorldCoordinates() - screenPosition, spriteBatch, tileDrawing);

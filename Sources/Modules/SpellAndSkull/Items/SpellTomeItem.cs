@@ -15,6 +15,5 @@ public abstract class SpellTomeItem : ModItem
 		{
 			MagicBooksReplace.MagicBookType.Add(Item.type);
 		}
-		base.SetDefaults();
 	}
 }

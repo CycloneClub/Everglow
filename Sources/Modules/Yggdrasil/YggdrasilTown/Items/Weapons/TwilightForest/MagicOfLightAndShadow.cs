@@ -18,9 +18,9 @@ public class MagicOfLightAndShadow : ModItem
 		Item.height = 48;
 
 		Item.DamageType = DamageClass.Magic;
-		Item.damage = 40;
+		Item.damage = 48;
 		Item.knockBack = 0.5f;
-		Item.mana = 8;
+		Item.mana = 7;
 
 		Item.useStyle = ItemUseStyleID.Shoot;
 		Item.UseSound = SoundID.Item20;
@@ -33,10 +33,6 @@ public class MagicOfLightAndShadow : ModItem
 		Item.shoot = ModContent.ProjectileType<MagicOfLightAndShadow_Proj>();
 		Item.shootSpeed = 8;
 	}
-
-	public override bool AltFunctionUse(Player player) => base.AltFunctionUse(player);
-
-	public override bool? UseItem(Player player) => base.UseItem(player);
 
 	public override bool CanUseItem(Player player)
 	{

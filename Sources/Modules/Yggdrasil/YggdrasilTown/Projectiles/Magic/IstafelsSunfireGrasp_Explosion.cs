@@ -6,11 +6,11 @@ using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
 
-public class IstafelsSunfireGrasp_Explosion : ModProjectile, IWarpProjectile_warpStyle2
+public class IstafelsSunfireGrasp_Explosion : ModProjectile, IWarpProjectile_WarpStyle2
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MagicProjectiles;
 
-	public override string Texture => ModAsset.TerraViewerHowitzer_grenade_fall_Mod;
+	public override string Texture => ModAsset.TerraViewerHowitzer_Grenade_Fall_Mod;
 
 	public int Timer = 0;
 
@@ -40,7 +40,6 @@ public class IstafelsSunfireGrasp_Explosion : ModProjectile, IWarpProjectile_war
 			LargeFlame(60);
 			SmallFlame(30);
 		}
-		base.AI();
 	}
 
 	public void LargeFlame(int count)
@@ -174,7 +173,6 @@ public class IstafelsSunfireGrasp_Explosion : ModProjectile, IWarpProjectile_war
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCsAndTiles.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

@@ -50,6 +50,5 @@ public class FireflyTree_Leaf : ModGore
 		gore.frameCounter = (byte)Main.rand.Next(6);
 		gore.numFrames = 8;
 		gore.frame = (byte)Main.rand.Next(8);
-		base.OnSpawn(gore, source);
 	}
 }

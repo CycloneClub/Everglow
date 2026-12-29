@@ -204,7 +204,7 @@ public class JellyBubble : ModMount
 		var scaleFrequencyFact = 0.11f;
 
 		var jellyBallGlowTexture = ModAsset.JellyBubble_JellyBall_Glow.Value;
-		var jellyBallGlowStaminaTexture = ModAsset.JellyBubble_JellyBall_glow2.Value;
+		var jellyBallGlowStaminaTexture = ModAsset.JellyBubble_JellyBall_Glow2.Value;
 		var jellyBallTexture = ModAsset.JellyBubble_JellyBall.Value;
 		var jellyBallPosition = drawPlayer.Bottom - Main.screenPosition + new Vector2(0, -21f);
 		var jellyBallGlowDrawColor = new Color(0f, 0.04f, 0.3f, 0f);
@@ -212,8 +212,8 @@ public class JellyBubble : ModMount
 		var jellyBallGlowOrigin = new Vector2(jellyBallGlowTexture.Width / 2, (jellyBallGlowTexture.Height - jellyBallTexture.Height) * 0.5f);
 		var jellyBallOrigin = new Vector2(jellyBallTexture.Width / 2, 0);
 		var jellyBallScale = new Vector2(
-			1.6f * (0.9f + scaleMagnitudeFact) * (scaleMagnitudeFact * MathF.Cos((float)Main.time * scaleFrequencyFact) + (1 - scaleMagnitudeFact)),
-			1.2f * (0.9f + scaleMagnitudeFact) * (scaleMagnitudeFact * MathF.Sin((float)Main.time * scaleFrequencyFact) + (1 - scaleMagnitudeFact)));
+			1.6f * (0.9f + scaleMagnitudeFact) * (scaleMagnitudeFact * MathF.Cos((float)Main.timeForVisualEffects * scaleFrequencyFact) + (1 - scaleMagnitudeFact)),
+			1.2f * (0.9f + scaleMagnitudeFact) * (scaleMagnitudeFact * MathF.Sin((float)Main.timeForVisualEffects * scaleFrequencyFact) + (1 - scaleMagnitudeFact)));
 		var staminaValue = Stamina / (float)MaxMountStamina;
 		var staminaColor = new Color(staminaValue, staminaValue + 0.3f, staminaValue * 1.8f + 0.3f, 0) * FlyGlowValue;
 		Main.spriteBatch.Draw(jellyBallGlowTexture, jellyBallPosition, null, jellyBallGlowDrawColor, 0, jellyBallGlowOrigin, jellyBallScale, SpriteEffects.None, 0);

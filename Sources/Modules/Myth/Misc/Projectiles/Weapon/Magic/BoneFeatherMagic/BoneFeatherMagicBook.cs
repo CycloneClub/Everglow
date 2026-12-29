@@ -15,7 +15,7 @@ internal class BoneFeatherMagicBook : MagicBookProjectile
 		UseGlow = true;
 
 		FrontTexture = ModAsset.BoneFeatherMagic.Value;
-		PaperTexture = ModAsset.FireFeatherMagic_paper.Value;
+		PaperTexture = ModAsset.FireFeatherMagic_Paper.Value;
 		GlowTexture = ModAsset.BoneFeatherMagic.Value;
 		GlowColor = Color.Transparent;
 		effectColor = new Color(50, 50, 31, 40);
@@ -59,11 +59,13 @@ internal class BoneFeatherMagicBook : MagicBookProjectile
 			return;
 		}
 
-		if (player.itemTime == player.itemTimeMax - 2 && player.HeldItem.type == ItemType)
+		if (Projectile.owner == Main.myPlayer && player.itemTime == Math.Max(1, player.itemTimeMax - 2) && player.HeldItem.type == ItemType)
 		{
+			int damage = (int)(player.GetWeaponDamage(player.HeldItem) * MulDamage);
+			float knockback = player.GetWeaponKnockback(player.HeldItem);
 			for (int x = 0; x < 4; x++)
 			{
-				var p2 = Projectile.NewProjectileDirect(player.GetSource_ItemUse(player.HeldItem), Projectile.Center + new Vector2(0, -4) + new Vector2(0, Main.rand.NextFloat(50f)).RotateRandom(6.283) + Vector2.Normalize(vTOMouse) * 12, Vector2.Zero, ModContent.ProjectileType<BoneShoot>(), (int)(player.GetWeaponDamage(player.HeldItem) * MulDamage), player.HeldItem.knockBack, player.whoAmI, Main.rand.NextFloat(0.5f, 2.5f), 0, player.HeldItem.shootSpeed);
+				var p2 = Projectile.NewProjectileDirect(player.GetSource_ItemUse(player.HeldItem), Projectile.Center + new Vector2(0, -4) + new Vector2(0, Main.rand.NextFloat(50f)).RotateRandom(6.283) + Vector2.Normalize(vTOMouse) * 12, Vector2.Zero, ModContent.ProjectileType<BoneShoot>(), damage, knockback, player.whoAmI, Main.rand.NextFloat(0.5f, 2.5f), 0, player.HeldItem.shootSpeed);
 				p2.timeLeft = Main.rand.Next(200, 300);
 			}
 		}

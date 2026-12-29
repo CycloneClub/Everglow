@@ -1,42 +1,41 @@
 using Everglow.Commons.Templates.Weapons.StabbingSwords;
 using Everglow.EternalResolve.Projectiles;
 
-namespace Everglow.EternalResolve.Items.Weapons.StabbingSwords
+namespace Everglow.EternalResolve.Items.Weapons.StabbingSwords;
+
+public class SwordfishBeak : StabbingSwordItem
 {
-	public class SwordfishBeak : StabbingSwordItem
+	// TODO:长喙剑鱼\n对于水里的敌人造成伤害下降40%,但是潮湿状态下攻击范围扩大50%,且体力消耗降低35%,对于干燥的敌人伤害提高40%
+	public override void SetDefaults()
 	{
-		// TODO:长喙剑鱼\n对于水里的敌人造成伤害下降40%,但是潮湿状态下攻击范围扩大50%,且体力消耗降低35%,对于干燥的敌人伤害提高40%
-		public override void SetDefaults()
+		Item.damage = 14;
+		Item.knockBack = 1.22f;
+		Item.rare = ItemRarityID.Green;
+		Item.value = Item.buyPrice(0, 2, 50, 0);
+		Item.shoot = ModContent.ProjectileType<SwordfishBeak_Pro>();
+		PowerfulStabDamageFlat = 4f;
+		StaminaCost = 0.75f;
+		PowerfulStabProj = ModContent.ProjectileType<SwordfishBeak_Pro_Stab>();
+		base.SetDefaults();
+	}
+
+	public override void UpdateVanitySet(Player player)
+	{
+		if (player.wet)
 		{
-			Item.damage = 14;
-			Item.knockBack = 1.22f;
-			Item.rare = ItemRarityID.Green;
-			Item.value = Item.buyPrice(0, 2, 50, 0);
-			Item.shoot = ModContent.ProjectileType<SwordfishBeak_Pro>();
-			PowerfulStabDamageFlat = 4f;
 			StaminaCost = 0.75f;
-			PowerfulStabProj = ModContent.ProjectileType<SwordfishBeak_Pro_Stab>();
-			base.SetDefaults();
 		}
-
-		public override void UpdateVanitySet(Player player)
+		else
 		{
-			if (player.wet)
-			{
-				StaminaCost = 0.75f;
-			}
-			else
-			{
-				StaminaCost = 0.75f;
-			}
+			StaminaCost = 0.75f;
 		}
+	}
 
-		public override void AddRecipes()
-		{
-			CreateRecipe()
-				.AddIngredient(ItemID.Swordfish)
-				.AddTile(TileID.Sawmill)
-				.Register();
-		}
+	public override void AddRecipes()
+	{
+		CreateRecipe()
+			.AddIngredient(ItemID.Swordfish)
+			.AddTile(TileID.Sawmill)
+			.Register();
 	}
 }

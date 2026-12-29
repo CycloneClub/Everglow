@@ -6,14 +6,4 @@ public class FixCoinDefense1 : FixCoinProjectile
 	{
 		return "HeatMap_Grey";
 	}
-
-	public override int PrefixID()
-	{
-		return 0;
-	}
-
-	public override int Level()
-	{
-		return 1;
-	}
 }

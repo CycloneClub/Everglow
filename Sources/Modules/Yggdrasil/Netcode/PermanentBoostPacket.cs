@@ -1,6 +1,7 @@
 using Everglow.Commons.Netcode.Abstracts;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.YggdrasilTown.Items.PermanentBoosters;
+using Everglow.Yggdrasil.YggdrasilTown.Liquids;
 
 namespace Everglow.Yggdrasil.Netcode;
 
@@ -12,7 +13,8 @@ public class PermanentBoostPacket : IPacket
 	public int consumedLampBorerHoney = 0;
 	public int consumedSquamousCore = 0;
 	public int consumedMagicOrganExtract = 0;
-	public int consumedActiveMagicSpringPowder = 0;
+	public int consumedActivatedManaSpringPowder = 0;
+	public int consumedJellyBallNutrition = 0;
 
 	public void Receive(BinaryReader reader, int whoAmI)
 	{
@@ -22,7 +24,8 @@ public class PermanentBoostPacket : IPacket
 		consumedLampBorerHoney = reader.ReadInt32();
 		consumedSquamousCore = reader.ReadInt32();
 		consumedMagicOrganExtract = reader.ReadInt32();
-		consumedActiveMagicSpringPowder = reader.ReadInt32();
+		consumedActivatedManaSpringPowder = reader.ReadInt32();
+		consumedJellyBallNutrition = reader.ReadInt32();
 	}
 
 	public void Send(BinaryWriter writer)
@@ -33,7 +36,8 @@ public class PermanentBoostPacket : IPacket
 		writer.Write(consumedLampBorerHoney);
 		writer.Write(consumedSquamousCore);
 		writer.Write(consumedMagicOrganExtract);
-		writer.Write(consumedActiveMagicSpringPowder);
+		writer.Write(consumedActivatedManaSpringPowder);
+		writer.Write(consumedJellyBallNutrition);
 	}
 
 	[HandlePacket(typeof(PermanentBoostPacket))]
@@ -54,7 +58,8 @@ public class PermanentBoostPacket : IPacket
 			mp.ConsumedLampBorerHoney = packetData.consumedLampBorerHoney;
 			mp.ConsumedSquamousCore = packetData.consumedSquamousCore;
 			mp.ConsumedMagicOrganExtract = Math.Clamp(packetData.consumedMagicOrganExtract, 0, MagicOrganExtract.MaxUse);
-			mp.ConsumedActiveMagicSpringPowder = Math.Clamp(packetData.consumedActiveMagicSpringPowder, 0, ActiveMagicSpringPowder.MaxUse);
+			mp.ConsumedActivatedManaSpringPowder = Math.Clamp(packetData.consumedActivatedManaSpringPowder, 0, ActivatedManaSpringPowder.MaxUse);
+			mp.ConsumedJellyBallNutrition = Math.Clamp(packetData.consumedJellyBallNutrition, 0, JellyBallNutritionLiquid.MaxUse);
 
 			if (Main.netMode == NetmodeID.Server)
 			{

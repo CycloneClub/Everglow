@@ -10,7 +10,6 @@ public class ToothMagicBall : ModItem
 
 	public override void SetStaticDefaults()
 	{
-		// DisplayName.SetDefault("Sanguine Orb");
 		CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
 	}
 
@@ -33,7 +32,7 @@ public class ToothMagicBall : ModItem
 		Item.shoot = ModContent.ProjectileType<Projectiles.Weapon.ToothMagicBall>();
 		Item.shootSpeed = 3;
 		Item.crit = 1;
-		Item.mana = 8;
+		Item.mana = 7;
 	}
 
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)

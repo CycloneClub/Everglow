@@ -137,7 +137,7 @@ public abstract class WorldObjectiveBase : IDeltaSyncObjective
 	{
 	}
 
-	public abstract void GetObjectivesIcon(QuestIconGroup iconGroup);
+	public virtual IEnumerable<QuestIconBase> GetObjectiveIcons() => [];
 
 	public string GetText(string field)
 	{

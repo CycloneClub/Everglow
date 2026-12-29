@@ -27,6 +27,7 @@ public class LanternSword_Slash : ModProjectile
 
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = DamageClass.Melee;
 		Projectile.timeLeft = 30;
 		Projectile.width = 10;
 		Projectile.height = 10;
@@ -92,7 +93,6 @@ public class LanternSword_Slash : ModProjectile
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		modifiers.Defense *= 2f;
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
@@ -142,7 +142,7 @@ public class LanternSword_Slash : ModProjectile
 			if (slash.Active)
 			{
 				Texture2D star = Commons.ModAsset.StarSlash.Value;
-				Texture2D star_dark = Commons.ModAsset.StarSlash_black.Value;
+				Texture2D star_dark = Commons.ModAsset.StarSlash_Black.Value;
 				var drawPos = slash.Position - Main.screenPosition;
 				float timeLeft = (slash.MaxTime - slash.Timer) / (float)slash.MaxTime;
 				float sizeMul = 2f;

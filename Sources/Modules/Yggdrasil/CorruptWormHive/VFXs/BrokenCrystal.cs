@@ -38,7 +38,6 @@ internal class BrokenCrystal : Visual
 		p1 = new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), Main.rand.NextFloat(-0.5f, 0.5f));
 		p2 = new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), Main.rand.NextFloat(-0.5f, 0.5f));
 		p3 = new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), Main.rand.NextFloat(-0.5f, 0.5f));
-		base.OnSpawn();
 	}
 
 	public override void Update()
@@ -71,10 +70,6 @@ internal class BrokenCrystal : Visual
 		Rotation -= omega * 0.66f;
 		Velocity *= 0.99f;
 		size *= 0.99f;
-		if (ramdomC > 300)
-		{
-			base.Update();
-		}
 	}
 
 	public override void Draw()

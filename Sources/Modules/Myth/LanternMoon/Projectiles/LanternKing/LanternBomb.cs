@@ -62,6 +62,11 @@ public class LanternBomb : ModProjectile
 		}
 		if (Projectile.timeLeft < 3)
 		{
+			if (Projectile.timeLeft == 2)
+			{
+				SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact with { MaxInstances = 2 }, Projectile.Center);
+			}
+
 			Projectile.scale += 0.05f;
 			Projectile.hostile = true;
 		}
@@ -105,7 +110,7 @@ public class LanternBomb : ModProjectile
 		{
 			maxDistance = 150;
 		}
-		DrawTexCircle(maxDistance * timeValueX2, 22 * timeValueX2 + 22, new Color(0.75f, 0.45f, 0.45f, 0) * colorValue, Projectile.Center - Main.screenPosition, flameRing, Main.time / 17);
+		DrawTexCircle(maxDistance * timeValueX2, 22 * timeValueX2 + 22, new Color(0.75f, 0.45f, 0.45f, 0) * colorValue, Projectile.Center - Main.screenPosition, flameRing, Main.timeForVisualEffects / 17);
 		return false;
 	}
 

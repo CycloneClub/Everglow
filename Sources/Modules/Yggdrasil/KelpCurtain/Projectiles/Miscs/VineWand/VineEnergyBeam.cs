@@ -81,7 +81,7 @@ public class VineEnergyBeam : ModProjectile
 			fade = Projectile.timeLeft / 10f;
 		}
 		Vector2 thick = direction.RotatedBy(MathHelper.PiOver2) * 20f * Projectile.ai[0];
-		float time = -(float)Main.time * 0.03f;
+		float time = -(float)Main.timeForVisualEffects * 0.03f;
 		Color[] flowColors = new Color[]
 		{
 			new Color(187, 224, 163, 0),
@@ -154,7 +154,7 @@ public class VineEnergyBeam : ModProjectile
 		Main.spriteBatch.End();
 		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
-		Texture2D flow_dark = Commons.ModAsset.Trail_9_black.Value;
+		Texture2D flow_dark = Commons.ModAsset.Trail_9_Black.Value;
 		Main.graphics.graphicsDevice.Textures[0] = flow_dark;
 		Main.graphics.graphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars_dark.ToArray(), 0, bars_dark.Count - 2);
 

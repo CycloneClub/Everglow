@@ -125,10 +125,6 @@ internal class DarkFanFly : ModProjectile
 		}
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-	}
-
 	private Vector2 posRot0 = new Vector2(-16, -100);
 	private Vector2 posRot1 = new Vector2(100, 0);
 	private Vector2 posRot2 = new Vector2(-100, 100);
@@ -158,7 +154,7 @@ internal class DarkFanFly : ModProjectile
 			{
 				value = x / 5f;
 			}
-			float coordValue = (float)Main.time * 0.02f;
+			float coordValue = (float)Main.timeForVisualEffects * 0.02f;
 			effect.Add(new Vertex2D(Projectile.Center + v4 * Projectile.scale * 0.5f - Main.screenPosition, new Color(0, 100, 255, 0) * value, new Vector3(x / 50f + coordValue, 0, 0)));
 			effect.Add(new Vertex2D(Projectile.Center - Main.screenPosition, new Color(0, 100, 255, 0) * 0.5f * value, new Vector3(x / 50f + coordValue, 1, 0)));
 		}
@@ -177,11 +173,11 @@ internal class DarkFanFly : ModProjectile
 			{
 				value = x / 5f;
 			}
-			float coordValue = (float)Main.time * 0.02f;
+			float coordValue = (float)Main.timeForVisualEffects * 0.02f;
 			effect.Add(new Vertex2D(Projectile.Center + v4 * Projectile.scale * 0.5f - Main.screenPosition, Color.White * value, new Vector3(x / 50f + coordValue, 0.5f, 0)));
 			effect.Add(new Vertex2D(Projectile.Center - Main.screenPosition, Color.White * 0.5f * value, new Vector3(x / 50f + coordValue, 1, 0)));
 		}
-		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_black_thick.Value;
+		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_Black_Thick.Value;
 		Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
 		Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, effect.ToArray(), 0, effect.Count - 2);
 

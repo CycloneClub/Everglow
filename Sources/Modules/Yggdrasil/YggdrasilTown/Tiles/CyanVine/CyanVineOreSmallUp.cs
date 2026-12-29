@@ -8,11 +8,17 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.CyanVine;
 
 public class CyanVineOreSmallUp : ModTile
 {
+	public override void SetStaticDefaults()
+	{
+		TileID.Sets.DrawsWalls[Type] = true;
+	}
+
 	public override void PostSetDefaults()
 	{
 		Main.tileSolid[Type] = true;
 		Main.tileLavaDeath[Type] = false;
 		Main.tileFrameImportant[Type] = true;
+		Main.tileOreFinderPriority[Type] = 235;
 
 		MineResist = 24f;
 		HitSound = SoundID.NPCHit4;

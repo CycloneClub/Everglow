@@ -9,10 +9,6 @@ public class GlowWoodSword : ModItem
 
 	private FireflyBiome fireflyBiome = ModContent.GetInstance<FireflyBiome>();
 
-	public override void SetStaticDefaults()
-	{
-	}
-
 	public override void SetDefaults()
 	{
 		Item.damage = 12;
@@ -31,12 +27,11 @@ public class GlowWoodSword : ModItem
 
 	public override void MeleeEffects(Player player, Rectangle hitbox)
 	{
-		if (player.itemAnimation % 4 == 2)
+		if (player.whoAmI == Main.myPlayer && player.itemAnimation % 4 == 2)
 		{
 			Vector2 v0 = new Vector2(-3 * player.direction, -7 * player.gravDir).RotatedBy((player.itemAnimationMax - player.itemAnimation) * 0.13 * player.direction * player.gravDir + Math.Sin(Main.timeForVisualEffects / 16) * 0.3);
-			Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center + v0 * 3, v0, ModContent.ProjectileType<Projectiles.GlowWoodSword>(), (int)(Item.damage * 0.2f), Item.knockBack, player.whoAmI);
+			Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center + v0 * 3, v0, ModContent.ProjectileType<Projectiles.GlowWoodSword>(), (int)(player.GetWeaponDamage(Item) * 0.2f), player.GetWeaponKnockback(Item), player.whoAmI);
 		}
-		base.MeleeEffects(player, hitbox);
 	}
 
 	public override void ModifyTooltips(List<TooltipLine> tooltips)
@@ -47,9 +42,9 @@ public class GlowWoodSword : ModItem
 			{
 				tooltips.AddRange(new TooltipLine[]
 				{
-					new(ModIns.Mod, "MothEyeBonusText", Language.GetTextValue("Mods.Everglow.ExtraTooltip.FireflyItems.MothEyeBonusText")),
-					new(ModIns.Mod, "MothEyeGlowSwordBonus0", Language.GetTextValue("Mods.Everglow.ExtraTooltip.FireflyItems.MEyeBonusTextGlowSword0")),
-					new(ModIns.Mod, "MothEyeGlowSwordBonus1", Language.GetTextValue("Mods.Everglow.ExtraTooltip.FireflyItems.MEyeBonusTextGlowSword1")),
+					new(ModIns.Mod, "MothEyeBonusText", MothEye.BonusHeader),
+					new(ModIns.Mod, "MothEyeGlowSwordBonus0", this.GetLocalizedValue("MothEyeProjectileSize")),
+					new(ModIns.Mod, "MothEyeGlowSwordBonus1", this.GetLocalizedValue("MothEyeDamage")),
 				});
 			}
 		}

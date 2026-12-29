@@ -28,10 +28,6 @@ public class LightDust : Visual
 		Rotation2,
 	}
 
-	public override void OnSpawn()
-	{
-	}
-
 	public override void Update()
 	{
 		position += velocity;

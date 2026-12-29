@@ -1,5 +1,3 @@
-using Terraria.DataStructures;
-
 namespace Everglow.Commons.Mechanics.Quest.Core;
 
 public abstract class QuestSourceBase
@@ -8,16 +6,16 @@ public abstract class QuestSourceBase
 	{
 		public override Texture2D Texture => ModAsset.Point.Value;
 
-		public override string Name => QuestText.Get("Common.SystemSource");
+		public override string Name => QuestText.Get("Sources.SystemSource");
 	}
 
 	public static readonly QuestSourceBase Default = new SystemQuestSource();
 
 	public abstract Texture2D Texture { get; }
 
-	public abstract string Name { get; }
+	public virtual Texture2D SubSourceFrame => null;
 
-	public virtual DrawAnimation Animation => null;
+	public abstract string Name { get; }
 
 	public override bool Equals(object obj) => obj.GetType() == GetType();
 

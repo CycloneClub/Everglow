@@ -7,7 +7,7 @@ public class BrittleRockSlingshotStone_Explosion : ModProjectile, IWarpProjectil
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.RangedProjectiles;
 
-	public override string Texture => ModAsset.CyanVineStaff_proj_Mod;
+	public override string Texture => ModAsset.CyanVineStaff_Proj_Mod;
 
 	public override void SetDefaults()
 	{
@@ -22,7 +22,7 @@ public class BrittleRockSlingshotStone_Explosion : ModProjectile, IWarpProjectil
 		Projectile.extraUpdates = 3;
 		Projectile.usesLocalNPCImmunity = true;
 		Projectile.localNPCHitCooldown = 20;
-		Projectile.DamageType = DamageClass.Magic;
+		Projectile.DamageType = DamageClass.Ranged;
 	}
 
 	public override void OnSpawn(IEntitySource source)
@@ -130,6 +130,5 @@ public class BrittleRockSlingshotStone_Explosion : ModProjectile, IWarpProjectil
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		modifiers.HitDirectionOverride = target.Center.X > Projectile.Center.X ? 1 : -1;
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 }

@@ -49,11 +49,6 @@ public class HolyCrystal : Visual
 	public float MaxTime;
 	public float Scale;
 
-	public override void OnSpawn()
-	{
-		base.OnSpawn();
-	}
-
 	public override void Update()
 	{
 		float progress = Timer / MaxTime;
@@ -253,10 +248,6 @@ public class HolyCrystalProjectile : ModProjectile
 	public override void AI()
 	{
 		Projectile.velocity *= 0.93f;
-	}
-
-	public override void OnKill(int timeLeft)
-	{
 	}
 
 	public override bool PreDraw(ref Color lightColor)

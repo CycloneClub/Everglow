@@ -88,13 +88,11 @@ public class ArmorPiercingBlasterProj : ModProjectile
 	{
 		modifiers._combatTextHidden = true;
 		modifiers.FinalDamage *= 0;
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public override void OnKill(int timeLeft)
 	{
 		Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<ArmorPiercingBlasterProjExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
-		base.OnKill(timeLeft);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

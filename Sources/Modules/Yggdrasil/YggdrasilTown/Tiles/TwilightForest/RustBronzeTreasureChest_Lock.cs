@@ -44,7 +44,7 @@ public class RustBronzeTreasureChest_Lock : ModTile
 		TileObjectData.newTile.LavaDeath = false;
 		TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop | AnchorType.SolidSide, TileObjectData.newTile.Width, 0);
 		TileObjectData.addTile(Type);
-		AddMapEntry(new Color(127, 96, 104));
+		AddMapEntry(new Color(127, 96, 104), ModContent.GetInstance<Items.Placeables.Furniture.TwilightForest.RustBronzeTreasureChest_Item>().DisplayName, MapChestName);
 	}
 
 	public override ushort GetMapOption(int i, int j)
@@ -153,8 +153,6 @@ public class RustBronzeTreasureChest_Lock : ModTile
 				spriteBatch.Draw(texture, new Vector2(i, j) * 16 - Main.screenPosition + zero + new Vector2(16, 12) + new Vector2(0, -20), null, new Color(0.3f, 0.1f, 0.1f, 0.6f), 0, texture.Size() * 0.5f, 1, SpriteEffects.None, 0);
 			}
 		}
-
-		base.PostDraw(i, j, spriteBatch);
 	}
 
 	public Tile UnLockLeft(int i, int j)
@@ -179,10 +177,5 @@ public class RustBronzeTreasureChest_Lock : ModTile
 		Point topLeftPoint = new Point(i - tile.TileFrameX / 18, j - tile.TileFrameY % 36 / 18);
 		Tile targetTile = TileUtils.SafeGetTile(topLeftPoint + new Point(0, -105));
 		return targetTile;
-	}
-
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
-		// UnLockUp(i, j).TileFrameX = 0;
 	}
 }

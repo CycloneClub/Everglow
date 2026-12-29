@@ -1,3 +1,4 @@
+using Everglow.Commons.Mechanics.Quest.Core.Dialogue;
 using Everglow.Commons.Mechanics.Quest.Core;
 using Everglow.Commons.Mechanics.Quest.PlayerSide.Abstractions;
 using Everglow.Commons.Mechanics.Quest.PlayerSide.Tests;
@@ -18,6 +19,8 @@ namespace Everglow.Commons.Mechanics.Quest.PlayerSide.Tests.ExampleNPC;
 [AutoloadHead]
 public class ExamplePerson : ModNPC
 {
+	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.Examples;
+
 	public const string ShopName = "Shop";
 
 	public int NumberOfTimesTalkedTo = 0;
@@ -213,19 +216,6 @@ public class ExamplePerson : ModNPC
 		};
 	}
 
-	public override void FindFrame(int frameHeight)
-	{
-		/*npc.frame.Width = 40;
-		if (((int)Main.time / 10) % 2 == 0)
-		{
-			npc.frame.X = 40;
-		}
-		else
-		{
-			npc.frame.X = 0;
-		}*/
-	}
-
 	public override string GetChat()
 	{
 		var chat = new WeightedRandom<string>();
@@ -274,10 +264,15 @@ public class ExamplePerson : ModNPC
 		{
 			button = "Upgrade " + Lang.GetItemNameValue(ItemID.HiveBackpack);
 		}
+		QuestChat.SetChatButton(NPC, ref button2);
 	}
 
 	public override void OnChatButtonClicked(bool firstButton, ref string shop)
 	{
+		if (QuestChat.OnChatButtonClicked(NPC, firstButton))
+		{
+			return;
+		}
 		if (firstButton)
 		{
 			// We want 3 different functionalities for chat buttons, so we use HasItem to change button 1 between a shop and upgrade action.
@@ -356,11 +351,6 @@ public class ExamplePerson : ModNPC
 
 	// Make this Town NPC teleport to the King and/or Queen statue when triggered. Return toKingStatue for only King Statues. Return !toKingStatue for only Queen Statues. Return true for both.
 	public override bool CanGoToStatue(bool toKingStatue) => true;
-
-	// Make something happen when the npc teleports to a statue. Since this method only runs server side, any visual effects like dusts or gores have to be synced across all clients manually.
-	public override void OnGoToStatue(bool toKingStatue)
-	{
-	}
 
 	// Create a square of pixels around the NPC on teleport.
 	public void StatueTeleport()

@@ -8,9 +8,9 @@ namespace Everglow.Myth.LanternMoon.NPCs.FlamingDashCore;
 public class BlueCore : ModNPC
 {
 	public override void SetStaticDefaults()
-	{ // TODO: Localization Needed
-	  // DisplayName.SetDefault("Blue Core");
+	{
 		Main.npcFrameCount[NPC.type] = 4;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Hide = true };
 	}
 
 	public override void SetDefaults()
@@ -127,10 +127,6 @@ public class BlueCore : ModNPC
 				}
 			}
 		}
-	}
-
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
 	}
 
 	private struct CustomVertexInfo : IVertexType

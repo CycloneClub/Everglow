@@ -84,13 +84,10 @@ public class ThunderSpell_Thunder : ModProjectile, IBloomProjectile
 		}
 	}
 
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) => base.Colliding(projHitbox, targetHitbox);
-
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		// Main.NewText(info.Damage);
 		target.AddBuff(ModContent.BuffType<ShortImmune3>(), 6);
-		base.OnHitPlayer(target, info);
 	}
 
 	public void DrawLightningBolt()
@@ -129,7 +126,7 @@ public class ThunderSpell_Thunder : ModProjectile, IBloomProjectile
 		}
 		Main.spriteBatch.End();
 		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-		Effect effect1 = ModAsset.CylindricalLantern_explosion_lightningbolt.Value;
+		Effect effect1 = ModAsset.CylindricalLantern_Explosion_Lightningbolt.Value;
 		effect1.Parameters["uTransform"].SetValue(model * projection);
 		effect1.CurrentTechnique.Passes[0].Apply();
 		if (bars_bolt.Count > 0)

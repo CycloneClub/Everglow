@@ -20,11 +20,13 @@ public class ResetKelpCurtain : ModItem
 
 	public Point OldMousePos = default;
 
-	public override void HoldItem(Player player) => base.HoldItem(player);
-
 	public override bool CanUseItem(Player player)
 	{
-		KelpCurtainBiome.StratumBoundCurve.Clear();
+		if (!YggdrasilWorld.InYggdrasil)
+		{
+			return false;
+		}
+
 		ClearRectangleAreaExclude(20, (int)(Main.maxTilesY * 0.75f), Main.maxTilesX - 20, (int)(Main.maxTilesY * 0.9f), ModContent.TileType<StoneScaleWood>());
 
 		KelpCurtainGeneration.BuildKelpCurtain();
@@ -53,10 +55,5 @@ public class ResetKelpCurtain : ModItem
 				}
 			}
 		}
-	}
-
-	public override bool? UseItem(Player player)
-	{
-		return base.UseItem(player);
 	}
 }

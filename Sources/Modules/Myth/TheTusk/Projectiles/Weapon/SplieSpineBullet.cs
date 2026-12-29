@@ -8,12 +8,6 @@ public class SplieSpineBullet : ModProjectile
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.RangedProjectiles;
 
-	// TODO:Splie应为Split翻译
-	public override void SetStaticDefaults()
-	{
-		// DisplayName.SetDefault("SplieSpineBullet");
-	}
-
 	public override void SetDefaults()
 	{
 		Projectile.width = 8;
@@ -104,14 +98,6 @@ public class SplieSpineBullet : ModProjectile
 	{
 		Explosion();
 		return false;
-	}
-
-	public override void OnKill(int timeLeft)
-	{
-	}
-
-	public override void PostDraw(Color lightColor)
-	{
 	}
 
 	public override bool PreDraw(ref Color lightColor)

@@ -44,7 +44,6 @@ public class SquamousShellSeal : ModTile
 	public override void NumDust(int i, int j, bool fail, ref int num)
 	{
 		num = 0;
-		base.NumDust(i, j, fail, ref num);
 	}
 
 	public override bool CanKillTile(int i, int j, ref bool blockDamaged)
@@ -65,8 +64,8 @@ public class SquamousShellSeal : ModTile
 			}
 
 			Texture2D deadS = ModAsset.DeadSquamousShell.Value;
-			Texture2D frontSeal = ModAsset.SquamousShellSeal_front.Value;
-			Texture2D backSeal = ModAsset.SquamousShellSeal_back.Value;
+			Texture2D frontSeal = ModAsset.SquamousShellSeal_Front.Value;
+			Texture2D backSeal = ModAsset.SquamousShellSeal_Back.Value;
 			Texture2D lightEffect = ModAsset.SquamousShellSeal.Value;
 			Rectangle firstSealRect = new Rectangle(0, 0, 342, 152);
 			if (ReSpawnTimer <= 0)
@@ -128,16 +127,6 @@ public class SquamousShellSeal : ModTile
 			}
 		}
 		return false;
-	}
-
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
-		base.NearbyEffects(i, j, closer);
-	}
-
-	public override void MouseOver(int i, int j)
-	{
-		base.MouseOver(i, j);
 	}
 
 	public override bool RightClick(int i, int j)

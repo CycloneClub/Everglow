@@ -11,6 +11,7 @@ public class SungloChandelier : ModTile, ITileFluentlyDrawn, ITileFlameData
 {
 	public override void SetStaticDefaults()
 	{
+		AddMapEntry(new Color(198, 147, 51), ModContent.GetInstance<Items.SungloChandelier>().DisplayName);
 		Main.tileFrameImportant[Type] = true;
 		Main.tileLavaDeath[Type] = true;
 		Main.tileLighted[Type] = true;
@@ -76,7 +77,7 @@ public class SungloChandelier : ModTile, ITileFluentlyDrawn, ITileFlameData
 		new TileDrawing.TileFlameData()
 		{
 			flameCount = 1,
-			flameTexture = ModAsset.SungloChandelier_glow.Value,
+			flameTexture = ModAsset.SungloChandelier_Glow.Value,
 			flameRangeXMin = -1,
 			flameRangeXMax = 1,
 			flameRangeMultX = 0.15f,

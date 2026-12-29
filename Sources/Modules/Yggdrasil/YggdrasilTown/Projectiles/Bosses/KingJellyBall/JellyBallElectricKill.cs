@@ -2,7 +2,6 @@ using Everglow.Commons.DataStructures;
 using Everglow.Yggdrasil.YggdrasilTown.NPCs;
 using Everglow.Yggdrasil.YggdrasilTown.NPCs.KingJellyBall;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Bosses.KingJellyBall;
 
@@ -24,10 +23,6 @@ public class JellyBallElectricKill : ModProjectile
 		Projectile.ignoreWater = true;
 		Projectile.tileCollide = false;
 		ProjectileID.Sets.PlayerHurtDamageIgnoresDifficultyScaling[Projectile.type] = true;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
 	}
 
 	public override void AI()
@@ -57,10 +52,10 @@ public class JellyBallElectricKill : ModProjectile
 			{
 				power = 10f;
 			}
-			int damage = (int)(Projectile.damage / 1.1f * 1.8f);
+			int damage = (int)(Projectile.damage / 1.1f * 1.4f);
 			if (power >= 10f)
 			{
-				damage = (int)(Projectile.damage / 1.1f * 2.5f);
+				damage = (int)(Projectile.damage / 1.1f * 1.8f);
 			}
 			Killee.StrikeNPC(Main.rand.Next(350, 450), 0, 0);
 			Projectile.NewProjectile(Projectile.GetSource_FromAI(), Killee.Center, Vector2.zeroVector, ModContent.ProjectileType<JellyBall_Electric_Explosion>(), damage, 5, Projectile.owner, power);
@@ -199,7 +194,7 @@ public class JellyBallElectricKill : ModProjectile
 		lightValue *= 2;
 		if (powerFlow.Count > 3)
 		{
-			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_10_black.Value;
+			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_10_Black.Value;
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, powerFlow_dark.ToArray(), 0, powerFlow_dark.Count - 2);
 			if (Projectile.timeLeft > 30)
 			{
@@ -236,7 +231,7 @@ public class JellyBallElectricKill : ModProjectile
 			}
 			if (powerCircleLarge.Count > 3)
 			{
-				Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_thick.Value;
+				Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_Thick.Value;
 				Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, powerCircleLarge.ToArray(), 0, powerCircleLarge.Count - 2);
 			}
 		}

@@ -299,10 +299,6 @@ public class SkullII : ModProjectile, IWarpProjectile
 		}
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-	}
-
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{
 		SoundEngine.PlaySound(SoundID.NPCHit2, Projectile.Center);

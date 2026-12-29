@@ -12,19 +12,25 @@ public class BadrProj : ModProjectile
 
 	public ref float Time => ref Projectile.ai[0];
 
+	/// <summary>
+	/// Gets or sets the current animation state.
+	/// </summary>
+	public int AnimationState = 0;
+
 	public override void SetStaticDefaults()
 	{
-		Main.projFrames[Projectile.type] = 5;
+		Main.projFrames[Projectile.type] = 21;
 		Main.projPet[Projectile.type] = true;
 		ProjectileID.Sets.LightPet[Projectile.type] = true;
 	}
 
 	public override void SetDefaults()
 	{
-		Projectile.width = Projectile.height = 24;
+		Projectile.width = Projectile.height = 48;
 		Projectile.friendly = true;
 		Projectile.netImportant = true;
 		Projectile.penetrate = -1;
+		Projectile.tileCollide = false;
 	}
 
 	public override void AI()
@@ -35,7 +41,6 @@ public class BadrProj : ModProjectile
 		}
 
 		HandleFrames();
-		DoSpinEffect();
 		HoverTowardsOwnersShoulder();
 
 		// Look in the same direction as the projectile's owner.
@@ -43,7 +48,6 @@ public class BadrProj : ModProjectile
 
 		// Emit light.
 		Lighting.AddLight(Projectile.Center, new Vector3(1f, 0.8f, 0.4f) * LightingStrength);
-
 		Time++;
 	}
 
@@ -66,20 +70,23 @@ public class BadrProj : ModProjectile
 
 	public void HandleFrames()
 	{
-		Projectile.frameCounter++;
-		Projectile.frame = Projectile.frameCounter / 10 % Main.projFrames[Projectile.type];
-	}
-
-	public void DoSpinEffect()
-	{
-		// Spin around from time to time.
-		if (Projectile.frameCounter % 180f > 150f)
+		if (AnimationState == 1)
 		{
-			Projectile.rotation += MathHelper.TwoPi / 30f;
+			Projectile.frameCounter++;
+			Projectile.frame = Projectile.frameCounter / 4 % Main.projFrames[Projectile.type];
+			if (Projectile.frameCounter / 4 >= Main.projFrames[Projectile.type])
+			{
+				AnimationState = 0;
+			}
 		}
 		else
 		{
-			Projectile.rotation = 0f;
+			Projectile.frame = 0;
+			Projectile.frameCounter = 0;
+			if (Main.rand.NextBool(150))
+			{
+				AnimationState = 1;
+			}
 		}
 	}
 
@@ -92,16 +99,18 @@ public class BadrProj : ModProjectile
 		// Hover in the air a little bit over time so that the pet doesn't seem static.
 		destination.Y += (float)Math.Sin(MathHelper.TwoPi * Time / 100f) * 5f;
 
-		Projectile.Center = Vector2.Lerp(Projectile.Center, destination, 0.125f);
-		if (Projectile.WithinRange(destination, 10f))
-		{
-			Projectile.Center = destination;
-		}
-		else
-		{
-			Projectile.Center += Projectile.DirectionTo(destination) * 4f;
-		}
+		Vector2 approachDestination = (destination - Projectile.Center - Projectile.velocity) * 0.05f;
+		Projectile.velocity = Projectile.velocity * 0.85f + approachDestination * 0.15f;
+	}
 
-		Projectile.Center = destination;
+	public override bool PreDraw(ref Color lightColor)
+	{
+		Texture2D tex = ModAsset.BadrProj.Value;
+		Texture2D glow = ModAsset.BadrProj_Glow.Value;
+		SpriteEffects spdDir = Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+		Rectangle frame = new Rectangle(0, 48 * Projectile.frame, 48, 48);
+		Main.spriteBatch.Draw(tex, Projectile.Center - Main.screenPosition, frame, lightColor, Projectile.rotation, frame.Size() / 2f, Projectile.scale, spdDir, 0f);
+		Main.spriteBatch.Draw(glow, Projectile.Center - Main.screenPosition, frame, Color.White, Projectile.rotation, frame.Size() / 2f, Projectile.scale, spdDir, 0f);
+		return false;
 	}
 }

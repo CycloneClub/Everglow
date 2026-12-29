@@ -1,0 +1,32 @@
+using Everglow.Commons.Mechanics.CustomBackground;
+
+namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.FurnaceTiles;
+
+public class GiantFurnace_Construct_Far : BackgroundSlideBase
+{
+	public Point TileAnchor;
+
+	public List<Point> BgTiles = new List<Point>();
+
+	public override void SetDefaults()
+	{
+		base.SetDefaults();
+		Texture = ModAsset.GiantFurnace_Construct_Far.Value;
+		Distance = 1.5f;
+		UseColorStyle = BackgroundColorStyle.White;
+		LayerPriority = 1;
+		Shader = Effects.XClamp_YClamp_Shader;
+	}
+
+	public override void Draw()
+	{
+		var bars = new List<Vertex2D>();
+		BackgroundHigherPerformanceHelper.Add_TileBgVertice(this, BgTiles, bars, 3);
+		DrawVertexBackground(this, PrimitiveType.TriangleStrip, bars);
+	}
+
+	public override bool CanActive()
+	{
+		return TileUtils.SafeGetTile(TileAnchor).TileType == ModContent.TileType<YggdrasilCommandBlock>();
+	}
+}

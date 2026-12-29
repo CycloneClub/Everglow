@@ -5,12 +5,12 @@ namespace Everglow.Example.Projectiles;
 
 public class ExampleTrailingProjectile : TrailingProjectile
 {
-	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MiscsProjectiles;
+	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.Examples;
 
 	public override void SetCustomDefaults()
 	{
 		TrailTexture = Commons.ModAsset.Trail_8.Value;
-		TrailTextureBlack = Commons.ModAsset.Trail_8_black.Value;
+		TrailTextureBlack = Commons.ModAsset.Trail_8_Black.Value;
 		Projectile.tileCollide = false;
 		TrailLength = 30;
 		TrailBackgroundDarkness = 1;
@@ -43,30 +43,6 @@ public class ExampleTrailingProjectile : TrailingProjectile
 		DestroyEntity();
 		Projectile.tileCollide = false;
 		return false;
-	}
-
-	public override void DestroyEntity()
-	{
-		base.DestroyEntity();
-	}
-
-	public override void DestroyEntityEffect()
-	{
-	}
-
-	public override void DrawTrail()
-	{
-		base.DrawTrail();
-	}
-
-	public override bool PreDraw(ref Color lightColor)
-	{
-		return base.PreDraw(ref lightColor);
-	}
-
-	public override void DrawSelf()
-	{
-		base.DrawSelf();
 	}
 
 	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0)

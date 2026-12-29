@@ -112,11 +112,6 @@ public class Rolle_Swing : ModProjectile
 		return false;
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-		// target.AddBuff(BuffID.OnFire, 300);
-	}
-
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Texture2D tex = ModAsset.Rolle_Thrust.Value;
@@ -194,7 +189,7 @@ public class Rolle_Swing : ModProjectile
 			}
 			if (bars_dark.Count >= 3)
 			{
-				Main.graphics.graphicsDevice.Textures[0] = Commons.ModAsset.Trail_1_black.Value;
+				Main.graphics.graphicsDevice.Textures[0] = Commons.ModAsset.Trail_1_Black.Value;
 				Main.graphics.graphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars_dark.ToArray(), 0, bars_dark.Count - 2);
 			}
 			if (bars.Count >= 3)

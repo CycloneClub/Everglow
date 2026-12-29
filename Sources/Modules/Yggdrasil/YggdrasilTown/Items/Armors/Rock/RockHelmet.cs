@@ -122,6 +122,5 @@ public class RockArmorSetPlayer : ModPlayer
 			Texture2D tex = TextureAssets.ArmorHead[Player.head].Value;
 			drawInfo.DrawDataCache.Add(new DrawData(tex, drawPos, helmetFrame, drawInfo.colorArmorHead, drawInfo.drawPlayer.headRotation, drawInfo.headVect, 1f, drawInfo.playerEffect));
 		}
-		base.ModifyDrawInfo(ref drawInfo);
 	}
 }

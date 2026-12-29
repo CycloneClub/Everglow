@@ -20,13 +20,13 @@ public class GunOfAvarice : ModItem
 		Item.scale = 0.75f;
 
 		Item.DamageType = DamageClass.Ranged;
-		Item.damage = 20;
+		Item.damage = 42;
 		Item.knockBack = 1.5f;
 		Item.crit = 2;
 		Item.noMelee = true;
 
-		Item.useTime = 24;
-		Item.useAnimation = 24;
+		Item.useTime = 18;
+		Item.useAnimation = 18;
 		Item.useStyle = ItemUseStyleID.Shoot;
 		Item.autoReuse = false;
 
@@ -41,12 +41,12 @@ public class GunOfAvarice : ModItem
 	private const int MagazineCapacity = 14;
 
 	public const int AutoReloadDuration = 90;
-	public const float AutoReloadSuccessChance = 0.8f;
-	public const float AutoReloadFailureDamageRatio = 1.5f;
+	public const float AutoReloadSuccessChance = 0.9f;
+	public const float AutoReloadFailureDamageRatio = 1f;
 
 	public const int ManualReloadDuration = 30;
 
-	public const float DamageBonusPerLevel = 0.18f;
+	public const float DamageBonusPerLevel = 0.2f;
 	public const int MaxLevel = 10;
 
 	public const int TargetValueBonusInCopper = 75;
@@ -94,7 +94,7 @@ public class GunOfAvarice : ModItem
 				}
 
 				// save damage value for hurting player while fail.
-				Projectile.NewProjectile(source, position, Vector2.Zero, ModContent.ProjectileType<GunOfAvariceAutoReload>(), (int)(Item.damage * (1 + DamageBonusPerLevel * OldLevel) * 1.5f), 0, player.whoAmI, ai0: result, ai1: Level);
+				Projectile.NewProjectile(source, position, Vector2.Zero, ModContent.ProjectileType<GunOfAvariceAutoReload>(), (int)(Item.damage * (1 + DamageBonusPerLevel * OldLevel) * AutoReloadFailureDamageRatio), 0, player.whoAmI, ai0: result, ai1: Level);
 				AmmoAmount = MagazineCapacity;
 			}
 		}
@@ -117,8 +117,8 @@ public class GunOfAvarice : ModItem
 
 	public override void ModifyTooltips(List<TooltipLine> tooltips)
 	{
-		tooltips.Add(new TooltipLine(Mod, "GunOfAvariceAmmo", Language.GetTextValue("Mods.Everglow.ExtraTooltip.GunOfAvarice.Ammo", AmmoAmount, MagazineCapacity)));
-		tooltips.Add(new TooltipLine(Mod, "GunOfAvariceLevel", Language.GetTextValue("Mods.Everglow.ExtraTooltip.GunOfAvarice.Level", Level)));
+		tooltips.Add(new TooltipLine(Mod, "GunOfAvariceAmmo", this.GetLocalization("Ammo").Format(AmmoAmount, MagazineCapacity)));
+		tooltips.Add(new TooltipLine(Mod, "GunOfAvariceLevel", this.GetLocalization("Level").Format(Level)));
 	}
 
 	public override void UpdateInventory(Player player)
@@ -131,7 +131,6 @@ public class GunOfAvarice : ModItem
 		{
 			LevelChangeTimer = 0;
 		}
-		base.UpdateInventory(player);
 	}
 
 	public override Vector2? HoldoutOffset()
@@ -194,13 +193,13 @@ public class GunOfAvarice : ModItem
 
 		// shift the matrix to world position.
 		Color textColor = Color.White;
-		string text = Language.GetTextValue("Mods.Everglow.ExtraTooltip.GunOfAvarice.Level", Level);
+		string text = this.GetLocalization("Level").Format(Level);
 		if (LevelChangeTimer > 80)
 		{
-			text = Language.GetTextValue("Mods.Everglow.ExtraTooltip.GunOfAvarice.Level", OldLevel);
+			text = this.GetLocalization("Level").Format(OldLevel);
 			if (OldLevel == Level && Level == 10)
 			{
-				text = Language.GetTextValue("Mods.Everglow.ExtraTooltip.GunOfAvarice.MaxLevel");
+				text = this.GetLocalizedValue("MaxLevel");
 			}
 		}
 		float drawScale = 1f;

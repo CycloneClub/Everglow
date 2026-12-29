@@ -298,6 +298,5 @@ internal class SightOfTileProjRead : ModProjectile
 			WorldGen.SquareTileFrame(it.CurrentCoord.X, it.CurrentCoord.Y);
 			WorldGen.SquareWallFrame(it.CurrentCoord.X, it.CurrentCoord.Y);
 		}
-		base.OnKill(timeLeft);
 	}
 }

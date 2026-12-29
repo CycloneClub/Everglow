@@ -17,7 +17,7 @@ public class MothSummonEffect : TrailingProjectile
 		Projectile.tileCollide = false;
 		TrailLength = 40;
 		TrailTexture = Commons.ModAsset.Trail_10.Value;
-		TrailTextureBlack = Commons.ModAsset.Trail_10_black.Value;
+		TrailTextureBlack = Commons.ModAsset.Trail_10_Black.Value;
 	}
 
 	public override void OnSpawn(IEntitySource source)
@@ -40,7 +40,6 @@ public class MothSummonEffect : TrailingProjectile
 			Projectile.active = false;
 		}
 		Projectile.timeLeft = Main.rand.Next(510, 560);
-		base.OnSpawn(source);
 	}
 
 	public override void Behaviors()
@@ -84,8 +83,6 @@ public class MothSummonEffect : TrailingProjectile
 		}
 		return base.GetTrailColor(style, worldPos, index, ref factor, extraValue0, extraValue1);
 	}
-
-	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue) => base.ModifyTrailTextureCoordinate(factor, timeValue, phase, widthValue);
 
 	public override void DrawSelf()
 	{

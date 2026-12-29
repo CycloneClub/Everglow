@@ -56,7 +56,7 @@ public class WaterDeliveryHole_BottomRight : ShapeDataTile, ISceneTile
 				Rotation = MathHelper.PiOver4,
 			};
 			Ins.VFXManager.Add(vfx);
-			var warp = new WaterDeliveryHole_VFX_warp
+			var warp = new WaterDeliveryHole_VFX_Warp
 			{
 				Active = true,
 				Visible = true,
@@ -67,7 +67,7 @@ public class WaterDeliveryHole_BottomRight : ShapeDataTile, ISceneTile
 				Rotation = MathHelper.PiOver4,
 			};
 			Ins.VFXManager.Add(warp);
-			var foreground = new WaterDeliveryHole_Slope_foreground
+			var foreground = new WaterDeliveryHole_Slope_Foreground
 			{
 				Active = true,
 				Visible = true,
@@ -98,11 +98,9 @@ public class WaterDeliveryHole_BottomRight : ShapeDataTile, ISceneTile
 	{
 		if (Main.dedServ)
 		{
-			base.NearbyEffects(i, j, closer);
 			return;
 		}
 		Lighting.AddLight(new Point(i, j).ToWorldCoordinates(), new Vector3(0.4f, 0.8f, 2f));
 		WaterDeliveryHole_TeleportPlayer.GetDestinationAndTeleport(i, j);
-		base.NearbyEffects(i, j, closer);
 	}
 }

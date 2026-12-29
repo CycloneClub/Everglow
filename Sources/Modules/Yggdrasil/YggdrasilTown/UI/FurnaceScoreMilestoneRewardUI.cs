@@ -101,11 +101,6 @@ public class FurnaceScoreMilestoneRewardUI : UIBlock
 		}
 	}
 
-	public override void Draw(SpriteBatch sb)
-	{
-		base.Draw(sb);
-	}
-
 	protected override void DrawSelf(SpriteBatch sb)
 	{
 		Rectangle destRec = Info.HitBox;

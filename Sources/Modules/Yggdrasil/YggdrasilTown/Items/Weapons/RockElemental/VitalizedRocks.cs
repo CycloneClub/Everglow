@@ -21,7 +21,7 @@ public class VitalizedRocks : ModItem
 		Item.value = 12000;
 		Item.autoReuse = false;
 		Item.DamageType = DamageClass.Magic;
-		Item.mana = 7;
+		Item.mana = 6;
 		Item.noUseGraphic = true;
 		Item.autoReuse = true;
 		Item.noMelee = true;
@@ -57,10 +57,9 @@ public class VitalizedRocks : ModItem
 				}
 			}
 		}
-		if (!hasTarget)
+		if (player.whoAmI == Main.myPlayer && !hasTarget)
 		{
-			Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.zeroVector, ModContent.ProjectileType<VitalizedRocksProj>(), Item.damage, Item.knockBack, player.whoAmI);
+			Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.zeroVector, ModContent.ProjectileType<VitalizedRocksProj>(), player.GetWeaponDamage(Item), player.GetWeaponKnockback(Item), player.whoAmI);
 		}
-		base.HoldItem(player);
 	}
 }

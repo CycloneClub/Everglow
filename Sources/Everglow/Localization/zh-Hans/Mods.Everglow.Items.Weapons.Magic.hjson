@@ -47,7 +47,7 @@ CreamChocolateCupStaff: {
 
 CyanAmberStaff: {
 	DisplayName: 青缎整流杖
-	Tooltip: 发射混合了青缎能量和天穹琥珀的不稳定物质团块
+	Tooltip: 发射混合了青缎能量和古珀的不稳定物质团块
 }
 
 CyanVineStaff: {
@@ -142,11 +142,6 @@ GlowBeadGun: {
 	Tooltip: 蓄力以发射一连串的爆破子
 }
 
-GoldenLotusStaff: {
-	DisplayName: Golden Lotus Staff
-	Tooltip: ""
-}
-
 GreenSungloStaff: {
 	DisplayName: 青须手杖
 	Tooltip:
@@ -154,11 +149,6 @@ GreenSungloStaff: {
 		发射不造成伤害的孢子，落地后生长出伤害敌人的荆棘
 		荆棘持续20秒，同时只能存在一株
 		'''
-}
-
-HandholdItem: {
-	DisplayName: 手持式物品
-	Tooltip: ""
 }
 
 HexaCrystalStaff: {
@@ -215,11 +205,6 @@ NightfireStaff: {
 	Tooltip: 射出夜火飞弹
 }
 
-PearShapedNeedle: {
-	DisplayName: Pear Shaped Needle
-	Tooltip: ""
-}
-
 RedAlgaeMagicSpellBook: {
 	DisplayName: 红月水藻魔典
 	Tooltip:
@@ -245,16 +230,6 @@ RedAlgaeMagicStaff: {
 RockQuake: {
 	DisplayName: 重岩爆裂
 	Tooltip: 发射能直接造成伤害的力场，穿透实体方块时会从方块内部长出尖刺
-}
-
-SightOfTile: {
-	DisplayName: 物块记录器
-	Tooltip:
-		'''
-		开发者物品，也供建筑家使用，允许编辑物块地图
-		已具有较完善的GUI和引导系统
-		警告：请勿用于切割箱子
-		'''
 }
 
 SmeltingStaff: {
@@ -288,11 +263,6 @@ ToothMagicBall: {
 TwilightShamanStaff: {
 	DisplayName: 暮光萨满法杖
 	Tooltip: 发射冰霜球
-}
-
-VineRepairWand: {
-	DisplayName: Vine Repair Wand
-	Tooltip: ""
 }
 
 VitalizedRocks: {

@@ -21,7 +21,7 @@ public class Legume_Proj : TrailingProjectile
 		Projectile.timeLeft = 3600;
 		Projectile.DamageType = DamageClass.Summon;
 		TrailTexture = Commons.ModAsset.Trail_8.Value;
-		TrailTextureBlack = Commons.ModAsset.Trail_8_black.Value;
+		TrailTextureBlack = Commons.ModAsset.Trail_8_Black.Value;
 		TrailLength = 12;
 		TrailColor = new Color(0.25f, 0.175f, 0.15f, 0f);
 		TrailBackgroundDarkness = 0.5f;
@@ -31,7 +31,6 @@ public class Legume_Proj : TrailingProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		Projectile.damage += 2;
-		base.OnSpawn(source);
 	}
 
 	public override void Behaviors()
@@ -44,7 +43,7 @@ public class Legume_Proj : TrailingProjectile
 	{
 		var bullerColor = Lighting.GetColor(Projectile.Center.ToTileCoordinates());
 		Texture2D ball = ModAsset.Legume_Proj.Value;
-		Main.spriteBatch.Draw(ball, Projectile.Center - Main.screenPosition, null, bullerColor, (float)Main.time * 0.03f + Projectile.whoAmI, ball.Size() * 0.5f, 0.6f, SpriteEffects.None, 0);
+		Main.spriteBatch.Draw(ball, Projectile.Center - Main.screenPosition, null, bullerColor, (float)Main.timeForVisualEffects * 0.03f + Projectile.whoAmI, ball.Size() * 0.5f, 0.6f, SpriteEffects.None, 0);
 		return;
 	}
 
@@ -59,7 +58,6 @@ public class Legume_Proj : TrailingProjectile
 		}
 	}
 
-	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0) => base.GetTrailColor(style, worldPos, index, ref factor, extraValue0, extraValue1);
 	// public override void DrawTrail()
 	// {
 	// var unSmoothPos = new List<Vector2>();

@@ -10,10 +10,11 @@ public class TuskCurse : TrailingProjectile
 
 	public override void SetCustomDefaults()
 	{
+		Projectile.friendly = false;
+		Projectile.hostile = true;
 		TrailColor = new Color(1, 0, 0, 0f);
-		TrailTexture = Commons.ModAsset.Trail_2_thick.Value;
-		TrailTextureBlack = Commons.ModAsset.Trail_2_black_thick.Value;
-		base.SetCustomDefaults();
+		TrailTexture = Commons.ModAsset.Trail_2_Thick.Value;
+		TrailTextureBlack = Commons.ModAsset.Trail_2_Black_Thick.Value;
 	}
 
 	public override void Behaviors()
@@ -42,8 +43,6 @@ public class TuskCurse : TrailingProjectile
 		Color lightColor = Lighting.GetColor(Projectile.Center.ToTileCoordinates());
 		Main.spriteBatch.Draw(texMain, Projectile.Center - Main.screenPosition - Projectile.velocity, null, lightColor, Projectile.rotation, texMain.Size() / 2f, 1f, SpriteEffects.None, 0);
 	}
-
-	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0) => base.GetTrailColor(style, worldPos, index, ref factor, extraValue0, extraValue1);
 
 	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue)
 	{

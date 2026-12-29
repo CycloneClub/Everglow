@@ -122,6 +122,7 @@ public class BlueStarFlower : ModProjectile
 		GenerateSmog(12);
 		GenerateFire(20);
 		GenerateSpark(12);
+		int rainDamage = Main.expertMode ? 8 : 9;
 		int style = Main.rand.Next(3);
 		float r = Main.rand.NextFloat() * 10;
 		if (style == 0)
@@ -132,7 +133,7 @@ public class BlueStarFlower : ModProjectile
 				for (int j = -3; j <= 3; j++)
 				{
 					Vector2 v = new Vector2(0.1f + j * 0.11f, 0).RotatedBy(j * 0.15f + i * MathHelper.TwoPi / c + r);
-					Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, v, ModContent.ProjectileType<BlackCorruptRain3>(), Projectile.damage / 2, 0f, Projectile.owner, Main.rand.NextFloat(MathF.PI * 2)); // Originally: NPC.damage / 5
+					Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, v, ModContent.ProjectileType<BlackCorruptRain3>(), rainDamage, 0f, Projectile.owner, Main.rand.NextFloat(MathF.PI * 2));
 				}
 			}
 		}
@@ -143,7 +144,7 @@ public class BlueStarFlower : ModProjectile
 				for (int i = 0; i < 40; i++)
 				{
 					Vector2 v = new Vector2(0.1f + i % 5 / 16f, 0).RotatedBy(i * MathHelper.TwoPi / 40 + r);
-					Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, v, ModContent.ProjectileType<BlackCorruptRain3>(), Projectile.damage / 2, 0f, Projectile.owner, Main.rand.NextFloat(MathF.PI * 2));
+					Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, v, ModContent.ProjectileType<BlackCorruptRain3>(), rainDamage, 0f, Projectile.owner, Main.rand.NextFloat(MathF.PI * 2));
 				}
 			}
 			else
@@ -151,7 +152,7 @@ public class BlueStarFlower : ModProjectile
 				for (int i = 0; i < 30; i++)
 				{
 					Vector2 v = new Vector2(0.1f + i % 5 / 16f, 0).RotatedBy(i * MathHelper.TwoPi / 30 + r);
-					Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, v, ModContent.ProjectileType<BlackCorruptRain3>(), Projectile.damage / 2, 0f, Projectile.owner, Main.rand.NextFloat(MathF.PI * 2));
+					Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, v, ModContent.ProjectileType<BlackCorruptRain3>(), rainDamage, 0f, Projectile.owner, Main.rand.NextFloat(MathF.PI * 2));
 				}
 			}
 		}
@@ -161,7 +162,7 @@ public class BlueStarFlower : ModProjectile
 			for (int i = 0; i < c; i++)
 			{
 				Vector2 v = new Vector2(0.18f + (float)Math.Sin(i * MathHelper.TwoPi / 10) * 0.17f, 0).RotatedBy(i * MathHelper.TwoPi / c + r);
-				Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, v, ModContent.ProjectileType<BlackCorruptRain3>(), Projectile.damage / 2, 0f, Projectile.owner, Main.rand.NextFloat(MathF.PI * 2));
+				Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, v, ModContent.ProjectileType<BlackCorruptRain3>(), rainDamage, 0f, Projectile.owner, Main.rand.NextFloat(MathF.PI * 2));
 			}
 		}
 		if (Main.masterMode)
@@ -192,15 +193,15 @@ public class BlueStarFlower : ModProjectile
 			range *= range;
 			range *= 90f;
 		}
-		float waveValue = (float)(Math.Sin(Main.time * 0.15f + Projectile.whoAmI) + Math.Sin(Main.time * 0.7f + Projectile.whoAmI * 7) * 0.25) * 0.4f + 1;
-		float waveValue2 = (float)(Math.Sin(Main.time * 0.23f + Projectile.whoAmI) * 0.4 + Math.Sin(Main.time * 0.49f + Projectile.whoAmI * 3)) * 0.4f + 1;
+		float waveValue = (float)(Math.Sin(Main.timeForVisualEffects * 0.15f + Projectile.whoAmI) + Math.Sin(Main.timeForVisualEffects * 0.7f + Projectile.whoAmI * 7) * 0.25) * 0.4f + 1;
+		float waveValue2 = (float)(Math.Sin(Main.timeForVisualEffects * 0.23f + Projectile.whoAmI) * 0.4 + Math.Sin(Main.timeForVisualEffects * 0.49f + Projectile.whoAmI * 3)) * 0.4f + 1;
 		Main.spriteBatch.Draw(star, center, null, new Color(255, 255, 255, 0), MathHelper.PiOver2, star.Size() / 2f, new Vector2(waveValue * range / 90f, 1) * Projectile.scale, SpriteEffects.None, 0);
 		Main.spriteBatch.Draw(star, center, null, new Color(255, 255, 255, 0), 0, star.Size() / 2f, new Vector2(waveValue2 * range / 90f, 0.5f) * Projectile.scale, SpriteEffects.None, 0);
 
 		var circle = new List<Vertex2D>();
 		for (int h = 0; h < 20; h += 1)
 		{
-			float timeValue = (float)Main.time * 0.002f;
+			float timeValue = (float)Main.timeForVisualEffects * 0.002f;
 			float addTime = 240 - Projectile.timeLeft;
 			addTime /= 240f;
 			addTime *= addTime;
@@ -219,7 +220,7 @@ public class BlueStarFlower : ModProjectile
 		}
 		Main.graphics.graphicsDevice.RasterizerState = RasterizerState.CullNone;
 		Main.graphics.graphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
-		Main.graphics.graphicsDevice.Textures[0] = Commons.ModAsset.Trail_0_black.Value;
+		Main.graphics.graphicsDevice.Textures[0] = Commons.ModAsset.Trail_0_Black.Value;
 		if (circle.Count > 2)
 		{
 			Main.graphics.graphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, circle.ToArray(), 0, circle.Count - 2);
@@ -228,7 +229,7 @@ public class BlueStarFlower : ModProjectile
 		circle = new List<Vertex2D>();
 		for (int h = 0; h < 20; h += 1)
 		{
-			float timeValue = (float)Main.time * 0.002f;
+			float timeValue = (float)Main.timeForVisualEffects * 0.002f;
 			float addTime = 240 - Projectile.timeLeft;
 			addTime /= 240f;
 			addTime *= addTime;

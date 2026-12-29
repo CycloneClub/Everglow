@@ -1,6 +1,5 @@
 using Everglow.Commons.Templates.Weapons;
 using Everglow.Myth.TheFirefly.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Myth.TheFirefly.Projectiles;
 
@@ -16,12 +15,7 @@ public class MothMiddleBullet : TrailingProjectile
 		Projectile.tileCollide = true;
 		TrailColor = new Color(0.1f, 0.4f, 0.9f, 0);
 		TrailTexture = Commons.ModAsset.Trail_6.Value;
-		TrailTextureBlack = Commons.ModAsset.Trail_0_black.Value;
-	}
-
-	public override void OnSpawn(IEntitySource source)
-	{
-		base.OnSpawn(source);
+		TrailTextureBlack = Commons.ModAsset.Trail_0_Black.Value;
 	}
 
 	public override void Behaviors()
@@ -92,14 +86,9 @@ public class MothMiddleBullet : TrailingProjectile
 		}
 	}
 
-	public override void DrawTrail()
-	{
-		base.DrawTrail();
-	}
-
 	public override void DrawSelf()
 	{
-		var texDark = ModAsset.MothMiddleBullet_dark.Value;
+		var texDark = ModAsset.MothMiddleBullet_Dark.Value;
 		var texMain = (Texture2D)ModContent.Request<Texture2D>(Texture);
 		var texStar = Commons.ModAsset.StarSlash.Value;
 		Main.spriteBatch.Draw(texDark, Projectile.Center - Main.screenPosition, null, Color.White, Projectile.rotation, texDark.Size() / 2f, Projectile.scale, SpriteEffects.None, 0);
@@ -109,8 +98,6 @@ public class MothMiddleBullet : TrailingProjectile
 		Main.spriteBatch.Draw(texStar, Projectile.Center - Main.screenPosition + addVel, null, TrailColor, 0, texStar.Size() / 2f, 0.5f, SpriteEffects.None, 0);
 		Main.spriteBatch.Draw(texStar, Projectile.Center - Main.screenPosition + addVel, null, TrailColor, MathHelper.PiOver2, texStar.Size() / 2f, new Vector2(0.5f, 1f), SpriteEffects.None, 0);
 	}
-
-	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0) => base.GetTrailColor(style, worldPos, index, ref factor, extraValue0, extraValue1);
 
 	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue)
 	{
@@ -130,6 +117,7 @@ public class MothMiddleBullet : TrailingProjectile
 
 	public override void DestroyEntityEffect()
 	{
-		Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<MothBulletExplosion>(), 18, 3, Projectile.owner, 10f);
+		int explosionDamage = Main.masterMode ? 13 : Main.expertMode ? 15 : 18;
+		Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<MothBulletExplosion>(), explosionDamage, 3, Projectile.owner, 10f);
 	}
 }

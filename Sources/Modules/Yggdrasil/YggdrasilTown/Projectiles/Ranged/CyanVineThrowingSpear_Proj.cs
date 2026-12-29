@@ -9,6 +9,7 @@ public class CyanVineThrowingSpear_Proj : ModProjectile
 
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = DamageClass.Ranged;
 		Projectile.friendly = false;
 		Projectile.hostile = false;
 		Projectile.width = 20;
@@ -72,7 +73,7 @@ public class CyanVineThrowingSpear_Proj : ModProjectile
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Texture2D tex = ModAsset.CyanVineThrowingSpear_Proj.Value;
-		Texture2D flag = ModAsset.CyanVineThrowingSpear_flag.Value;
+		Texture2D flag = ModAsset.CyanVineThrowingSpear_Flag.Value;
 
 		Vector2 redKnotPos = Projectile.Center - Main.screenPosition - Projectile.velocity.SafeNormalize(Vector2.zeroVector) * 40;
 		Player player = Main.player[Projectile.owner];
@@ -83,7 +84,7 @@ public class CyanVineThrowingSpear_Proj : ModProjectile
 		}
 		else
 		{
-			var flagVec = Vector2.Lerp(Projectile.velocity, new Vector2(0, -10), 0.15f + MathF.Sin(Main.windSpeedCurrent + (float)Main.time * 0.9f + Projectile.whoAmI) * 0.25f);
+			var flagVec = Vector2.Lerp(Projectile.velocity, new Vector2(0, -10), 0.15f + MathF.Sin(Main.windSpeedCurrent + (float)Main.timeForVisualEffects * 0.9f + Projectile.whoAmI) * 0.25f);
 			float rot = flagVec.ToRotation() + MathHelper.PiOver2;
 			Main.spriteBatch.Draw(flag, redKnotPos, null, lightColor, rot, new Vector2(4, 0), Projectile.scale, SpriteEffects.None, 0);
 		}

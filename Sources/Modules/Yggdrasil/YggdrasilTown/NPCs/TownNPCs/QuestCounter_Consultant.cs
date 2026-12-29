@@ -1,3 +1,6 @@
+using Everglow.Commons.Mechanics.Quest.Core.Dialogue;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Armors.Valiant;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Miscs;
 using Everglow.Yggdrasil.YggdrasilTown.Items.PermanentBoosters;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Tools;
@@ -10,8 +13,16 @@ public class QuestCounter_Consultant : ModNPC
 {
 	public Point TilePos;
 
+	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.TownNPCs;
+
+	public override void SetStaticDefaults()
+	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
+	}
+
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		NPC.width = 38;
 		NPC.height = 32;
 		NPC.townNPC = true;
@@ -20,8 +31,6 @@ public class QuestCounter_Consultant : ModNPC
 		NPC.aiStyle = NPCAIStyleID.Passive;
 		NPC.noTileCollide = true;
 	}
-
-	public override bool PreAI() => base.PreAI();
 
 	public override void AI()
 	{
@@ -46,31 +55,26 @@ public class QuestCounter_Consultant : ModNPC
 				NPC.spriteDirection = 1;
 			}
 		}
-		base.AI();
 	}
-
-	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) => base.PreDraw(spriteBatch, screenPos, drawColor);
-
-	public override bool CanTownNPCSpawn(int numTownNPCs) => false;
-
-	public override bool CanChat() => base.CanChat();
 
 	public override void ChatBubblePosition(ref Vector2 position, ref SpriteEffects spriteEffects)
 	{
 		position.Y += 16;
-		base.ChatBubblePosition(ref position, ref spriteEffects);
 	}
 
 	public override void EmoteBubblePosition(ref Vector2 position, ref SpriteEffects spriteEffects)
 	{
 		position.Y += 16;
-		base.EmoteBubblePosition(ref position, ref spriteEffects);
 	}
 
-	public override string GetChat() => base.GetChat();
+	public override string GetChat() => this.GetLocalizedValue("Greeting");
 
 	public override void OnChatButtonClicked(bool firstButton, ref string shopName)
 	{
+		if (QuestChat.OnChatButtonClicked(NPC, firstButton))
+		{
+			return;
+		}
 		if (firstButton)
 		{
 			shopName = "Yggdrasil Town Union Shop";
@@ -80,6 +84,7 @@ public class QuestCounter_Consultant : ModNPC
 	public override void SetChatButtons(ref string button, ref string button2)
 	{
 		button = Language.GetTextValue("LegacyInterface.28");
+		QuestChat.SetChatButton(NPC, ref button2);
 	}
 
 	public override void AddShops()
@@ -89,6 +94,9 @@ public class QuestCounter_Consultant : ModNPC
 		shop.Add<YggdrasilTownAccessCard>();
 		shop.Add<YggdrasilPlayerRoomDoorKey>();
 		shop.Add(new Item(ModContent.ItemType<ClimbingPickaxe>()) { shopCustomPrice = Item.buyPrice(gold: 2) });
+		shop.Add(new Item(ModContent.ItemType<ValiantHelmet>()) { shopCustomPrice = Item.buyPrice(gold: 5) });
+		shop.Add(new Item(ModContent.ItemType<ValiantBreastplate>()) { shopCustomPrice = Item.buyPrice(gold: 10) });
+		shop.Add(new Item(ModContent.ItemType<ValiantLeggings>()) { shopCustomPrice = Item.buyPrice(gold: 5) });
 		shop.Register();
 	}
 }

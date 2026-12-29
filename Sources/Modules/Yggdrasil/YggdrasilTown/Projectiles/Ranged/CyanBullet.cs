@@ -24,7 +24,7 @@ public class CyanBullet : TrailingProjectile
 		WarpStrength = 0.1f;
 		TrailBackgroundDarkness = 0.8f;
 		TrailTexture = Commons.ModAsset.Trail_7.Value;
-		TrailTextureBlack = Commons.ModAsset.Trail_7_black.Value;
+		TrailTextureBlack = Commons.ModAsset.Trail_7_Black.Value;
 		TrailLength = 7;
 		TrailColor = new Color(0.2f, 0.9f, 0.5f, 0f);
 		TrailWidth = 5f;
@@ -33,7 +33,6 @@ public class CyanBullet : TrailingProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		Projectile.damage += 1;
-		base.OnSpawn(source);
 	}
 
 	public override bool PreAI()
@@ -59,14 +58,14 @@ public class CyanBullet : TrailingProjectile
 
 	public override void DrawSelf()
 	{
-		Texture2D light_dark = Commons.ModAsset.StarSlash_black.Value;
+		Texture2D light_dark = Commons.ModAsset.StarSlash_Black.Value;
 		Main.spriteBatch.Draw(light_dark, Projectile.Center - Main.screenPosition, null, new Color(0.6f, 0.6f, 0.6f, 0.6f), Projectile.velocity.ToRotationSafe() + MathHelper.PiOver2, light_dark.Size() * 0.5f, 0.7f, SpriteEffects.None, 0);
 		Texture2D light = Commons.ModAsset.StarSlash.Value;
 		Main.spriteBatch.Draw(light, Projectile.Center - Main.screenPosition, null, new Color(0.1f, 0.7f, 0.6f, 0f), Projectile.velocity.ToRotationSafe() + MathHelper.PiOver2, light.Size() * 0.5f, 0.7f, SpriteEffects.None, 0);
 
 		Texture2D ball = Commons.ModAsset.TileBlock.Value;
-		Main.spriteBatch.Draw(ball, Projectile.Center - Main.screenPosition, null, new Color(0.1f, 0.7f, 0.4f, 0.5f), (float)Main.time * 0.03f + Projectile.whoAmI, ball.Size() * 0.5f, 0.4f, SpriteEffects.None, 0);
-		Main.spriteBatch.Draw(ball, Projectile.Center - Main.screenPosition, null, new Color(0.1f, 0.7f, 0.4f, 0.5f), (float)Main.time * 0.03f + Projectile.whoAmI + MathHelper.PiOver4, ball.Size() * 0.5f, 0.4f, SpriteEffects.None, 0);
+		Main.spriteBatch.Draw(ball, Projectile.Center - Main.screenPosition, null, new Color(0.1f, 0.7f, 0.4f, 0.5f), (float)Main.timeForVisualEffects * 0.03f + Projectile.whoAmI, ball.Size() * 0.5f, 0.4f, SpriteEffects.None, 0);
+		Main.spriteBatch.Draw(ball, Projectile.Center - Main.screenPosition, null, new Color(0.1f, 0.7f, 0.4f, 0.5f), (float)Main.timeForVisualEffects * 0.03f + Projectile.whoAmI + MathHelper.PiOver4, ball.Size() * 0.5f, 0.4f, SpriteEffects.None, 0);
 		return;
 	}
 
@@ -79,13 +78,6 @@ public class CyanBullet : TrailingProjectile
 			return color;
 		}
 		return base.GetTrailColor(style, worldPos, index, ref factor, extraValue0, extraValue1);
-	}
-
-	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue) => base.ModifyTrailTextureCoordinate(factor, timeValue, phase, widthValue);
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-		base.OnHitNPC(target, hit, damageDone);
 	}
 
 	public override void DestroyEntityEffect()

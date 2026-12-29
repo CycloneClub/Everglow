@@ -15,12 +15,10 @@ public class TileToolBoxSystem : ModSystem
 	public override void OnWorldLoad()
 	{
 		TileToolBoxInterface.ClearHistory();
-		base.OnWorldLoad();
 	}
 
 	public override void OnWorldUnload()
 	{
 		TileToolBoxInterface.ClearHistory();
-		base.OnWorldUnload();
 	}
 }

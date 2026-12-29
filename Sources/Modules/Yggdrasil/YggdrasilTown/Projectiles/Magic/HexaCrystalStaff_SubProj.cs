@@ -24,11 +24,6 @@ public class HexaCrystalStaff_SubProj : ModProjectile
 
 	public int Timer = 0;
 
-	public override bool OnTileCollide(Vector2 oldVelocity)
-	{
-		return true;
-	}
-
 	public override void OnSpawn(IEntitySource source)
 	{
 		Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
@@ -74,12 +69,6 @@ public class HexaCrystalStaff_SubProj : ModProjectile
 		{
 			modifiers.FinalDamage *= 1.75f;
 		}
-		base.ModifyHitNPC(target, ref modifiers);
-	}
-
-	public override void OnKill(int timeLeft)
-	{
-		base.OnKill(timeLeft);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

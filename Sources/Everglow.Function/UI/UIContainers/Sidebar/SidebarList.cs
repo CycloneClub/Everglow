@@ -7,6 +7,8 @@ public class SidebarList : BaseElement
 	private float elementSpacing = 6f;
 	private List<SidebarUIElement> elements = [];
 
+	public bool HasVisibleElements => elements.Exists(element => element.IsVisible);
+
 	public override bool Register(BaseElement element)
 	{
 		if (element is SidebarUIElement sideUIElement)
@@ -53,10 +55,11 @@ public class SidebarList : BaseElement
 	/// </summary>
 	public void CalculationQuickElementCenter()
 	{
-		for (int i = 0; i < elements.Count; i++)
+		int index = 0;
+		foreach (var element in elements.Where(element => element.IsVisible))
 		{
-			SidebarUIElement element = elements[i];
-			element.Center = Info.Location + new Vector2(Info.HitBox.Width / 2f, 5f + (2 * i + 1) * (4f + Info.HitBox.Width / 2f));
+			element.Center = Info.Location + new Vector2(Info.HitBox.Width / 2f, 5f + (2 * index + 1) * (4f + Info.HitBox.Width / 2f));
+			index++;
 		}
 	}
 
@@ -78,38 +81,32 @@ public class SidebarList : BaseElement
 	{
 		base.Update(gt);
 		CalculationQuickElementCenter();
-		SidebarUIElement movingElement = null;
-		int index = -1;
-		for (int i = 0; i < elements.Count; i++)
-		{
-			elements[i].UpdateInfo();
-
-			if (elements[i].IsMoveing)
-			{
-				movingElement = elements[i];
-				index = i;
-				break;
-			}
-		}
-		if (movingElement == null || index < 0)
+		int index = elements.FindIndex(element => element.IsVisible && element.IsMoveing);
+		if (index < 0)
 		{
 			return;
 		}
-		if (index > 0 && movingElement.Info.Location.Y <
-			(elements[index - 1].Center.Y + elements[index - 1].Info.Size.Y / 2f + elementSpacing / 2f))
+
+		var movingElement = elements[index];
+		int previous = index > 0 ? elements.FindLastIndex(index - 1, element => element.IsVisible) : -1;
+		if (previous >= 0 && movingElement.Info.Location.Y <
+			(elements[previous].Center.Y + elements[previous].Info.Size.Y / 2f + elementSpacing / 2f))
 		{
-			SwapCenter(index, index - 1);
+			SwapCenter(index, previous);
+			return;
 		}
-		if (index < (elements.Count - 1) && movingElement.Info.Location.Y >
-			(elements[index + 1].Center.Y - elements[index + 1].Info.Size.Y / 2f - elementSpacing / 2f))
+
+		int next = elements.FindIndex(index + 1, element => element.IsVisible);
+		if (next >= 0 && movingElement.Info.Location.Y >
+			(elements[next].Center.Y - elements[next].Info.Size.Y / 2f - elementSpacing / 2f))
 		{
-			SwapCenter(index, index + 1);
+			SwapCenter(index, next);
 		}
 	}
 
 	public override void Calculation()
 	{
-		Info.Height.SetValue(elements.Where(e => e.Info.IsVisible).Count() * (Info.Size.X + elementSpacing) + 14f, 0f);
+		Info.Height.SetValue(elements.Count(element => element.IsVisible) * (Info.Size.X + elementSpacing) + 14f, 0f);
 
 		float left, top;
 		if (ParentElement == null)

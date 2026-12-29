@@ -3,11 +3,11 @@ using Terraria.DataStructures;
 
 namespace Everglow.Myth.Misc.Projectiles.Weapon.Melee;
 
-public class Glow_Fall_Explosion : ModProjectile, IWarpProjectile_warpStyle2
+public class Glow_Fall_Explosion : ModProjectile, IWarpProjectile_WarpStyle2
 {
-	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MiscsProjectiles;
+	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MeleeProjectiles;
 
-	public override string Texture => ModAsset.AcytaeaSword_projectile_Mod;
+	public override string Texture => ModAsset.AcytaeaSword_Projectile_Mod;
 
 	public override void OnSpawn(IEntitySource source)
 	{
@@ -22,10 +22,6 @@ public class Glow_Fall_Explosion : ModProjectile, IWarpProjectile_warpStyle2
 		Projectile.hostile = false;
 		Projectile.timeLeft = 20;
 		Projectile.tileCollide = false;
-	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
 	}
 
 	public override void AI()
@@ -54,7 +50,6 @@ public class Glow_Fall_Explosion : ModProjectile, IWarpProjectile_warpStyle2
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCsAndTiles.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

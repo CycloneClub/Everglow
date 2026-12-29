@@ -8,13 +8,12 @@ namespace Everglow.Commons.Mechanics.Quest.UI.UIElements.QuestDetail;
 
 public class UIRewardsStripe : UIBlock
 {
-	private const int Padding = 144;
+	private const int IconSize = 128;
 
-	private float globalMotionOffset = 0;
+	private const int ItemSpacing = 144;
 
 	private UIQuestRewardHorizontalScrollbar _scrollBar;
 
-	private List<UIRewardsStripeItem> rewardUIElements;
 	private IReadOnlyList<RewardView> rewards = [];
 
 	public IReadOnlyList<RewardView> Rewards
@@ -23,19 +22,22 @@ public class UIRewardsStripe : UIBlock
 		set
 		{
 			rewards = value ?? [];
+			Info.IsVisible = rewards.Count > 0;
 
-			ChildrenElements.Clear();
-			rewardUIElements = rewards.Select(reward => new UIRewardsStripeItem(reward)).ToList();
-			foreach (UIRewardsStripeItem rewardElement in rewardUIElements)
+			RemoveAll();
+			_scrollBar = null;
+			foreach (var reward in rewards)
 			{
-				Register(rewardElement);
+				var icon = new UIRewardsStripeItem(reward);
+				icon.BorderColor = Color.Gray;
+				icon.PanelColor = Color.White;
+				icon.Info.HiddenOverflow = true;
+				icon.Info.Width.SetValue(IconSize);
+				icon.Info.Height.SetValue(IconSize);
+				icon.Info.Top.SetValue(-IconSize / 2, 0.5f);
+				Register(icon);
 			}
-			if (rewardUIElements.Count * Padding > Info.HitBox.Width)
-			{
-				_scrollBar = new UIQuestRewardHorizontalScrollbar();
-				Register(_scrollBar);
-				_scrollBar.WheelValue = 0f;
-			}
+			Calculation();
 		}
 	}
 
@@ -50,86 +52,39 @@ public class UIRewardsStripe : UIBlock
 		PanelColor = Color.Transparent;
 		BorderColor = Color.Transparent;
 		Info.SetMargin(0);
-		Info.IsSensitive = true;
 		Info.HiddenOverflow = true;
-		_scrollBar = new UIQuestRewardHorizontalScrollbar();
-		Register(_scrollBar);
+		Info.IsVisible = false;
+		QuestScrollThumb.BindWheel(this, () => _scrollBar?.Thumb);
 	}
 
 	public override void Calculation()
 	{
-		if (_scrollBar is not null && ChildrenElements.Contains(_scrollBar))
-		{
-			_scrollBar.Info.Width.SetValue(-28, 1f);
-			_scrollBar.Info.Height.SetValue(20);
-			_scrollBar.Info.Top.SetValue(-60);
-			_scrollBar.Info.Left.SetValue(14f);
-		}
 		base.Calculation();
-	}
-
-	public override void Update(GameTime gt)
-	{
-		base.Update(gt);
-
-		if (rewardUIElements == null || rewardUIElements.Count == 0)
+		if (rewards.Count == 0)
 		{
 			return;
 		}
 
-		// Update global offset moving to current icon
-		float wheelValue = _scrollBar?.WheelValue ?? 0f;
-		float targetOffset = -Padding * wheelValue * rewardUIElements.Count + (Info.HitBox.Width + Padding - 128) * wheelValue;
-
-		globalMotionOffset = targetOffset;
-
-		if (Math.Abs(globalMotionOffset - targetOffset) < 0.5f)
+		float contentWidth = ItemSpacing * (rewards.Count - 1) + IconSize;
+		int viewportWidth = Info.HitBox.Width;
+		float scrollRange = Math.Max(0f, contentWidth - viewportWidth);
+		if (_scrollBar is null && viewportWidth > 0 && scrollRange > 0f)
 		{
-			globalMotionOffset = targetOffset;
+			_scrollBar = new UIQuestRewardHorizontalScrollbar();
+			Register(_scrollBar);
 		}
-		for (int i = 0; i < rewardUIElements.Count; i++)
+		_scrollBar?.Thumb.SetView(viewportWidth, contentWidth);
+
+		float offset = scrollRange * (_scrollBar?.WheelValue ?? 0f);
+		for (int i = 0; i < rewards.Count; i++)
 		{
-			var scale = QuestContainer.Scale;
-			var offsetX = (int)((Padding * i + globalMotionOffset) * QuestContainer.Scale);
-			var offsetY = 0;
-
-			var lerpValue = Math.Clamp(Math.Abs(offsetX) / (Padding * scale) - 2, 0, 1);
-
-			var width = 64;
-
-			offsetY += HitBox.Height / 2 - width;
-
-			var icon = rewardUIElements[i];
-			icon.BorderColor = Color.Gray;
-			icon.Info.HiddenOverflow = true;
-			icon.Info.Width.SetValue(width * 2);
-			icon.Info.Height.SetValue(width * 2);
-			icon.Info.Left.SetValue(offsetX);
-			icon.Info.Top.SetValue(offsetY);
-			icon.Color = Color.White;
-			icon.PanelColor = Color.White;
-			icon.Scale = 1;
-		}
-	}
-
-	public override void Draw(SpriteBatch sb)
-	{
-		base.Draw(sb);
-	}
-
-	protected override void DrawChildren(SpriteBatch sb)
-	{
-		if (rewardUIElements == null || rewardUIElements.Count == 0)
-		{
-			return;
-		}
-		for (int i = 0; i < rewardUIElements.Count; i++)
-		{
-			rewardUIElements[i].Draw(sb);
-		}
-		if (ChildrenElements.Contains(_scrollBar))
-		{
-			_scrollBar.Draw(sb);
+			var icon = ChildrenElements[i];
+			float left = i * ItemSpacing - offset;
+			if (icon.Info.Left.Pixel != left)
+			{
+				icon.Info.Left.SetValue(left);
+				icon.Calculation();
+			}
 		}
 	}
 }
@@ -144,6 +99,8 @@ public class UIRewardsStripeItem : UIBlock
 
 	public float Scale { get; set; } = 1f;
 
+	public string MouseText => Icon.Tooltip;
+
 	public UIRewardsStripeItem(RewardView reward)
 	{
 		ArgumentNullException.ThrowIfNull(reward);
@@ -157,14 +114,11 @@ public class UIRewardsStripeItem : UIBlock
 
 	private void Events_OnMouseHover(BaseElement baseElement)
 	{
+		QuestContainer.Instance.MouseText = MouseText;
 		if (Reward.Item is not null)
 		{
 			Main.hoverItemName = Reward.Item.Name;
 			Main.HoverItem = Reward.Item.Clone();
-		}
-		else
-		{
-			QuestContainer.Instance.MouseText = Reward.Description;
 		}
 	}
 
@@ -175,7 +129,7 @@ public class UIRewardsStripeItem : UIBlock
 		int y = Info.TotalHitBox.Y;
 		int w = Info.TotalHitBox.Width;
 		int h = Info.TotalHitBox.Height;
-		Texture2D tex_side = ModAsset.QuestTopicFrame_bottom_side.Value;
+		Texture2D tex_side = ModAsset.QuestTopicFrame_Bottom_Side.Value;
 		sb.Draw(tex_side, new Rectangle(x + (w - 51) / 2, y + h - 7, 51, 7), null, Color.White * (PanelColor.A / 255f));
 	}
 

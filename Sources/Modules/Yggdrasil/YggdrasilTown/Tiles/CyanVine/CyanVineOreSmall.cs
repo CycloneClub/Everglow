@@ -7,11 +7,17 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.CyanVine;
 
 public class CyanVineOreSmall : ModTile
 {
+	public override void SetStaticDefaults()
+	{
+		TileID.Sets.DrawsWalls[Type] = true;
+	}
+
 	public override void PostSetDefaults()
 	{
 		Main.tileSolid[Type] = true;
 		Main.tileLavaDeath[Type] = false;
 		Main.tileFrameImportant[Type] = true;
+		Main.tileOreFinderPriority[Type] = 235;
 		Main.tileMerge[Type][TileID.Stone] = true;
 		Main.tileMerge[TileID.Stone][Type] = true;
 		MineResist = 24f;

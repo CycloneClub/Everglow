@@ -23,6 +23,4 @@ public class TwilightRodBobber : ModProjectile
 			Lighting.AddLight(Projectile.Center, new Vector3(0.2f, 0.5f, 1f));
 		}
 	}
-
-	public override bool PreDraw(ref Color lightColor) => base.PreDraw(ref lightColor);
 }

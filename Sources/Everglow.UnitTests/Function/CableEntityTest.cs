@@ -15,7 +15,7 @@ public class CableEntityTest
 		Program.SavePath = string.Empty;
 	}
 
-	[DataTestMethod]
+	[TestMethod]
 	[DataRow(37, -12)]
 	[DataRow(-125, 125)]
 	[DataRow(0, 120)]

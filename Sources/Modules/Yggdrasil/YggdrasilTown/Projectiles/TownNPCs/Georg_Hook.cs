@@ -44,6 +44,7 @@ public class Georg_Hook : ModProjectile
 		Projectile.localNPCHitCooldown = 20;
 		Projectile.ArmorPenetration = 0;
 		Projectile.friendly = true;
+		Projectile.npcProj = true;
 		Projectile.timeLeft = 100;
 		Projectile.tileCollide = false;
 		Projectile.penetrate = -1;
@@ -250,10 +251,6 @@ public class Georg_Hook : ModProjectile
 		return Rectangle.Intersect(new Rectangle((int)hitPos.X - 24, (int)hitPos.Y - 24, 48, 48), targetHitbox) != Rectangle.emptyRectangle;
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
-
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		var vecToCenter = Projectile.Center - target.Center;
@@ -267,7 +264,6 @@ public class Georg_Hook : ModProjectile
 		{
 			modifiers.FinalDamage *= mulValue * 1.3f + 0.4f;
 		}
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public float VelocityRot()
@@ -455,7 +451,7 @@ public class Georg_Hook : ModProjectile
 			float factor = i / (float)smoothTrail.Count * mulFac;
 			float width = TrailWidthFunction(1 - factor);
 
-			float timeValue = (float)Main.time * 0.06f;
+			float timeValue = (float)Main.timeForVisualEffects * 0.06f;
 
 			Vector2 drawPos = smoothTrail[i] + Projectile.Center;
 			Color drawC = Color.White * 0.8f;
@@ -520,7 +516,7 @@ public class Georg_Hook : ModProjectile
 		effect.Parameters["uTransform"].SetValue(model * projection);
 		effect.CurrentTechnique.Passes[0].Apply();
 		Main.graphics.GraphicsDevice.RasterizerState = RasterizerState.CullNone;
-		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_8_black.Value;
+		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_8_Black.Value;
 		Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
 		if (bars.Count > 3)
 		{

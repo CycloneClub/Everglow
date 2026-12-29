@@ -8,7 +8,7 @@ public class TextureQuestIcon : QuestIconBase
 	{
 	}
 
-	private DrawAnimation animation = null;
+	private DrawAnimationVertical animation;
 	private Texture2D texture;
 	private string tooltip;
 
@@ -24,8 +24,10 @@ public class TextureQuestIcon : QuestIconBase
 		Vector2 origin = texture.Size() / 2;
 		if (animation != null)
 		{
-			frameRect = animation.GetFrame(texture);
-			animation.Update();
+			// 读当前游戏时间，不在任务视图中推进或共享帧计数。
+			frameRect = animation.NotActuallyAnimating || animation.TicksPerFrame <= 0
+				? animation.GetFrame(texture)
+				: animation.GetFrame(texture, (int)(Main.GameUpdateCount & int.MaxValue));
 			origin = new Vector2(frameRect.Width, frameRect.Height) / 2;
 		}
 		var scale = GetTextureScale(destinationRectangle, frameRect, baseScale) * baseScale;

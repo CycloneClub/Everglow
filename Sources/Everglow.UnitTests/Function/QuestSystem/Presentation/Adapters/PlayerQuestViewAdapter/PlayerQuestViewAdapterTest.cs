@@ -49,6 +49,10 @@ public partial class PlayerQuestViewAdapterTest
 
 		public override QuestSourceBase SubSource => SubSourceValue!;
 
+		public QuestIconBase? QuestIconValue { get; set; }
+
+		public override QuestIconBase? QuestIcon => QuestIconValue;
+
 		public override QuestType Type => TypeValue;
 
 		public override float Progress => ProgressValue;
@@ -75,11 +79,11 @@ public partial class PlayerQuestViewAdapterTest
 
 		public override bool CheckCompletion() => Ready;
 
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
+		public override IEnumerable<QuestIconBase> GetObjectiveIcons()
 		{
 			if (Icon is not null)
 			{
-				iconGroup.Add(Icon);
+				yield return Icon;
 			}
 		}
 
@@ -103,6 +107,24 @@ public partial class PlayerQuestViewAdapterTest
 		public override void Draw(SpriteBatch spriteBatch, Rectangle destinationRectangle, Color color, float baseScale)
 		{
 		}
+	}
+
+	[TestMethod]
+	public void Create_PreservesHintCluesInOrderWithoutLoadingTextures()
+	{
+		var quest = new StubQuest
+		{
+			HintClues =
+			[
+				new QuestClue(static () => throw new InvalidOperationException("Snapshot accessed a texture")),
+				new QuestClue(1),
+			],
+		};
+
+		QuestView view = PlayerQuestViewAdapter.Create(quest);
+
+		Assert.HasCount(2, view.HintClues);
+		CollectionAssert.AreEqual(quest.HintClues.ToArray(), view.HintClues.ToArray());
 	}
 
 	[TestMethod]

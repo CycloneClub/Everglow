@@ -12,20 +12,6 @@ public class SharpBarnacleWall : ModWall
 		AddMapEntry(new Color(94, 75, 10));
 	}
 
-	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		// Tile tile = Main.tile[i, j];
-		// if (j % 2 == 0 && tile.WallFrameY < 180)
-		// {
-		// tile.WallFrameY += 180;
-		// }
-		// if (j % 2 == 1 && tile.WallFrameY >= 180)
-		// {
-		// tile.WallFrameY -= 180;
-		// }
-		base.PostDraw(i, j, spriteBatch);
-	}
-
 	public override bool WallFrame(int i, int j, bool randomizeFrame, ref int style, ref int frameNumber)
 	{
 		if (randomizeFrame)

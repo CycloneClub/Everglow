@@ -33,7 +33,7 @@ internal class EvilChrysalis : ModProjectile
 		if (Projectile.timeLeft == 75)
 		{
 			player.AddBuff(ModContent.BuffType<GlowMothBuff>(), 18000);
-			var p = Projectile.NewProjectileDirect(Terraria.Entity.InheritSource(Projectile), player.Bottom + new Vector2(Main.rand.NextFloat(-60, 60), -5), new Vector2(0, Main.rand.NextFloat(-8, -2)), ModContent.ProjectileType<GlowMoth>(), Projectile.damage, Projectile.knockBack, player.whoAmI, Main.rand.NextFloat(0, 200f), Main.rand.NextFloat(0, 200f));
+			var p = Projectile.NewProjectileDirect(Terraria.Entity.InheritSource(Projectile), player.Bottom + new Vector2(Main.rand.NextFloat(-60, 60), -5), new Vector2(0, Main.rand.NextFloat(-8, -2)), ModContent.ProjectileType<GlowMoth>(), Projectile.originalDamage, Projectile.knockBack, player.whoAmI, Main.rand.NextFloat(0, 200f), Main.rand.NextFloat(0, 200f));
 			p.damage /= 400;
 
 			for (int f = 0; f < 12; f++)
@@ -153,10 +153,6 @@ internal class EvilChrysalis : ModProjectile
 		Main.spriteBatch.Draw(t, player.Center + new Vector2(20 * player.direction, -5 - dy) - Main.screenPosition, null, c0, (float)(-0.25 * Math.PI * player.direction), drawOrigin, 1, sp, 0);
 		Main.spriteBatch.Draw(tG, player.Center + new Vector2(20 * player.direction, -5 - dy) - Main.screenPosition, null, new Color(255, 255, 255, 0), (float)(-0.25 * Math.PI * player.direction), drawOrigin, 1, sp, 0);
 		return false;
-	}
-
-	public override void OnKill(int timeLeft)
-	{
 	}
 
 	private Vector3[] circlePoint = new Vector3[120];

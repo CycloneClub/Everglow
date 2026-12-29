@@ -24,7 +24,6 @@ public class Fevens_ThunderMark : ModProjectile
 	public override void OnSpawn(IEntitySource source)
 	{
 		Projectile.timeLeft += Main.rand.Next(-10, 10);
-		base.OnSpawn(source);
 	}
 
 	public override void AI()
@@ -61,7 +60,7 @@ public class Fevens_ThunderMark : ModProjectile
 			mulColor2 = (150 - Projectile.timeLeft) / 30f;
 		}
 		var drawColor = new Color(1f, 0f, 0f, 0f);
-		float timeValue = (float)Main.time * 0.03f;
+		float timeValue = (float)Main.timeForVisualEffects * 0.03f;
 		var powerCircleLarge = new List<Vertex2D>();
 		var powerCircleLarge_Dark = new List<Vertex2D>();
 		for (int i = 0; i <= 50; i++)
@@ -76,10 +75,10 @@ public class Fevens_ThunderMark : ModProjectile
 		}
 		if (powerCircleLarge.Count > 3)
 		{
-			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_black_thick.Value;
+			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_Black_Thick.Value;
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, powerCircleLarge_Dark.ToArray(), 0, powerCircleLarge_Dark.Count - 2);
 
-			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_thick.Value;
+			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_Thick.Value;
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, powerCircleLarge.ToArray(), 0, powerCircleLarge.Count - 2);
 		}
 		Main.spriteBatch.End();
@@ -93,6 +92,5 @@ public class Fevens_ThunderMark : ModProjectile
 	public override void OnKill(int timeLeft)
 	{
 		Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<Fevens_LightingBolt>(), Projectile.damage, 2, owner: Projectile.owner);
-		base.OnKill(timeLeft);
 	}
 }

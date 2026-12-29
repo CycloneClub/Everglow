@@ -20,14 +20,6 @@ public class TownGatePylon : EverglowPylonBase<TownGatePylonTileEntity>
 
 	public override bool ValidTeleportCheck_AnyDanger(TeleportPylonInfo pylonInfo) => true;
 
-	public override bool ValidTeleportCheck_BiomeRequirements(TeleportPylonInfo pylonInfo, SceneMetrics sceneData) => true;
-
-	public override void ValidTeleportCheck_DestinationPostCheck(TeleportPylonInfo destinationPylonInfo, ref bool destinationPylonValid, ref string errorKey) => base.ValidTeleportCheck_DestinationPostCheck(destinationPylonInfo, ref destinationPylonValid, ref errorKey);
-
-	public override void ValidTeleportCheck_NearbyPostCheck(TeleportPylonInfo nearbyPylonInfo, ref bool destinationPylonValid, ref bool anyNearbyValidPylon, ref string errorKey) => base.ValidTeleportCheck_NearbyPostCheck(nearbyPylonInfo, ref destinationPylonValid, ref anyNearbyValidPylon, ref errorKey);
-
-	public override void ModifyTeleportationPosition(TeleportPylonInfo destinationPylonInfo, ref Vector2 teleportationPosition) => base.ModifyTeleportationPosition(destinationPylonInfo, ref teleportationPosition);
-
 	public override void SpecialDraw(int i, int j, SpriteBatch spriteBatch)
 	{
 		DrawModPylon(spriteBatch, i, j, CrystalTexture, CrystalHighlightTexture, new Vector2(0, DefaultVerticalOffset), Color.White * 0.1f, new Color(0.1f, 0.1f, 0.2f, 0.5f), CrystalVerticalFrameCount, true, PylonSparkDustType);
@@ -83,7 +75,7 @@ public class TownGatePylon : EverglowPylonBase<TownGatePylonTileEntity>
 		color = Color.Lerp(color, Color.White, 0.2f);
 		spriteBatch.Draw(CrystalTexture.Value, drawingPosition - Main.screenPosition, crystalFrame, color * 0.7f, 0f, origin, 1f, SpriteEffects.None, 0f);
 
-		Texture2D glow = ModAsset.TownGatePylon_Crystal_glow.Value;
+		Texture2D glow = ModAsset.TownGatePylon_Crystal_Glow.Value;
 		spriteBatch.Draw(glow, drawingPosition - Main.screenPosition, crystalFrame, new Color(1f, 1f, 1f, 0), 0f, origin, 1f, SpriteEffects.None, 0f);
 
 		// Draw the shadow effect for the crystal
@@ -129,7 +121,7 @@ public class TownGatePylon : EverglowPylonBase<TownGatePylonTileEntity>
 		{
 			zero = Vector2.Zero;
 		}
-		Texture2D tex = ModAsset.HolographicPylon_glow.Value;
+		Texture2D tex = ModAsset.HolographicPylon_Glow.Value;
 		spriteBatch.Draw(tex, new Vector2(i * 16, j * 16) - Main.screenPosition + zero, new Rectangle(tile.TileFrameX, tile.TileFrameY, 16, 16), new Color(1f, 1f, 1f, 0), 0, new Vector2(0), 1, SpriteEffects.None, 0);
 	}
 }

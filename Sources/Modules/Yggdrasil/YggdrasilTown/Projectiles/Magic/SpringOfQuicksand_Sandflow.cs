@@ -1,6 +1,5 @@
 using Everglow.Commons.Templates.Weapons;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
 
@@ -19,10 +18,8 @@ public class SpringOfQuicksand_Sandflow : TrailingProjectile
 		Projectile.ignoreWater = true;
 		Projectile.friendly = true;
 		TrailTexture = Commons.ModAsset.Trail_16.Value;
-		TrailTextureBlack = Commons.ModAsset.Trail_16_black.Value;
+		TrailTextureBlack = Commons.ModAsset.Trail_16_Black.Value;
 	}
-
-	public override void OnSpawn(IEntitySource source) => base.OnSpawn(source);
 
 	public override void Behaviors()
 	{
@@ -62,7 +59,7 @@ public class SpringOfQuicksand_Sandflow : TrailingProjectile
 		{
 			if (Timer % 15 == 0)
 			{
-				Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, new Vector2(0, 1), ModContent.ProjectileType<SpringOfQuicksand_Sandflow_subproj>(), (int)(Projectile.damage * 0.45f), Projectile.knockBack * 0.6f, Projectile.owner);
+				Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, new Vector2(0, 1), ModContent.ProjectileType<SpringOfQuicksand_Sandflow_Subproj>(), (int)(Projectile.damage * 0.45f), Projectile.knockBack * 0.6f, Projectile.owner);
 			}
 		}
 		Projectile.velocity.Y += 0.15f;
@@ -81,10 +78,6 @@ public class SpringOfQuicksand_Sandflow : TrailingProjectile
 		}
 		return base.Colliding(projHitbox, targetHitbox);
 	}
-
-	public override bool PreDraw(ref Color lightColor) => base.PreDraw(ref lightColor);
-
-	public override float TrailWidthFunction(float factor) => base.TrailWidthFunction(factor);
 
 	public override Color GetTrailColor(int style, Vector2 worldPos, int index, ref float factor, float extraValue0 = 0, float extraValue1 = 0)
 	{

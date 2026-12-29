@@ -18,7 +18,7 @@ public class DarkDragon_Scene : ModTile, ISceneTile
 		Main.tileMerge[Type][ModContent.TileType<GreenRelicBrick>()] = true;
 		Main.tileMerge[ModContent.TileType<GreenRelicBrick>()][Type] = true;
 		Main.tileBlockLight[Type] = true;
-		DustType = ModContent.DustType<GreenRelicBrick_dust>();
+		DustType = ModContent.DustType<GreenRelicBrick_Dust>();
 		HitSound = SoundID.Dig;
 		MinPick = int.MaxValue;
 		AddMapEntry(new Color(35, 58, 58));
@@ -70,10 +70,5 @@ public class DarkDragon_Scene : ModTile, ISceneTile
 		Texture2D tex0 = ModAsset.DarkDragon_Scene_Background.Value;
 		bool flipH = otD.FlipHorizontally(otD.OriginTilePos.X, otD.OriginTilePos.Y);
 		Ins.Batch.Draw(tex0, otD.Position, null, Color.White, 0, flipH ? new Vector2(tex0.Width - 16, 0) : Vector2.zeroVector, 1, flipH ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
-	}
-
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
-		base.NearbyEffects(i, j, closer);
 	}
 }

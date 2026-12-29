@@ -1,7 +1,9 @@
+using Everglow.Commons.Utilities;
+using Everglow.Myth.LanternMoon.Items.Banners;
 using Everglow.Myth.LanternMoon.Gores;
 using Everglow.Myth.LanternMoon.Projectiles.PerWave15;
 using Everglow.Myth.LanternMoon.VFX;
-using Terraria.DataStructures;
+using Terraria.GameContent;
 
 namespace Everglow.Myth.LanternMoon.NPCs;
 
@@ -15,11 +17,15 @@ public class GreenFlameLantern : LanternMoonNPC
 
 	public override void SetStaticDefaults()
 	{
-		Main.npcFrameCount[NPC.type] = 5;
+		ContentSamples.NpcBestiaryRarityStars[Type] = 4;
+		Main.npcFrameCount[Type] = 5;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.48f, PortraitScale = 0.75f };
 	}
 
 	public override void SetDefaults()
 	{
+		Banner = Type;
+		BannerItem = ModContent.ItemType<GreenFlameLanternBanner>();
 		NPC.damage = 56;
 		NPC.lifeMax = 1400;
 		NPC.npcSlots = 2.5f;
@@ -36,19 +42,14 @@ public class GreenFlameLantern : LanternMoonNPC
 		LanternMoonScore = 40;
 	}
 
-	public override void OnSpawn(IEntitySource source)
-	{
-	}
-
 	public override void FindFrame(int frameHeight)
 	{
 		NPC.frameCounter++;
-		frameHeight = 130;
 		if (NPC.frameCounter >= 6)
 		{
 			NPC.frameCounter = 0;
 			NPC.frame.Y += frameHeight;
-			if (NPC.frame.Y >= frameHeight * Main.npcFrameCount[NPC.type])
+			if (NPC.frame.Y >= frameHeight * Main.npcFrameCount[Type])
 			{
 				NPC.frame.Y = 0;
 			}
@@ -85,7 +86,7 @@ public class GreenFlameLantern : LanternMoonNPC
 			Vector2 v0 = new Vector2(0, 3).RotatedBy(Timer + NPC.whoAmI);
 			for (int i = 0; i < 4; i++)
 			{
-				Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Top, v0.RotatedBy(i / 4f * MathHelper.TwoPi), ModContent.ProjectileType<GreenFlameProj>(), 20, 0f, Main.maxPlayers);
+				Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Top, v0.RotatedBy(i / 4f * MathHelper.TwoPi), ModContent.ProjectileType<GreenFlameProj>(), 20, 0f, -1);
 				GreenFlameProj gFP = p0.ModProjectile as GreenFlameProj;
 				if (gFP is not null)
 				{
@@ -102,7 +103,7 @@ public class GreenFlameLantern : LanternMoonNPC
 					Vector2 v0 = NPC.Center - npc.Center;
 					if (v0.Length() < 400)
 					{
-						NPC.velocity += Vector2.Normalize(v0) * 2.5f;
+						NPC.velocity += v0.SafeNormalize(Vector2.Zero) * 2.5f;
 						break;
 					}
 				}
@@ -117,8 +118,6 @@ public class GreenFlameLantern : LanternMoonNPC
 		Lighting.AddLight(NPC.Center + new Vector2(0, 24), new Vector3(1f, 0.2f, 0f));
 		Lighting.AddLight(NPC.Center + new Vector2(0, -30), new Vector3(0f, 0.7f, 1f));
 	}
-
-	public override void HitEffect(NPC.HitInfo hit) => base.HitEffect(hit);
 
 	public override void OnKill()
 	{
@@ -255,40 +254,39 @@ public class GreenFlameLantern : LanternMoonNPC
 			{
 				vel *= 0.65f;
 			}
-			Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), pos, vel, ModContent.ProjectileType<GreenFlameSharpCrystal>(), 20, 1, Main.maxPlayers);
+			Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), pos, vel, ModContent.ProjectileType<GreenFlameSharpCrystal>(), 20, 1, -1);
 		}
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		var texture = (Texture2D)ModContent.Request<Texture2D>(Texture);
-		var glow = ModAsset.GreenFlameLantern_glow.Value;
-		SpriteEffects effects = SpriteEffects.None;
-		NPC.spriteDirection = NPC.direction;
-		if (NPC.spriteDirection == 1)
+		Texture2D texture = TextureAssets.Npc[Type].Value;
+		Texture2D glow = ModAsset.GreenFlameLantern_Glow.Value;
+		SpriteEffects effects = NPC.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		Vector2 center = NPC.Center - screenPos;
+		Vector2 origin = NPC.frame.Size() * 0.5f;
+		spriteBatch.Draw(texture, center, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, effects, 0);
+		spriteBatch.Draw(glow, center, NPC.frame, new Color(1f, 1f, 1f, 0) * (0.75f + 0.25f * MathF.Sin(Timer * 0.1f)), NPC.rotation, origin, NPC.scale, effects, 0);
+
+		int chargeTime = Timer % 150 - 120;
+		if (chargeTime <= 0)
 		{
-			effects = SpriteEffects.FlipHorizontally;
+			return false;
 		}
-		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, effects, 0);
-		spriteBatch.Draw(glow, NPC.Center - Main.screenPosition, NPC.frame, new Color(1f, 1f, 1f, 0) * (0.75f + 0.25f * MathF.Sin(Timer * 0.1f)), NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, effects, 0);
 
 		Texture2D star = Commons.ModAsset.StarSlash.Value;
-		float star_scale = 0f;
-		if (Timer % 150 > 120)
-		{
-			star_scale = (Timer % 150 - 120) / 30f;
-		}
-		float timeValue = MathF.Sin((float)Main.time * 0.07f + NPC.whoAmI) * 0.5f + 0.5f;
+		float starScale = chargeTime / 30f;
+		float timeValue = MathF.Sin((float)Main.timeForVisualEffects * 0.07f + NPC.whoAmI) * 0.5f + 0.5f;
 		Color c0 = new Color(0f, 0.75f * timeValue, 0.75f, 0);
-		var drawPos = NPC.Center - Main.screenPosition + new Vector2(0, -30);
-		Main.spriteBatch.Draw(star, drawPos, null, c0, MathHelper.PiOver2, star.Size() / 2f, new Vector2(star_scale / 1.5f, 1f), SpriteEffects.None, 0);
-		Main.spriteBatch.Draw(star, drawPos, null, c0, 0, star.Size() / 2f, new Vector2(star_scale / 1.5f, 0.5f), SpriteEffects.None, 0);
+		var drawPos = center + new Vector2(0, -30);
+		spriteBatch.Draw(star, drawPos, null, c0, MathHelper.PiOver2, star.Size() / 2f, new Vector2(starScale / 1.5f, 1f), SpriteEffects.None, 0);
+		spriteBatch.Draw(star, drawPos, null, c0, 0, star.Size() / 2f, new Vector2(starScale / 1.5f, 0.5f), SpriteEffects.None, 0);
 
-		Main.spriteBatch.Draw(star, drawPos, null, c0, MathHelper.PiOver4, star.Size() / 2f, star_scale / 5f, SpriteEffects.None, 0);
-		Main.spriteBatch.Draw(star, drawPos, null, c0, -MathHelper.PiOver4, star.Size() / 2f, star_scale / 5f, SpriteEffects.None, 0);
+		spriteBatch.Draw(star, drawPos, null, c0, MathHelper.PiOver4, star.Size() / 2f, starScale / 5f, SpriteEffects.None, 0);
+		spriteBatch.Draw(star, drawPos, null, c0, -MathHelper.PiOver4, star.Size() / 2f, starScale / 5f, SpriteEffects.None, 0);
 
 		Texture2D spot = Commons.ModAsset.LightPoint2.Value;
-		Main.spriteBatch.Draw(spot, drawPos, null, new Color(1f, 1f, 0.7f, 0), 0, spot.Size() / 2f, star_scale, SpriteEffects.None, 0);
+		spriteBatch.Draw(spot, drawPos, null, new Color(1f, 1f, 0.7f, 0), 0, spot.Size() / 2f, starScale, SpriteEffects.None, 0);
 		return false;
 	}
 }

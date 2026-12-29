@@ -1,5 +1,5 @@
 using System.Timers;
-using Everglow.Commons.Utilities.BackgroundHelper;
+using Everglow.Commons.Mechanics.CustomBackground;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.FurnaceTiles;
 
@@ -16,7 +16,7 @@ public class GiantFurnace_Construct : BackgroundSlideBase
 		base.SetDefaults();
 		Texture = ModAsset.GiantFurnace_Construct.Value;
 		Distance = 1;
-		UseColorStyle = 1;
+		UseColorStyle = BackgroundColorStyle.TileMap;
 		LayerPriority = 1;
 		Shader = Effects.XWrap_YWrap_Shader;
 
@@ -87,7 +87,7 @@ public class GiantFurnace_Construct : BackgroundSlideBase
 		BackgroundHigherPerformanceHelper.Add_TileBgVertice(this, BgTiles, bars, 3);
 		DrawVertexBackground(this, PrimitiveType.TriangleStrip, bars);
 
-		Texture2D glow = ModAsset.GiantFurnace_Construct_glow.Value;
+		Texture2D glow = ModAsset.GiantFurnace_Construct_Glow.Value;
 		Vector2 pos = WorldAnchor - Main.screenPosition + new Vector2(-412, 288);
 		foreach (var timer in YggdrasilTownFurnaceSystem.MeltingAnimationTimer)
 		{

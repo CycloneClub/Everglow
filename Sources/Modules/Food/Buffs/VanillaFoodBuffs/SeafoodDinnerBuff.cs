@@ -10,6 +10,6 @@ public class SeafoodDinnerBuff : ModBuff
 		player.GetDamage(DamageClass.Generic) += 0.06f;
 		// +6% attack speed
 		player.GetAttackSpeed(DamageClass.Generic) += 0.06f;
-		FoodBuffModPlayer.AddCritDamage += 0.06f;
+		player.GetModPlayer<FoodBuffModPlayer>().BonusCritDamage += 0.06f;
 	}
 }

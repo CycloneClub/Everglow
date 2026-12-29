@@ -38,6 +38,5 @@ public class KelpCurtainBracken : ModTile
 		{
 			tile.TileFrameX += 22;
 		}
-		base.RandomUpdate(i, j);
 	}
 }

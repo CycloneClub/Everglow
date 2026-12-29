@@ -12,6 +12,7 @@ public class ThermoprobeStaff : ModItem
 		Item.width = 45;
 		Item.height = 45;
 		Item.useStyle = ItemUseStyleID.Swing;
+		Item.useTurn = true;
 		Item.useTime = 17;
 		Item.useAnimation = 17;
 		Item.damage = 16;

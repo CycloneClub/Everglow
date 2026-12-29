@@ -109,7 +109,7 @@ public abstract class PlayerObjectiveBase : ITagCompoundEntity
 	{
 	}
 
-	public abstract void GetObjectivesIcon(QuestIconGroup iconGroup);
+	public virtual IEnumerable<QuestIconBase> GetObjectiveIcons() => [];
 
 	public string GetText(string field)
 	{

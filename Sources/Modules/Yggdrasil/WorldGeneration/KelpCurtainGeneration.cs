@@ -15,6 +15,7 @@ using Everglow.Yggdrasil.KelpCurtain.Tiles.GeyserAirBuds;
 using Everglow.Yggdrasil.KelpCurtain.Tiles.IsleOfBloom;
 using Everglow.Yggdrasil.KelpCurtain.Walls;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles;
+using Terraria.Localization;
 using Terraria.ObjectData;
 using static Everglow.Commons.Utilities.TileUtils;
 using static Everglow.Yggdrasil.WorldGeneration.YggdrasilWorldGeneration;
@@ -23,6 +24,15 @@ namespace Everglow.Yggdrasil.WorldGeneration;
 
 public class KelpCurtainGeneration
 {
+	private const int TreasuryRoomHalfHeight = 22;
+	internal const int PassageLength = 120;
+	// 为竖井、横道和井底的最大开挖半径分别预留 20 格黑岩和 4 格覆层。
+	internal const int ShaftWallOffset = 58;
+	internal const int PassageWallOffset = 33;
+	internal const int ShaftFloorOffset = 52;
+	internal const int BlackRockMinThickness = 8;
+	private const int DoorWallWidth = 5;
+
 	/// <summary>
 	/// Tile coord.
 	/// </summary>
@@ -36,19 +46,32 @@ public class KelpCurtainGeneration
 
 	public static int UnderwaterTreasury_Bottom_Room_center_Y;
 
-	public static Vector2 VampireMatCaveCenter;
+	private static Point VampireMatCaveTile => new((int)(Main.maxTilesX * 0.3435f), (int)(Main.maxTilesY * 0.894f));
+
+	public static Vector2 VampireMatCaveCenter => VampireMatCaveTile.ToWorldCoordinates();
+
+	// 原隧道的首个开挖圆心，Y 与石牢走廊的第一行净空齐平。
+	private static Point DefaultSealTopLeft => new(Main.maxTilesX / 2 - 24, Main.maxTilesY - 1960);
+
+	private static readonly Point PassageOffset = new(250, 5);
+
+	internal static Point ChallengerPassageEntrance => FindSquamousShellTopLeft() + PassageOffset;
+
+	// 客户端按生成时的石牢坐标定位直廊，避免在加载场景时遍历整层查找封印。
+	internal static Point DefaultPassageEntrance => DefaultSealTopLeft + PassageOffset;
 
 	public static void BuildKelpCurtain()
 	{
 		Initialize();
-		Main.statusText = "Kelp Curtain Bark Cliff...";
+		BuildLayer1To2Boundary(ChallengerPassageEntrance, Layer1To2BoundaryY, (ushort)ModContent.TileType<YggdrasilBlackRock>(), (ushort)ModContent.TileType<StoneScaleWood>());
+		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.KelpCurtain.BarkCliffs");
 
 		// UnforcablePlaceAreaOfTile(20, 9600, 155, 10650, ModContent.TileType<DragonScaleWood>());
 		//
 
-		// PlaceRectangleAreaOfWall(20, 9600, 155, 10650, ModContent.WallType<DragonScaleWoodWall>());
+		// PlaceRectangleAreaOfWall(20, 9600, 155, 10650, ModContent.WallType<DragonScaleWoodWall_Unsafe>());
 		UnforcablePlaceAreaOfTile(Main.maxTilesX - 125, (int)(Main.maxTilesY * 0.72f), Main.maxTilesX - 20, (int)(Main.maxTilesY * 0.9f), ModContent.TileType<DragonScaleWood>());
-		PlaceRectangleAreaOfWall(Main.maxTilesX - 125, (int)(Main.maxTilesY * 0.72f), Main.maxTilesX - 20, (int)(Main.maxTilesY * 0.9f), ModContent.WallType<DragonScaleWoodWall>());
+		PlaceRectangleAreaOfWall(Main.maxTilesX - 125, (int)(Main.maxTilesY * 0.72f), Main.maxTilesX - 20, (int)(Main.maxTilesY * 0.9f), ModContent.WallType<DragonScaleWoodWall_Unsafe>());
 		BuildBoundOf23Stratum();
 		BuildDeathJadeLake();
 		BuildTunnelTo2ndStratum();
@@ -142,7 +165,7 @@ public class KelpCurtainGeneration
 				countY++;
 				int x = step;
 				int type = ModContent.TileType<OldMoss>();
-				int wallType = ModContent.WallType<OldMossWall>();
+				int wallType = ModContent.WallType<OldMossWall_Unsafe>();
 				float stoneValue = 0;
 				if (countY <= 0)
 				{
@@ -166,12 +189,12 @@ public class KelpCurtainGeneration
 				if (stoneValue > 1)
 				{
 					type = ModContent.TileType<MossProneSandSoil>();
-					wallType = ModContent.WallType<MossProneSandSoilWall>();
+					wallType = ModContent.WallType<MossProneSandSoilWall_Unsafe>();
 				}
 				if (stoneValue > 2)
 				{
 					type = ModContent.TileType<YggdrasilGrayRock>();
-					wallType = ModContent.WallType<MossProneSandSoilWall>();
+					wallType = ModContent.WallType<MossProneSandSoilWall_Unsafe>();
 				}
 				if (!SafeGetTile(x, y).HasTile && stoneValue >= 0)
 				{
@@ -246,12 +269,132 @@ public class KelpCurtainGeneration
 		}
 	}
 
-	/// <summary>
-	/// 1，2层分界
-	/// </summary>
+	// 分界线在井口两侧转向，沿井壁、井底和横道接到门框，预留唯一的门洞。
+	private static void BuildLayer1To2Boundary(Point entrance, int boundary, ushort rock, ushort lining)
+	{
+		int shaftX = entrance.X + PassageLength;
+		int left = shaftX - ShaftWallOffset;
+		int right = shaftX + ShaftWallOffset;
+		int roof = entrance.Y - PassageWallOffset;
+		int floor = entrance.Y + ShaftFloorOffset;
+
+		Point gate = FindPassageGate(entrance);
+		int wallLeft = gate.X - DoorWallWidth / 2;
+		int wallRight = wallLeft + DoorWallWidth - 1;
+
+		// 两条路线均从世界边缘出发，在分界线处转向。井底与横道下沿共用一条水平线。
+		Point[] upperWall = [new(0, boundary), new(left, boundary), new(left, roof), new(wallLeft, roof)];
+		Point[] lowerWall = [new(Main.maxTilesX - 1, boundary), new(right, boundary), new(right, floor), new(wallLeft, floor)];
+
+		// 先沿两条路线铺设覆层，再嵌入黑岩，避免交接处的覆层覆盖黑岩。
+		const int Cover = 4;
+		BuildBlackRockLayer(upperWall, lining, Cover);
+		BuildBlackRockLayer(lowerWall, lining, Cover);
+		BuildBlackRockLayer(upperWall, rock, 0);
+		BuildBlackRockLayer(lowerWall, rock, 0);
+
+		// 竖壁止于原走廊的顶面和地面，门本身占用中间的五格。
+		PlaceRectangleAreaOfBlock(wallLeft, roof, wallRight, gate.Y - 1, rock);
+		PlaceRectangleAreaOfBlock(wallLeft, gate.Y + KelpCurtainAccessGate.OpeningHeight, wallRight, floor, rock);
+		PlaceFrameImportantTiles(gate.X, gate.Y, 1, KelpCurtainAccessGate.OpeningHeight, ModContent.TileType<KelpCurtainAccessGate>());
+	}
+
+	private static Point FindPassageGate(Point entrance)
+	{
+		// 石牢直廊位于开挖圆心左侧 9～46 格，优先使用中点附近连续五格的地面。
+		int center = entrance.X - 28;
+		int ground = entrance.Y + KelpCurtainAccessGate.OpeningHeight;
+		int gateX = center;
+		int nearest = int.MaxValue;
+		int flat = 0;
+		for (int x = entrance.X - 46; x <= entrance.X - 9 && nearest > 0; x++)
+		{
+			flat = Main.tile[x, ground] is { HasTile: true, IsActuated: false, IsHalfBlock: false, Slope: SlopeType.Solid } ? flat + 1 : 0;
+			int candidate = x - DoorWallWidth / 2;
+			int distance = Math.Abs(candidate - center);
+			if (flat >= DoorWallWidth && distance <= nearest)
+			{
+				gateX = candidate;
+				nearest = distance;
+			}
+		}
+		// 地面少回填一行时，门底随之下移一格。
+		return new Point(gateX, Main.tile[gateX, ground].HasTile ? entrance.Y : entrance.Y + 1);
+	}
+
+	private static int BlackRockThickness(int distance, int row) => BlackRockMinThickness + (int)Math.Round(
+		8 * GetLargeSmokeTexturePixelG(distance * 1.3, row) + 4 * GetLargeSmokeTexturePixelR(distance * 4.3, row));
+
+	private static void BuildBlackRockLayer(Point[] nodes, ushort type, int cover)
+	{
+		int boundary = nodes[0].Y;
+		int direction = Math.Sign(nodes[1].X - nodes[0].X);
+		// 在分界线上使用原有的 X 采样坐标，转弯后继续按路径长度采样。
+		int sample = nodes[0].X;
+		for (int i = 1; i < nodes.Length; i++)
+		{
+			Point start = nodes[i - 1];
+			Point delta = nodes[i] - start;
+			int length = Math.Abs(delta.X) + Math.Abs(delta.Y);
+			var step = new Point(Math.Sign(delta.X), Math.Sign(delta.Y));
+			var normal = new Point(step.Y * direction, -step.X * direction);
+			for (int j = 0; j <= length; j++)
+			{
+				var center = new Point(start.X + step.X * j, start.Y + step.Y * j);
+				int padding = cover;
+				if (i == 1 && cover > 0)
+				{
+					// 覆层在井口外逐渐收薄，远处的水平层保留原有湖床轮廓。
+					padding = Math.Clamp((40 - (length - j)) / 4, 0, cover);
+					if (padding == 0)
+					{
+						continue;
+					}
+				}
+
+				int along = sample + direction * j;
+				int positive = BlackRockThickness(along, boundary);
+				int negative = BlackRockThickness(along, boundary + 512);
+				// 覆层沿切向也要延伸，包住相邻采样厚度突变时露出的侧面。
+				for (int shift = -padding; shift <= padding; shift++)
+				{
+					int x = center.X + step.X * shift;
+					int y = center.Y + step.Y * shift;
+					for (int offset = -negative - padding; offset <= positive + padding; offset++)
+					{
+						Main.tile[x + normal.X * offset, y + normal.Y * offset].ResetToType(type);
+					}
+				}
+
+				if (j == length && i + 1 < nodes.Length)
+				{
+					// 外弯用同一采样点的半径补齐四分之一圆，内弯由相邻两段自然交叠。
+					Point next = nodes[i + 1] - center;
+					int side = normal.X * next.X + normal.Y * next.Y < 0 ? 1 : -1;
+					int radius = (side > 0 ? positive : negative) + padding;
+					BuildBlackRockCorner(center, step, new Point(normal.X * side, normal.Y * side), radius, type);
+				}
+			}
+			sample += direction * length;
+		}
+	}
+
+	private static void BuildBlackRockCorner(Point center, Point step, Point outward, int radius, ushort type)
+	{
+		for (int u = 1; u <= radius; u++)
+		{
+			for (int v = 1; u * u + v * v <= radius * radius; v++)
+			{
+				int x = center.X + step.X * u + outward.X * v;
+				int y = center.Y + step.Y * u + outward.Y * v;
+				Main.tile[x, y].ResetToType(type);
+			}
+		}
+	}
+
 	public static void BuildTunnelTo2ndStratum()
 	{
-		var checkPos = (FindSquamousShellTopLeft() + new Point(250, 5)).ToVector2();
+		var checkPos = ChallengerPassageEntrance.ToVector2();
 		var checkVel = new Vector2(6, 0);
 		float radius = 7f;
 		for (int t = 0; t < 20; t++)
@@ -299,7 +442,7 @@ public class KelpCurtainGeneration
 			{
 				var tile = SafeGetTile(x, (int)(topPos.Y + 2));
 				tile.ClearEverything();
-				tile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+				tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 				tile.TileType = (ushort)ModContent.TileType<OldMoss>();
 				tile.HasTile = true;
 				tile.Slope = SlopeType.Solid;
@@ -315,13 +458,13 @@ public class KelpCurtainGeneration
 			for (int y = (int)(Main.maxTilesY * 0.89f); y <= (int)(Main.maxTilesY * 0.96f); y++)
 			{
 				Tile tile = SafeGetTile(x, y);
-				if (tile.TileType == ModContent.TileType<SquamousShellSeal>())
+				if (tile.HasTile && tile.TileType == ModContent.TileType<SquamousShellSeal>())
 				{
 					return new Point(x - tile.TileFrameX / 18, y - tile.TileFrameY / 18);
 				}
 			}
 		}
-		return new Point(0, 0);
+		return DefaultSealTopLeft;
 	}
 
 	/// <summary>
@@ -379,13 +522,13 @@ public class KelpCurtainGeneration
 					if (decayValue is > 0.2f and < 1f)
 					{
 						tile.HasTile = false;
-						tile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+						tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 					}
 					if (decayValue is > 0.5f and < 0.7f)
 					{
 						tile.HasTile = true;
 						tile.TileType = (ushort)ModContent.TileType<OldMoss>();
-						tile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+						tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 					}
 				}
 			}
@@ -422,13 +565,13 @@ public class KelpCurtainGeneration
 					if (decayValue is > 0.2f and < 1f)
 					{
 						tile.HasTile = false;
-						tile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+						tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 					}
 					if (decayValue is > 0.5f and < 0.7f)
 					{
 						tile.HasTile = true;
 						tile.TileType = (ushort)ModContent.TileType<OldMoss>();
-						tile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+						tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 					}
 				}
 			}
@@ -447,7 +590,7 @@ public class KelpCurtainGeneration
 		for (int t = 0; t < maxStep; t++)
 		{
 			CircleTile(checkPos, radius, ModContent.TileType<OldMoss>());
-			CircleWall(checkPos, radius - 1, ModContent.WallType<OldMossWall>());
+			CircleWall(checkPos, radius - 1, ModContent.WallType<OldMossWall_Unsafe>());
 			vel = vel * 0.98f + new Vector2(4, 0) * 0.02f;
 			checkPos += vel;
 			radius = radius * 0.99f + 34 * 0.01f;
@@ -598,11 +741,11 @@ public class KelpCurtainGeneration
 			{
 				if (pos.Y - tilePos.Y > value2 * 4 + value0 * 1.2f + 24)
 				{
-					tile.WallType = (ushort)ModContent.WallType<MossProneSandSoilWall>();
+					tile.WallType = (ushort)ModContent.WallType<MossProneSandSoilWall_Unsafe>();
 				}
 				else
 				{
-					tile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+					tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 				}
 			}
 		}
@@ -614,7 +757,7 @@ public class KelpCurtainGeneration
 			radius = MathF.Max(radius, 10) * 1.4f;
 			PlaceCircleAreaOfBlockWithRandomNoise(tilePos + new Point(0, y), radius, ModContent.TileType<OldMoss>(), 3, (int)TileChangeState.HasTile);
 			PlaceCircleAreaOfBlockWithRandomNoise(tilePos + new Point(0, y), radius - 3, -1, 3, (int)TileChangeState.Forceful);
-			PlaceCircleAreaOfWallWithRandomNoise(tilePos + new Point(0, y), radius - 1, ModContent.WallType<OldMossWall>(), 3, (int)TileChangeState.HasWall);
+			PlaceCircleAreaOfWallWithRandomNoise(tilePos + new Point(0, y), radius - 1, ModContent.WallType<OldMossWall_Unsafe>(), 3, (int)TileChangeState.HasWall);
 		}
 
 		// Cave Visual Effects
@@ -629,7 +772,7 @@ public class KelpCurtainGeneration
 			}
 		}
 		var rayTile = SafeGetTile(tilePos + new Point(0, wallStart + 5));
-		rayTile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+		rayTile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 		rayTile.TileType = (ushort)ModContent.TileType<IsleOfBloom_CaveRay>();
 		rayTile.HasTile = true;
 
@@ -707,7 +850,7 @@ public class KelpCurtainGeneration
 					{
 						if (CheckSpaceRight(tilePos.X + checkX, tilePos.Y + y) > 11)
 						{
-							PlaceFrameImportantTiles(tilePos.X + checkX, tilePos.Y + y, 10, 1, ModContent.TileType<IslePeachTree_side>(), 180);
+							PlaceFrameImportantTiles(tilePos.X + checkX, tilePos.Y + y, 10, 1, ModContent.TileType<IslePeachTree_Side>(), 180);
 							IsleOfBloom_FillBlockHorizontally(tilePos + new Point(checkX - 1, y), true);
 						}
 					}
@@ -715,7 +858,7 @@ public class KelpCurtainGeneration
 					{
 						if (CheckSpaceLeft(tilePos.X + checkX, tilePos.Y + y) > 11)
 						{
-							PlaceFrameImportantTiles(tilePos.X + checkX - 10, tilePos.Y + y, 10, 1, ModContent.TileType<IslePeachTree_side>(), 0);
+							PlaceFrameImportantTiles(tilePos.X + checkX - 10, tilePos.Y + y, 10, 1, ModContent.TileType<IslePeachTree_Side>(), 0);
 							IsleOfBloom_FillBlockHorizontally(tilePos + new Point(checkX, y), false);
 						}
 					}
@@ -762,7 +905,7 @@ public class KelpCurtainGeneration
 				tile.TileType = (ushort)ModContent.TileType<DarkLakeBottomMud>();
 				if (y < height - 5)
 				{
-					tile.wall = (ushort)ModContent.WallType<DarkLakeBottomMudWall>();
+					tile.wall = (ushort)ModContent.WallType<DarkLakeBottomMudWall_Unsafe>();
 				}
 				tile.HasTile = true;
 			}
@@ -789,14 +932,14 @@ public class KelpCurtainGeneration
 			{
 				var checkPoint = tilePos + new Point(x, y);
 				var tile = SafeGetTile(checkPoint);
-				float toSidePeach = ToNearestTypeOfTile(tilePos.X + x, tilePos.Y + y, ModContent.TileType<IslePeachTree_side>(), 5).Length();
-				if (tile.WallType == ModContent.WallType<OldMossWall>() && !tile.HasTile && toSidePeach > 80)
+				float toSidePeach = ToNearestTypeOfTile(tilePos.X + x, tilePos.Y + y, ModContent.TileType<IslePeachTree_Side>(), 5).Length();
+				if (tile.WallType == ModContent.WallType<OldMossWall_Unsafe>() && !tile.HasTile && toSidePeach > 80)
 				{
 					if (toSidePeach < 130)
 					{
-						Main.NewText(toSidePeach);
+						Main.NewText(Language.GetTextValue("Mods.Everglow.WorldGen.KelpCurtain.PeachTreeDistance", toSidePeach));
 					}
-					tile.TileType = (ushort)ModContent.TileType<IslePeachTree_wall_large>();
+					tile.TileType = (ushort)ModContent.TileType<IslePeachTree_Wall_Large>();
 					tile.HasTile = true;
 					peachPos.Add(new Vector2(x, y));
 					if (peachPos.Count > 10)
@@ -824,14 +967,14 @@ public class KelpCurtainGeneration
 			{
 				var checkPoint = tilePos + new Point(x, y);
 				var tile = SafeGetTile(checkPoint);
-				float toSidePeach = ToNearestTypeOfTile(tilePos.X + x, tilePos.Y + y, ModContent.TileType<IslePeachTree_side>(), 5).Length();
-				if (tile.WallType == ModContent.WallType<OldMossWall>() && !tile.HasTile && toSidePeach > 80)
+				float toSidePeach = ToNearestTypeOfTile(tilePos.X + x, tilePos.Y + y, ModContent.TileType<IslePeachTree_Side>(), 5).Length();
+				if (tile.WallType == ModContent.WallType<OldMossWall_Unsafe>() && !tile.HasTile && toSidePeach > 80)
 				{
 					if (toSidePeach < 130)
 					{
-						Main.NewText(toSidePeach);
+						Main.NewText(Language.GetTextValue("Mods.Everglow.WorldGen.KelpCurtain.PeachTreeDistance", toSidePeach));
 					}
-					tile.TileType = (ushort)ModContent.TileType<IslePeachTree_wall_medium>();
+					tile.TileType = (ushort)ModContent.TileType<IslePeachTree_Wall_Medium>();
 					tile.HasTile = true;
 					peachPos.Add(new Vector2(x, y));
 					if (peachPos.Count > 22)
@@ -859,14 +1002,14 @@ public class KelpCurtainGeneration
 			{
 				var checkPoint = tilePos + new Point(x, y);
 				var tile = SafeGetTile(checkPoint);
-				float toSidePeach = ToNearestTypeOfTile(tilePos.X + x, tilePos.Y + y, ModContent.TileType<IslePeachTree_side>(), 5).Length();
-				if (tile.WallType == ModContent.WallType<OldMossWall>() && !tile.HasTile && toSidePeach > 80)
+				float toSidePeach = ToNearestTypeOfTile(tilePos.X + x, tilePos.Y + y, ModContent.TileType<IslePeachTree_Side>(), 5).Length();
+				if (tile.WallType == ModContent.WallType<OldMossWall_Unsafe>() && !tile.HasTile && toSidePeach > 80)
 				{
 					if (toSidePeach < 130)
 					{
-						Main.NewText(toSidePeach);
+						Main.NewText(Language.GetTextValue("Mods.Everglow.WorldGen.KelpCurtain.PeachTreeDistance", toSidePeach));
 					}
-					tile.TileType = (ushort)ModContent.TileType<IslePeachTree_wall_small>();
+					tile.TileType = (ushort)ModContent.TileType<IslePeachTree_Wall_Small>();
 					tile.HasTile = true;
 					peachPos.Add(new Vector2(x, y));
 					if (peachPos.Count > 40)
@@ -921,7 +1064,7 @@ public class KelpCurtainGeneration
 						var tile = SafeGetTile(checkPoint);
 						if (j >= 0)
 						{
-							tile.TileType = (ushort)ModContent.TileType<IslePeachTree_medium>();
+							tile.TileType = (ushort)ModContent.TileType<IslePeachTree_Medium>();
 							tile.HasTile = true;
 						}
 						else
@@ -968,7 +1111,7 @@ public class KelpCurtainGeneration
 					var checkPoint = tilePos + new Point(x, y);
 					var tile = SafeGetTile(checkPoint);
 					surfaceY = y;
-					float toSidePeach = ToNearestTypeOfTile(tilePos.X + x, tilePos.Y + y, ModContent.TileType<IslePeachTree_medium>(), 3).Length();
+					float toSidePeach = ToNearestTypeOfTile(tilePos.X + x, tilePos.Y + y, ModContent.TileType<IslePeachTree_Medium>(), 3).Length();
 					if (tile.HasTile && tile.TileType == ModContent.TileType<OldMoss>() && toSidePeach > 48)
 					{
 						safe = true;
@@ -977,7 +1120,7 @@ public class KelpCurtainGeneration
 				}
 				if (safe)
 				{
-					PlaceFrameImportantTilesAbove(tilePos.X + x, tilePos.Y + surfaceY, 1, 2, ModContent.TileType<IslePeachTree_small>());
+					PlaceFrameImportantTilesAbove(tilePos.X + x, tilePos.Y + surfaceY, 1, 2, ModContent.TileType<IslePeachTree_Small>());
 					IsleOfBloom_FillBlockBelow(tilePos + new Point(x, surfaceY));
 					peachPosX.Add(x);
 					if (peachPosX.Count > 5)
@@ -1067,7 +1210,7 @@ public class KelpCurtainGeneration
 				if (tile.HasTile && tile.TileType == ModContent.TileType<YggdrasilGrayRock>())
 				{
 					tile.TileType = (ushort)ModContent.TileType<OldMoss>();
-					tile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+					tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 				}
 			}
 		}
@@ -1095,7 +1238,7 @@ public class KelpCurtainGeneration
 		}
 		wall_p0 -= new Point(65, 65);
 		leftWing_Wall.Add(wall_p0);
-		PlacePolygonAreaOfWall(leftWing_Wall, ModContent.WallType<YggdrasilGrayRockWall>(), (int)TileChangeState.NoWall);
+		PlacePolygonAreaOfWall(leftWing_Wall, ModContent.WallType<YggdrasilGrayRockWall_Unsafe>(), (int)TileChangeState.NoWall);
 		for (int t = 0; t < 5; t++)
 		{
 			IsleOfBloom_SoilPlatform(new Point(leftTail.X + t * 20, leftTail.Y - 20 - t * 20), 55);
@@ -1141,11 +1284,11 @@ public class KelpCurtainGeneration
 						{
 							if (dy > GetPerlinPixelB(pos.X, dy + 5) * 5 + 13)
 							{
-								tile.WallType = (ushort)ModContent.WallType<MossProneSandSoilWall>();
+								tile.WallType = (ushort)ModContent.WallType<MossProneSandSoilWall_Unsafe>();
 							}
 							else
 							{
-								tile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+								tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 							}
 							tile.HasTile = true;
 						}
@@ -1163,9 +1306,9 @@ public class KelpCurtainGeneration
 			}
 		}
 		PlaceCircleAreaOfBlockWithRandomNoise(tilePos + new Point(0, 18), 12, ModContent.TileType<MossProneSandSoil>(), 10, (int)TileChangeState.NoTile);
-		PlaceCircleAreaOfWallWithRandomNoise(tilePos + new Point(0, 18), 9, (ushort)ModContent.WallType<MossProneSandSoilWall>(), 10, (int)TileChangeState.NoTile);
+		PlaceCircleAreaOfWallWithRandomNoise(tilePos + new Point(0, 18), 9, (ushort)ModContent.WallType<MossProneSandSoilWall_Unsafe>(), 10, (int)TileChangeState.NoTile);
 		PlaceCircleAreaOfBlockWithRandomNoise(tilePos + new Point(0, 18), 18, ModContent.TileType<OldMoss>(), 10, (int)TileChangeState.NoTile);
-		PlaceCircleAreaOfWallWithRandomNoise(tilePos + new Point(0, 18), 15, (ushort)ModContent.WallType<OldMossWall>(), 10, (int)TileChangeState.NoTile);
+		PlaceCircleAreaOfWallWithRandomNoise(tilePos + new Point(0, 18), 15, (ushort)ModContent.WallType<OldMossWall_Unsafe>(), 10, (int)TileChangeState.NoTile);
 	}
 
 	public static void IsleOfBloom_PlantBamboo(Point tilePos)
@@ -1435,11 +1578,11 @@ public class KelpCurtainGeneration
 				var tile = SafeGetTile(pos);
 				if (tile.TileType == ModContent.TileType<OldMoss>())
 				{
-					tile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+					tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 				}
 				if (tile.TileType == ModContent.TileType<YggdrasilGrayRock>())
 				{
-					tile.WallType = (ushort)ModContent.WallType<YggdrasilGrayRockWall>();
+					tile.WallType = (ushort)ModContent.WallType<YggdrasilGrayRockWall_Unsafe>();
 				}
 			}
 			count++;
@@ -1472,11 +1615,11 @@ public class KelpCurtainGeneration
 					}
 				}
 			}
-			if (tile.WallType != ModContent.WallType<OldMossWall>())
+			if (tile.WallType != ModContent.WallType<OldMossWall_Unsafe>())
 			{
 				if (GetPerlinPixelR(pos.X, pos.Y) > 0.8f)
 				{
-					tile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+					tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 				}
 				else
 				{
@@ -1521,7 +1664,7 @@ public class KelpCurtainGeneration
 		}
 		MazeBoundPolygon.Add(new Vector2(lakeCenterX + distance_Center_Right, yBoundTop) * 16);
 		PlacePolygonBoundOfBlock(MazeBoundPolygon, ModContent.TileType<YggdrasilBlackRock>(), 40, (int)TileChangeState.Forceful);
-		PlacePolygonBoundOfWall(MazeBoundPolygon, ModContent.WallType<YggdrasilBlackRockWall>(), 40, (int)TileChangeState.Forceful);
+		PlacePolygonBoundOfWall(MazeBoundPolygon, ModContent.WallType<YggdrasilBlackRockWall_Unsafe>(), 40, (int)TileChangeState.Forceful);
 
 		// Random seed Points
 		List<Point> seeds = GenerateRandomSeeds(xBoundLeft - 30, xBoundRight + 30, yBoundTop - 30, yBoundBottom + 30, 180, 25);
@@ -1540,7 +1683,7 @@ public class KelpCurtainGeneration
 					}
 					if (MazeUnderLake_IsEdgePoint(x, y, seeds, 1.8f))
 					{
-						tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall>();
+						tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall_Unsafe>();
 					}
 				}
 			}
@@ -1560,7 +1703,7 @@ public class KelpCurtainGeneration
 						tile.HasTile = true;
 						if (value > -GetPerlinPixelG(x, y) * 4f - 3f && value < GetPerlinPixelR(x, y) * 4f + 3f)
 						{
-							tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall>();
+							tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall_Unsafe>();
 						}
 					}
 				}
@@ -1785,7 +1928,7 @@ public class KelpCurtainGeneration
 						pos.Y = pos.Y * 0.9f + entranceCenter.Y * 0.1f;
 						curve_polygon[m] = pos;
 					}
-					PlacePolygonAreaOfWall(curve_polygon, ModContent.WallType<YggdrasilBlackRockWall>(), (int)TileChangeState.Forceful);
+					PlacePolygonAreaOfWall(curve_polygon, ModContent.WallType<YggdrasilBlackRockWall_Unsafe>(), (int)TileChangeState.Forceful);
 					Vector2 des = Vector2.Lerp(top_Vertex, entranceCenter, 1.7f);
 					PlaceLineBlock(des, Vector2.Lerp(top_Vertex, entranceCenter, -0.2f), 48, -1, (int)TileChangeState.Forceful);
 
@@ -1854,7 +1997,7 @@ public class KelpCurtainGeneration
 						{
 							var checkTile = SafeGetTile(pos);
 							checkTile.TileType = (ushort)ModContent.TileType<YggdrasilBlackRock>();
-							checkTile.wall = (ushort)ModContent.WallType<YggdrasilBlackRockWall>();
+							checkTile.wall = (ushort)ModContent.WallType<YggdrasilBlackRockWall_Unsafe>();
 							checkTile.HasTile = true;
 						}
 					}
@@ -1862,7 +2005,7 @@ public class KelpCurtainGeneration
 			}
 			List<int> noSolidMazeTile = new List<int>(WaterDeliveryHoleTiles);
 			noSolidMazeTile.Add(ModContent.TileType<CrimsonMoonAlgea>());
-			noSolidMazeTile.Add(ModContent.TileType<CrimsonMoonAlgea_fruit>());
+			noSolidMazeTile.Add(ModContent.TileType<CrimsonMoonAlgea_Fruit>());
 			noSolidMazeTile.Add(ModContent.TileType<JadeLakeBloodVineAlgea>());
 			noSolidMazeTile.Add(ModContent.TileType<JadeLakeRedAlgae>());
 			noSolidMazeTile.Add(ModContent.TileType<AgedOxygenTank>());
@@ -1888,7 +2031,7 @@ public class KelpCurtainGeneration
 						var checkTile = SafeGetTile(pos);
 						if (checkTile.wall == 0 && pos.Y > avg_seeds_Y + GetPerlinPixelG(pos.X, pos.Y) * 30)
 						{
-							checkTile.wall = (ushort)ModContent.WallType<YggdrasilBlackRockWall>();
+							checkTile.wall = (ushort)ModContent.WallType<YggdrasilBlackRockWall_Unsafe>();
 						}
 					}
 				}
@@ -1936,7 +2079,7 @@ public class KelpCurtainGeneration
 							sandTile.HasTile = true;
 							if (y > topSandY + 1)
 							{
-								sandTile.wall = (ushort)ModContent.WallType<DecaySandSoilWall>();
+								sandTile.wall = (ushort)ModContent.WallType<DecaySandSoilWall_Unsafe>();
 							}
 						}
 					}
@@ -1980,7 +2123,7 @@ public class KelpCurtainGeneration
 			{
 				tile.TileType = (ushort)ModContent.TileType<HumicMud>();
 				tile.HasTile = true;
-				PlaceWallAround(pos, (ushort)ModContent.WallType<DarkLakeBottomMudWall>(), true, false);
+				PlaceWallAround(pos, (ushort)ModContent.WallType<DarkLakeBottomMudWall_Unsafe>(), true, false);
 			}
 		}
 		foreach (var pos in tiles)
@@ -2014,7 +2157,7 @@ public class KelpCurtainGeneration
 			Tile tile = SafeGetTile(pos);
 			if (GetPerlinPixelR(pos.X, pos.Y * 4) > 0.2f && tile.WallType == WallID.None)
 			{
-				tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall>();
+				tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall_Unsafe>();
 			}
 		}
 		SmoothTile_List(tiles);
@@ -2034,7 +2177,7 @@ public class KelpCurtainGeneration
 			{
 				tile.TileType = (ushort)ModContent.TileType<HydraMud>();
 				tile.HasTile = true;
-				PlaceWallAround(pos, (ushort)ModContent.WallType<DarkLakeBottomMudWall>(), true, false);
+				PlaceWallAround(pos, (ushort)ModContent.WallType<DarkLakeBottomMudWall_Unsafe>(), true, false);
 			}
 		}
 		MazeUnderLake_ClearChannel(tiles);
@@ -2087,7 +2230,7 @@ public class KelpCurtainGeneration
 			Tile tile = SafeGetTile(pos);
 			if (tile.WallType == WallID.None)
 			{
-				tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall>();
+				tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall_Unsafe>();
 			}
 			if (GenRand.NextBool(12) && !tile.HasTile)
 			{
@@ -2133,7 +2276,7 @@ public class KelpCurtainGeneration
 			{
 				tile.TileType = (ushort)ModContent.TileType<HumicMud>();
 				tile.HasTile = true;
-				PlaceWallAround(pos, (ushort)ModContent.WallType<DarkLakeBottomMudWall>(), true, false);
+				PlaceWallAround(pos, (ushort)ModContent.WallType<DarkLakeBottomMudWall_Unsafe>(), true, false);
 			}
 		}
 		center *= 1f / tiles.Count;
@@ -2256,7 +2399,7 @@ public class KelpCurtainGeneration
 			{
 				tile.TileType = (ushort)ModContent.TileType<DarkLakeBottomMud>();
 				tile.HasTile = true;
-				PlaceWallAround(pos, (ushort)ModContent.WallType<DarkLakeBottomMudWall>(), true, false);
+				PlaceWallAround(pos, (ushort)ModContent.WallType<DarkLakeBottomMudWall_Unsafe>(), true, false);
 			}
 		}
 		MazeUnderLake_ClearChannel(tiles);
@@ -2301,7 +2444,7 @@ public class KelpCurtainGeneration
 				algeeTile.TileType = (ushort)ModContent.TileType<CrimsonMoonAlgea>();
 				if (j == height)
 				{
-					algeeTile.TileType = (ushort)ModContent.TileType<CrimsonMoonAlgea_fruit>();
+					algeeTile.TileType = (ushort)ModContent.TileType<CrimsonMoonAlgea_Fruit>();
 				}
 				algeeTile.HasTile = true;
 			}
@@ -2389,7 +2532,7 @@ public class KelpCurtainGeneration
 			if (GetPerlinPixelR(pos.X * 3, pos.Y * 3) > 0.3f)
 			{
 				var tile = SafeGetTile(pos);
-				tile.WallType = (ushort)ModContent.WallType<DarkLakeBottomMudWall>();
+				tile.WallType = (ushort)ModContent.WallType<DarkLakeBottomMudWall_Unsafe>();
 				if (GenRand.NextBool(5) && !tile.HasTile)
 				{
 					tile.TileType = (ushort)ModContent.TileType<JadeLakeRedAlgae>();
@@ -2513,7 +2656,7 @@ public class KelpCurtainGeneration
 		}
 		if (fail)
 		{
-			Main.NewText("Fail to access target", Color.Red);
+			Main.NewText(Language.GetTextValue("Mods.Everglow.WorldGen.KelpCurtain.WaterDeliveryHoleNotFound"), Color.Red);
 		}
 		return SafeGetTile(i + currentOffsetX, j + currentOffsetY);
 	}
@@ -3018,7 +3161,7 @@ public class KelpCurtainGeneration
 			{
 				break;
 			}
-			checkTile.wall = (ushort)ModContent.WallType<YggdrasilBlackRockWall>();
+			checkTile.wall = (ushort)ModContent.WallType<YggdrasilBlackRockWall_Unsafe>();
 		}
 	}
 
@@ -3125,7 +3268,7 @@ public class KelpCurtainGeneration
 				}
 				if (y > sandLayerTopY + 3)
 				{
-					tile.WallType = (ushort)ModContent.WallType<DecaySandSoilWall>();
+					tile.WallType = (ushort)ModContent.WallType<DecaySandSoilWall_Unsafe>();
 				}
 			}
 		}
@@ -3166,23 +3309,15 @@ public class KelpCurtainGeneration
 	public static void UnderwaterTreasury()
 	{
 		int center_x = (int)(Main.maxTilesX * 0.32f);
-		int center_y = (int)(Main.maxTilesY * 0.895f);
-		for (int dy = 0; dy < 1000; dy++)
-		{
-			var tile = SafeGetTile(center_x, center_y + dy);
-			if (tile.HasTile && tile.TileType == ModContent.TileType<StoneScaleWood>())
-			{
-				center_y += dy - 14;
-				break;
-			}
-		}
+		// 底层房间的外墙恰好止于分界线。
+		int center_y = Layer1To2BoundaryY - TreasuryRoomHalfHeight;
 		UnderwaterTreasury_Bottom_Room_center_Y = center_y;
 		UnderwaterTreasury_GenerateUnderWaterDungeon(center_x, center_y);
 	}
 
 	public static void UnderwaterTreasury_GenerateUnderWaterDungeon(int i, int j)
 	{
-		int cellHeight = 22;
+		int cellHeight = TreasuryRoomHalfHeight;
 		int cellWidth = 34;
 		int cellDistance = 80;
 		int tunnelHeight = 16;
@@ -3300,7 +3435,7 @@ public class KelpCurtainGeneration
 			int checkX = checkXRoom2 + k * 15;
 			int checkY = checkYRoom2 + (k % 2 == 0 ? 3 : 0);
 			Tile lamp = SafeGetTile(checkX, checkY);
-			if ((!lamp.HasTile || lamp.TileType != ModContent.TileType<WaterErodedGreenBrick>()) && lamp.wall == ModContent.WallType<WaterErodedGreenBrickWall_Fixed>())
+			if ((!lamp.HasTile || lamp.TileType != ModContent.TileType<WaterErodedGreenBrick>()) && lamp.wall == ModContent.WallType<WaterErodedGreenBrickWall_Fixed_Unsafe>())
 			{
 				lamp.TileType = (ushort)ModContent.TileType<NoctilucentFluoriteLump>();
 				lamp.HasTile = true;
@@ -3337,7 +3472,7 @@ public class KelpCurtainGeneration
 					tile.HasTile = false;
 					if (boundValue > 1)
 					{
-						tile.WallType = (ushort)ModContent.WallType<WaterErodedGreenBrickWall_Fixed>();
+						tile.WallType = (ushort)ModContent.WallType<WaterErodedGreenBrickWall_Fixed_Unsafe>();
 						tile.liquid = (byte)LiquidID.Water;
 						tile.LiquidAmount = 255;
 					}
@@ -3430,7 +3565,7 @@ public class KelpCurtainGeneration
 						if (distance < halfWidth - (sideThick - 1))
 						{
 							tile.HasTile = false;
-							tile.WallType = (ushort)ModContent.WallType<WaterErodedGreenBrickWall_Fixed>();
+							tile.WallType = (ushort)ModContent.WallType<WaterErodedGreenBrickWall_Fixed_Unsafe>();
 							tile.liquid = (byte)LiquidID.Water;
 							tile.LiquidAmount = 255;
 						}
@@ -3440,7 +3575,7 @@ public class KelpCurtainGeneration
 							tile.TileType = (ushort)ModContent.TileType<WaterErodedGreenBrick>();
 							if (distance < halfWidth)
 							{
-								tile.WallType = (ushort)ModContent.WallType<WaterErodedGreenBrickWall_Fixed>();
+								tile.WallType = (ushort)ModContent.WallType<WaterErodedGreenBrickWall_Fixed_Unsafe>();
 							}
 						}
 					}
@@ -3529,7 +3664,7 @@ public class KelpCurtainGeneration
 		for (int s = 0; s < trailPos.Count; s++)
 		{
 			PlaceSquareAreaOfBlock(trailPos[s], (int)width, ModContent.TileType<WaterErodedGreenBrick>());
-			PlaceSquareAreaOfWall(trailPos[s], (int)width - 1, ModContent.WallType<WaterErodedGreenBrickWall_Fixed>());
+			PlaceSquareAreaOfWall(trailPos[s], (int)width - 1, ModContent.WallType<WaterErodedGreenBrickWall_Fixed_Unsafe>());
 		}
 
 		// Build the inner Tunnel
@@ -3658,17 +3793,17 @@ public class KelpCurtainGeneration
 		if (dirX < 0)
 		{
 			KillRectangleAreaOfTile(trailPos[^1].X - (int)width - overLength, trailPos[^1].Y - (int)centerThick, trailPos[^1].X, trailPos[^1].Y + (int)centerThick);
-			PlaceRectangleAreaOfWall(trailPos[^1].X - (int)width - overLength, trailPos[^1].Y - (int)centerThick, trailPos[^1].X, trailPos[^1].Y + (int)centerThick, ModContent.WallType<WaterErodedGreenBrickWall_Fixed>());
+			PlaceRectangleAreaOfWall(trailPos[^1].X - (int)width - overLength, trailPos[^1].Y - (int)centerThick, trailPos[^1].X, trailPos[^1].Y + (int)centerThick, ModContent.WallType<WaterErodedGreenBrickWall_Fixed_Unsafe>());
 			PlaceRectangleAreaOfLiquid(trailPos[^1].X - (int)width - overLength, trailPos[^1].Y - (int)centerThick, trailPos[^1].X, trailPos[^1].Y + (int)centerThick, LiquidID.Water);
 		}
 		else
 		{
 			KillRectangleAreaOfTile(trailPos[^1].X, trailPos[^1].Y - (int)centerThick, trailPos[^1].X + (int)width + overLength, trailPos[^1].Y + (int)centerThick);
-			PlaceRectangleAreaOfWall(trailPos[^1].X, trailPos[^1].Y - (int)centerThick, trailPos[^1].X + (int)width + overLength, trailPos[^1].Y + (int)centerThick, ModContent.WallType<WaterErodedGreenBrickWall_Fixed>());
+			PlaceRectangleAreaOfWall(trailPos[^1].X, trailPos[^1].Y - (int)centerThick, trailPos[^1].X + (int)width + overLength, trailPos[^1].Y + (int)centerThick, ModContent.WallType<WaterErodedGreenBrickWall_Fixed_Unsafe>());
 			PlaceRectangleAreaOfLiquid(trailPos[^1].X, trailPos[^1].Y - (int)centerThick, trailPos[^1].X + (int)width + overLength, trailPos[^1].Y + (int)centerThick, LiquidID.Water);
 		}
 		KillRectangleAreaOfTile(trailPos[0].X - (int)centerThick, trailPos[0].Y - (int)width, trailPos[0].X + (int)centerThick, trailPos[0].Y);
-		PlaceRectangleAreaOfWall(trailPos[0].X - (int)centerThick, trailPos[0].Y - (int)width, trailPos[0].X + (int)centerThick, trailPos[0].Y, ModContent.WallType<WaterErodedGreenBrickWall_Fixed>());
+		PlaceRectangleAreaOfWall(trailPos[0].X - (int)centerThick, trailPos[0].Y - (int)width, trailPos[0].X + (int)centerThick, trailPos[0].Y, ModContent.WallType<WaterErodedGreenBrickWall_Fixed_Unsafe>());
 		PlaceRectangleAreaOfLiquid(trailPos[0].X - (int)centerThick, trailPos[0].Y - (int)width, trailPos[0].X + (int)centerThick, trailPos[0].Y, LiquidID.Water);
 	}
 
@@ -3712,10 +3847,7 @@ public class KelpCurtainGeneration
 		}
 
 		// Cave of Vampire Mat.
-		int cave_x = (int)(Main.maxTilesX * 0.3435f);
-		int cave_y = (int)(Main.maxTilesY * 0.894f);
-		Point caveCenter = new Point(cave_x, cave_y);
-		VampireMatCaveCenter = caveCenter.ToWorldCoordinates();
+		Point caveCenter = VampireMatCaveTile;
 		List<Point> cave = GetCircleAreaOfTilePosWithRandomNoise(caveCenter, 54, 3);
 		List<Point> cave_bound = GetCircleAreaOfTilePosWithRandomNoise(caveCenter, 60, 3);
 		foreach (var pos in cave_bound)
@@ -3732,13 +3864,13 @@ public class KelpCurtainGeneration
 					}
 					else
 					{
-						tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall>();
+						tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall_Unsafe>();
 					}
 				}
 				else
 				{
 					ChangeTile(tile, ModContent.TileType<YggdrasilBlackRock>(), (int)TileChangeState.Forceful);
-					tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall>();
+					tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall_Unsafe>();
 				}
 			}
 			tile.LiquidType = LiquidID.Water;
@@ -3746,7 +3878,7 @@ public class KelpCurtainGeneration
 		}
 
 		PlaceLineBlock(caveCenter, room_centroid, 12 * 16, ModContent.TileType<YggdrasilBlackRock>(), (int)TileChangeState.SolidBlock);
-		PlaceLineWall(caveCenter, room_centroid, 12 * 16, ModContent.WallType<YggdrasilBlackRockWall>(), (int)TileChangeState.SolidBlock);
+		PlaceLineWall(caveCenter, room_centroid, 12 * 16, ModContent.WallType<YggdrasilBlackRockWall_Unsafe>(), (int)TileChangeState.SolidBlock);
 		PlaceLineBlock(caveCenter, room_centroid, 8 * 16, -1, (int)TileChangeState.SolidBlock);
 
 		// Board Sign
@@ -3800,7 +3932,7 @@ public class KelpCurtainGeneration
 		}
 		PlacePolygonAreaOfBlock(barnaclePolygonRoom, -1, (int)TileChangeState.Forceful);
 		PlacePolygonBoundOfBlock(barnaclePolygonRoom, ModContent.TileType<SharpBarnacleLayer>(), 48, (int)TileChangeState.NoTile);
-		PlacePolygonAreaOfWall(barnaclePolygonRoom, ModContent.WallType<SharpBarnacleWall>(), (int)TileChangeState.Forceful);
+		PlacePolygonAreaOfWall(barnaclePolygonRoom, ModContent.WallType<SharpBarnacleWall_Unsafe>(), (int)TileChangeState.Forceful);
 		List<Point> barnacleRoom = GetPolygonAreaOfTilePos(barnaclePolygonRoom);
 		foreach (var pos in barnacleRoom)
 		{
@@ -3831,7 +3963,7 @@ public class KelpCurtainGeneration
 			checkVel = checkVel * 0.92f + toTarget * 128 * 0.08f;
 		}
 		PlaceCurveBlock(path_to_vampire_cave, 16 * 16, ModContent.TileType<YggdrasilBlackRock>(), (int)TileChangeState.HasTile);
-		PlaceCurveWall(path_to_vampire_cave, 16 * 16, ModContent.WallType<YggdrasilBlackRockWall>(), (int)TileChangeState.HasTile);
+		PlaceCurveWall(path_to_vampire_cave, 16 * 16, ModContent.WallType<YggdrasilBlackRockWall_Unsafe>(), (int)TileChangeState.HasTile);
 		PlaceCurveBlock(path_to_vampire_cave, 12 * 16, -1, (int)TileChangeState.HasTile);
 		PlaceCurveLiquid(path_to_vampire_cave, 16 * 16, LiquidID.Water, (int)TileChangeState.HasTile);
 
@@ -3922,14 +4054,14 @@ public class KelpCurtainGeneration
 				Tile tile = SafeGetTile(x, y);
 				if (MathF.Abs(h) < height * hValue)
 				{
-					tile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+					tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 					tile.HasTile = false;
 				}
 				else
 				{
 					tile.HasTile = true;
 					tile.TileType = (ushort)ModContent.TileType<OldMoss>();
-					tile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+					tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 				}
 			}
 		}
@@ -3969,14 +4101,14 @@ public class KelpCurtainGeneration
 				Tile tile = SafeGetTile(x, y);
 				if (MathF.Abs(h) < height * hValue)
 				{
-					tile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+					tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 					tile.HasTile = false;
 				}
 				else
 				{
 					tile.HasTile = true;
 					tile.TileType = (ushort)ModContent.TileType<OldMoss>();
-					tile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+					tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 				}
 			}
 		}
@@ -4025,13 +4157,13 @@ public class KelpCurtainGeneration
 							if (checkDir.Length() < halfWidth - 1)
 							{
 								tile.HasTile = false;
-								tile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+								tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 							}
 							else
 							{
 								tile.HasTile = true;
 								tile.TileType = (ushort)ModContent.TileType<OldMoss>();
-								tile.WallType = (ushort)ModContent.WallType<OldMossWall>();
+								tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
 							}
 						}
 					}
@@ -4084,35 +4216,12 @@ public class KelpCurtainGeneration
 	/// </summary>
 	public static void BuildBoundOf23Stratum()
 	{
-		int startY = (int)(Main.maxTilesY * 0.75);
-		Vector2 checkPos = new Vector2(Main.maxTilesX - 20, startY);
-		Vector2 checkVel = new Vector2(0, 16);
-		float omega = 0f;
-		bool joint = false;
-		for (int step = 0; step < 264; step++)
+		foreach (var center in Layer2To3Boundary.Value)
 		{
-			if (checkPos.Y <= Main.maxTilesY * 0.91)
+			if (center.Y <= Main.maxTilesY * 0.91)
 			{
-				CircleTile(checkPos, 30, ModContent.TileType<DragonScaleWood>());
-				CircleWall(checkPos, 28, ModContent.WallType<DragonScaleWoodWall>());
-			}
-			KelpCurtainBiome.StratumBoundCurve.Add(checkPos.ToPoint());
-			checkPos += checkVel;
-			checkVel = checkVel.RotatedBy(omega);
-			if (!joint)
-			{
-				omega += 0.00013f;
-				if (omega > 0.02f)
-				{
-					joint = true;
-				}
-			}
-			else
-			{
-				if (omega > -0.018f)
-				{
-					omega -= 0.006f;
-				}
+				CircleTile(center, 30, ModContent.TileType<DragonScaleWood>());
+				CircleWall(center, 28, ModContent.WallType<DragonScaleWoodWall_Unsafe>());
 			}
 		}
 	}
@@ -4167,6 +4276,10 @@ public class KelpCurtainGeneration
 				break;
 		}
 		contents.Add(new Item(setDefaultsToType: potionType, WorldGen.genRand.Next(3, 6)));
+		if (WorldGen.genRand.NextBool(7))
+		{
+			contents.Add(new Item(setDefaultsToType: ItemID.HerbBag, WorldGen.genRand.Next(1, 4)));
+		}
 
 		// yggdrasil Amber
 		if (WorldGen.genRand.NextBool(5))

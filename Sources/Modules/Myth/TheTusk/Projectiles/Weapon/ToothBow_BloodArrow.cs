@@ -10,6 +10,7 @@ public class ToothBow_BloodArrow : ModProjectile
 
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = DamageClass.Ranged;
 		Projectile.width = 20;
 		Projectile.height = 20;
 		Projectile.netImportant = true;
@@ -105,7 +106,7 @@ public class ToothBow_BloodArrow : ModProjectile
 	{
 		if (Power > 1f)
 		{
-			Texture2D texGlow = ModAsset.ToothBow_BloodArrow_glow.Value;
+			Texture2D texGlow = ModAsset.ToothBow_BloodArrow_Glow.Value;
 			float value = Power / 40f;
 			Color c0 = new Color(value, value, value, 0);
 			Main.spriteBatch.Draw(texGlow, Projectile.Center - Main.screenPosition, null, c0, Projectile.rotation, texGlow.Size() * 0.5f, Projectile.scale, SpriteEffects.None, 0);
@@ -159,7 +160,6 @@ public class ToothBow_BloodArrow : ModProjectile
 		{
 			Projectile.friendly = false;
 		}
-		base.OnHitNPC(target, hit, damageDone);
 	}
 
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
@@ -171,11 +171,10 @@ public class ToothBow_BloodArrow : ModProjectile
 	{
 		for (int i = 0; i < 7; i++)
 		{
-			Gore gore = Gore.NewGoreDirect(null, Projectile.Center + new Vector2(i * 20 - 70, 0).RotatedBy(Projectile.rotation), Projectile.velocity, ModContent.Find<ModGore>("Everglow/ToothBow_BloodArrow_gore" + i).Type, 1f);
+			Gore gore = Gore.NewGoreDirect(null, Projectile.Center + new Vector2(i * 20 - 70, 0).RotatedBy(Projectile.rotation), Projectile.velocity, ModContent.Find<ModGore>("Everglow/ToothBow_BloodArrow_Gore" + i).Type, 1f);
 			gore.position = Projectile.Center + new Vector2(i * 20 - 70, 0).RotatedBy(Projectile.rotation) - new Vector2(gore.Width, gore.Height) / 2f;
 			gore.velocity = Projectile.velocity;
 			gore.rotation = Projectile.rotation;
 		}
-		base.OnKill(timeLeft);
 	}
 }

@@ -46,7 +46,7 @@ public abstract class WhipItem : ModItem
 		Item.useStyle = ItemUseStyleID.Swing;
 		Item.UseSound = SoundID.Item152;
 		Item.noMelee = true;
-		Item.DamageType = DamageClass.Summon;
+		Item.DamageType = DamageClass.SummonMeleeSpeed;
 		Item.noUseGraphic = true;
 		Item.damage = dmg;
 		Item.knockBack = kb;

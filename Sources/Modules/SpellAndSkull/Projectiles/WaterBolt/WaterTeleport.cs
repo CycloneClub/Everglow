@@ -126,9 +126,9 @@ public class WaterTeleport : ModProjectile, IWarpProjectile
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Projectile.hide = false;
-		DrawMagicArray(Commons.ModAsset.Trail_5_black.Value, new Color(1f, 1f, 1f, 1f));
+		DrawMagicArray(Commons.ModAsset.Trail_5_Black.Value, new Color(1f, 1f, 1f, 1f));
 
-		// DrawMagicArray(Commons.ModAsset.Trail_5_black.Value, new Color(1f, 1f, 1f, 1f));
+		// DrawMagicArray(Commons.ModAsset.Trail_5_Black.Value, new Color(1f, 1f, 1f, 1f));
 		DrawMagicArray(Commons.ModAsset.Trail_5.Value, new Color(0, 0.45f, 1f, 0));
 		Main.spriteBatch.Draw(ModAsset.WaterTeleport.Value, Projectile.Center - Main.screenPosition, null, new Color(0, 30, 255, 0), 0, new Vector2(34), timer / 30f, SpriteEffects.None, 0);
 		if ((Main.MouseWorld - Projectile.Center).Length() < 30)
@@ -204,6 +204,5 @@ public class WaterTeleport : ModProjectile, IWarpProjectile
 			Main.dust[dust1].alpha = (int)(Main.dust[dust1].scale * 50 / k0);
 			Main.dust[dust1].rotation = Main.rand.NextFloat(0, 6.283f);
 		}
-		base.OnKill(timeLeft);
 	}
 }

@@ -18,9 +18,9 @@ public class BloodySwamp : ModItem
 		Item.height = 48;
 
 		Item.DamageType = DamageClass.Magic;
-		Item.damage = 24;
+		Item.damage = 36;
 		Item.knockBack = 0.5f;
-		Item.mana = 7;
+		Item.mana = 6;
 
 		Item.useStyle = ItemUseStyleID.Shoot;
 		Item.UseSound = SoundID.Item20;
@@ -30,13 +30,11 @@ public class BloodySwamp : ModItem
 		Item.rare = ItemRarityID.Green;
 		Item.value = 14400;
 
-		Item.shoot = ModContent.ProjectileType<BloodySwamp_shoot>();
+		Item.shoot = ModContent.ProjectileType<BloodySwamp_Shoot>();
 		Item.shootSpeed = 8;
 	}
 
 	public override bool AltFunctionUse(Player player) => true;
-
-	public override bool? UseItem(Player player) => base.UseItem(player);
 
 	public override bool CanUseItem(Player player)
 	{
@@ -46,7 +44,7 @@ public class BloodySwamp : ModItem
 		}
 		else
 		{
-			Item.mana = 7;
+			Item.mana = 6;
 		}
 		return base.CanUseItem(player);
 	}
@@ -59,7 +57,7 @@ public class BloodySwamp : ModItem
 		}
 		else
 		{
-			Projectile.NewProjectile(source, position + velocity * 6, velocity * 2f, ModContent.ProjectileType<BloodySwamp_shoot_area>(), damage, knockback, player.whoAmI);
+			Projectile.NewProjectile(source, position + velocity * 6, velocity * 2f, ModContent.ProjectileType<BloodySwamp_Shoot_Area>(), damage, knockback, player.whoAmI);
 		}
 		return false;
 	}

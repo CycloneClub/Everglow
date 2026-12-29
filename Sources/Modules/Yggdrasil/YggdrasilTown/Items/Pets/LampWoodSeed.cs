@@ -10,8 +10,8 @@ public class LampWoodSeed : ModItem
 	public override void SetDefaults()
 	{
 		Item.CloneDefaults(ItemID.WispinaBottle);
-		Item.width = 28;
-		Item.height = 50;
+		Item.width = 22;
+		Item.height = 42;
 
 		Item.UseSound = SoundID.Item83;
 		Item.shoot = ModContent.ProjectileType<LampWoodSeedProj>();

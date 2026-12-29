@@ -14,11 +14,6 @@ public class ChainCable : CableTile
 		MaxWireStyle = 1;
 	}
 
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		return base.PreDraw(i, j, spriteBatch);
-	}
-
 	public override void DrawCable(Rope rope, Point pos, SpriteBatch spriteBatch, TileDrawing tileDrawing, Color color = default)
 	{
 		// 回声涂料

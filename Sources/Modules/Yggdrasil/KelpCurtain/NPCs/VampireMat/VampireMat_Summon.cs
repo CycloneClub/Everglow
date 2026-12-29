@@ -14,7 +14,6 @@ public class VampireMat_Summon : ModPlayer
 		{
 			VampireMatSummonCD--;
 		}
-		base.PostUpdate();
 	}
 
 	public override void OnHurt(Player.HurtInfo info)
@@ -41,6 +40,5 @@ public class VampireMat_Summon : ModPlayer
 				}
 			}
 		}
-		base.OnHurt(info);
 	}
 }

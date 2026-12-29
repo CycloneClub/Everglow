@@ -4,12 +4,6 @@ public class WindMoveSeed : ModItem
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.Materials;
 
-	public override void SetStaticDefaults()
-	{
-		// DisplayName.SetDefault("Aeolus' Seed");
-		// DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "风动之种");
-	}
-
 	public override void SetDefaults()
 	{
 		Item.width = 22;
@@ -17,6 +11,6 @@ public class WindMoveSeed : ModItem
 		Item.value = 150;
 		Item.rare = ItemRarityID.White;
 		Item.material = true;
-		Item.maxStack = 999;
+		Item.maxStack = Item.CommonMaxStack;
 	}
 }

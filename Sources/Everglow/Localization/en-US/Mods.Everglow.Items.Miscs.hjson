@@ -1,75 +1,5 @@
-ArcticshellfishWarship: {
-	DisplayName: Arcticshellfish Warship
-	Tooltip: ""
-}
-
-B_52: {
-	DisplayName: B_52
-	Tooltip: ""
-}
-
-BakedMussel: {
-	DisplayName: Baked Mussel
-	Tooltip: ""
-}
-
-BakedOyster: {
-	DisplayName: Baked Oyster
-	Tooltip: ""
-}
-
-BlueHawaii: {
-	DisplayName: Blue Hawaii
-	Tooltip: ""
-}
-
-BoiledBullfrog: {
-	DisplayName: Boiled Bullfrog
-	Tooltip: ""
-}
-
-CantaloupeJelly: {
-	DisplayName: Cantaloupe Jelly
-	Tooltip: ""
-}
-
-CaramelPudding: {
-	DisplayName: Caramel Pudding
-	Tooltip: ""
-}
-
-CrabseedWarship: {
-	DisplayName: Crabseed Warship
-	Tooltip: ""
-}
-
 DessertBag_Snow: {
-	DisplayName: Dessert Bag_ Snow
-	Tooltip: ""
-}
-
-DreamYearning: {
-	DisplayName: Dream Yearning
-	Tooltip: ""
-}
-
-DryMartini: {
-	DisplayName: Dry Martini
-	Tooltip: ""
-}
-
-Durian: {
-	DisplayName: Durian
-	Tooltip: ""
-}
-
-EggTart: {
-	DisplayName: Egg Tart
-	Tooltip: ""
-}
-
-ElectroProbe: {
-	DisplayName: Electro Probe
+	DisplayName: Snowy Dessert Bag
 	Tooltip: ""
 }
 
@@ -193,93 +123,8 @@ GoodNeighborCoin: {
 	Tooltip: ""
 }
 
-GreenStorm: {
-	DisplayName: Green Storm
-	Tooltip: ""
-}
-
 JellyBallFat: {
 	DisplayName: Jelly Ball Fat
-	Tooltip: ""
-}
-
-KiwiFruit: {
-	DisplayName: Kiwi Fruit
-	Tooltip: ""
-}
-
-KiwiIceCream: {
-	DisplayName: Kiwi Ice Cream
-	Tooltip: ""
-}
-
-KiwiJuice: {
-	DisplayName: Kiwi Juice
-	Tooltip: ""
-}
-
-LonelyJellyfish: {
-	DisplayName: Lonely Jellyfish
-	Tooltip: ""
-}
-
-Mangosteen: {
-	DisplayName: Mangosteen
-	Tooltip: ""
-}
-
-MapoTofu: {
-	DisplayName: Mapo Tofu
-	Tooltip: ""
-}
-
-OrangeIcecream: {
-	DisplayName: Orange Icecream
-	Tooltip: ""
-}
-
-OrangeJuice: {
-	DisplayName: Orange Juice
-	Tooltip: ""
-}
-
-PiercoldWind: {
-	DisplayName: Piercold Wind
-	Tooltip: ""
-}
-
-PurpleHooter: {
-	DisplayName: Purple Hooter
-	Tooltip: ""
-}
-
-QuinceMarry: {
-	DisplayName: Quince Marry
-	Tooltip: ""
-}
-
-RedWine: {
-	DisplayName: Red Wine
-	Tooltip: ""
-}
-
-SalmonInPepper: {
-	DisplayName: Salmon In Pepper
-	Tooltip: ""
-}
-
-SalmonWarship: {
-	DisplayName: Salmon Warship
-	Tooltip: ""
-}
-
-SeafoodPizza: {
-	DisplayName: Seafood Pizza
-	Tooltip: ""
-}
-
-SkeletonSight: {
-	DisplayName: Skeleton Sight
 	Tooltip: ""
 }
 
@@ -288,73 +133,13 @@ StarSeed: {
 	Tooltip: ""
 }
 
-StinkyTofu: {
-	DisplayName: Stinky Tofu
-	Tooltip: ""
-}
-
-Strawberry: {
-	DisplayName: Strawberry
-	Tooltip: ""
-}
-
-StrawberryIcecream: {
-	DisplayName: Strawberry Icecream
-	Tooltip: ""
-}
-
 StrongCorticalMembrane: {
 	DisplayName: Strong Cortical Membrane
 	Tooltip: ""
 }
 
-Sunrise: {
-	DisplayName: Sunrise
-	Tooltip: ""
-}
-
-SweetshrimpSushi: {
-	DisplayName: Sweetshrimp Sushi
-	Tooltip: ""
-}
-
-TamakoSushi: {
-	DisplayName: Tamako Sushi
-	Tooltip: ""
-}
-
-TestSkeletonOwl: {
-	DisplayName: Test Skeleton Owl
-	Tooltip: ""
-}
-
-Tricolour: {
-	DisplayName: Tricolour
-	Tooltip: ""
-}
-
-WakameWarship: {
-	DisplayName: Wakame Warship
-	Tooltip: ""
-}
-
-Watermelon: {
-	DisplayName: Watermelon
-	Tooltip: ""
-}
-
-WaterMelonJuice: {
-	DisplayName: Water Melon Juice
-	Tooltip: ""
-}
-
-WatermelonPlate: {
-	DisplayName: Watermelon Plate
-	Tooltip: ""
-}
-
-XiaoLongBao: {
-	DisplayName: Xiao Long Bao
+TwilightCastleKey: {
+	DisplayName: Twilight Castle Key
 	Tooltip: ""
 }
 
@@ -368,7 +153,7 @@ YggdrasilTownAccessCard: {
 	Tooltip: ""
 }
 
-YuxiangEggplant: {
-	DisplayName: Yuxiang Eggplant
-	Tooltip: ""
+HermCommuterCard: {
+	DisplayName: "Herm's Commuter Card"
+	Tooltip: "Consumed when delivered to the guild"
 }

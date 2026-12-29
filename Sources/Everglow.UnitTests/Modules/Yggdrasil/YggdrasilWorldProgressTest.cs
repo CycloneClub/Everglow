@@ -1,21 +1,23 @@
 using System.Reflection;
 using Everglow.Yggdrasil;
 using Everglow.Yggdrasil.Netcode;
-using Everglow.Yggdrasil.YggdrasilTown.Quests;
+using Everglow.Yggdrasil.YggdrasilTown.Quests.Request;
 using Terraria.ModLoader.IO;
 using Everglow.Yggdrasil.YggdrasilTown.NPCs.SquamousShell;
 using SubworldLibrary;
 using Terraria;
 using Terraria.ID;
 using Microsoft.Xna.Framework;
-using Everglow.Yggdrasil.KelpCurtain;
 using Everglow.Yggdrasil.YggdrasilTown.NPCs.KingJellyBall;
+using Everglow.Commons.Mechanics.Quest.WorldSide;
+using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
+using Terraria.ModLoader;
 
 namespace Everglow.UnitTests.Modules.Yggdrasil;
 
 [TestClass]
 [DoNotParallelize]
-public class YggdrasilWorldProgressTest
+public partial class YggdrasilWorldProgressTest
 {
 	private static readonly FieldInfo CurrentWorld = typeof(SubworldSystem).GetField("current", BindingFlags.Static | BindingFlags.NonPublic)!;
 	private static readonly FieldInfo CopiedData = typeof(SubworldSystem).GetField("copiedData", BindingFlags.Static | BindingFlags.NonPublic)!;
@@ -26,6 +28,10 @@ public class YggdrasilWorldProgressTest
 	private bool oldDowned;
 	private bool oldKing;
 	private bool oldKelp;
+	private int oldWidth;
+	private int oldHeight;
+	private double oldSurface;
+	private double oldRockLayer;
 	private bool registeredBoolSerializer;
 	private readonly YggdrasilWorldSystem system = new();
 
@@ -47,6 +53,10 @@ public class YggdrasilWorldProgressTest
 		oldDowned = YggdrasilWorldSystem.DownedSquamousShell;
 		oldKing = YggdrasilWorldSystem.DownedKingJellyBall;
 		oldKelp = YggdrasilWorldSystem.EnteredKelpCurtain;
+		oldWidth = Main.maxTilesX;
+		oldHeight = Main.maxTilesY;
+		oldSurface = Main.worldSurface;
+		oldRockLayer = Main.rockLayer;
 		Main.netMode = NetmodeID.SinglePlayer;
 		Main.dedServ = true;
 		CurrentWorld.SetValue(null, new YggdrasilWorld());
@@ -69,6 +79,10 @@ public class YggdrasilWorldProgressTest
 		CopiedData.SetValue(null, oldCopiedData);
 		Main.netMode = oldMode;
 		Main.dedServ = oldDedServ;
+		Main.maxTilesX = oldWidth;
+		Main.maxTilesY = oldHeight;
+		Main.worldSurface = oldSurface;
+		Main.rockLayer = oldRockLayer;
 		CurrentWorld.SetValue(null, oldWorld);
 	}
 
@@ -85,7 +99,7 @@ public class YggdrasilWorldProgressTest
 	{
 		new SquamousShell().OnKill();
 		Assert.IsTrue(YggdrasilWorldSystem.DownedSquamousShell);
-		Assert.IsTrue(new DefendTownQuest().CanOffer(null!));
+		Assert.IsTrue(new Warden_Quest1().CanUnlock());
 	}
 
 	[TestMethod]
@@ -167,7 +181,31 @@ public class YggdrasilWorldProgressTest
 		Main.netMode = NetmodeID.SinglePlayer;
 		new KingJellyBall().OnKill();
 		Assert.IsTrue(YggdrasilWorldSystem.DownedKingJellyBall);
-		Assert.IsTrue(new SelfRelianceQuest().CanOffer(null!));
+		var instance = typeof(ContentInstance<WorldQuestSystem>).GetProperty("Instance")!;
+		var oldQuestSystem = instance.GetValue(null);
+		try
+		{
+			var questSystem = new WorldQuestSystem();
+			var manager = new WorldQuestManager();
+			var prerequisite = new Restauranteur_Quest1();
+			typeof(WorldQuestManager).GetField("_quests", BindingFlags.Instance | BindingFlags.NonPublic)!
+				.SetValue(manager, new List<WorldQuestBase> { prerequisite });
+			typeof(WorldQuestSystem).GetProperty(nameof(WorldQuestSystem.Manager))!.SetValue(questSystem, manager);
+			instance.SetValue(null, questSystem);
+			var cookingQuest = new Restauranteur_Quest2();
+			Assert.IsFalse(cookingQuest.CanUnlock(), "A boss defeat alone does not replace the ingredient quest.");
+			typeof(WorldQuestBase).GetProperty(nameof(WorldQuestBase.State))!
+				.SetValue(prerequisite, WorldQuestState.Completed);
+			Assert.IsTrue(cookingQuest.CanUnlock());
+			YggdrasilWorldSystem.DownedKingJellyBall = false;
+			Assert.IsFalse(cookingQuest.CanUnlock(), "The prerequisite alone does not replace a boss defeat.");
+			YggdrasilWorldSystem.DownedSquamousShell = true;
+			Assert.IsTrue(cookingQuest.CanUnlock(), "Either town boss satisfies the combat milestone.");
+		}
+		finally
+		{
+			instance.SetValue(null, oldQuestSystem);
+		}
 	}
 
 	[TestMethod]
@@ -216,7 +254,6 @@ public class YggdrasilWorldProgressTest
 	{
 		var oldPlayers = Main.player;
 		int oldMaxTilesY = Main.maxTilesY;
-		var oldBounds = KelpCurtainBiome.StratumBoundCurve;
 		var oldCamera = Main.screenPosition;
 		float oldTimer = YggdrasilWorld.YggdrasilTimer;
 		bool oldBloodMoon = Main.bloodMoon;
@@ -226,9 +263,8 @@ public class YggdrasilWorldProgressTest
 			Main.player = Enumerable.Range(0, Main.maxPlayers + 1).Select(_ => new Player()).ToArray();
 			Main.player[0].active = true;
 			Main.maxTilesY = 21000;
-			KelpCurtainBiome.StratumBoundCurve = [];
 			Main.screenPosition = Vector2.Zero;
-			Main.player[0].Center = new Vector2(1000, 21000 * 0.8f * 16);
+			Main.player[0].Center = new Vector2(1300 * 16, 18500 * 16);
 			Main.netMode = NetmodeID.MultiplayerClient;
 			system.PostUpdateEverything();
 			Assert.IsFalse(YggdrasilWorldSystem.EnteredKelpCurtain);
@@ -247,7 +283,6 @@ public class YggdrasilWorldProgressTest
 		{
 			Main.player = oldPlayers;
 			Main.maxTilesY = oldMaxTilesY;
-			KelpCurtainBiome.StratumBoundCurve = oldBounds;
 			Main.screenPosition = oldCamera;
 			YggdrasilWorld.YggdrasilTimer = oldTimer;
 			Main.bloodMoon = oldBloodMoon;

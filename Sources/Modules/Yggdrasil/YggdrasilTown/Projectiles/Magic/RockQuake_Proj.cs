@@ -1,11 +1,10 @@
 using System.Net;
 using Everglow.Commons.DataStructures;
 using Everglow.Yggdrasil.YggdrasilTown.VFXs;
-using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Magic;
 
-public class RockQuake_Proj : ModProjectile, IWarpProjectile_warpStyle2
+public class RockQuake_Proj : ModProjectile, IWarpProjectile_WarpStyle2
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MagicProjectiles;
 
@@ -28,10 +27,6 @@ public class RockQuake_Proj : ModProjectile, IWarpProjectile_warpStyle2
 		ProjectileID.Sets.DrawScreenCheckFluff[Type] = 1800000;
 	}
 
-	public override void OnSpawn(IEntitySource source)
-	{
-	}
-
 	public Vector2 StartHit = default;
 	public Vector2 EndHit = default;
 	public Vector2 EndPos = default;
@@ -39,7 +34,6 @@ public class RockQuake_Proj : ModProjectile, IWarpProjectile_warpStyle2
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCsAndTiles.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public override void AI()
@@ -158,7 +152,7 @@ public class RockQuake_Proj : ModProjectile, IWarpProjectile_warpStyle2
 		{
 			totalFade = Projectile.timeLeft / 30f;
 		}
-		float timeValue = (float)Main.time * 0.01f;
+		float timeValue = (float)Main.timeForVisualEffects * 0.01f;
 		var drawColor = new Color(0.4f, 0.3f, 0.3f, 0) * totalFade;
 		int penetradeTileState = 0;
 		for (int i = 0; i < 1000; i++)
@@ -210,7 +204,7 @@ public class RockQuake_Proj : ModProjectile, IWarpProjectile_warpStyle2
 		Vector2 checkPos = Projectile.Center;
 		var vel = Vector2.Normalize(Projectile.velocity);
 		Vector2 width = vel.RotatedBy(MathHelper.PiOver2) * 30;
-		float timeValue = (float)Main.time * 0.03f;
+		float timeValue = (float)Main.timeForVisualEffects * 0.03f;
 		float totalFade = 1f;
 		if (Projectile.timeLeft < 30f)
 		{

@@ -5,11 +5,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Items.Weapons;
 
 public class ResistanceWireBayonet : StabbingSwordItem
 {
-	// TODO:翻译
-	// 持续通过电流充能，并且逐渐红热，过程中伤害逐渐提高到160%。但是击中敌人损耗能量。
-	// 对敌人造成点燃，对同一个目标初次造成220%伤害。
-	// 对于开放性伤口，烧红的铁棍可以充当应急抗生素
-
 	/// <summary>
 	/// 0-100, increse automatically.
 	/// </summary>
@@ -21,10 +16,10 @@ public class ResistanceWireBayonet : StabbingSwordItem
 		Item.knockBack = 1.5f;
 		Item.rare = ItemRarityID.Green;
 		Item.value = Item.sellPrice(0, 2, 0, 0);
-		Item.shoot = ModContent.ProjectileType<ResistanceWireBayonet_proj>();
+		Item.shoot = ModContent.ProjectileType<ResistanceWireBayonet_Proj>();
 		PowerfulStabDamageFlat = 2f;
 		PowerfulStabCDMax = 42;
-		PowerfulStabProj = ModContent.ProjectileType<ResistanceWireBayonet_proj_stab>();
+		PowerfulStabProj = ModContent.ProjectileType<ResistanceWireBayonet_Proj_Stab>();
 		base.SetDefaults();
 	}
 
@@ -54,8 +49,6 @@ public class ResistanceWireBayonet : StabbingSwordItem
 		return true;
 	}
 
-	public override void Update(ref float gravity, ref float maxFallSpeed) => base.Update(ref gravity, ref maxFallSpeed);
-
 	public override void UpdateInventory(Player player)
 	{
 		if (Power < 100)
@@ -69,20 +62,15 @@ public class ResistanceWireBayonet : StabbingSwordItem
 		base.UpdateInventory(player);
 	}
 
-	public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
-	{
-		return base.PreDrawInWorld(spriteBatch, lightColor, alphaColor, ref rotation, ref scale, whoAmI);
-	}
-
 	public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
 	{
 		if (Power >= 100)
 		{
 			return true;
 		}
-		Texture2D coldItem = ModAsset.ResistanceWireBayonet_cold.Value;
+		Texture2D coldItem = ModAsset.ResistanceWireBayonet_Cold.Value;
 		spriteBatch.Draw(coldItem, position, frame, drawColor, 0, origin, scale, SpriteEffects.None, 0);
-		Texture2D glow = ModAsset.ResistanceWireBayonet_glow.Value;
+		Texture2D glow = ModAsset.ResistanceWireBayonet_Glow.Value;
 		float value = Power / 100f;
 		Color glowColor = new Color(value, value, value, 0);
 		spriteBatch.Draw(glow, position, frame, glowColor, 0, origin, scale, SpriteEffects.None, 0);

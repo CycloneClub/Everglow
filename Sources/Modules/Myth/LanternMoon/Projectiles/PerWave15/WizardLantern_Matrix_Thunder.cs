@@ -1,5 +1,6 @@
 using Everglow.Commons.DataStructures;
 using Everglow.Myth.LanternMoon.NPCs;
+using Terraria.Audio;
 
 namespace Everglow.Myth.LanternMoon.Projectiles.PerWave15;
 
@@ -112,6 +113,11 @@ public class WizardLantern_Matrix_Thunder : ModProjectile
 			Projectile.Center = OwnerNPC.Center;
 			if (Timer is 10 or 20)
 			{
+				if (Timer == 10)
+				{
+					SoundEngine.PlaySound(SoundID.DD2_LightningAuraZap with { MaxInstances = 1 }, Projectile.Center);
+				}
+
 				for (int i = 0; i < 4; i++)
 				{
 					float addRot = MathHelper.PiOver4;
@@ -146,7 +152,6 @@ public class WizardLantern_Matrix_Thunder : ModProjectile
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCs.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public override bool PreDraw(ref Color lightColor)
@@ -248,7 +253,7 @@ public class WizardLantern_Matrix_Thunder : ModProjectile
 		}
 		Main.spriteBatch.End();
 		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-		Effect effect1 = ModAsset.CylindricalLantern_explosion_lightningbolt.Value;
+		Effect effect1 = ModAsset.CylindricalLantern_Explosion_Lightningbolt.Value;
 		effect1.Parameters["uTransform"].SetValue(model * projection);
 		effect1.CurrentTechnique.Passes[0].Apply();
 		if (bars_bolt.Count > 0)

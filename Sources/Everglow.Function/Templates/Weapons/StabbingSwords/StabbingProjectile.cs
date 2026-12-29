@@ -136,7 +136,8 @@ public abstract class StabbingProjectile : ModProjectile, IWarpProjectile
 	public override void AI()
 	{
 		UpdateTimer++;
-		Projectile.extraUpdates = (int)(NormalExtraUpdates * Owner.meleeSpeed);
+		float meleeSpeed = Owner.GetTotalAttackSpeed(DamageClass.Melee);
+		Projectile.extraUpdates = Math.Max(1, (int)(NormalExtraUpdates * meleeSpeed));
 		int animation = 9;
 		float rotationRange = Main.rand.NextFloatDirection() * (MathF.PI * 2f) * 0.05f;
 		Projectile.ai[0] += 1f / 20f;
@@ -150,7 +151,7 @@ public abstract class StabbingProjectile : ModProjectile, IWarpProjectile
 		{
 			Projectile.soundDelay = SoundTimer * (1 + NormalExtraUpdates);
 			SoundStyle ss = SoundID.Item1;
-			SoundEngine.PlaySound(ss.WithPitchOffset(Owner.meleeSpeed - 1), Projectile.Center);
+			SoundEngine.PlaySound(ss.WithPitchOffset(meleeSpeed - 1), Projectile.Center);
 		}
 		if (Main.myPlayer == Projectile.owner)
 		{
@@ -503,7 +504,7 @@ public abstract class StabbingProjectile : ModProjectile, IWarpProjectile
 
 	public virtual void DrawDarkAttackEffect(Color lightColor)
 	{
-		Texture2D shadow = ModAsset.Star2_black.Value;
+		Texture2D shadow = ModAsset.Star2_Black.Value;
 		Texture2D light = ModAsset.StabbingProjectile.Value;
 		Vector2 drawOrigin = light.Size() / 2f;
 		Vector2 drawShadowOrigin = shadow.Size() / 2f;
@@ -528,7 +529,7 @@ public abstract class StabbingProjectile : ModProjectile, IWarpProjectile
 
 	public virtual void DrawLightAttackEffect(Color lightColor)
 	{
-		Texture2D shadow = ModAsset.Star2_black.Value;
+		Texture2D shadow = ModAsset.Star2_Black.Value;
 		Texture2D light = ModAsset.StabbingProjectile.Value;
 		Vector2 drawOrigin = light.Size() / 2f;
 		Vector2 drawShadowOrigin = shadow.Size() / 2f;
@@ -553,7 +554,7 @@ public abstract class StabbingProjectile : ModProjectile, IWarpProjectile
 
 	public void DrawWarp(VFXBatch sb)
 	{
-		float time = (float)(Main.time * 0.03);
+		float time = (float)(Main.timeForVisualEffects * 0.03);
 		if (OldColorFactor > 0)
 		{
 			for (int f = MaxDarkAttackUnitCount - 1; f > -1; f--)

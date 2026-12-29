@@ -64,7 +64,8 @@ internal class BoneFeatherMagicArray : VisualProjectile
 		Projectile.Center = Projectile.Center * 0.7f + (player.Center + new Vector2(-player.direction * 22, -12 * player.gravDir * (float)(0.2 + Math.Sin(Main.timeForVisualEffects / 18d) / 2d))) * 0.3f;
 		Projectile.spriteDirection = player.direction;
 		Projectile.velocity *= 0;
-		if (player.HeldItem.type == ModContent.ItemType<Misc.Items.Weapons.BoneFeatherMagic>() && player.active && !player.dead)
+		bool holdingBook = player.HeldItem.type == ModContent.ItemType<Misc.Items.Weapons.BoneFeatherMagic>() && player.active && !player.dead;
+		if (holdingBook)
 		{
 			Projectile.timeLeft = player.itemTime + 60;
 			if (player.itemTime > 0)
@@ -132,7 +133,7 @@ internal class BoneFeatherMagicArray : VisualProjectile
 			WingPower = 210;
 		}
 		OldControlUp = player.controlUp && player.velocity.Y != 0;
-		if (Main.mouseRight && Main.mouseRightRelease)
+		if (holdingBook && Projectile.owner == Main.myPlayer && Main.mouseRight && Main.mouseRightRelease)
 		{
 			if (WingPower < 21)
 			{
@@ -141,7 +142,7 @@ internal class BoneFeatherMagicArray : VisualProjectile
 			WingPower -= 21;
 			Vector2 pos = Projectile.Center + new Vector2(Main.rand.NextFloat(-600, 600), -1600);
 			Vector2 vel = Vector2.Normalize(Main.MouseWorld - pos) * 60;
-			Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), pos, vel, ModContent.ProjectileType<GiantBoneFeather>(), player.HeldItem.damage * 5, 10, Projectile.owner);
+			Projectile.NewProjectileDirect(player.GetSource_ItemUse(player.HeldItem), pos, vel, ModContent.ProjectileType<GiantBoneFeather>(), player.GetWeaponDamage(player.HeldItem) * 5, player.GetWeaponKnockback(player.HeldItem, 10f), Projectile.owner);
 			timer = 30;
 		}
 	}
@@ -168,8 +169,8 @@ internal class BoneFeatherMagicArray : VisualProjectile
 				pocession += 0.9f;
 			}
 			Vector2 normalizedRadious = radius / 40f * MathF.Sin(x / 40f * MathF.PI) * width;
-			bars.Add(new Vertex2D(Projectile.Center + radius + normalizedRadious, new Color(x / 40f, 0.1f, pocession, 0.6f), new Vector3(0, x / 15f - (float)Main.time * 0.004f, 0)));
-			bars.Add(new Vertex2D(Projectile.Center + radius, new Color(x / 40f, 0.9f, pocession, 0.6f), new Vector3(0.8f, x / 15f - (float)Main.time * 0.004f, 0)));
+			bars.Add(new Vertex2D(Projectile.Center + radius + normalizedRadious, new Color(x / 40f, 0.1f, pocession, 0.6f), new Vector3(0, x / 15f - (float)Main.timeForVisualEffects * 0.004f, 0)));
+			bars.Add(new Vertex2D(Projectile.Center + radius, new Color(x / 40f, 0.9f, pocession, 0.6f), new Vector3(0.8f, x / 15f - (float)Main.timeForVisualEffects * 0.004f, 0)));
 		}
 		Ins.Batch.Draw(bars, PrimitiveType.TriangleStrip);
 	}

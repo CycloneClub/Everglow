@@ -1,0 +1,52 @@
+[h1]Everglow (Preview)[/h1]
+
+[h3]About Everglow[/h3]
+
+Everglow is a large content mod by Dream Chaser Group that brings new adventures to Terraria.
+From your first day to the adventures that follow the Moon Lord, you'll find new weapons, equipment, bosses, biomes and mechanics in Terraria and beyond.
+The module system lets you choose which parts of the mod to load and tailor the game to your playstyle.
+
+[b]Yggdrasil[/b] is a new world with its own progression alongside Terraria's main quest. The preview includes the first layer, Yggdrasil Town. Completing it is equivalent to defeating the Wall of Flesh in the base game. More layers are planned.
+Eternal Resolve and MythMod will each become a separate module in Everglow. We may also collaborate with other mods in the future.
+[b]The Food module[/b] adds an Overcooked-style minigame and a variety of foods.
+You can explore the other modules in game.
+
+[b]Please note[/b]
+We recommend starting a new world for the best experience. This version does not support multiplayer. We expect to roll out multiplayer support gradually over the first six months after the full release.
+
+[b]Links[/b]
+[list]
+[*][url=https://everglowmod.com]Official website[/url]
+[*][url=https://github.com/CycloneClub/Everglow]GitHub repository[/url]
+[*][url=https://terrariamods.wiki.gg/wiki/Everglow]Wiki[/url]
+[/list]
+
+[h3]Credits (in no particular order)[/h3]
+
+[b]Programming[/b]
+Omnielement, Ye_you, Mr. Skirt, Cyril, ju_zhang, JDSALing, yiyang233, Plantare, Silver Moon, Felixyang, Uin, Colin Weiss, Setnour6, Lacewing, Drawn_Lemon, 古祠
+[b]Art[/b]
+slime1024, Omnielement, 红茶, Doggo-go!!, Felixyang, Nomis, Domesticfoxcy, Setnour6, 迷途のこいし, 吞某, Redusty, 锈铁, Drawn_Lemon
+[b]Music[/b]
+東の明るさ, Dirty Octopus, Setnour6, SquidSine, als2336
+[b]Sound Effects[/b]
+Setnour6, Omnielement
+[b]Building[/b]
+青枫
+[b]Writing[/b]
+Lacewing
+[b]Localization[/b]
+Lacewing, NooN iS oN, Zero Project, Drawn_Lemon
+[b]Publicity & Moderation[/b]
+绮逾依, Colin Weiss, Lacewing, 夜鸽, Redusty, Dirty Octopus, 笙箫, Setnour6, Windbecalm
+
+[h3]Special Thanks (in no particular order)[/h3]
+
+[b]Publicity[/b]
+Starlight River, Endless Escapade, Blood Soul, Ryuusei (BabeElena), Lastprismer, Cataclysmic Armageddon, Murasama
+[b]Sprites[/b]
+flowey, Verycd, 余墨, Moonseer, 仙阁 and anonymous spriters
+[b]Composition[/b]
+Shiryuu and windclimb
+[b]Wiki[/b]
+Moonseer

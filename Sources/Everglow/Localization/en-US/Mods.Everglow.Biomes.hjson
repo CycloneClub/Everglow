@@ -14,8 +14,8 @@ FireflyBiome: {
 }
 
 FurnaceAreaBiome: {
-	DisplayName: Yggdrasil Forge
-	TownNPCDialogueName: the Yggdrasil Forge
+	DisplayName: Yggdrasil Furnace Area
+	TownNPCDialogueName: the Yggdrasil Furnace Area
 }
 
 HurricaneMazeBiome: {
@@ -66,4 +66,9 @@ TwilightForsetAndRelic: {
 YggdrasilTownBiome: {
 	DisplayName: Yggdrasil Town
 	TownNPCDialogueName: Yggdrasil Town
+}
+
+TangledSubmineBiome: {
+	DisplayName: Tangled Submine
+	TownNPCDialogueName: the Tangled Submine
 }

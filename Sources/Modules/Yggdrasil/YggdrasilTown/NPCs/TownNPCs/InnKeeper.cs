@@ -1,24 +1,83 @@
 using Everglow.Commons.Coroutines;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Food.Items.ModDrink;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs;
 using SubworldLibrary;
+using Terraria.Localization;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.NPCs.TownNPCs;
 
 [AutoloadHead]
 public class InnKeeper : TownNPC_LiveInYggdrasil
 {
+	private bool showingDialogueActions;
+
 	public bool Attacking0 = false;
+
+	public override void AddShops()
+	{
+		var shop = new NPCShop(Type);
+		shop.Add<RedWine>();
+		shop.Add<B_52>();
+		shop.Add<BlueHawaii>();
+		shop.Add<DreamYearning>();
+		shop.Add<DryMartini>();
+		shop.Add<GreenStorm>();
+		shop.Add<LonelyJellyfish>();
+		shop.Add<PiercoldWind>();
+		shop.Add<PurpleHooter>();
+		shop.Add<QuinceMarry>();
+		shop.Add<Sunrise>();
+		shop.Add<Tricolour>();
+		shop.Register();
+	}
+
+	public override string GetChat()
+	{
+		showingDialogueActions = false;
+		return base.GetChat();
+	}
+
+	public override void SetChatButtons(ref string button, ref string button2)
+	{
+		base.SetChatButtons(ref button, ref button2);
+		if (!showingDialogueActions)
+		{
+			button2 = $"{button} / {button2}";
+			button = Language.GetTextValue("LegacyInterface.28");
+		}
+	}
+
+	public override void OnChatButtonClicked(bool firstButton, ref string shopName)
+	{
+		if (showingDialogueActions)
+		{
+			base.OnChatButtonClicked(firstButton, ref shopName);
+			return;
+		}
+
+		if (firstButton)
+		{
+			shopName = "Shop";
+			return;
+		}
+
+		showingDialogueActions = true;
+	}
 
 	public override void SetStaticDefaults()
 	{
-		Main.npcFrameCount[NPC.type] = 9;
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 0.8f };
+		Main.npcFrameCount[NPC.type] = 10;
 	}
 
 	public override void SetDefaults()
 	{
 		base.SetDefaults();
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		StandFrame = new Rectangle(0, 0, 48, 56);
-		SitFrame = new Rectangle(0, 448, 48, 56);
+		SitFrame = new Rectangle(0, 504, 48, 56);
 		NPC.frame = StandFrame;
 		FrameHeight = 56;
 		Attacking0 = false;
@@ -88,6 +147,14 @@ public class InnKeeper : TownNPC_LiveInYggdrasil
 		}
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			WalkFrame();
+		}
+	}
+
 	public override void WalkFrame()
 	{
 		NPC.frame.Width = 48;
@@ -98,7 +165,7 @@ public class InnKeeper : TownNPC_LiveInYggdrasil
 			NPC.frame.Y += FrameHeight;
 			NPC.frameCounter = 0;
 		}
-		if (NPC.frame.Y > 8 * FrameHeight)
+		if (NPC.frame.Y >= SitFrame.Y || NPC.frame.Y == 0)
 		{
 			NPC.frame.Y = FrameHeight;
 		}
@@ -335,7 +402,7 @@ public class InnKeeper : TownNPC_LiveInYggdrasil
 			NPC.direction = -1;
 		}
 		NPC.spriteDirection = NPC.direction;
-		Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, (target.Center - NPC.Center).NormalizeSafe(), ModContent.ProjectileType<Georg_Hook>(), (int)(NPC.damage * 1.5f), 4, Main.maxPlayers, NPC.whoAmI);
+		Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, (target.Center - NPC.Center).NormalizeSafe(), ModContent.ProjectileType<Georg_Hook>(), (int)(NPC.damage * 1.5f), 4, -1, NPC.whoAmI);
 		p0.friendly = false;
 		p0.hostile = true;
 		for (int t = 0; t < 100 / AttackSpeed; t++)
@@ -380,14 +447,14 @@ public class InnKeeper : TownNPC_LiveInYggdrasil
 		{
 			fire = 1;
 		}
-		Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), targetPos, Vector2.zeroVector, ModContent.ProjectileType<Georg_Hammer_Target>(), 0, 0, Main.maxPlayers, fire);
+		Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), targetPos, Vector2.zeroVector, ModContent.ProjectileType<Georg_Hammer_Target>(), 0, 0, -1, fire);
 		NPC.velocity *= 0;
 		yield return new WaitForFrames(12);
 		NPC.spriteDirection = NPC.direction;
 		NPC.velocity.Y = -20 * AttackSpeed;
 
 		// Ascend
-		Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, (targetPos - NPC.Center).NormalizeSafe(), ModContent.ProjectileType<Georg_Hammer_JumpHit>(), NPC.damage, 4, Main.maxPlayers, NPC.whoAmI);
+		Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, (targetPos - NPC.Center).NormalizeSafe(), ModContent.ProjectileType<Georg_Hammer_JumpHit>(), NPC.damage, 4, -1, NPC.whoAmI);
 		float maxTimeAttack = (int)(30f / AttackSpeed);
 		for (int t = 0; t < maxTimeAttack; t++)
 		{
@@ -480,7 +547,7 @@ public class InnKeeper : TownNPC_LiveInYggdrasil
 			}
 			if (t % (20 / AttackSpeed) == 0)
 			{
-				Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, (target.Center - NPC.Center).NormalizeSafe(), ModContent.ProjectileType<Georg_Fly_Hammer>(), NPC.damage, 4, Main.maxPlayers, NPC.whoAmI);
+				Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, (target.Center - NPC.Center).NormalizeSafe(), ModContent.ProjectileType<Georg_Fly_Hammer>(), NPC.damage, 4, -1, NPC.whoAmI);
 			}
 			if (BossToPlayerDistanceLowerThan(100))
 			{
@@ -514,11 +581,5 @@ public class InnKeeper : TownNPC_LiveInYggdrasil
 		{
 			NPC.frame = new Rectangle(0, 180, 68, 60);
 		}
-		base.KnockOutFrame();
-	}
-
-	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-	{
-		base.PostDraw(spriteBatch, screenPos, drawColor);
 	}
 }

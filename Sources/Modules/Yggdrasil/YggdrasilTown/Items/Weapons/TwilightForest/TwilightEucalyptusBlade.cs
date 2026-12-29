@@ -11,6 +11,8 @@ public class TwilightEucalyptusBlade : ModItem
 	{
 		Item.width = 64;
 		Item.height = 64;
+		Item.rare = ItemRarityID.Green;
+		Item.value = Item.sellPrice(silver: 20);
 
 		Item.DamageType = DamageClass.Melee;
 		Item.damage = 40;
@@ -19,6 +21,7 @@ public class TwilightEucalyptusBlade : ModItem
 
 		Item.useTime = Item.useAnimation = 24;
 		Item.useStyle = ItemUseStyleID.Swing;
+		Item.useTurn = true;
 		Item.UseSound = SoundID.Item1;
 		Item.autoReuse = true;
 	}
@@ -28,7 +31,7 @@ public class TwilightEucalyptusBlade : ModItem
 		Recipe recipe = CreateRecipe();
 		recipe.AddIngredient<TwilightEucalyptusWood_Item>(20);
 		recipe.AddIngredient<TwilightCrystal>(12);
-		recipe.AddTile(TileID.WorkBenches);
+		recipe.AddTile(TileID.Anvils);
 		recipe.Register();
 	}
 }

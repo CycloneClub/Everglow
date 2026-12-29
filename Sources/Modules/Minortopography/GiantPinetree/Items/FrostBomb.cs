@@ -1,12 +1,9 @@
 using Everglow.Minortopography.GiantPinetree.Projectiles;
+using Terraria.Audio;
 using Terraria.DataStructures;
 
 namespace Everglow.Minortopography.GiantPinetree.Items;
 
-// TODO:翻译
-// 释放缓慢飞行的冰球
-// 右键丢下霜雷
-// 使用左键会引爆鼠标附近的霜雷
 public class FrostBomb : ModItem
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MagicWeapons;
@@ -40,8 +37,10 @@ public class FrostBomb : ModItem
 			Projectile p0 = Projectile.NewProjectileDirect(source, position, velocity, ModContent.ProjectileType<Projectiles.FrostBomb>(), damage * 2, knockback, player.whoAmI, 1);
 			p0.rotation = Main.rand.NextFloat(6.283f);
 			player.statMana -= Item.mana;
+			SoundEngine.PlaySound(SoundID.Item1, position);
 			return false;
 		}
+		SoundEngine.PlaySound(SoundID.Item1, position);
 		return base.Shoot(player, source, position, velocity, type, damage, knockback);
 	}
 

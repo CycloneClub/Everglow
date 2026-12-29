@@ -2,11 +2,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Dusts;
 
 public class YggdrasilAmberMoon : ModDust
 {
-	public override void SetStaticDefaults()
-	{
-		base.SetStaticDefaults();
-	}
-
 	public override Color? GetAlpha(Dust dust, Color lightColor)
 	{
 		Color c = lightColor;
@@ -17,7 +12,6 @@ public class YggdrasilAmberMoon : ModDust
 	public override void OnSpawn(Dust dust)
 	{
 		dust.color.A = 255;
-		base.OnSpawn(dust);
 	}
 
 	public override bool Update(Dust dust)

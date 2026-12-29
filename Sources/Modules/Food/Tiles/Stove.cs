@@ -220,7 +220,6 @@ public class Stove : ModTile, ITileFluentlyDrawn
 				TileEntity.PlaceEntityNet(i, j, ModContent.TileEntityType<StoveEntity>());
 				TryGetStoveEntityAs(i, j, out stoveEneity);
 			}
-			base.NearbyEffects(i, j, closer);
 		}
 	}
 
@@ -295,12 +294,10 @@ public class StoveEntity : ModTileEntity
 	{
 		tag.Add("StovePotState", PotState);
 		tag.Add("StovePotIngredients", Ingredients);
-		base.SaveData(tag);
 	}
 
 	public override void LoadData(TagCompound tag)
 	{
-		base.LoadData(tag);
 		tag.TryGet<int>("StovePotState", out PotState);
 		tag.TryGet<int[]>("StovePotIngredients", out Ingredients);
 	}

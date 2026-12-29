@@ -1,11 +1,11 @@
 AmbiguousNight: {
 	DisplayName: Ambiguous Night
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 AmethystSlingshot: {
 	DisplayName: Amethyst Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 ArcI: {
@@ -24,7 +24,7 @@ ArmorPiercingBlaster: {
 
 BorealWoodSlingshot: {
 	DisplayName: Boreal Wood Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 BoulderCatapult: {
@@ -52,17 +52,12 @@ BrittleRockSlingshot: {
 
 CactusSlingShot: {
 	DisplayName: Cactus Sling Shot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 Caltrop: {
 	DisplayName: Caltrop
 	Tooltip: "'Oh, that must hurt!'"
-}
-
-CaterpillarJuiceArrow: {
-	DisplayName: Caterpillar Juice Arrow
-	Tooltip: ""
 }
 
 CeremonialRifle: {
@@ -82,7 +77,7 @@ CloudBall: {
 
 CloudGun: {
 	DisplayName: Cloud Gun
-	Tooltip: ""
+	Tooltip: Launches cloud clusters
 }
 
 CyanVineBow: {
@@ -110,15 +105,6 @@ CyanVineThrowingSpear: {
 	Tooltip: Charges automatically while held without attacking; click to throw
 }
 
-CyatheaArrow: {
-	DisplayName: Cyathea Arrow
-	Tooltip:
-		'''
-		25% chance to inflict Poisoned for 3 seconds
-		Hitting an enemy releases two spikes at 45-degree angles, each dealing half damage
-		'''
-}
-
 DevilHeartBow: {
 	DisplayName: Devil Heart Bow
 	Tooltip: Slowly regenerates life while held without firing
@@ -131,22 +117,22 @@ DevilHeartGun: {
 
 DiamondSlingshot: {
 	DisplayName: Diamond Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 EbonwoodSlingshot: {
 	DisplayName: Ebonwood Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 EmeraldSlingshot: {
 	DisplayName: Emerald Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 GelSlingshot: {
 	DisplayName: Gel Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 GildingRevolver: {
@@ -164,12 +150,15 @@ GunOfAvarice: {
 	Tooltip:
 		'''
 		Automatically reloads after 14 shots, preventing attacks for 1.5 seconds
-		Reloading has an 80% chance to raise the level by 1, up to level 10
-		Shot damage is multiplied by (1 + 0.18 × current level)
+		Reloading has a 90% chance to raise the level by 1, up to level 10
+		Shot damage is multiplied by (1 + 0.2 × current level)
 		A failed reload resets the level to 1 and causes an explosion that hurts you
-		Explosion base damage is 1.5 times the weapon base damage with the previous level bonus
+		Explosion damage uses the weapon's base damage and the level bonus before reloading
 		Right-click with a partially empty magazine to reload in 0.5 seconds and reset to level 1
 		'''
+	Ammo: "Current ammo: {0}/{1}"
+	Level: "Level: {0}"
+	MaxLevel: Max level
 }
 
 HandgunOfEnlightment: {
@@ -188,7 +177,7 @@ IcedSpear: {
 
 JungleSlingshot: {
 	DisplayName: Jungle Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 KeroseneLanternFlameThrower: {
@@ -208,16 +197,6 @@ KissOfCthulhu: {
 LampWoodBow: {
 	DisplayName: Lampwood Bow
 	Tooltip: "'The first light to guide your way here'"
-}
-
-LightArrow: {
-	DisplayName: Lamp-Oil Arrow
-	Tooltip: Inflicts Photolysis for 4 seconds
-}
-
-LightBullet: {
-	DisplayName: Light Bullet
-	Tooltip: Inflicts Photolysis for 4 seconds
 }
 
 MossyCyatheaBow: {
@@ -241,11 +220,16 @@ Nehemoth: {
 
 PalmWoodSlingshot: {
 	DisplayName: Palm Wood Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 PearlwoodSlingshot: {
 	DisplayName: Pearlwood Slingshot
+	Tooltip: Uses no ammo. Charge to increase damage.
+}
+
+PearShapedNeedle: {
+	DisplayName: Pear Shaped Needle
 	Tooltip: ""
 }
 
@@ -257,11 +241,13 @@ PhosphorescenceGun: {
 		Firing does not push you backward while Moth Eye is equipped, in the Firefly biome, or during Hardmode
 		With Moth Eye equipped in the Firefly biome during Hardmode, phosphorescent projectile damage increases from 25% to 35% of shot damage
 		'''
+	MothEyeDamage: Increases phosphorescent bullet damage
+	MothEyeRecoil: Firing does not push the player backward
 }
 
 RampageShark: {
 	DisplayName: Rampage Shark
-	Tooltip: ""
+	Tooltip: Overheats after sustained use, increasing fire rate at the cost of accuracy
 }
 
 RazorbeakBow: {
@@ -276,12 +262,7 @@ RazorbeakBow: {
 
 RichMahoganySlingshot: {
 	DisplayName: Rich Mahogany Slingshot
-	Tooltip: ""
-}
-
-RockArrow: {
-	DisplayName: Rock Arrow
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 RockSpikeBallista: {
@@ -291,7 +272,7 @@ RockSpikeBallista: {
 
 RubySlingshot: {
 	DisplayName: Ruby Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 RustSlingshot: {
@@ -301,7 +282,7 @@ RustSlingshot: {
 
 SapphireSlingshot: {
 	DisplayName: Sapphire Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 SevenShotGun: {
@@ -311,12 +292,13 @@ SevenShotGun: {
 
 ShadewoodSlingShot: {
 	DisplayName: Shadewood Sling Shot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 ShadowWingBow: {
 	DisplayName: Shadow Wing Bow
 	Tooltip: Hold to charge and release more phantom arrows
+	MothEyeBonus: Charges faster
 }
 
 SilveralGun: {
@@ -336,7 +318,7 @@ SpineGun: {
 
 StarSlingshot: {
 	DisplayName: Star Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 StoneJavelin: {
@@ -361,17 +343,21 @@ ToothBow: {
 
 TopazSlingshot: {
 	DisplayName: Topaz Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 TsunamiShark: {
 	DisplayName: Tsunami Shark
-	Tooltip: ""
+	Tooltip:
+		'''
+		Right-click to mark an enemy
+		Hits release shark missiles that home in on the marked target
+		'''
 }
 
 WoodSlingshot: {
 	DisplayName: Wood Slingshot
-	Tooltip: ""
+	Tooltip: Uses no ammo. Charge to increase damage.
 }
 
 EldamberBow: {

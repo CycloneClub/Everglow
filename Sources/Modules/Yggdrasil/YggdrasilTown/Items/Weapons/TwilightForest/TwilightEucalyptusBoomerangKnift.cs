@@ -12,6 +12,8 @@ public class TwilightEucalyptusBoomerangKnift : ModItem
 	{
 		Item.width = 50;
 		Item.height = 40;
+		Item.rare = ItemRarityID.Green;
+		Item.value = Item.sellPrice(silver: 20);
 
 		Item.DamageType = DamageClass.Melee;
 		Item.damage = 30;
@@ -36,7 +38,7 @@ public class TwilightEucalyptusBoomerangKnift : ModItem
 		Recipe recipe = CreateRecipe();
 		recipe.AddIngredient<TwilightEucalyptusWood_Item>(15);
 		recipe.AddIngredient<TwilightCrystal>(8);
-		recipe.AddTile(TileID.WorkBenches);
+		recipe.AddTile(TileID.Anvils);
 		recipe.Register();
 	}
 }

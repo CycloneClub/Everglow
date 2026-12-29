@@ -141,7 +141,7 @@ public class MeltingSideGyroscope_Proj : GyroscopeProjectile
 		}
 		else
 		{
-			float targetRot = (1.5f - Power / 100f) * MathF.Sin((float)Main.time * 0.24f + Projectile.whoAmI);
+			float targetRot = (1.5f - Power / 100f) * MathF.Sin((float)Main.timeForVisualEffects * 0.24f + Projectile.whoAmI);
 			Projectile.rotation = targetRot * 0.1f + Projectile.rotation * 0.9f;
 		}
 	}
@@ -231,8 +231,8 @@ public class MeltingSideGyroscope_Proj : GyroscopeProjectile
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Texture2D texture = ModAsset.MeltingSideGyroscope_Proj.Value;
-		Texture2D textureGlow = ModAsset.MeltingSideGyroscope_Proj_glow.Value;
-		Texture2D textureBloom = ModAsset.MeltingSideGyroscope_Proj_bloom.Value;
+		Texture2D textureGlow = ModAsset.MeltingSideGyroscope_Proj_Glow.Value;
+		Texture2D textureBloom = ModAsset.MeltingSideGyroscope_Proj_Bloom.Value;
 		var frame = new Rectangle(0, 24 * Projectile.frame, 28, 24);
 		if (Projectile.frame >= 4)
 		{

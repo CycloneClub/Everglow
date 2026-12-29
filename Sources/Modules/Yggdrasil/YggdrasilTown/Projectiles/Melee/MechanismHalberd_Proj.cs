@@ -166,7 +166,7 @@ public class MechanismHalberd_Proj : MeleeProj
 			}
 			else if (timer == 30)
 			{
-				AttSound(new SoundStyle(Commons.ModAsset.TrueMeleePowerSwing_Mod) with { Volume = 1.4f });
+				AttSound(new SoundStyle(Commons.ModAsset.TrueMeleeSwing_Mod) with { Volume = 1.4f });
 			}
 			else if (timer > 30 && timer < 45)
 			{
@@ -228,12 +228,13 @@ public class MechanismHalberd_Proj : MeleeProj
 				Vector2 spawnPos = target.Center + dir * (target.width * 0.6f + 20f);
 				float angle = Main.rand.NextFloat() * MathHelper.TwoPi;
 				Vector2 velocity = new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle));
+				// 长戟基础击退为 1.3，刺球为 1，沿用出招时的加成。
 				Projectile.NewProjectile(
 				Projectile.GetSource_FromThis(),
 				spawnPos,
 				velocity,
 				ModContent.ProjectileType<MechanismSpike>(),
-				Projectile.damage / 2, 1f, player.whoAmI);
+				Projectile.damage / 2, Projectile.knockBack / 1.3f, player.whoAmI);
 				SoundEngine.PlaySound(SoundID.Item9 with { Volume = 0.6f }, Projectile.Center);
 			}
 		}
@@ -251,10 +252,5 @@ public class MechanismHalberd_Proj : MeleeProj
 		player.legPosition = Vector2.Zero;
 		Projectile.Kill();
 		player.GetModPlayer<MEACPlayer>().isUsingMeleeProj = false;
-	}
-
-	public override void DrawTrail(Color color)
-	{
-		base.DrawTrail(color);
 	}
 }

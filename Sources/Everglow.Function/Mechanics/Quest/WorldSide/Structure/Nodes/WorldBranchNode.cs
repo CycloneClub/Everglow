@@ -1,5 +1,4 @@
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Terraria.ModLoader.IO;
 
 namespace Everglow.Commons.Mechanics.Quest.WorldSide.Structure.Nodes;
@@ -172,14 +171,6 @@ public class WorldBranchNode : WorldObjectiveNodeBase
 			{
 				obj.ResetProgress();
 			}
-		}
-	}
-
-	public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-	{
-		foreach (WorldObjectiveBase objective in _branches.SelectMany(branch => branch))
-		{
-			objective.GetObjectivesIcon(iconGroup);
 		}
 	}
 

@@ -17,7 +17,7 @@ public class ForestCastle_Scene : ModTile, ISceneTile
 		Main.tileMerge[Type][ModContent.TileType<GreenRelicBrick>()] = true;
 		Main.tileMerge[ModContent.TileType<GreenRelicBrick>()][Type] = true;
 		Main.tileBlockLight[Type] = true;
-		DustType = ModContent.DustType<GreenRelicBrick_dust>();
+		DustType = ModContent.DustType<GreenRelicBrick_Dust>();
 		HitSound = SoundID.Dig;
 		MinPick = int.MaxValue;
 		AddMapEntry(new Color(35, 58, 58));
@@ -120,10 +120,5 @@ public class ForestCastle_Scene : ModTile, ISceneTile
 
 		Texture2D texFern0 = Commons.ModAsset.TileBlock3x3.Value; // ;ModAsset.ForestCastle_Scene_Fern0.Value;
 		Texture2D texFern1 = ModAsset.ForestCastle_Scene_Fern1.Value;
-	}
-
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
-		base.NearbyEffects(i, j, closer);
 	}
 }

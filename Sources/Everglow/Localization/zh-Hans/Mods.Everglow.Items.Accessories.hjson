@@ -17,8 +17,8 @@ AntiCorrosiveSole: {
 }
 
 BloodGlucoseMonitor: {
-	DisplayName: 血糖仪
-	Tooltip: 显示饥饿值
+	DisplayName: 血糖检测仪
+	Tooltip: 显示当前饱食度
 }
 
 BloodTearCrystalCrown: {
@@ -28,16 +28,6 @@ BloodTearCrystalCrown: {
 		+{0}生命
 		+{2}生命再生（生命高于{1}%时）
 		'''
-}
-
-BlueflowerBra: {
-	DisplayName: 蓝花黑内衣
-	Tooltip: ""
-}
-
-BlueflowerCap: {
-	DisplayName: 蓝花黑阔边帽
-	Tooltip: ""
 }
 
 BlueGel: {
@@ -119,6 +109,7 @@ CrystalSkull: {
 		让你完全理解魔法书中所记载的法术，它强大得令人胆寒
 		'以前的用法就像拿枪杆子当棍棒敲人'
 		'''
+	SpellbookEnhanced: "{0}已获得强化"
 }
 
 CyanBranch: {
@@ -153,7 +144,7 @@ DarkHat: {
 	Tooltip:
 		'''
 		增加20魔力上限
-		暴击率增加4%,暴击伤害增加12
+		暴击率增加4%,暴击伤害增加12%
 		'除用于战斗和装饰不建议使用'
 		'''
 }
@@ -190,6 +181,7 @@ FireflyBorageBadge: {
 		+{4}%所有伤害（乘算），+{5}%近战与鞭子攻速
 		-{6}%近战暴击率
 		'''
+	UnfinishedItem: 此物品仍在开发中
 }
 
 ForestMino: {
@@ -326,6 +318,16 @@ IstafelsSunfireGrasp: {
 		'''
 }
 
+JellyBallDashBubble: {
+	DisplayName: 球冻冲刺泡
+	Tooltip:
+		'''
+		按 {0} 朝所选方向冲刺
+		冲刺时短暂无敌
+		冷却 {1} 秒
+		'''
+}
+
 JellyBallInhibitor: {
 	DisplayName: 球冻抑制剂
 	Tooltip:
@@ -425,6 +427,7 @@ MothEye: {
 		磷光枪：额外磷光弹的伤害系数由25%提高至35%；佩戴时射击不后退
 		夜蛾球：额外生成8枚外圈弹幕，伤害为悠悠球弹幕的1/4，环绕尺寸为内圈的2倍
 		'''
+	BonusHeader: 蛾眼加成：
 }
 
 Odd8Ring: {
@@ -461,7 +464,7 @@ OrfeoBoots: {
 }
 
 OsmoticPressureMonitor: {
-	DisplayName: 渗透压测定仪
+	DisplayName: 渗透压检测仪
 	Tooltip: 显示渴度
 }
 
@@ -477,11 +480,6 @@ PinkFourPedal: {
 		最大生命值增加40
 		'据说受伤的动物会去吃它来疗伤...事实确实如此,但好像对人效果不大'
 		'''
-}
-
-PlayerPenetrationTest: {
-	DisplayName: 玩家穿透测试物品
-	Tooltip: 开发者物品
 }
 
 PurpleBall: {
@@ -554,7 +552,7 @@ ShacklesBall: {
 	Tooltip:
 		'''
 		伤害减免 +{0}%，移动速度 -{1}%
-		跳跃初速度降低基础值的{2}%，剩余跳跃计时减少{3}%
+		跳跃初速度降低基础值的{2}%，持续起跳时间缩短{3}%
 		免疫缓慢
 		'''
 }
@@ -600,11 +598,6 @@ SpikedParma: {
 		防御增加{0}点，伤害提高{1}%
 		受伤后获得{2}秒荆棘增益
 		'''
-}
-
-StaminaItem: {
-	DisplayName: 耐力测试物品
-	Tooltip: 开发者物品
 }
 
 TelescopicPlatformAlpha: {
@@ -661,10 +654,10 @@ ThreeColorCrown: {
 	DisplayName: 三色花环
 	Tooltip:
 		'''
-		击中敌人后随机获得以下三种效果之一,持续7秒
+		击中敌人后随机获得以下三种效果之一，持续7秒
 		红：+22%伤害，+11%暴击率
-		紫:免疫绝大多数减益效果
-		+300魔力
+		紫：免疫绝大多数减益效果
+		蓝：魔力上限增加300点
 		有30秒CD
 		'求别太幸运'
 		'''

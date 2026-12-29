@@ -89,7 +89,7 @@ public class TeleportToYggdrasil : ModProjectile, IWarpProjectile
 		effect.Parameters["uColor1"].SetValue(new Vector4(1f, 1f, 1f, 1f));
 		effect.CurrentTechnique.Passes[0].Apply();
 		Vector2 drawCenter = Projectile.Center;
-		float timeValue = (float)Main.time * 0.004f;
+		float timeValue = (float)Main.timeForVisualEffects * 0.004f;
 		timeValue += MathF.Pow(Timer / 210f, 5) * 20f;
 
 		// dark net
@@ -203,7 +203,7 @@ public class TeleportToYggdrasil : ModProjectile, IWarpProjectile
 				flows.Add(drawCenter + thisJoint - normalWidth, drawColor * fade, new Vector3(i * 0.03f + timeValue + r * 0.2f, 0, drawWidth));
 				flows.Add(drawCenter + thisJoint + normalWidth, drawColor * fade, new Vector3(i * 0.03f + timeValue + r * 0.2f, 1, drawWidth));
 			}
-			Main.graphics.graphicsDevice.Textures[0] = Commons.ModAsset.Trail_4_black.Value;
+			Main.graphics.graphicsDevice.Textures[0] = Commons.ModAsset.Trail_4_Black.Value;
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, flows.ToArray(), 0, flows.Count - 2);
 		}
 
@@ -309,7 +309,7 @@ public class TeleportToYggdrasil : ModProjectile, IWarpProjectile
 
 	private float GetFlowEffectRotation(int i, int r)
 	{
-		float timeValue = (float)Main.time * 0.004f;
+		float timeValue = (float)Main.timeForVisualEffects * 0.004f;
 		timeValue += MathF.Pow(Timer / 210f, 5) * 20f;
 		timeValue *= 0.5f;
 		float addRot = 0;

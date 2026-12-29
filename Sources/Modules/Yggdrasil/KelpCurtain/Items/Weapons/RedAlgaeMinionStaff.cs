@@ -23,13 +23,14 @@ public class RedAlgaeMinionStaff : ModItem
 		Item.mana = 27;
 
 		Item.useStyle = ItemUseStyleID.Swing;
+		Item.useTurn = true;
 		Item.useTime = Item.useAnimation = 27;
 		Item.noMelee = true;
 
 		Item.rare = ItemRarityID.Orange;
 		Item.value = 35000;
 
-		Item.shoot = ModContent.ProjectileType<CrimsonMoonAlgaeSummonStaff_minion>();
+		Item.shoot = ModContent.ProjectileType<CrimsonMoonAlgaeSummonStaff_Minion>();
 		Item.shootSpeed = 12f;
 	}
 

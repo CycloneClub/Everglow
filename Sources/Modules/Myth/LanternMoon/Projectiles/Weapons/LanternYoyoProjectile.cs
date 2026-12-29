@@ -40,8 +40,8 @@ public class LanternYoyoProjectile : YoyoProjectile
 			}
 
 			SoundEngine.PlaySound(sound.WithVolume(Main.rand.NextFloat(0.4f, 0.6f)), GapCenter);
-			Projectile p0 = Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), GapCenter, Vector2.zeroVector, ModContent.ProjectileType<LanternYoyo_fireYoyo>(), (int)(Projectile.damage * 1.6f), 2f, Projectile.owner);
-			LanternYoyo_fireYoyo lYfY = p0.ModProjectile as LanternYoyo_fireYoyo;
+			Projectile p0 = Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), GapCenter, Vector2.zeroVector, ModContent.ProjectileType<LanternYoyo_FireYoyo>(), (int)(Projectile.damage * 1.6f), 2f, Projectile.owner);
+			LanternYoyo_FireYoyo lYfY = p0.ModProjectile as LanternYoyo_FireYoyo;
 			if (lYfY is not null)
 			{
 				lYfY.MainProjYoyo = Projectile;
@@ -55,9 +55,9 @@ public class LanternYoyoProjectile : YoyoProjectile
 		int count = 0;
 		foreach (var proj in Main.projectile)
 		{
-			if (proj is not null && proj.active && proj.type == ModContent.ProjectileType<LanternYoyo_fireYoyo>())
+			if (proj is not null && proj.active && proj.type == ModContent.ProjectileType<LanternYoyo_FireYoyo>())
 			{
-				LanternYoyo_fireYoyo lYfY = proj.ModProjectile as LanternYoyo_fireYoyo;
+				LanternYoyo_FireYoyo lYfY = proj.ModProjectile as LanternYoyo_FireYoyo;
 				if (lYfY is not null && lYfY.MainProjYoyo == Projectile)
 				{
 					count++;
@@ -65,16 +65,6 @@ public class LanternYoyoProjectile : YoyoProjectile
 			}
 		}
 		return count;
-	}
-
-	public override void DrawYoyo_String(Vector2 playerHeldPos = default)
-	{
-		base.DrawYoyo_String(playerHeldPos);
-	}
-
-	public override void DrawYoyo_String_Attachments(Vector2 drawPos, float rotation, Color color, float length, float index, float stringUnitCount)
-	{
-		base.DrawYoyo_String_Attachments(drawPos, rotation, color, length, index, stringUnitCount);
 	}
 
 	public override void DrawYoyo_String_Pieces(Player player, float unitLength, float finalLength, float finalRot)
@@ -128,9 +118,9 @@ public class LanternYoyoProjectile : YoyoProjectile
 		{
 			float releaseTimer = Math.Max(0, Timer % 20 - 6);
 			float releaseScale = releaseTimer / 13f;
-			Color drawColor = Color.Lerp(new Color(1f, 0.48f, 0.1f, 0), new Color(1f, 1f, 0.7f, 0), MathF.Sin((float)Main.time * 0.08f + Projectile.whoAmI) * 0.5f + 0.5f);
+			Color drawColor = Color.Lerp(new Color(1f, 0.48f, 0.1f, 0), new Color(1f, 1f, 0.7f, 0), MathF.Sin((float)Main.timeForVisualEffects * 0.08f + Projectile.whoAmI) * 0.5f + 0.5f);
 			Lighting.AddLight(gapCenter, new Vector3(drawColor.R, drawColor.G * 0.7f, drawColor.B * 0.5f) / 300f);
-			Texture2D fireYoyo = ModAsset.LanternYoyo_fireYoyo.Value;
+			Texture2D fireYoyo = ModAsset.LanternYoyo_FireYoyo.Value;
 			Main.EntitySpriteDraw(spot, gapCenter - Main.screenPosition, null, drawColor, MathHelper.PiOver2, spot.Size() * 0.5f, releaseScale * 2f, SpriteEffects.None, 0f);
 			Main.EntitySpriteDraw(fireYoyo, gapCenter - Main.screenPosition, null, drawColor, Projectile.rotation, tex.Size() * 0.5f, releaseScale, SpriteEffects.None, 0);
 		}
@@ -149,8 +139,8 @@ public class LanternYoyoProjectile : YoyoProjectile
 			{
 				float value = k / count;
 				float valueNext = (k + 1) / count;
-				float phase = (j + value) / lineCount * MathHelper.TwoPi + (float)Main.time * 0.03f;
-				float phaseNext = (j + valueNext) / lineCount * MathHelper.TwoPi + (float)Main.time * 0.03f;
+				float phase = (j + value) / lineCount * MathHelper.TwoPi + (float)Main.timeForVisualEffects * 0.03f;
+				float phaseNext = (j + valueNext) / lineCount * MathHelper.TwoPi + (float)Main.timeForVisualEffects * 0.03f;
 				float v_dis = (MathF.Sin(value * MathHelper.TwoPi - MathHelper.PiOver2) + 1) * 0.5f * 12 * MathF.Sin(phase);
 				float v_disNext = (MathF.Sin(valueNext * MathHelper.TwoPi - MathHelper.PiOver2) + 1) * 0.5f * 12 * MathF.Sin(phaseNext);
 				Vector2 pos0 = start * (1 - value) + end * value;

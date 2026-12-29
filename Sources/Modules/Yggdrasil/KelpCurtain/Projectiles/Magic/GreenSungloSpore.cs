@@ -34,7 +34,7 @@ public class GreenSungloSpore : TrailingProjectile
 		TrailColor = new Color(0.475f, 1f, 0.475f, 0f);
 		TrailWidth = 25f;
 		TrailTexture = Commons.ModAsset.Trail_2.Value;
-		TrailTextureBlack = Commons.ModAsset.Trail_2_black.Value;
+		TrailTextureBlack = Commons.ModAsset.Trail_2_Black.Value;
 		TrailLength = 25;
 
 		ProjectileID.Sets.TrailCacheLength[Projectile.type] = 25;
@@ -84,7 +84,6 @@ public class GreenSungloSpore : TrailingProjectile
 
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
-		base.ModifyHitNPC(target, ref modifiers);
 		modifiers.FinalDamage *= 0;
 		modifiers.HideCombatText();
 	}
@@ -98,11 +97,6 @@ public class GreenSungloSpore : TrailingProjectile
 			Main.spriteBatch.Draw(texMain, Projectile.Center - Main.screenPosition - Projectile.velocity, null, lightColor, Projectile.velocity.ToRotation() + MathHelper.PiOver2 * 0.5f, texMain.Size() / 2f, 0.8f, SpriteEffects.None, 0);
 		}
 		return false;
-	}
-
-	public override void DrawTrail()
-	{
-		base.DrawTrail();
 	}
 
 	public override Vector3 ModifyTrailTextureCoordinate(float factor, float timeValue, float phase, float widthValue)

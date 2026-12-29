@@ -1,4 +1,9 @@
+using Everglow.Commons.Utilities;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
+using Terraria.GameContent.Bestiary;
 using Everglow.Yggdrasil.Common;
+using Everglow.Yggdrasil.YggdrasilTown.Events;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Armors.BloodCultist;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.Enemies;
 using Terraria.DataStructures;
@@ -10,17 +15,29 @@ public class CrimsonSpell : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 4;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Position = new Vector2(0, 10) };
 		Main.npcFrameCount[NPC.type] = 11;
+	}
+
+	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+	{
+		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime);
+		bestiaryEntry.Info.Add(new RareSpawnBestiaryInfoElement(1));
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<LampWoodForest>().Type];
+		Banner = Type;
+		BannerItem = ModContent.ItemType<CrimsonSpellBanner>();
 		NPC.width = 32;
 		NPC.height = 54;
 		NPC.aiStyle = -1;
 		NPC.damage = 24;
 		NPC.defense = 0;
 		NPC.lifeMax = 300;
+		NPC.value = Item.buyPrice(silver: 3);
 		NPC.HitSound = SoundID.NPCHit3;
 		NPC.DeathSound = SoundID.NPCDeath3;
 		NPC.noGravity = true;
@@ -29,14 +46,14 @@ public class CrimsonSpell : ModNPC
 		NPC.alpha = 0;
 	}
 
-	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-	{
-	}
-
 	public override void OnSpawn(IEntitySource source)
 	{
-		base.OnSpawn(source);
 		NPC.ai[0] = 0;
+		if (source is DrunkenMinerInvasion.SpawnSource)
+		{
+			return;
+		}
+
 		NPC.TargetClosest();
 		Player player = Main.player[NPC.target];
 		Teleport(player);
@@ -66,7 +83,7 @@ public class CrimsonSpell : ModNPC
 		{
 			if (NPC.ai[0] == 30)
 			{
-				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(-5 * NPC.spriteDirection, 0), Vector2.zeroVector, ModContent.ProjectileType<BloodSpell>(), 10, 1, Main.maxPlayers);
+				Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(-5 * NPC.spriteDirection, 0), Vector2.zeroVector, ModContent.ProjectileType<BloodSpell>(), 10, 1, -1);
 			}
 			if (NPC.ai[0] < 80)
 			{
@@ -165,6 +182,11 @@ public class CrimsonSpell : ModNPC
 
 	public override void FindFrame(int frameHeight)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+			NPC.frame.Y = (int)(NPC.frameCounter / 5 % 11) * frameHeight;
+		}
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
@@ -177,19 +199,22 @@ public class CrimsonSpell : ModNPC
 		Vector2 offset = new Vector2(0, -10f);
 		float alphaValue = NPC.alpha / 255f;
 		drawColor = Color.Lerp(drawColor, new Color(alphaValue, alphaValue * 0.05f, alphaValue * 0.05f, 0), alphaValue);
-		spriteBatch.Draw(texture, NPC.Center + offset - Main.screenPosition, NPC.frame, drawColor, 0, NPC.frame.Size() * 0.5f, 1f, NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
-		Texture2D textureglow = ModAsset.CrimsonSpell_glow.Value;
-		spriteBatch.Draw(textureglow, NPC.Center + offset - Main.screenPosition, NPC.frame, Color.White * alphaValue, 0, NPC.frame.Size() * 0.5f, 1f, NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+		spriteBatch.Draw(texture, NPC.Center + offset - screenPos, NPC.frame, drawColor, 0, NPC.frame.Size() * 0.5f, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+		Texture2D textureglow = ModAsset.CrimsonSpell_Glow.Value;
+		spriteBatch.Draw(textureglow, NPC.Center + offset - screenPos, NPC.frame, Color.White * alphaValue, 0, NPC.frame.Size() * 0.5f, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
 		return false;
 	}
 
 	public override void OnKill()
 	{
-		for (int i = 0; i < 5; i++)
+		if (!Main.dedServ)
 		{
-			Vector2 v0 = new Vector2(0, Main.rand.NextFloat(0, 6f)).RotatedByRandom(MathHelper.TwoPi);
-			int type = ModContent.Find<ModGore>("Everglow/CrimsonProtestantGore" + i).Type;
-			Gore.NewGore(NPC.GetSource_Death(), NPC.Center, v0, type, NPC.scale);
+			for (int i = 0; i < 5; i++)
+			{
+				Vector2 v0 = new Vector2(0, Main.rand.NextFloat(0, 6f)).RotatedByRandom(MathHelper.TwoPi);
+				int type = ModContent.Find<ModGore>("Everglow/CrimsonProtestantGore" + i).Type;
+				Gore.NewGore(NPC.GetSource_Death(), NPC.Center, v0, type, NPC.scale);
+			}
 		}
 	}
 

@@ -46,8 +46,6 @@ public class Georg_Hammer_Flame : ModProjectile
 
 	public override bool ShouldUpdatePosition() => false;
 
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) => base.Colliding(projHitbox, targetHitbox);
-
 	public override void AI()
 	{
 		Projectile.velocity *= 0;

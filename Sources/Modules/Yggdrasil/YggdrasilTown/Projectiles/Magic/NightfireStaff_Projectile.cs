@@ -29,6 +29,7 @@ public class NightfireStaff_Projectile : ModProjectile
 
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = DamageClass.Magic;
 		Projectile.width = 8;
 		Projectile.height = 8;
 		Projectile.aiStyle = 0;
@@ -43,7 +44,7 @@ public class NightfireStaff_Projectile : ModProjectile
 	{
 		// Update texture frame
 		// ====================
-		if (Main.time % 5 == 0)
+		if (Main.timeForVisualEffects % 5 == 0)
 		{
 			Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
 		}
@@ -103,6 +104,6 @@ public class NightfireStaff_Projectile : ModProjectile
 			Dust.NewDust(Projectile.Center, 2, 2, ModContent.DustType<NightFire>(), Projectile.velocity.X, Projectile.velocity.Y);
 		}
 
-		SoundEngine.PlaySound(SoundID.DD2_BetsysWrathImpact, Projectile.Center);
+		SoundEngine.PlaySound(SoundID.Item10, Projectile.Center);
 	}
 }

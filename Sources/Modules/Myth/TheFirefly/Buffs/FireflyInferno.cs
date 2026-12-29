@@ -32,8 +32,6 @@ public class FireflyInferno : ModBuff
 		{
 			GenerateSpark(1, new Vector2(Main.rand.NextFloat(npc.width), Main.rand.NextFloat(npc.height)) + npc.position, 1);
 		}
-
-		base.Update(npc, ref buffIndex);
 	}
 
 	public override void Update(Player player, ref int buffIndex)
@@ -52,8 +50,6 @@ public class FireflyInferno : ModBuff
 		{
 			GenerateSpark(1, new Vector2(Main.rand.NextFloat(player.width), Main.rand.NextFloat(player.height)) + player.position, 1);
 		}
-
-		base.Update(player, ref buffIndex);
 	}
 
 	public void GenerateSmog(int frequency, Vector2 position, int scale)

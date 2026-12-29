@@ -33,7 +33,6 @@ public class LampWood_Grass : ModTile
 		{
 			tile.TileFrameX += 108;
 		}
-		base.RandomUpdate(i, j);
 	}
 
 	public override void PlaceInWorld(int i, int j, Item item)
@@ -41,7 +40,6 @@ public class LampWood_Grass : ModTile
 		Tile tile = Main.tile[i, j];
 		short frameXStyle = (short)(Main.rand.Next(6) * 18);
 		tile.TileFrameX = frameXStyle;
-		base.PlaceInWorld(i, j, item);
 	}
 
 	public override IEnumerable<Item> GetItemDrops(int i, int j)
@@ -50,10 +48,5 @@ public class LampWood_Grass : ModTile
 		{
 			yield return new Item(ModContent.ItemType<LampGrassSeed>());
 		}
-	}
-
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		return true;
 	}
 }

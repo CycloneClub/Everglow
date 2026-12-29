@@ -21,11 +21,6 @@ public class AmberLiquidProj : ModProjectile
 
 	public bool Collided = false;
 
-	public override bool OnTileCollide(Vector2 oldVelocity)
-	{
-		return true;
-	}
-
 	public override void AI()
 	{
 		Projectile.frameCounter++;
@@ -64,8 +59,6 @@ public class AmberLiquidProj : ModProjectile
 				SoundEngine.PlaySound(SoundID.NPCHit4.WithVolumeScale(0.8f), Projectile.Center);
 			}
 		}
-
-		base.AI();
 	}
 
 	public void GenerateSmog()
@@ -113,15 +106,9 @@ public class AmberLiquidProj : ModProjectile
 		return false;
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-		base.OnHitNPC(target, hit, damageDone);
-	}
-
 	public override void OnKill(int timeLeft)
 	{
 		SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact.WithVolumeScale(0.8f).WithPitchOffset(1f), Projectile.Center);
 		Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.zeroVector, ModContent.ProjectileType<AmberLiquidProj_Explosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 1);
-		base.OnKill(timeLeft);
 	}
 }

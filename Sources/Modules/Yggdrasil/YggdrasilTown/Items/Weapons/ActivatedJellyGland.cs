@@ -33,6 +33,7 @@ public class ActivatedJellyGland : ModItem
 		Item.useTime = 27;
 		Item.useAnimation = 27;
 		Item.useStyle = ItemUseStyleID.Swing;
+		Item.useTurn = true;
 		Item.UseSound = SoundID.Item1;
 		Item.autoReuse = false;
 		Item.noMelee = true;

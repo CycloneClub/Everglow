@@ -53,7 +53,6 @@ public class GiantBell_Tile : ModTile, ITileFluentlyDrawn
 	public override void PlaceInWorld(int i, int j, Item item)
 	{
 		SoundEngine.PlaySound(HitSound, new Vector2(i, j) * 16);
-		base.PlaceInWorld(i, j, item);
 	}
 
 	public void FluentDraw(Vector2 screenPosition, Point pos, SpriteBatch spriteBatch, TileDrawing tileDrawing)

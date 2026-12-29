@@ -8,13 +8,9 @@ public class BlackCorruptRainFriendly : ModProjectile
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.SummonProjectiles;
 
-	public override void SetStaticDefaults()
-	{
-		// DisplayName.SetDefault("Black Corrupt Rain");
-	}
-
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = DamageClass.Summon;
 		Projectile.width = 10;
 		Projectile.height = 10;
 		Projectile.aiStyle = -1;

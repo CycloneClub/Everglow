@@ -6,7 +6,7 @@ using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Projectiles.Miscs.PlayerArena;
 
-public class PlayerDefence : ModProjectile, IWarpProjectile_warpStyle2
+public class PlayerDefence : ModProjectile, IWarpProjectile_WarpStyle2
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MiscsProjectiles;
 
@@ -28,20 +28,17 @@ public class PlayerDefence : ModProjectile, IWarpProjectile_warpStyle2
 		{
 			Projectile.active = false;
 		}
-		base.OnSpawn(source);
 	}
 
 	public override void AI()
 	{
 		Player owner = Main.player[Projectile.owner];
 		Projectile.Center = owner.Center;
-		base.AI();
 	}
 
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		overPlayers.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public override bool PreDraw(ref Color lightColor)
@@ -146,11 +143,5 @@ public class PlayerDefence : ModProjectile, IWarpProjectile_warpStyle2
 				Ins.VFXManager.Add(dust);
 			}
 		}
-		base.OnKill(timeLeft);
-	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-		base.OnHitNPC(target, hit, damageDone);
 	}
 }

@@ -1,3 +1,6 @@
+using Everglow.Commons.Utilities;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
 using Everglow.Commons.CustomTiles;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.YggdrasilTown.Dusts;
@@ -13,11 +16,16 @@ public class GiantJellyBall : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 0.62f };
 		Main.npcFrameCount[NPC.type] = 11;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<TangledSubmineBiome>().Type, ModContent.GetInstance<JellyBallHotbedBiome>().Type];
+		Banner = Type;
+		BannerItem = ModContent.ItemType<GiantJellyBallBanner>();
 		NPC.width = 80;
 		NPC.height = 80;
 		NPC.aiStyle = -1;
@@ -52,12 +60,13 @@ public class GiantJellyBall : ModNPC
 		Rest,
 	}
 
-	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-	{
-	}
-
 	public override void FindFrame(int frameHeight)
 	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+		}
+
 		NPC.frame.Width = 100;
 		NPC.frame.Height = 100;
 		if (Anger)
@@ -284,7 +293,6 @@ public class GiantJellyBall : ModNPC
 				d.velocity = new Vector2(Main.rand.NextFloat(2, 4f), 0).RotatedByRandom(MathHelper.TwoPi);
 			}
 		}
-		base.HitEffect(hit);
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
@@ -296,18 +304,14 @@ public class GiantJellyBall : ModNPC
 		}
 		Texture2D texture = ModAsset.GiantJellyBall.Value;
 
-		// Texture2D textureG = ModAsset.JellyBall_glow.Value;
-		Texture2D textureB = ModAsset.GiantJellyBall_bloom.Value;
-		spriteBatch.Draw(textureB, NPC.Center - Main.screenPosition, NPC.frame, new Color(1f, 1f, 1f, 0f) * glowStrength, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0);
-		spriteBatch.Draw(texture, NPC.Center - Main.screenPosition, NPC.frame, Color.Lerp(drawColor * 0.7f, new Color(0.6f, 1f, 1f, 1f), 0.4f), NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0);
+		// Texture2D textureG = ModAsset.JellyBall_Glow.Value;
+		Texture2D textureB = ModAsset.GiantJellyBall_Bloom.Value;
+		spriteBatch.Draw(textureB, NPC.Center - screenPos, NPC.frame, new Color(1f, 1f, 1f, 0f) * glowStrength, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0);
+		spriteBatch.Draw(texture, NPC.Center - screenPos, NPC.frame, Color.Lerp(drawColor * 0.7f, new Color(0.6f, 1f, 1f, 1f), 0.4f), NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0);
 
-		// spriteBatch.Draw(textureG, NPC.Center - Main.screenPosition, NPC.frame, new Color(1f, 1f, 1f, 0f) * glowStrength, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0);
+		// spriteBatch.Draw(textureG, NPC.Center - screenPos, NPC.frame, new Color(1f, 1f, 1f, 0f) * glowStrength, NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0);
 
 		return false;
-	}
-
-	public override void OnKill()
-	{
 	}
 
 	public override void ModifyNPCLoot(NPCLoot npcLoot)

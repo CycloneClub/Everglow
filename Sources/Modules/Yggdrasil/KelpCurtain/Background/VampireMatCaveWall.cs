@@ -1,4 +1,4 @@
-using Everglow.Commons.Utilities.BackgroundHelper;
+using Everglow.Commons.Mechanics.CustomBackground;
 using Everglow.Yggdrasil.KelpCurtain.Biomes;
 using Everglow.Yggdrasil.WorldGeneration;
 
@@ -13,14 +13,9 @@ public class VampireMatCaveWall : BackgroundSlideBase
 		base.SetDefaults();
 		Texture = ModAsset.VampireMatCaveWall.Value;
 		Distance = 1f;
-		UseColorStyle = 1;
+		UseColorStyle = BackgroundColorStyle.TileMap;
 		LayerPriority = 2;
 		Shader = Effects.XWrap_YClamp_Shader;
-	}
-
-	public override void Update()
-	{
-		base.Update();
 	}
 
 	public override void Draw()

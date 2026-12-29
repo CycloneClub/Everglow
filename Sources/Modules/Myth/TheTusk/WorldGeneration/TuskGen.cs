@@ -11,10 +11,6 @@ namespace Everglow.Myth.TheTusk.WorldGeneration;
 
 public class TuskGen : ModSystem
 {
-	public override void PostUpdateEverything()
-	{
-	}
-
 	public static void QuickBuild(int x, int y, string Path)
 	{
 		var mapIO = new Commons.TileHelper.MapIO(x, y);
@@ -96,7 +92,7 @@ public class TuskGen : ModSystem
 
 		public override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
 		{
-			Main.statusText = Terraria.Localization.Language.GetTextValue("Mods.Everglow.Common.WorldSystem.BuildWorldTuskTable");
+			progress.Message = Terraria.Localization.Language.GetTextValue("Mods.Everglow.WorldGen.TuskTable");
 			Point point = GetFlattenPoint();
 			BuildTuskArray(point.X, point.Y);
 		}
@@ -111,7 +107,7 @@ public class TuskGen : ModSystem
 
 		public override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
 		{
-			Main.statusText = Terraria.Localization.Language.GetTextValue("Mods.Everglow.Common.WorldSystem.BuildWorldTuskTable");
+			Main.statusText = Terraria.Localization.Language.GetTextValue("Mods.Everglow.WorldGen.TuskTable");
 			BuildTuskLand();
 			Main.spawnTileX = 150;
 			Main.spawnTileY = 220;
@@ -121,6 +117,12 @@ public class TuskGen : ModSystem
 	public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight)
 	{
 		tasks.Add(new WorldTuskLandGenPass());
+	}
+
+	public override void ClearWorld()
+	{
+		ModContent.GetInstance<BloodyMossWheel>()?.ResetPuzzle();
+		ModContent.GetInstance<BloodyMossWheelFinished>()?.ResetPortal();
 	}
 
 	/// <summary>
@@ -155,7 +157,7 @@ public class TuskGen : ModSystem
 	/// <param name="type"></param>
 	public static void ShapeTile(string Shapepath, int a, int b, int type)
 	{
-		var imageData = ImageReader.Read<SixLabors.ImageSharp.PixelFormats.Rgb24>("Everglow/Myth/TheTusk/WorldGeneration/" + Shapepath);
+		var imageData = ImageReader.Read("Everglow/Myth/TheTusk/WorldGeneration/" + Shapepath);
 		imageData.ProcessPixelRows(accessor =>
 		{
 			for (int y = 0; y < accessor.Height; y++)
@@ -248,16 +250,12 @@ public class TuskGen : ModSystem
 	{
 		int a = 130;
 		int b = 200;
-		Main.statusText = "CocoonStart";
 		ShapeTile("BloodPlat.bmp", a, b, 1);
-		Main.statusText = "TuskWallStart";
 		ShapeTile("BloodPlatWall.bmp", a, b, 2);
 		SmoothTuskTile(a, b, 160, 80);
 		TuskGen tuskGen = ModContent.GetInstance<TuskGen>();
 		tuskGen.tuskCenterX = a + 80;
 		tuskGen.tuskCenterY = b + 10;
-		// Use the natural ground at b + 20 as the first level; add platforms 20, 40 and 60 tiles above it.
-		TileUtils.PrepareCombatTestArena(new Rectangle(a - 40, b - 44, 240, 45));
 	}
 
 	public static Point GetFlattenPoint()

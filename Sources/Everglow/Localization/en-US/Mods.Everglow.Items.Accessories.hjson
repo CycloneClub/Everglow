@@ -18,7 +18,7 @@ AntiCorrosiveSole: {
 
 BloodGlucoseMonitor: {
 	DisplayName: Blood Glucose Monitor
-	Tooltip: ""
+	Tooltip: Displays your current satiety
 }
 
 BloodTearCrystalCrown: {
@@ -28,16 +28,6 @@ BloodTearCrystalCrown: {
 		+{0} life
 		+{2} life regen above {1}% life
 		'''
-}
-
-BlueflowerBra: {
-	DisplayName: Blueflower Bra
-	Tooltip: ""
-}
-
-BlueflowerCap: {
-	DisplayName: Blueflower Cap
-	Tooltip: ""
 }
 
 BlueGel: {
@@ -50,13 +40,18 @@ BlueGel: {
 }
 
 BlueTorchFlower: {
-	DisplayName: Blue Torch Flower
-	Tooltip: ""
+	DisplayName: Jade Blue Icy Poker
+	Tooltip:
+		'''
+		Increases max mana by 20
+		strike an enemy recovers 2 mana, this effect has a 0.2s CD
+		'A varietas of red hot poker'
+		'''
 }
 
 BurningFrozenHeart: {
 	DisplayName: Burning Frozen Heart
-	Tooltip: ""
+	Tooltip: Grants immunity to most cold-related debuffs and emits a frostfire glow
 }
 
 CelesteStoneWaistPendant: {
@@ -109,17 +104,30 @@ CorruptEye: {
 
 CrystalSkull: {
 	DisplayName: Crystal Skull
-	Tooltip: ""
+	Tooltip:
+		'''
+		Reveals the full power of the spells in your spellbooks
+		'And here I was swinging a rifle like a club.'
+		'''
+	SpellbookEnhanced: "{0} has been enhanced"
 }
 
 CyanBranch: {
-	DisplayName: Cyan Branch
-	Tooltip: ""
+	DisplayName: Porcelianized Flower
+	Tooltip:
+		'''
+		Increases evade by 8 for 10s after struck
+		'It's pretty hard, but also brittle'
+		'''
 }
 
 CyanPedal: {
-	DisplayName: Cyan Pedal
-	Tooltip: ""
+	DisplayName: Four-pointed Borage Flower
+	Tooltip:
+		'''
+		Increases evade by 4
+		'The missing petal was converted to your braveness'
+		'''
 }
 
 CyanVineRing: {
@@ -132,8 +140,13 @@ CyanVineRing: {
 }
 
 DarkHat: {
-	DisplayName: Dark Hat
-	Tooltip: ""
+	DisplayName: Ornamental Poppy
+	Tooltip:
+		'''
+		Increases maximum mana by 20
+		Increases crit chance by 4% and crit damage by 12%
+		'Not recommanded to use except for combat or decoration purpose'
+		'''
 }
 
 DukeTooth: {
@@ -156,7 +169,7 @@ EmptyFowlbeast: {
 
 EnergyBand: {
 	DisplayName: Energy Band
-	Tooltip: ""
+	Tooltip: Reduces stamina consumption by 25%
 }
 
 FireflyBorageBadge: {
@@ -168,6 +181,7 @@ FireflyBorageBadge: {
 		Gain another {4}% multiplicative damage and {5}% increased melee and whip attack speed
 		{6}% reduced melee critical strike chance
 		'''
+	UnfinishedItem: This item is still under development
 }
 
 ForestMino: {
@@ -224,8 +238,13 @@ GoldLiquidPupil: {
 }
 
 GoldRound: {
-	DisplayName: Gold Round
-	Tooltip: ""
+	DisplayName: Marigoldisc
+	Tooltip:
+		'''
+		7 defence
+		Increases damage by 7%
+		'Traditional Terrarians usually wear this to keep them healthy'
+		'''
 }
 
 GreenGel: {
@@ -274,8 +293,12 @@ HotAirBalloon: {
 }
 
 HotPinkCrown: {
-	DisplayName: Hot Pink Crown
-	Tooltip: ""
+	DisplayName: Vitalized Tulip
+	Tooltip:
+		'''
+		Increases crit damage by (Max Hp * 5%)%
+		'Catalyzed by Essence of Wind, now it will react to vitality'
+		'''
 }
 
 IstafelsSunfireGrasp: {
@@ -293,6 +316,16 @@ IstafelsSunfireGrasp: {
 		Charred: {7} life lost per second and {8}% reduced defense
 		Press the accessory skill key to apply the remaining damage of flame debuffs and Charred on enemies within {9} tiles
 		For {10} seconds afterward, deal {11}% increased final damage to enemies with those flame debuffs; {12}-second skill cooldown
+		'''
+}
+
+JellyBallDashBubble: {
+	DisplayName: Jelly Ball Dash Bubble
+	Tooltip:
+		'''
+		Press {0} to dash in the chosen direction
+		Grants brief immunity to damage
+		{1}-second cooldown
 		'''
 }
 
@@ -322,8 +355,12 @@ LampWoodPollenBottle: {
 }
 
 LightPurplePen: {
-	DisplayName: Light Purple Pen
-	Tooltip: ""
+	DisplayName: Rabit Hair Calligraphy Brush
+	Tooltip:
+		'''
+		Increases damege, crit chance and melee speed by 7%
+		'No rabit was hurt during the production process'
+		'''
 }
 
 LivingWoodplate: {
@@ -341,8 +378,12 @@ ManaThermalPipeline: {
 }
 
 ManyWhiteFlower: {
-	DisplayName: Many White Flower
-	Tooltip: ""
+	DisplayName: Bouquet of Silk Star
+	Tooltip:
+		'''
+		Increases melee damege and speed by 8%
+		'You don't want these lovely magical flowers to be dameged'
+		'''
 }
 
 MelterGear: {
@@ -387,21 +428,30 @@ MothEye: {
 		Phosphorescence Gun: bonus bullet damage factor increases from 25% to 35%; equipping prevents recoil movement
 		Moth Yoyo: creates 8 additional outer projectiles, each dealing one-quarter of yoyo projectile damage at twice the inner orbit size
 		'''
+	BonusHeader: Moth Eye bonus:
 }
 
 Odd8Ring: {
 	DisplayName: Odd8 Ring
-	Tooltip: ""
+	Tooltip: Your hits against enemies deal at least 8 damage
 }
 
 OrangeCrown: {
-	DisplayName: Orange Crown
-	Tooltip: "+3% of life capacity as defense (rounded down)"
+	DisplayName: Tenacious Tulip
+	Tooltip:
+		'''
+		+3% of life capacity as defense (rounded down)
+		'A tulip blessed by Aeolus, its structural strength is surprisingly high'
+		'''
 }
 
 OrangeStick: {
-	DisplayName: Orange Stick
-	Tooltip: ""
+	DisplayName: Pennisetum Arantius
+	Tooltip:
+		'''
+		After struck, grants 5 defence and immunity to knockback for 3s
+		'Different from most grasses, it stands fast when wind blows fiercely'
+		'''
 }
 
 OrfeoBoots: {
@@ -416,32 +466,42 @@ OrfeoBoots: {
 
 OsmoticPressureMonitor: {
 	DisplayName: Osmotic Pressure Monitor
-	Tooltip: ""
+	Tooltip: Displays your current thirst
 }
 
 PearlOfCyan: {
 	DisplayName: Pearl Of Cyan
-	Tooltip: ""
+	Tooltip: Critical hits release pine needles that deal 4 base magic damage
 }
 
 PinkFourPedal: {
-	DisplayName: Pink Four Pedal
-	Tooltip: ""
-}
-
-PlayerPenetrationTest: {
-	DisplayName: Player Penetration Test
-	Tooltip: ""
+	DisplayName: Pink Samsara
+	Tooltip:
+		'''
+		Increases max Hp by 40
+		'It's said that injured animals will eat it to recover...it's true, but it seems not to be effective to human'
+		'''
 }
 
 PurpleBall: {
-	DisplayName: Purple Ball
-	Tooltip: ""
+	DisplayName: Purple Hydrangea Pandents
+	Tooltip:
+		'''
+		Hitting enemies around you launches an explosion of petals
+		Damage of the petals increases with damage of the attack
+		Has a 0.5s CD
+		'Angry Hydrangea Purpura'
+		'''
 }
 
 PurpleReedHalo: {
-	DisplayName: Purple Reed Halo
-	Tooltip: ""
+	DisplayName: Purple Reed Headband
+	Tooltip:
+		'''
+		Increases max Hp by 30
+		Increases max mana by 40
+		'smells good and looks good'
+		'''
 }
 
 RadialCarapace: {
@@ -470,8 +530,12 @@ RedGel: {
 }
 
 RedTriangle: {
-	DisplayName: Red Triangle
-	Tooltip: ""
+	DisplayName: Three-pointed Red Blossom
+	Tooltip:
+		'''
+		Increases crit damage by 18%
+		'It is an aggressive shape in Terrarian culture'
+		'''
 }
 
 RingOfMatter: {
@@ -489,14 +553,19 @@ ShacklesBall: {
 	Tooltip:
 		'''
 		+{0}% damage reduction, -{1}% movement speed
-		Jump speed reduced by {2}% of its base value; remaining jump duration reduced by {3}%
+		Jump speed reduced by {2}% of its base value and jump hold duration reduced by {3}%
 		Immune to Slow
 		'''
 }
 
 SilverCupFlower: {
-	DisplayName: Silver Cup Flower
-	Tooltip: ""
+	DisplayName: Royal Goblet
+	Tooltip:
+		'''
+		8 defense
+		Increases max Hp by 20
+		'There was a vicious king who has really tried to use it as a goblet, he failed to drink anything'
+		'''
 }
 
 SilverWing: {
@@ -520,7 +589,7 @@ SkullCollection: {
 
 SnowPineLockBox: {
 	DisplayName: Snow Pine Lock Box
-	Tooltip: ""
+	Tooltip: Summons a pine spirit to fight for you
 }
 
 SpikedParma: {
@@ -530,11 +599,6 @@ SpikedParma: {
 		+{0} defense and {1}% increased damage
 		Grants the Thorns buff for {2} seconds after being hurt
 		'''
-}
-
-StaminaItem: {
-	DisplayName: Stamina Item
-	Tooltip: ""
 }
 
 TelescopicPlatformAlpha: {
@@ -588,12 +652,20 @@ ThornTurtleShell: {
 }
 
 ThreeColorCrown: {
-	DisplayName: Three Color Crown
-	Tooltip: ""
+	DisplayName: Three-colored Wreath
+	Tooltip:
+		'''
+		Hitting enemies randomly grants you one of the three effects below for 7s
+		Red:Inceasing damage by 22%, increasing crit chance by 11%
+		Violet:Immunity to most debuffs
+		Blue:Increasing max mana by 300
+		It has a 30s CD
+		'Pray for not being so lucky'
+		'''
 }
 
 TuskLace: {
-	DisplayName: Tusk Lace
+	DisplayName: Tusk Necklace
 	Tooltip:
 		'''
 		+{0} armor penetration and {1}% increased critical strike chance
@@ -612,21 +684,38 @@ WalnutClip: {
 }
 
 WhiteCrown: {
-	DisplayName: White Crown
-	Tooltip: "10% increased movement speed per 50 maximum life"
+	DisplayName: Flower of Hope
+	Tooltip:
+		'''
+		10% increased movement speed per 50 maximum life
+		'A plain white tulip seems to mourn for someone'
+		'''
 }
 
 WhitePedal: {
-	DisplayName: White Pedal
-	Tooltip: ""
+	DisplayName: Veil of Light
+	Tooltip:
+		'''
+		Increases evade by 2
+		Increases crit chance by 4%
+		'It's such a gauzy petal'
+		'''
 }
 
 WhiteWoodFlower: {
-	DisplayName: White Wood Flower
-	Tooltip: ""
+	DisplayName: Snow Ear Flower
+	Tooltip:
+		'''
+		Increases minion slots by 2
+		'Fantastic symbiosis'
+		'''
 }
 
 YellowBellFlower: {
-	DisplayName: Yellow Bell Flower
-	Tooltip: "Increases damage by 0.2% per defense"
+	DisplayName: Banana of the Valley
+	Tooltip:
+		'''
+		Increases damage by 0.2% per defense
+		'Rare and beautiful'
+		'''
 }

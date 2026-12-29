@@ -1,6 +1,7 @@
 using Everglow.Commons.TileHelper;
 using Terraria.DataStructures;
 using Terraria.IO;
+using Terraria.Localization;
 using Terraria.WorldBuilding;
 
 namespace Everglow.Minortopography.GreatTombLand;
@@ -29,9 +30,7 @@ public class GreatTombLand : ModSystem
 		// 将东西写入WordGen里面并生效
 		public override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
 		{
-			// Todo:翻译：生成森林的大墓地 HJSON
-			// Main.statusText = Terraria.Localization.Language.GetTextValue("Mods.Everlow.Common.WorldSystem.BuildGreatTombLand");
-			progress.Message = "正在生成丛林的阴森墓穴集群……";
+			progress.Message = Language.GetTextValue("Mods.Everglow.WorldGen.GreatTombLand");
 			// 构建墓地的主要方法
 			BuildGreatTombLand();
 		}

@@ -1,4 +1,5 @@
 using Everglow.Commons.Coroutines;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 using Everglow.Yggdrasil.YggdrasilTown.Projectiles.TownNPCs;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.NPCs.TownNPCs;
@@ -14,13 +15,16 @@ public class Howard_Warden : TownNPC_LiveInYggdrasil
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 0.8f };
 		Main.npcFrameCount[NPC.type] = 13;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<YggdrasilTownBiome>().Type];
 		StandFrame = new Rectangle(0, 0, 42, 60);
-		SitFrame = new Rectangle(0, 600, 42, 60);
+		SitFrame = new Rectangle(0, 660, 42, 60);
 		NPC.frame = StandFrame;
 		FrameHeight = 60;
 
@@ -162,6 +166,14 @@ public class Howard_Warden : TownNPC_LiveInYggdrasil
 		EndAIPiece();
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			WalkFrame();
+		}
+	}
+
 	public override void WalkFrame()
 	{
 		NPC.frameCounter += Math.Abs(NPC.velocity.X * 1.3f);
@@ -170,7 +182,7 @@ public class Howard_Warden : TownNPC_LiveInYggdrasil
 			NPC.frame.Y += FrameHeight;
 			NPC.frameCounter = 0;
 		}
-		if (NPC.frame.Y > 10 * FrameHeight)
+		if (NPC.frame.Y >= SitFrame.Y || NPC.frame.Y == 0)
 		{
 			NPC.frame.Y = FrameHeight;
 		}

@@ -11,6 +11,7 @@ public class StrangeTuskStone3 : ModTile
 		Main.tileSolid[Type] = false;
 		Main.tileLavaDeath[Type] = false;
 		Main.tileFrameImportant[Type] = true;
+		TileID.Sets.PreventsTileRemovalIfOnTopOfIt[Type] = true;
 		TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
 		TileObjectData.newTile.Height = 7;
 		TileObjectData.newTile.Width = 1;
@@ -36,10 +37,6 @@ public class StrangeTuskStone3 : ModTile
 	public override void NumDust(int i, int j, bool fail, ref int num)
 	{
 		num = fail ? 1 : 3;
-	}
-
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
 	}
 
 	public override bool CanExplode(int i, int j)

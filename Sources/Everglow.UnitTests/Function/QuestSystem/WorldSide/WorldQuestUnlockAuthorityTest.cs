@@ -1,10 +1,8 @@
 using System.Reflection;
 using Everglow.Commons.Mechanics.Quest.Core;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Everglow.Commons.Mechanics.Quest.WorldSide;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
 using Everglow.Yggdrasil;
-using Everglow.Yggdrasil.YggdrasilTown.Quests;
 using SubworldLibrary;
 using Terraria;
 using Terraria.ID;
@@ -47,7 +45,7 @@ public class WorldQuestUnlockAuthorityTest
 		CurrentWorld.SetValue(null, oldWorld);
 	}
 
-	[DataTestMethod]
+	[TestMethod]
 	[DataRow(NetmodeID.SinglePlayer, false)]
 	[DataRow(NetmodeID.MultiplayerClient, false)]
 	[DataRow(NetmodeID.MultiplayerClient, true)]
@@ -65,7 +63,7 @@ public class WorldQuestUnlockAuthorityTest
 		Assert.HasCount(1, quest.ActiveObjectives);
 	}
 
-	[DataTestMethod]
+	[TestMethod]
 	[DataRow(NetmodeID.MultiplayerClient, false)]
 	[DataRow(NetmodeID.MultiplayerClient, true)]
 	[DataRow(NetmodeID.Server, true)]
@@ -81,7 +79,7 @@ public class WorldQuestUnlockAuthorityTest
 		Assert.IsEmpty(quest.ActiveObjectives);
 	}
 
-	[DataTestMethod]
+	[TestMethod]
 	[DataRow(NetmodeID.SinglePlayer)]
 	[DataRow(NetmodeID.Server)]
 	public void AuthoritativeManagerEvaluatesUnlockCondition(int netMode)
@@ -121,11 +119,8 @@ public class WorldQuestUnlockAuthorityTest
 		public bool GamePaused => false;
 	}
 
-	private sealed class TestTownQuest : TownNpcQuest
+	private sealed class TestTownQuest : WorldQuestBase
 	{
-		public override int GiverNpcType => NPCID.Guide;
-
-		public override bool CanOffer(WorldQuestManager manager) => true;
 	}
 
 	private sealed class TestQuest : WorldQuestBase
@@ -147,9 +142,5 @@ public class WorldQuestUnlockAuthorityTest
 		public override bool CheckCompletion() => false;
 
 		public override string GetObjectiveText() => string.Empty;
-
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-		{
-		}
 	}
 }

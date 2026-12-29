@@ -59,11 +59,15 @@ public class VitalizedRocksProj : ModProjectile
 			Projectile.ai[1] -= 0.66f;
 		}
 		Projectile.Center = Vector2.Lerp(Projectile.Center, player.Center + new Vector2(player.direction * 2, MathF.Sin((float)Main.timeForVisualEffects / 20)) * 20, 0.2f);
-		if (timer <= 0 && player.controlUseItem && player.HeldItem.type == ModContent.ItemType<Items.Weapons.RockElemental.VitalizedRocks>() && player.CheckMana(player.HeldItem.mana, true))
+		if (Projectile.owner == Main.myPlayer && timer <= 0 && player.controlUseItem && player.HeldItem.type == ModContent.ItemType<Items.Weapons.RockElemental.VitalizedRocks>() && player.CheckMana(player.HeldItem, pay: true))
 		{
-			timer = 36;
-			player.itemTime = 39;
-			player.itemAnimation = 39;
+			Item item = player.HeldItem;
+			int damage = player.GetWeaponDamage(item);
+			float knockback = player.GetWeaponKnockback(item);
+			timer = CombinedHooks.TotalUseTime(36, player, item);
+			player.SetItemTime(CombinedHooks.TotalUseTime(39, player, item));
+			player.itemAnimation = player.itemTime;
+			player.ItemCheck_ApplyManaRegenDelay(item);
 			if (Main.MouseWorld.X > player.Center.X)
 			{
 				player.direction = 1;
@@ -89,14 +93,14 @@ public class VitalizedRocksProj : ModProjectile
 				float damageScale = 1;
 				if (i >= 1)
 				{
-					type = ModContent.ProjectileType<VitalizedRocksStone_small>();
+					type = ModContent.ProjectileType<VitalizedRocksStone_Small>();
 					speed = 8;
 					damageScale = 0.6f;
 					Vector2 dustPos = Projectile.Center;
 					for (int t = 0; t < 200; t++)
 					{
 						dustPos += (Pos - dustPos).SafeNormalize(Vector2.zeroVector) * 2;
-						var dust = Dust.NewDustDirect(dustPos - new Vector2(4), 0, 0, ModContent.DustType<RockElemental_Energy_normal>());
+						var dust = Dust.NewDustDirect(dustPos - new Vector2(4), 0, 0, ModContent.DustType<RockElemental_Energy_Normal>());
 						dust.velocity *= 0;
 						dust.noGravity = true;
 						dust.scale = 0.6f;
@@ -112,7 +116,7 @@ public class VitalizedRocksProj : ModProjectile
 					for (int t = 0; t < 200; t++)
 					{
 						dustPos += (Pos - dustPos).SafeNormalize(Vector2.zeroVector) * 2;
-						var dust = Dust.NewDustDirect(dustPos - new Vector2(4), 0, 0, ModContent.DustType<RockElemental_Energy_normal>());
+						var dust = Dust.NewDustDirect(dustPos - new Vector2(4), 0, 0, ModContent.DustType<RockElemental_Energy_Normal>());
 						dust.velocity *= 0;
 						dust.noGravity = true;
 						dust.scale = 1f;
@@ -122,20 +126,20 @@ public class VitalizedRocksProj : ModProjectile
 						}
 					}
 				}
-				Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Pos, toMouse * speed, type, (int)(Projectile.damage * damageScale), Projectile.knockBack, player.whoAmI);
+				Projectile.NewProjectileDirect(player.GetSource_ItemUse(item), Pos, toMouse * speed, type, (int)(damage * damageScale), knockback, player.whoAmI);
 				switch (Main.rand.Next(4))
 				{
 					case 0:
-						SoundEngine.PlaySound(new SoundStyle(ModAsset.vitalizedrocks_attack_1_Mod), Projectile.Center);
+						SoundEngine.PlaySound(new SoundStyle(ModAsset.vitalizedrocks_Attack_1_Mod), Projectile.Center);
 						break;
 					case 1:
-						SoundEngine.PlaySound(new SoundStyle(ModAsset.vitalizedrocks_attack_2_Mod), Projectile.Center);
+						SoundEngine.PlaySound(new SoundStyle(ModAsset.vitalizedrocks_Attack_2_Mod), Projectile.Center);
 						break;
 					case 2:
-						SoundEngine.PlaySound(new SoundStyle(ModAsset.vitalizedrocks_attack_3_Mod), Projectile.Center);
+						SoundEngine.PlaySound(new SoundStyle(ModAsset.vitalizedrocks_Attack_3_Mod), Projectile.Center);
 						break;
 					case 3:
-						SoundEngine.PlaySound(new SoundStyle(ModAsset.vitalizedrocks_attack_4_Mod), Projectile.Center);
+						SoundEngine.PlaySound(new SoundStyle(ModAsset.vitalizedrocks_Attack_4_Mod), Projectile.Center);
 						break;
 				}
 			}
@@ -168,7 +172,7 @@ public class VitalizedRocksProj : ModProjectile
 		dissolve.CurrentTechnique.Passes[0].Apply();
 		Texture2D texture = ModAsset.VitalizedRocksProj.Value;
 		Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, new Rectangle(0, Projectile.frame * 50, 50, 50), lightColor, Projectile.rotation, new Vector2(25), Projectile.scale, SpriteEffects.None, 0);
-		texture = ModAsset.VitalizedRocksProj_glow.Value;
+		texture = ModAsset.VitalizedRocksProj_Glow.Value;
 		Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, new Rectangle(0, Projectile.frame * 50, 50, 50), new Color(0.7f, 0.1f, 1f, 0), Projectile.rotation, new Vector2(25), Projectile.scale, SpriteEffects.None, 0);
 		Main.spriteBatch.End();
 		Main.spriteBatch.Begin(sBS);

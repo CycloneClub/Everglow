@@ -16,6 +16,7 @@ public class PhantomMoth : ModProjectile
 
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = DamageClass.Summon;
 		Projectile.width = 36;
 		Projectile.height = 34;
 		Projectile.netImportant = true;
@@ -101,10 +102,6 @@ public class PhantomMoth : ModProjectile
 		int index2 = Dust.NewDust(Projectile.position - new Vector2(8), Projectile.width, Projectile.height, ModContent.DustType<BlueParticleDark2>(), 0f, 0f, 0, default, Main.rand.NextFloat(3.7f, 5.1f));
 		Main.dust[index2].velocity = Projectile.velocity * 0.5f;
 		Main.dust[index2].alpha = (int)(Main.dust[index2].scale * 50) + 300 - Projectile.timeLeft;
-	}
-
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
 	}
 
 	public override void OnKill(int timeLeft)

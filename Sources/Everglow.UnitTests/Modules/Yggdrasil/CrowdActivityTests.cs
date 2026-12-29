@@ -7,12 +7,11 @@ namespace Everglow.UnitTests.Modules.Yggdrasil;
 public class CrowdActivityTests
 {
 	[TestMethod]
-	public void SittingIsAnActivityAndConversationHasItsOwnLongerDuration()
+	public void SittingIsAvailableWhileSightseeingButNotWhenDeparting()
 	{
-		Assert.IsTrue(Enum.TryParse<CrowdActivity>("Sit", out var sitting));
-		Assert.IsFalse(CrowdActivityRules.IsExit(sitting));
-		Assert.AreEqual(8 * 60, CrowdSettings.ChatMinTicks);
-		Assert.AreEqual(15 * 60, CrowdSettings.ChatMaxTicks);
+		Assert.IsFalse(CrowdActivityRules.IsExit(CrowdActivity.Sit));
+		Assert.IsTrue(CrowdActivityRules.Weight(CrowdActivity.Sit, false, false, 0, 1, 300, 1) > 0);
+		Assert.AreEqual(0f, CrowdActivityRules.Weight(CrowdActivity.Sit, true, false, 0, 1, 300, 1));
 	}
 
 	[TestMethod]

@@ -1,4 +1,4 @@
-using Everglow.Commons.Utilities.BackgroundHelper;
+using Everglow.Commons.Mechanics.CustomBackground;
 using Everglow.Yggdrasil.YggdrasilTown.Biomes;
 
 namespace Everglow.Yggdrasil.YggdrasilTown.Background;
@@ -8,12 +8,17 @@ public abstract class TwilightBackgroundBase : BackgroundSlideBase
 	public override void SetDefaults()
 	{
 		base.SetDefaults();
-		UseColorStyle = 2;
+		UseColorStyle = BackgroundColorStyle.White;
 		Shader = Effects.XWrap_YClamp_Shader;
 	}
 
 	public override bool CanActive()
 	{
-		return ModContent.GetInstance<TwilightForsetAndRelic>().IsBiomeActive(Main.LocalPlayer);
+		TwilightForsetAndRelic biome = ModContent.GetInstance<TwilightForsetAndRelic>();
+		if (!biome.IsBiomeActive(Main.LocalPlayer))
+		{
+			return false;
+		}
+		return biome.IsTheCenterRelic || this is TwilightSky || this is TwilightVeryClose || this is TwilightVeryClose_Glow;
 	}
 }

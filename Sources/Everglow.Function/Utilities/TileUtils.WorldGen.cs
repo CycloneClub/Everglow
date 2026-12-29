@@ -14,7 +14,8 @@ public partial class TileUtils
 	public static int[,] LargeSmokeTexturePixelG = new int[1024, 1024];
 	public static int[,] LargeSmokeTexturePixelB = new int[1024, 1024];
 
-	public static UnifiedRandom GenRand = new UnifiedRandom();
+	// SubworldLibrary replaces the thread's random instance before each generation pass.
+	public static UnifiedRandom GenRand => WorldGen.genRand;
 
 	/// <summary>
 	/// 0: Forceful<br/>
@@ -44,88 +45,6 @@ public partial class TileUtils
 		WallButNoTileOnly,
 		SolidBlock,
 		NoneSolidTile,
-	}
-
-	/// <summary>
-	/// Prepare an opt-in test arena without replacing background walls or protected objects.
-	/// Full-width wooden platforms repeat every 20 tiles upwards from the bottom row; no solid floor is added.
-	/// </summary>
-	public static bool PrepareCombatTestArena(Rectangle area, Rectangle protectedArea = default)
-	{
-		if (!FeatureFlags.EverglowConfig.CombatTestArenas)
-		{
-			return false;
-		}
-		if (area.Width <= 0 || area.Height <= 0 || area.Left < 20 || area.Top < 20
-			|| area.Right > Main.maxTilesX - 20 || area.Bottom > Main.maxTilesY - 20)
-		{
-			return false;
-		}
-
-		var protectedAreas = new List<Rectangle> { protectedArea };
-		foreach (var chest in Main.chest)
-		{
-			if (chest is not null)
-			{
-				protectedAreas.Add(new Rectangle(chest.x, chest.y, 2, 3));
-			}
-		}
-		foreach (var position in Terraria.DataStructures.TileEntity.ByPosition.Keys)
-		{
-			protectedAreas.Add(new Rectangle(position.X, position.Y, 1, 2));
-		}
-		// Preserve whole non-cuttable objects and their anchors, including objects crossing the rectangle edge.
-		for (int x = area.Left; x < area.Right; x++)
-		{
-			for (int y = area.Top; y < area.Bottom; y++)
-			{
-				var tile = Main.tile[x, y];
-				if (!tile.HasTile || protectedArea.Contains(x, y) || tile.TileType == TileID.Platforms
-					|| !Main.tileFrameImportant[tile.TileType] || Main.tileCut[tile.TileType])
-				{
-					continue;
-				}
-				var data = TileObjectData.GetTileData(tile);
-				int width = data?.Width ?? 1;
-				int height = data?.Height ?? 1;
-				protectedAreas.Add(new Rectangle(x - width + 1, y - height, width * 2 - 1, height * 2 + 1));
-			}
-		}
-
-		for (int x = area.Left; x < area.Right; x++)
-		{
-			for (int y = area.Top; y < area.Bottom; y++)
-			{
-				if (protectedAreas.Any(bounds => bounds.Contains(x, y)))
-				{
-					continue;
-				}
-				var tile = Main.tile[x, y];
-				tile.ClearTile();
-				tile.LiquidAmount = 0;
-				tile.HasActuator = false;
-				tile.IsActuated = false;
-				tile.RedWire = tile.BlueWire = tile.GreenWire = tile.YellowWire = false;
-				if ((area.Bottom - 1 - y) % 20 == 0)
-				{
-					tile.HasTile = true;
-					tile.TileType = TileID.Platforms;
-					tile.Slope = SlopeType.Solid;
-					tile.IsHalfBlock = false;
-				}
-			}
-		}
-		for (int x = area.Left; x < area.Right; x++)
-		{
-			for (int y = area.Top; y < area.Bottom; y++)
-			{
-				if (!protectedAreas.Any(bounds => bounds.Contains(x, y)))
-				{
-					WorldGen.TileFrame(x, y, resetFrame: true);
-				}
-			}
-		}
-		return true;
 	}
 
 	public static bool CanChangeTile(Tile tile, int state)
@@ -207,13 +126,12 @@ public partial class TileUtils
 
 	public static void TotalInitialize()
 	{
-		GenRand = WorldGen.genRand;
 		FillPerlinPixel();
 	}
 
 	public static void FillPerlinPixel()
 	{
-		var imageData = ImageReader.Read<SixLabors.ImageSharp.PixelFormats.Rgb24>(ModAsset.World_Gen_Noise_RGB_Mod);
+		var imageData = ImageReader.Read(ModAsset.World_Gen_Noise_RGB_Mod);
 		Vector2 perlinCoordCenter = new Vector2(GenRand.NextFloat(0f, 1f), GenRand.NextFloat(0f, 1f));
 		imageData.ProcessPixelRows(accessor =>
 		{
@@ -232,7 +150,7 @@ public partial class TileUtils
 			}
 		});
 
-		imageData = ImageReader.Read<SixLabors.ImageSharp.PixelFormats.Rgb24>(ModAsset.WorldGenLarge_rgb_Mod);
+		imageData = ImageReader.Read(ModAsset.WorldGenLarge_Rgb_Mod);
 		perlinCoordCenter = new Vector2(GenRand.NextFloat(0f, 1f), GenRand.NextFloat(0f, 1f));
 		imageData.ProcessPixelRows(accessor =>
 		{
@@ -1970,6 +1888,10 @@ public partial class TileUtils
 		{
 			return count;
 		}
+		if (y0 > Main.maxTilesY || y0 < 0)
+		{
+			return count;
+		}
 		while (!SafeGetTile(x0, y0).HasTile)
 		{
 			if (y0 > Main.maxTilesY)
@@ -2004,6 +1926,10 @@ public partial class TileUtils
 		int count = 0;
 		int x0 = x;
 		int y0 = y;
+		if (x0 > Main.maxTilesX || x0 < 0)
+		{
+			return count;
+		}
 		if (y0 > Main.maxTilesY || y0 < 0)
 		{
 			return count;
@@ -2043,6 +1969,10 @@ public partial class TileUtils
 		int count = 0;
 		int x0 = x;
 		int y0 = y;
+		if (x0 > Main.maxTilesX || x0 < 0)
+		{
+			return count;
+		}
 		if (y0 > Main.maxTilesY || y0 < 0)
 		{
 			return count;
@@ -2071,6 +2001,10 @@ public partial class TileUtils
 		int count = 0;
 		int x0 = x;
 		int y0 = y;
+		if (x0 > Main.maxTilesX || x0 < 0)
+		{
+			return count;
+		}
 		if (y0 > Main.maxTilesY || y0 < 0)
 		{
 			return count;
@@ -2103,6 +2037,10 @@ public partial class TileUtils
 		{
 			return count;
 		}
+		if (y0 > Main.maxTilesY || y0 < 0)
+		{
+			return count;
+		}
 		while (!SafeGetTile(x0, y0).HasTile || (!IsTileSolid(x0, y0) && ignore_none_solid))
 		{
 			if (y0 < 0)
@@ -2127,6 +2065,10 @@ public partial class TileUtils
 		int count = 0;
 		int x0 = x;
 		int y0 = y;
+		if (x0 > Main.maxTilesX || x0 < 0)
+		{
+			return count;
+		}
 		if (y0 > Main.maxTilesY || y0 < 0)
 		{
 			return count;

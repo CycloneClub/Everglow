@@ -45,7 +45,6 @@ public class TuskPin : ModProjectile
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCsAndTiles.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	private int timeCounter = 0;
@@ -65,7 +64,6 @@ public class TuskPin : ModProjectile
 				Projectile.velocity = Vector2.Normalize(Projectile.velocity) * 45;
 			}
 		}
-		base.AI();
 	}
 
 	public override bool PreDraw(ref Color lightColor)

@@ -11,6 +11,4 @@ public class LegumeGyroscopeEffectDust : ModDust
 		}
 		return base.Update(dust);
 	}
-
-	public override Color? GetAlpha(Dust dust, Color lightColor) => base.GetAlpha(dust, lightColor);
 }

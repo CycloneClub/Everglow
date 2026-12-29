@@ -107,13 +107,11 @@ public class CurseSpell : ModProjectile
 		target.AddBuff(ModContent.BuffType<UnfortuneCurse>(), 360);
 		KillEffect();
 		Projectile.Kill();
-		base.OnHitPlayer(target, info);
 	}
 
 	public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
 	{
 		modifiers.Knockback *= 0;
-		base.ModifyHitPlayer(target, ref modifiers);
 	}
 
 	public override bool OnTileCollide(Vector2 oldVelocity)
@@ -160,7 +158,7 @@ public class CurseSpell : ModProjectile
 		for (int k = 0; k < 8; k++)
 		{
 			Vector2 newVelocity = new Vector2(0, Main.rand.NextFloat(1f, 6f)).RotatedByRandom(MathHelper.TwoPi);
-			var CurseSpark = new CurseSpellDust_blue_normal
+			var CurseSpark = new CurseSpellDust_Blue_Normal
 			{
 				Velocity = newVelocity,
 				Active = true,
@@ -176,7 +174,7 @@ public class CurseSpell : ModProjectile
 		for (int k = 0; k < 16; k++)
 		{
 			Vector2 newVelocity = new Vector2(0, Main.rand.NextFloat(1f, 4f)).RotatedByRandom(MathHelper.TwoPi);
-			var CurseSpark = new CurseSpellSmoke_normal
+			var CurseSpark = new CurseSpellSmoke_Normal
 			{
 				Velocity = newVelocity,
 				Active = true,
@@ -194,7 +192,6 @@ public class CurseSpell : ModProjectile
 	public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
 	{
 		behindNPCs.Add(index);
-		base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
 	}
 
 	public override bool PreDraw(ref Color lightColor)
@@ -214,9 +211,9 @@ public class CurseSpell : ModProjectile
 			effects = SpriteEffects.FlipHorizontally;
 		}
 		Texture2D tex = ModContent.Request<Texture2D>(Texture).Value;
-		Texture2D tex_shape = ModAsset.Spell_shape.Value;
-		Texture2D tex_glow = ModAsset.CurseSpell_glow.Value;
-		Texture2D bloom = ModAsset.Spell_bloom.Value;
+		Texture2D tex_shape = ModAsset.Spell_Shape.Value;
+		Texture2D tex_glow = ModAsset.CurseSpell_Glow.Value;
+		Texture2D bloom = ModAsset.Spell_Bloom.Value;
 		float fade = 1f;
 		if (Projectile.timeLeft < 60f)
 		{

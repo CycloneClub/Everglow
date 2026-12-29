@@ -16,7 +16,7 @@ public class DarkMassacreDagger : ModItem
 		Item.useAnimation = 12;
 		Item.useTime = 12;
 		Item.knockBack = 1.1f;
-		Item.damage = 24;
+		Item.damage = 36;
 		Item.rare = ItemRarityID.White;
 		Item.autoReuse = true;
 		Item.DamageType = DamageClass.Melee;
@@ -38,7 +38,7 @@ public class DarkMassacreDagger : ModItem
 	{
 		if (player.altFunctionUse == 2)
 		{
-			Projectile.NewProjectile(source, position, velocity, ModContent.ProjectileType<DarkMassacreDagger_Projectile_thrust>(), damage, knockback, player.whoAmI, 0f, 0f);
+			Projectile.NewProjectile(source, position, velocity, ModContent.ProjectileType<DarkMassacreDagger_Projectile_Thrust>(), damage, knockback, player.whoAmI, 0f, 0f);
 		}
 		else if (player.ownedProjectileCounts[Item.shoot] < 1)
 		{
@@ -50,10 +50,5 @@ public class DarkMassacreDagger : ModItem
 	public override bool AltFunctionUse(Player player)
 	{
 		return true;
-	}
-
-	public override bool? UseItem(Player player)
-	{
-		return null;
 	}
 }

@@ -73,11 +73,6 @@ public class UnionOfficeDoorClosed : ModTile
 		player.cursorItemIconID = ModContent.ItemType<UnionOfficeDoor_Item>();
 	}
 
-	public override bool RightClick(int i, int j)
-	{
-		return base.RightClick(i, j);
-	}
-
 	public override void NearbyEffects(int i, int j, bool closer)
 	{
 		Player player = Main.LocalPlayer;

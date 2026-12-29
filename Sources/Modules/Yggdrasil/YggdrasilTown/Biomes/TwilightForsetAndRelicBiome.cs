@@ -1,5 +1,6 @@
+using Everglow.Commons.Mechanics.CustomBackground;
 using Everglow.Yggdrasil.Common;
-using Everglow.Commons.Utilities.BackgroundHelper;
+using Everglow.Yggdrasil.WorldGeneration;
 using Everglow.Yggdrasil.YggdrasilTown.Background;
 using SubworldLibrary;
 
@@ -7,34 +8,47 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Biomes;
 
 public class TwilightForsetAndRelic : ModBiome
 {
-	public override int Music => YggdrasilContent.QuickMusic(ModAsset.NewYggdrasilTownBGM_Path);
+	public override int Music => YggdrasilContent.QuickMusic(ModAsset.TwilightForestBGM_Path);
 
 	public override SceneEffectPriority Priority => SceneEffectPriority.BossMedium;
 
 	public override string BestiaryIcon => ModAsset.YggdrasilTownIcon_Mod;
 
-	public override string BackgroundPath => ModAsset.LampWood_MapBackground_Mod;
+	public override string BackgroundPath => ModAsset.YggdrasilTown_MapBackground_Mod;
+
+	public override Color? BackgroundColor => new Color(215, 190, 255);
 
 	public override string MapBackground => ModAsset.LampWood_MapBackground_Mod;
 
 	public override ModWaterStyle WaterStyle => ModContent.GetInstance<Water.YggdrasilTownWaterStyle>();
 
-	public override ModUndergroundBackgroundStyle UndergroundBackgroundStyle => base.UndergroundBackgroundStyle;
+	public bool IsTheCenterRelic = false;
 
-	public override Color? BackgroundColor => base.BackgroundColor;
-
-	public override void Load()
-	{
-		base.Load();
-	}
+	private const float RelicBiomeRadius = 400f;
 
 	public override bool IsBiomeActive(Player player)
 	{
 		if (!SubworldSystem.IsActive<YggdrasilWorld>())
 		{
+			IsTheCenterRelic = false;
 			return false;
 		}
-		return (new Point(Main.maxTilesX / 2, 20000).ToWorldCoordinates() - (Main.screenPosition + new Vector2(Main.screenWidth, Main.screenHeight) * 0.5f)).Length() < 5000;
+
+		Vector2 position = player.Center;
+		IsTheCenterRelic = (position - YggdrasilTownGeneration.TwilightRelicCenter.ToWorldCoordinates()).Length() < RelicBiomeRadius * 16f;
+		if (IsTheCenterRelic)
+		{
+			return true;
+		}
+
+		foreach (YggdrasilWorld.TwilightBubble bubble in YggdrasilWorld.TwilightBubbles)
+		{
+			if ((position - bubble.Center.ToWorldCoordinates()).Length() < bubble.Radius * 16f)
+			{
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public override void OnInBiome(Player player)
@@ -54,6 +68,19 @@ public class TwilightForsetAndRelic : ModBiome
 		BackgroundSystem bgSystem = ModContent.GetInstance<BackgroundSystem>();
 		if (!bgSystem.HasBgSlide("Everglow.Yggdrasil.YggdrasilTown.Background.TwilightSky"))
 		{
+			Vector2 veryCloseAnchor = YggdrasilTownBackground.Stratum1Center + new Vector2(0, 2300);
+			if (!IsTheCenterRelic)
+			{
+				foreach (YggdrasilWorld.TwilightBubble bubble in YggdrasilWorld.TwilightBubbles)
+				{
+					if ((player.Center - bubble.Center.ToWorldCoordinates()).Length() < bubble.Radius * 16f)
+					{
+						veryCloseAnchor = bubble.Center.ToWorldCoordinates() + new Vector2(0, bubble.Radius * 5);
+						break;
+					}
+				}
+			}
+
 			TwilightSky sky = new TwilightSky { WorldAnchor = YggdrasilTownBackground.Stratum1Center };
 			bgSystem.AddBackgroundSlide(sky);
 
@@ -71,8 +98,12 @@ public class TwilightForsetAndRelic : ModBiome
 
 			TwilightClose close = new TwilightClose { WorldAnchor = YggdrasilTownBackground.Stratum1Center };
 			bgSystem.AddBackgroundSlide(close);
-		}
 
-		base.OnInBiome(player);
+			TwilightVeryClose veryClose = new TwilightVeryClose { WorldAnchor = veryCloseAnchor };
+			bgSystem.AddBackgroundSlide(veryClose);
+
+			TwilightVeryClose_Glow veryCloseGlow = new TwilightVeryClose_Glow { WorldAnchor = veryCloseAnchor };
+			bgSystem.AddBackgroundSlide(veryCloseGlow);
+		}
 	}
 }

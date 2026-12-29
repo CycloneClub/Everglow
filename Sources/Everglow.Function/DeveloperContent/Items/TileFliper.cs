@@ -39,6 +39,5 @@ public class TileFliper : ModItem
 			};
 			Ins.VFXManager.Add(tileFliperSystemVFX);
 		}
-		base.HoldItem(player);
 	}
 }

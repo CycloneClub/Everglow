@@ -7,11 +7,6 @@ public class GiantFurnace_LavaWindow : TileVFX
 {
 	public override CodeLayer DrawLayer => CodeLayer.PostDrawBG;
 
-	public override void Update()
-	{
-		base.Update();
-	}
-
 	public override void OnSpawn()
 	{
 		Texture = ModAsset.GiantFurnace_LavaWindow.Value;

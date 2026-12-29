@@ -28,7 +28,6 @@ public class WaterDeliveryHole_TeleportPlayer : ModPlayer
 				Active = false;
 			}
 		}
-		base.ModifyScreenPosition();
 	}
 
 	public static void GetDestinationAndTeleport(int i, int j)

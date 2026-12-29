@@ -84,9 +84,4 @@ public class ChoppingBlock : ModTile
 			Main.instance.MouseText("[i:" + item.type + "] → [i:" + ModContent.ItemType<SpicyPepperRing>() + "]", ItemRarityID.White);
 		}
 	}
-
-	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		return base.PreDraw(i, j, spriteBatch);
-	}
 }

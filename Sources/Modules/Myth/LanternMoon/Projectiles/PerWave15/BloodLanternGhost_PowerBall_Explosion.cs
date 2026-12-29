@@ -233,7 +233,7 @@ public class BloodLanternGhost_PowerBall_Explosion : ModProjectile
 		if (bars.Count > 0 && bars_dark.Count > 0 && bars_side.Count > 0)
 		{
 			Main.graphics.GraphicsDevice.Textures[1] = Commons.ModAsset.Noise_RGB_Large.Value;
-			Main.graphics.GraphicsDevice.Textures[0] = ModAsset.LanternGhostKing_Matrix_black.Value;
+			Main.graphics.GraphicsDevice.Textures[0] = ModAsset.LanternGhostKing_Matrix_Black.Value;
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars_dark.ToArray(), 0, bars_dark.Count - 2);
 			Main.graphics.GraphicsDevice.Textures[0] = ModAsset.LanternGhostKing_Matrix.Value;
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars.ToArray(), 0, bars.Count - 2);
@@ -243,7 +243,7 @@ public class BloodLanternGhost_PowerBall_Explosion : ModProjectile
 
 		Main.spriteBatch.End();
 		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-		Effect effect1 = ModAsset.CylindricalLantern_explosion_lightningbolt.Value;
+		Effect effect1 = ModAsset.CylindricalLantern_Explosion_Lightningbolt.Value;
 		effect1.Parameters["uTransform"].SetValue(model * projection);
 		effect1.CurrentTechnique.Passes[0].Apply();
 		if (bars_bolt.Count > 0)
@@ -262,8 +262,8 @@ public class BloodLanternGhost_PowerBall_Explosion : ModProjectile
 		{
 			star_width *= Projectile.timeLeft / 60f;
 		}
-		star_width *= 1 + (MathF.Sin((float)Main.time * 0.23f + Projectile.whoAmI) + 0.5f) * 0.7f;
-		float timeValue = MathF.Sin((float)Main.time * 0.07f + Projectile.whoAmI) * 0.5f + 0.5f;
+		star_width *= 1 + (MathF.Sin((float)Main.timeForVisualEffects * 0.23f + Projectile.whoAmI) + 0.5f) * 0.7f;
+		float timeValue = MathF.Sin((float)Main.timeForVisualEffects * 0.07f + Projectile.whoAmI) * 0.5f + 0.5f;
 		Color c0 = new Color(1f, 0.75f * timeValue, 0, 0) * timeValue;
 		Main.spriteBatch.Draw(star, Projectile.Center - Main.screenPosition, null, c0, MathHelper.PiOver2, star.Size() / 2f, new Vector2(star_width / 1.5f, 0.5f), SpriteEffects.None, 0);
 		Main.spriteBatch.Draw(star, Projectile.Center - Main.screenPosition, null, c0, 0, star.Size() / 2f, new Vector2(star_width / 1.5f, 0.5f), SpriteEffects.None, 0);

@@ -1,3 +1,6 @@
+using Everglow.Commons.Utilities;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Ores;
 using Terraria.DataStructures;
@@ -9,12 +12,25 @@ public class CyanOreBeetle : ModNPC
 {
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 2;
 		Main.npcFrameCount[NPC.type] = 5;
 		NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Confused] = true;
 	}
 
+	public override void FindFrame(int frameHeight)
+	{
+		if (NPC.IsABestiaryIconDummy)
+		{
+			NPC.frameCounter++;
+			NPC.frame.Y = (int)(NPC.frameCounter / 6 % 3) * frameHeight;
+		}
+	}
+
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<TangledSubmineBiome>().Type, ModContent.GetInstance<JellyBallHotbedBiome>().Type];
+		Banner = Type;
+		BannerItem = ModContent.ItemType<CyanOreBeetleBanner>();
 		NPC.width = 54;
 		NPC.height = 42;
 		NPC.lifeMax = 50;

@@ -8,6 +8,7 @@ public class Caltrop : ModProjectile
 
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = DamageClass.Ranged;
 		Projectile.width = 16;
 		Projectile.height = 16;
 
@@ -43,7 +44,6 @@ public class Caltrop : ModProjectile
 		{
 			Projectile.Kill();
 		}
-		base.OnHitNPC(target, hit, damageDone);
 	}
 
 	public override bool OnTileCollide(Vector2 oldVelocity)

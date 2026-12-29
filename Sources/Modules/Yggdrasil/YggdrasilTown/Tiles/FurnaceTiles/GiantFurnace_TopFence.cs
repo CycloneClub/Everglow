@@ -5,13 +5,6 @@ namespace Everglow.Yggdrasil.YggdrasilTown.Tiles.FurnaceTiles;
 [Pipeline(typeof(WCSPipeline))]
 public class GiantFurnace_TopFence : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
-	public override void Update()
-	{
-		base.Update();
-	}
-
 	public override void OnSpawn()
 	{
 		Texture = ModAsset.GiantFurnace_TopFence.Value;

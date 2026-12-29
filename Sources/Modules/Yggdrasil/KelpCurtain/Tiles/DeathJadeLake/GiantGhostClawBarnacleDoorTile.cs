@@ -54,16 +54,10 @@ public class GiantGhostClawBarnacleDoorTile : ModTile
 		return false;
 	}
 
-	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		base.PostDraw(i, j, spriteBatch);
-	}
-
 	public override void NearbyEffects(int i, int j, bool closer)
 	{
 		Tile tile = Main.tile[i, j];
 		tile.LiquidType = LiquidID.Water;
 		tile.LiquidAmount = 255;
-		base.NearbyEffects(i, j, closer);
 	}
 }

@@ -57,10 +57,6 @@ public class PhosphorescenceBullet : ModProjectile
 		}
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-	{
-	}
-
 	public override Color? GetAlpha(Color lightColor)
 	{
 		return new Color?(new Color(255, 255, 255, 0));

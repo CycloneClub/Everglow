@@ -6,11 +6,6 @@ namespace Everglow.SpellAndSkull.Projectiles.DemonScythe;
 
 public class DemoSparkVFX : Visual
 {
-	public override void Update()
-	{
-		base.Update();
-	}
-
 	public override void Draw()
 	{
 		// DrawSpark(Color.White, Math.Min(Projectile.timeLeft / 8f, 20f), ModAsset.SparkDark.Value);

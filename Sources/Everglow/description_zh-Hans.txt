@@ -1,0 +1,53 @@
+[i:75] [c/86E9FF:流光无际（预览版）]
+流光无际(Everglow)是一个大型综合性内容Mod，由孤舟逐梦制作组开发，致力于向泰拉中加入丰富有趣的可玩内容。
+这些内容将会涵盖各个方面：从第一天到月后，从泰拉大陆到更广阔的世界，武器、装备、Boss、地形、新世界、新机制应有尽有。
+具有独特的模块系统，玩家可以选择性地加载部分模块，在一定程度上自定义mod内容，找到自己喜爱的游玩方式。
+
+[i:27] [c/86E9FF:天穹树]提供一个平行于原版主线的全新世界，当前提供第一层（天穹镇）的内容，该层结束时与原版肉山对齐，后续将推出更多层内容。
+永恒意志和神话这两个Mod的内容将各作为一个模块迁移到流光无际下，未来可能与其他mod推出联动内容。
+[i:357] [c/86E9FF:食物模块]加入了一个类胡闹厨房小游戏以及各式食物。
+还有一些未提及的模块，可自行在游戏内查看。
+
+[c/FFDC95:额外说明：]创建新世界以获得更佳体验。当前版本不支持联机，预计将在正式版发布后半年内逐步完善。
+
+[i:149] [c/86E9FF:制作人员]
+排名不分先后
+
+[c/C9C1FF:程序]
+万象元素 · 夜谷紫幽 · 小裙子 · Cyril · 局长 · JDSALing · yiyang233
+世纪小花 · 月霞玉桥听红雨 · 菲利克斯·杨 · 幽银 · 科林维斯
+Setnour6 · Lacewing · 絵 · 古祠
+
+[c/C9C1FF:美术]
+凝胶 · 万象元素 · 红茶 · 杜格 · 菲利克斯·杨 · Nomis · Domesticfoxcy
+Setnour6 · 迷途のこいし · 吞某 · 红尘 · 锈铁 · 絵
+
+[c/C9C1FF:音乐]
+東の明るさ · 脏渔歌 · Setnour6 · SquidSine · als2336
+[c/C9C1FF:音效]
+Setnour6 · 万象元素
+[c/C9C1FF:建筑]
+青枫
+[c/C9C1FF:文案]
+Lacewing
+[c/C9C1FF:本地化]
+Lacewing · NooN iS oN · Zero Project · 絵
+
+[c/C9C1FF:宣传与社区管理]
+绮逾依 · 科林维斯 · Lacewing · 夜鸽 · 红尘
+脏渔歌 · 笙箫 · Setnour6 · Windbecalm
+
+[i:29] [c/86E9FF:特别感谢]
+排名不分先后
+
+[c/C9C1FF:宣传]
+Starlight River (星光之河) · Endless Escapade (无尽逃脱)
+血魂 (Blood Soul) · Ryuusei (BabeElena) · 棱镜 (Lastprismer)
+Cataclysmic Armageddon · Murasama
+
+[c/C9C1FF:贴图]
+小花 · 心动游戏 · 余墨 · Moonseer · 仙阁，以及匿名画师
+[c/C9C1FF:音乐]
+Shiryuu · windclimb
+[c/C9C1FF:维基]
+Moonseer

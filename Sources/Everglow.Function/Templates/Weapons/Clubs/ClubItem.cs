@@ -65,8 +65,6 @@ public abstract class ClubItem : ModItem
 	{
 	}
 
-	public override bool AllowPrefix(int pre) => true;
-
 	public override bool MeleePrefix() => true;
 
 	public override bool AltFunctionUse(Player player) => ProjSmashType > ProjectileID.None && CanSmashDown(player);

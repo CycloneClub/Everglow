@@ -11,8 +11,6 @@ public class HangingTileSwitchCooldown : CooldownBase
 	// Keep the switch boundary immediately before the player's grasp check.
 	public override bool AutomaticTick => false;
 
-	public override bool CanTickDown => true;
-
 	public override bool PersistentCooldown => true;
 
 	public override bool CooldownNoSave => true;

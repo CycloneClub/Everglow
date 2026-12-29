@@ -45,7 +45,6 @@ public class PanHitSpark : ModDust
 	public override void OnSpawn(Dust dust)
 	{
 		dust.color.R = (byte)Main.rand.Next(90, 111);
-		base.OnSpawn(dust);
 	}
 
 	public override Color? GetAlpha(Dust dust, Color lightColor)

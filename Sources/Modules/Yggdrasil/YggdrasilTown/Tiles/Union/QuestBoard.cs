@@ -50,8 +50,6 @@ public class QuestBoard : ShapeDataTile
 		return false;
 	}
 
-	public override void NearbyEffects(int i, int j, bool closer) => base.NearbyEffects(i, j, closer);
-
 	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
 	{
 		if (fail)
@@ -88,14 +86,5 @@ public class QuestBoard : ShapeDataTile
 		SoundEngine.PlaySound(HitSound, new Vector2(i * 16, j * 16));
 	}
 
-	public override bool RightClick(int i, int j)
-	{
-		// TODO : @Cloudea
-		// MissionContainer.Instance.Show();
-		return base.RightClick(i, j);
-	}
-
-	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-	}
+	// TODO (@Cloudea): Open the mission panel when the board is right-clicked.
 }

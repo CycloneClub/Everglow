@@ -6,11 +6,6 @@ public class MagicHit : ModProjectile
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MagicProjectiles;
 
-	public override void SetStaticDefaults()
-	{
-		// DisplayName.SetDefault("");
-	}
-
 	public override void SetDefaults()
 	{
 		Projectile.width = 50;
@@ -25,9 +20,5 @@ public class MagicHit : ModProjectile
 		Projectile.alpha = 0;
 		Projectile.penetrate = -1;
 		Projectile.scale = 1;
-	}
-
-	public override void AI()
-	{
 	}
 }

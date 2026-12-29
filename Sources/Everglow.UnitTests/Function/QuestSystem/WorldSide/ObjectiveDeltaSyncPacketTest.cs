@@ -1,5 +1,4 @@
 using System.Reflection;
-using Everglow.Commons.Mechanics.Quest.Presentation.Icons;
 using Everglow.Commons.Mechanics.Quest.WorldSide;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Abstractions;
 using Everglow.Commons.Mechanics.Quest.WorldSide.Packets;
@@ -43,10 +42,6 @@ public class ObjectiveDeltaSyncPacketTest
 		public int ReceivedProgress { get; private set; }
 
 		public override bool CheckCompletion() => false;
-
-		public override void GetObjectivesIcon(QuestIconGroup iconGroup)
-		{
-		}
 
 		public override string GetObjectiveText() => string.Empty;
 

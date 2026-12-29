@@ -3,35 +3,29 @@ using Everglow.Commons.VFX.Scene;
 namespace Everglow.Yggdrasil.KelpCurtain.Tiles.DeathJadeLake;
 
 [Pipeline(typeof(WCSPipeline))]
-public class HydraMudTentacles_fore : TileVFX
+public class HydraMudTentacles_Fore : TileVFX
 {
-	public override CodeLayer DrawLayer => CodeLayer.PostDrawPlayers;
-
 	public override void Update()
 	{
 		if (OriginTilePos.X >= Main.maxTilesX - 1 || OriginTilePos.X <= 1)
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 			return;
 		}
 		if (OriginTilePos.Y >= Main.maxTilesY - 1 || OriginTilePos.Y <= 1)
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 			return;
 		}
 		if (!VFXManager.InScreen(OriginTilePos.ToWorldCoordinates(), 150))
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 			return;
 		}
 		Tile tile = Main.tile[OriginTilePos];
 		if (tile.TileType != OriginTileType || !tile.HasTile)
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 			return;
 		}
 	}
@@ -43,21 +37,18 @@ public class HydraMudTentacles_fore : TileVFX
 	{
 		if (OriginTilePos.X >= Main.maxTilesX - 1 || OriginTilePos.X <= 1)
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 			return;
 		}
 		if (OriginTilePos.Y >= Main.maxTilesY - 1 || OriginTilePos.Y <= 1)
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 			return;
 		}
 		Tile tile = Main.tile[OriginTilePos];
 		if (tile.TileType != OriginTileType || !tile.HasTile)
 		{
-			Active = false;
-			SceneVFXSystem.TilePointHasScene[(OriginTilePos.X, OriginTilePos.Y)] = false;
+			Kill();
 			return;
 		}
 		var bars = new List<Vertex2D>();
@@ -282,8 +273,8 @@ public class HydraMudTentacles_fore : TileVFX
 			frameYModify = 0.5f;
 		}
 		float dLength = 16 / texWidth;
-		float sway0 = MathF.Sin((float)Main.time / 36f + Position.X + Position.Y) * 3;
-		float sway1 = MathF.Sin((float)Main.time / 36f + Position.X + Position.Y + 32) * 3;
+		float sway0 = MathF.Sin((float)Main.timeForVisualEffects / 36f + Position.X + Position.Y) * 3;
+		float sway1 = MathF.Sin((float)Main.timeForVisualEffects / 36f + Position.X + Position.Y + 32) * 3;
 		Vector2 point0 = drawCenter + new Vector2(-8 * length + sway0, -18).RotatedBy(rot) + Direction * 8;
 		Vector2 point1 = drawCenter + new Vector2(8 * length + sway1, -18).RotatedBy(rot) + Direction * 8;
 		Vector2 point2 = drawCenter + new Vector2(-8 * length, 6).RotatedBy(rot) + Direction * 12;

@@ -11,11 +11,6 @@ public class WaterErodedGreenBrickWall_Fixed : ModWall
 		AddMapEntry(new Color(19, 51, 71));
 	}
 
-	public override bool WallFrame(int i, int j, bool randomizeFrame, ref int style, ref int frameNumber)
-	{
-		return base.WallFrame(i, j, randomizeFrame, ref style, ref frameNumber);
-	}
-
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
 	{
 		var texture = ModContent.Request<Texture2D>(Texture).Value;
@@ -37,7 +32,6 @@ public class WaterErodedGreenBrickWall_Fixed : ModWall
 	public override void KillWall(int i, int j, ref bool fail)
 	{
 		fail = true;
-		base.KillWall(i, j, ref fail);
 	}
 
 	public override bool CanBeTeleportedTo(int i, int j, Player player, string context)
@@ -50,6 +44,5 @@ public class WaterErodedGreenBrickWall_Fixed : ModWall
 		Tile tile = Main.tile[i, j];
 		tile.LiquidType = LiquidID.Water;
 		tile.LiquidAmount = 255;
-		base.RandomUpdate(i, j);
 	}
 }

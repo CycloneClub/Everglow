@@ -42,14 +42,14 @@ public class CorruptOrbStonePost : ModTile
 			zero = Vector2.Zero;
 		}
 
-		Texture2D tex = ModAsset.CorruptOrbStonePost_glow.Value;
+		Texture2D tex = ModAsset.CorruptOrbStonePost_Glow.Value;
 		spriteBatch.Draw(tex, new Vector2(i * 16, j * 16) - Main.screenPosition + zero, new Rectangle(tile.TileFrameX, tile.TileFrameY, 16, 16), new Color(1f, 1f, 1f, 0), 0, new Vector2(0), 1, SpriteEffects.None, 0);
 		if (tile.TileFrameX == 0 && tile.TileFrameY == 0)
 		{
 			float energyValue = 1f;
 			Vector2 powerCenter = new Vector2(i, j) * 16;
 			Color c0 = new Color(0.4f, 0.3f, 0.7f, 0);
-			float timeValue = (float)Main.time * 0.002f;
+			float timeValue = (float)Main.timeForVisualEffects * 0.002f;
 			List<Vertex2D> bars = new List<Vertex2D>();
 			float accuracy = 16;
 			List<Vertex2D> bars2 = new List<Vertex2D>();
@@ -89,7 +89,7 @@ public class CorruptOrbStonePost : ModTile
 			effect.Parameters["uTransform"].SetValue(model * projection);
 			effect.CurrentTechnique.Passes[0].Apply();
 			Main.graphics.GraphicsDevice.RasterizerState = RasterizerState.CullNone;
-			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_black.Value;
+			Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_2_Black.Value;
 			Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
 			if (bars2.Count > 3)
 			{
@@ -106,7 +106,6 @@ public class CorruptOrbStonePost : ModTile
 			Main.spriteBatch.End();
 			Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.EffectMatrix);
 		}
-		base.PostDraw(i, j, spriteBatch);
 	}
 
 	public override void NearbyEffects(int i, int j, bool closer)
@@ -126,7 +125,7 @@ public class CorruptOrbStonePost : ModTile
 						{
 							if (projectile != null && projectile.active)
 							{
-								if (projectile.type == ModContent.ProjectileType<PylonStonePostProj_corrupt>())
+								if (projectile.type == ModContent.ProjectileType<PylonStonePostProj_Corrupt>())
 								{
 									if (projectile.ai[1] == i && projectile.ai[2] == j)
 									{
@@ -136,12 +135,11 @@ public class CorruptOrbStonePost : ModTile
 							}
 						}
 						Vector2 toPlayer = Vector2.Normalize(player.MountedCenter - positionWorld) * 1f;
-						Projectile.NewProjectile(player.GetSource_FromAI(), positionWorld, toPlayer, ModContent.ProjectileType<PylonStonePostProj_corrupt>(), 50, 5, player.whoAmI, 0, i, j);
+						Projectile.NewProjectile(player.GetSource_FromAI(), positionWorld, toPlayer, ModContent.ProjectileType<PylonStonePostProj_Corrupt>(), 50, 5, player.whoAmI, 0, i, j);
 					}
 				}
 			}
 		}
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public override bool CanExplode(int i, int j)

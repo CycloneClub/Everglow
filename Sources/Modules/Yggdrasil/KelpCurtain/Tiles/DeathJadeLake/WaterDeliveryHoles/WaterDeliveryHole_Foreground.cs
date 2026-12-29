@@ -1,0 +1,17 @@
+using Everglow.Commons.VFX.Scene;
+
+namespace Everglow.Yggdrasil.KelpCurtain.Tiles.DeathJadeLake.WaterDeliveryHoles;
+
+[Pipeline(typeof(WCSPipeline))]
+public class WaterDeliveryHole_Foreground : TileVFX
+{
+	public float Rotation;
+
+	public override void Draw()
+	{
+		Texture2D tex = ModAsset.WaterDeliveryHole_Foreground.Value;
+		Vector2 offset = new Vector2(-12, 0).RotatedBy(Rotation);
+		SpriteEffects effects = SpriteEffects.None;
+		Ins.Batch.Draw(tex, Position + offset, null, Lighting.GetColor(Position.ToTileCoordinates()), Rotation + MathHelper.PiOver2, new Vector2(40, 28), 1f, effects);
+	}
+}

@@ -93,13 +93,4 @@ public class PurpleThorns : ModTile
 			WorldGen.PlaceTile(nextPos.Item1, nextPos.Item2, Type);
 		}
 	}
-
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
-	}
-
-	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-	{
-		base.PostDraw(i, j, spriteBatch);
-	}
 }

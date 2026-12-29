@@ -1,3 +1,4 @@
+using Everglow.Commons.Utilities;
 using Everglow.Commons.VFX.CommonVFXDusts;
 using Everglow.EternalResolve.Bosses.Projectiles;
 using Everglow.EternalResolve.Items.Weapons.StabbingSwords;
@@ -8,7 +9,14 @@ namespace Everglow.EternalResolve.Bosses;
 
 public class RapierMaster_Boss : ModNPC
 {
-	// public override string Texture => "Terraria/Images/NPC_0";
+	public override string LocalizationCategory => LocalizationUtils.Categories.NPCs;
+
+	public override void SetStaticDefaults()
+	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 5;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Scale = 1f, PortraitScale = 1.75f, PortraitPositionYOverride = -17f };
+	}
+
 	public override void SetDefaults()
 	{
 		NPC.boss = true;
@@ -76,8 +84,6 @@ public class RapierMaster_Boss : ModNPC
 		{
 			CombatText.NewText(NPC.Hitbox, new Color(0.1f, 1f, 1f), "格挡！");
 			parryTextCD = 90;
-
-			// TODO : Localization Needed
 		}
 		noAI = 10;
 		for (int g = 0; g < 20; g++)
@@ -252,7 +258,7 @@ public class RapierMaster_Boss : ModNPC
 					NPC.ai[3] = NPC.DirectionTo(Player.Center).ToRotation();
 					if (Main.netMode != NetmodeID.MultiplayerClient)
 					{
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity, ModContent.ProjectileType<CrutchRapier_Hostile>(), NPC.damage / 8, 0f, Main.maxPlayers, NPC.whoAmI);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity, ModContent.ProjectileType<CrutchRapier_Hostile>(), NPC.damage / 8, 0f, -1, NPC.whoAmI);
 					}
 				}
 				if (T == 30 || T == 50)
@@ -298,7 +304,7 @@ public class RapierMaster_Boss : ModNPC
 					Dash(velocity * 15, 15);
 					if (Main.netMode != NetmodeID.MultiplayerClient)
 					{
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, velocity, ModContent.ProjectileType<CrutchRapier_Stab_Hostile>(), NPC.damage / 6, 0f, Main.maxPlayers, NPC.whoAmI);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, velocity, ModContent.ProjectileType<CrutchRapier_Stab_Hostile>(), NPC.damage / 6, 0f, -1, NPC.whoAmI);
 					}
 				}
 				if (T > 25 && T < 40)
@@ -327,7 +333,7 @@ public class RapierMaster_Boss : ModNPC
 				{
 					if (Main.netMode != NetmodeID.MultiplayerClient)
 					{
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.DirectionTo(Player.Center - Player.velocity * 5), ModContent.ProjectileType<CrutchRapier_Stab_Hostile>(), NPC.damage / 6, 0f, Main.maxPlayers, NPC.whoAmI, 1f);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.DirectionTo(Player.Center - Player.velocity * 5), ModContent.ProjectileType<CrutchRapier_Stab_Hostile>(), NPC.damage / 6, 0f, -1, NPC.whoAmI, 1f);
 					}
 				}
 				if (T > 40)
@@ -348,14 +354,14 @@ public class RapierMaster_Boss : ModNPC
 					tPos = Player.Center + vec;
 					if (Main.netMode != NetmodeID.MultiplayerClient)
 					{
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), Player.Center + vec, Vector2.zeroVector, ModContent.ProjectileType<Rapier_Slash>(), NPC.damage / 6, 0f, Main.maxPlayers, NPC.whoAmI, 1f);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), Player.Center + vec, Vector2.zeroVector, ModContent.ProjectileType<Rapier_Slash>(), NPC.damage / 6, 0f, -1, NPC.whoAmI, 1f);
 					}
 				}
 				if (T == 80)
 				{
 					if (Main.netMode != NetmodeID.MultiplayerClient)
 					{
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, (tPos - NPC.Center) * 0.002f, ModContent.ProjectileType<CrutchRapier_Stab_Hostile>(), NPC.damage / 6, 0f, Main.maxPlayers, NPC.whoAmI, 1f);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, (tPos - NPC.Center) * 0.002f, ModContent.ProjectileType<CrutchRapier_Stab_Hostile>(), NPC.damage / 6, 0f, -1, NPC.whoAmI, 1f);
 					}
 					NPC.noGravity = true;
 				}
@@ -536,13 +542,14 @@ public class RapierMaster_Boss : ModNPC
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		Texture2D tex = ModAsset.RapierMaster_Boss.Value;
-		Main.spriteBatch.Draw(tex, NPC.Center - Main.screenPosition, null, drawColor, NPC.rotation, tex.Size() / 2, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+		Vector2 drawPosition = NPC.Center - screenPos;
+		spriteBatch.Draw(tex, drawPosition, null, drawColor, NPC.rotation, tex.Size() / 2, NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
 
 		if (noAI > 0)
 		{
 			int type = ModContent.ItemType<CrutchBayonet>();
 			Texture2D itemTexture = TextureAssets.Item[type].Value;
-			Main.spriteBatch.Draw(itemTexture, NPC.Center + new Vector2(20, 0) * NPC.spriteDirection - Main.screenPosition, null, drawColor, 0, itemTexture.Size() / 2f, 1, NPC.spriteDirection != 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
+			spriteBatch.Draw(itemTexture, drawPosition + new Vector2(20, 0) * NPC.spriteDirection, null, drawColor, 0, itemTexture.Size() / 2f, 1, NPC.spriteDirection != 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
 		}
 		return false;
 	}

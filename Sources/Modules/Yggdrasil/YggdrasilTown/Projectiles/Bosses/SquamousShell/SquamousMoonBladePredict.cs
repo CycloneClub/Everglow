@@ -34,10 +34,6 @@ public class SquamousMoonBladePredict : ModProjectile
 		ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 180000;
 	}
 
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) => base.Colliding(projHitbox, targetHitbox);
-
-	public override void OnHitPlayer(Player target, Player.HurtInfo info) => base.OnHitPlayer(target, info);
-
 	public override void AI()
 	{
 		Projectile.velocity *= 0;
@@ -46,7 +42,7 @@ public class SquamousMoonBladePredict : ModProjectile
 	public override bool PreDraw(ref Color lightColor)
 	{
 		var toTarget = new Vector2(1, 0).RotatedBy(Projectile.rotation);
-		var timeValue = (float)Main.time * 0.04f;
+		var timeValue = (float)Main.timeForVisualEffects * 0.04f;
 
 		Texture2D slashHit = Commons.ModAsset.StarSlashGray.Value;
 		Vector2 drawPos = EndPosition - Main.screenPosition;
@@ -183,7 +179,7 @@ public class SquamousMoonBladePredict : ModProjectile
 		}
 		EndPosition = checkPos;
 
-		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_10_black.Value;
+		Main.graphics.GraphicsDevice.Textures[0] = Commons.ModAsset.Trail_10_Black.Value;
 		if (predictLineDark.Count > 3)
 		{
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, predictLineDark.ToArray(), 0, predictLineDark.Count - 2);

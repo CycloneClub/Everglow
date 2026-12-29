@@ -1,5 +1,5 @@
+using Everglow.Commons.Mechanics.CustomBackground;
 using Everglow.Commons.TileHelper;
-using Everglow.Commons.Utilities.BackgroundHelper;
 using Everglow.Commons.VFX.Scene;
 using Everglow.Yggdrasil.KelpCurtain.Background;
 using Everglow.Yggdrasil.KelpCurtain.Dusts;
@@ -28,11 +28,6 @@ public class IsleOfBloom_CaveRay : ModTile, ISceneTile
 		TileObjectData.newTile.LavaDeath = false;
 		TileObjectData.addTile(Type);
 		AddMapEntry(new Color(36, 56, 23));
-	}
-
-	public override void NearbyEffects(int i, int j, bool closer)
-	{
-		base.NearbyEffects(i, j, closer);
 	}
 
 	public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)

@@ -2,13 +2,17 @@ namespace Everglow.Commons.Utilities;
 
 public static class LocalizationUtils
 {
+	public static string GetHabitatLocalizationKey(string habitat) => $"Mods.Everglow.{Categories.Bestiary}.Habitats.{habitat}";
+
 	public static class Categories
 	{
 		// System
-		public const string Bestiary = "System.Bestiary";
+		public const string Bestiary = "Bestiary";
 		public const string Biomes = "Biomes";
 		public const string Buffs = "Buffs";
+		public const string Cooldowns = "Cooldowns";
 		public const string Events = "Events";
+		public const string Examples = "Examples";
 		public const string GameTips = "GameTips";
 
 		// NPCs
@@ -36,6 +40,7 @@ public static class LocalizationUtils
 		public const string Tools = "Items.Tools";
 
 		public const string Ammo = "Items.Ammo";
+		public const string Food = "Items.Food";
 		public const string Potions = "Items.Potions";
 		public const string Placeables = "Items.Placeables";
 		public const string Materials = "Items.Materials";

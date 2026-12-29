@@ -30,7 +30,7 @@ public class Betty_Watermelon : TrailingProjectile
 		TrailWidth = 60f;
 		SelfLuminous = false;
 		TrailTexture = Commons.ModAsset.Trail_10.Value;
-		TrailTextureBlack = Commons.ModAsset.Trail_10_black.Value;
+		TrailTextureBlack = Commons.ModAsset.Trail_10_Black.Value;
 		TrailShader = Commons.ModAsset.Trailing.Value;
 	}
 
@@ -140,6 +140,4 @@ public class Betty_Watermelon : TrailingProjectile
 		Rectangle frame = new Rectangle(0, texMain.Height / 12 * Projectile.frame, texMain.Width, texMain.Height / 12);
 		Main.spriteBatch.Draw(texMain, Projectile.Center - Main.screenPosition, frame, color, Projectile.rotation, frame.Size() / 2f, 1f, SpriteEffects.None, 0);
 	}
-
-	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) => base.Colliding(projHitbox, targetHitbox);
 }

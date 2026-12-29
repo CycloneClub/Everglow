@@ -6,7 +6,7 @@ namespace Everglow.Commons.DeveloperContent.Items;
 
 public class SightOfTile : ModItem
 {
-	public override string LocalizationCategory => Utilities.LocalizationUtils.Categories.MagicWeapons;
+	public override string LocalizationCategory => Utilities.LocalizationUtils.Categories.Tools;
 
 	public override void SetDefaults()
 	{
@@ -61,7 +61,6 @@ public class SightOfTile : ModItem
 				}
 			}
 		}
-		base.HoldItem(player);
 	}
 }
 
@@ -124,7 +123,6 @@ internal class SightOfTileUI : ModSystem
 			UpdateAndDraw(circle0, 0);
 			UpdateAndDraw(circle1, 1);
 		}
-		base.PostDrawInterface(spriteBatch);
 	}
 
 	public void UpdateAndDraw(UICircle c0, int Count)
@@ -294,7 +292,5 @@ internal class SightOfTileUI : ModSystem
 		{
 			CloseUI();
 		}
-
-		base.UpdateUI(gameTime);
 	}
 }

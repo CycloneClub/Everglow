@@ -71,7 +71,7 @@ public class MythContentNPCLoot : GlobalNPC
 		// WindMoveSeed 已迁移至 PlantAndFarm，获取规则由该模块另行处理。
 		// if (npc.type == NPCID.Dandelion)
 		// {
-			// npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WindMoveSeed>(), 1, 3, 5));
+		// npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WindMoveSeed>(), 1, 3, 5));
 		// }
 
 		if (npc.netID == NPCID.BlueSlime)
@@ -113,10 +113,15 @@ public class MythContentNPCLoot : GlobalNPC
 			if (!npc.friendly && npc.lifeMax > 5 && !npc.CountsAsACritter)
 			{
 				npcLoot.Add(ItemDropRule.ByCondition(new JungleDropCondition(), ModContent.ItemType<JungleVitamin>(), 100));
-				var mothWorld = new SimpleItemDropRuleCondition(
-					Language.GetText("Mods.Everglow.Biomes.FireflyBiome.DisplayName"),
-					() => SubworldSystem.IsActive<MothWorld>(), ShowItemDropInUI.Always);
-				npcLoot.Add(ItemDropRule.ByCondition(mothWorld, ModContent.ItemType<EvilCocoon>(), 2500));
+				if (npc.ModNPC is { } modNPC
+					&& modNPC.Mod == Mod
+					&& modNPC.GetType().Namespace.Contains(nameof(TheFirefly)))
+				{
+					var mothWorld = new SimpleItemDropRuleCondition(
+						Language.GetText("Mods.Everglow.Biomes.FireflyBiome.DisplayName"),
+						SubworldSystem.IsActive<MothWorld>, ShowItemDropInUI.Always);
+					npcLoot.Add(ItemDropRule.ByCondition(mothWorld, ModContent.ItemType<EvilCocoon>(), 2500));
+				}
 			}
 
 			if (!npc.friendly && npc.lifeMax > 100)

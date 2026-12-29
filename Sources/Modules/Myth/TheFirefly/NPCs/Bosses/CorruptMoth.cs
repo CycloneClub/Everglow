@@ -7,9 +7,8 @@ using Everglow.Myth.TheFirefly.Items.Weapons;
 using Everglow.Myth.TheFirefly.Projectiles;
 using Everglow.Myth.TheFirefly.VFXs;
 using Terraria.Audio;
-using Terraria.GameContent.Bestiary;
+using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
-using Terraria.Localization;
 
 namespace Everglow.Myth.TheFirefly.NPCs.Bosses;
 
@@ -59,16 +58,39 @@ public class CorruptMoth : ModNPC
 
 	private Player Player => Main.player[NPC.target];
 
+	// tML 会按难度单独缩放敌对弹幕伤害，这里使用缩放前的数值。
+	private static int RainDamage => Main.masterMode ? 8 : Main.expertMode ? 9 : 10;
+
+	private static int CubeDamage => Main.masterMode ? 8 : Main.expertMode ? 9 : 10;
+
+	private static int ButterflyDamage => Main.expertMode ? 8 : 9;
+
+	private static int MiddleBulletDamage => Main.masterMode ? 9 : Main.expertMode ? 10 : 11;
+
+	private static int StarFlowerDamage => Main.masterMode ? 12 : Main.expertMode ? 13 : 14;
+
+	private static int MothBallDamage => Main.masterMode ? 11 : Main.expertMode ? 12 : 14;
+
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 5;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new()
+		{
+			Scale = 0.30f,
+			Position = new Vector2(12f, 0f),
+			PortraitScale = 0.44f,
+			PortraitPositionXOverride = 5f,
+		};
 		Main.npcFrameCount[NPC.type] = 11;
+		NPCID.Sets.MPAllowedEnemies[Type] = true;
 		NPCID.Sets.TrailCacheLength[NPC.type] = 4;
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<FireflyBiome>().Type];
 		NPC.behindTiles = true;
-		NPC.damage = 36;
+		NPC.damage = 32;
 		NPC.width = 120;
 		NPC.height = 120;
 		NPC.defense = 5;
@@ -83,12 +105,12 @@ public class CorruptMoth : ModNPC
 		if (Main.expertMode)
 		{
 			NPC.lifeMax = 4250;
-			NPC.damage = 34;
+			NPC.damage = 30;
 		}
 		if (Main.masterMode)
 		{
 			NPC.lifeMax = 3600;
-			NPC.damage = 32;
+			NPC.damage = 28;
 		}
 		NPC.knockBackResist = 0f;
 		NPC.value = Item.buyPrice(0, 5, 0, 0);
@@ -113,23 +135,9 @@ public class CorruptMoth : ModNPC
 	public int SummonButterfliesCount = 0;
 	public float ShieldHealthValue;
 
-	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-	{
-		// We can use AddRange instead of calling Add multiple times in order to add multiple items at once
-		bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[]
-		{
-			// Sets the spawning conditions of this NPC that is listed in the bestiary.
-			BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Surface,
-			BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.TheCorruption,
-
-			// Sets the description of this NPC that is listed in the bestiary.
-			new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.Everglow.Bestiary.CorruptMoth.Flavor")),
-		});
-	}
-
 	public override void OnKill()
 	{
-		// NPC.SetEventFlagCleared(ref DownedBossSystem.downedMoth, -1);
+		NPC.SetEventFlagCleared(ref DownedBossSystem.downedMoth, -1);
 		if (Main.netMode == NetmodeID.Server)
 		{
 			NetMessage.SendData(MessageID.WorldData);
@@ -146,10 +154,6 @@ public class CorruptMoth : ModNPC
 	public override bool CheckActive()
 	{
 		return canDespawn;
-	}
-
-	public override void BossHeadSlot(ref int index)
-	{
 	}
 
 	/// <summary>
@@ -169,7 +173,7 @@ public class CorruptMoth : ModNPC
 					Vector3 v2 = cubeVec[(ii + 1) % 4 + a] * scale;
 					for (int i = 0; i < counts - 1; i++)
 					{
-						var proj = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<CorMoth4DProj>(), NPC.damage / 7, 0, Main.maxPlayers, NPC.whoAmI);
+						var proj = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<CorMoth4DProj>(), CubeDamage, 0, -1, NPC.whoAmI);
 						(proj.ModProjectile as CorMoth4DProj).targetPos = new Vector4(Vector3.Lerp(v1, v2, (float)i / (counts - 1)), w);
 						proj.netUpdate2 = true;
 					}
@@ -178,7 +182,7 @@ public class CorruptMoth : ModNPC
 				Vector3 v4 = cubeVec[ii + 4] * scale;
 				for (int i = 1; i < counts - 1; i++)
 				{
-					var proj = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<CorMoth4DProj>(), NPC.damage / 7, 0, Main.maxPlayers, NPC.whoAmI);
+					var proj = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<CorMoth4DProj>(), CubeDamage, 0, -1, NPC.whoAmI);
 					(proj.ModProjectile as CorMoth4DProj).targetPos = new Vector4(Vector3.Lerp(v3, v4, (float)i / (counts - 1)), w);
 					proj.netUpdate2 = true;
 				}
@@ -191,7 +195,7 @@ public class CorruptMoth : ModNPC
 			for (int i = 1; i < counts - 1; i++)
 			{
 				float c = (counts - 1) / 2;
-				var proj = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<CorMoth4DProj>(), NPC.damage / 7, 0, Main.maxPlayers, NPC.whoAmI);
+				var proj = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<CorMoth4DProj>(), CubeDamage, 0, -1, NPC.whoAmI);
 				(proj.ModProjectile as CorMoth4DProj).targetPos = new Vector4(v * scale, (float)(i - c) * scale / c);
 				proj.netUpdate2 = true;
 			}
@@ -217,7 +221,7 @@ public class CorruptMoth : ModNPC
 
 			if ((ShieldHealthValue % 200 - damage < 0) && Main.netMode != NetmodeID.MultiplayerClient)
 			{
-				Projectile.NewProjectile(NPC.GetSource_OnHurt(projectile), projectile.Center, (projectile.Center - NPC.Center).SafeNormalize(Vector2.One) * 12, ModContent.ProjectileType<MothMiddleBullet>(), NPC.damage / 6, 0, Main.maxPlayers); // Higher number on NPC.damage / int = less damage
+				Projectile.NewProjectile(NPC.GetSource_OnHurt(projectile), projectile.Center, (projectile.Center - NPC.Center).SafeNormalize(Vector2.One) * 12, ModContent.ProjectileType<MothMiddleBullet>(), MiddleBulletDamage, 0, -1);
 			}
 		}
 	}
@@ -368,11 +372,11 @@ public class CorruptMoth : ModNPC
 						GenerateGrayVFX(1);
 						if (Timer > 500 && Timer % 10 == 0)
 						{
-							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(0, -2), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(0, -2), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1);
 							if (Main.getGoodWorld)
 							{
-								Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(-1.4f, -3), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
-								Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(1.4f, -3), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
+								Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(-1.4f, -3), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
+								Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(1.4f, -3), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
 							}
 						}
 					}
@@ -439,11 +443,11 @@ public class CorruptMoth : ModNPC
 						GenerateGrayVFX(1);
 						if (Timer > 400 && Timer % 6 == 0)
 						{
-							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(0, -2), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(0, -2), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1);
 							if (Main.getGoodWorld)
 							{
-								Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(-1.4f, -3), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
-								Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(1.4f, -3), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
+								Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(-1.4f, -3), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
+								Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(1.4f, -3), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
 							}
 						}
 					}
@@ -511,7 +515,7 @@ public class CorruptMoth : ModNPC
 
 					if (Main.masterMode)
 					{
-						Freq = 16;
+						Freq = 24;
 					}
 
 					if (Main.getGoodWorld)
@@ -532,21 +536,21 @@ public class CorruptMoth : ModNPC
 					Dust.NewDust(NPC.position, NPC.width, NPC.height, ModContent.DustType<MothBlue2>(), NPC.velocity.X, NPC.velocity.Y, 0, default, Main.rand.NextFloat(0.8f, 1.7f));
 					if (Timer % Freq == 0 && Main.netMode != NetmodeID.MultiplayerClient)
 					{
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(0, 1), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(0, 1), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
 						if (Main.expertMode && !Main.masterMode)
 						{
-							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(0, -2), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(0, -2), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
 						}
 
 						if (Main.masterMode)
 						{
-							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(-1.4f, -2), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
-							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(1.4f, -2), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(-1.4f, -2), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(1.4f, -2), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
 						}
 						if (Main.getGoodWorld)
 						{
-							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(-1.8f, -3), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1); // Originally: NPC.damage / 4
-							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(1.8f, -3), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(-1.8f, -3), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(1.8f, -3), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
 						}
 					}
 				}
@@ -624,11 +628,11 @@ public class CorruptMoth : ModNPC
 				}
 				if (Timer % 8 == 0 && (NPC.ai[2] == 2 || phase2) && Main.netMode != NetmodeID.MultiplayerClient)
 				{
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(0, -2), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers);
+					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(0, -2), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1);
 					if (Main.getGoodWorld)
 					{
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(-1.4f, -3), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(1.4f, -3), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(-1.4f, -3), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(1.4f, -3), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
 					}
 				}
 
@@ -651,7 +655,7 @@ public class CorruptMoth : ModNPC
 					{
 						Vector2 v = Vector2.Normalize(player.Center - NPC.Center) * 8f;
 						v = v.RotatedBy(i - 0.5f);
-						Projectile p = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center - v, v, ModContent.ProjectileType<MothMiddleBullet>(), NPC.damage / 6, 0f, Main.maxPlayers);
+						Projectile p = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center - v, v, ModContent.ProjectileType<MothMiddleBullet>(), MiddleBulletDamage, 0f, -1);
 						p.timeLeft = 1200;
 					}
 				}
@@ -694,7 +698,7 @@ public class CorruptMoth : ModNPC
 					{
 						lightVisual = 1.5f;
 						PhamtomDis = 80;
-						Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, new Vector2(0, -1), ModContent.ProjectileType<BlueStarFlower>(), NPC.damage / 4, 1, owner: Main.maxPlayers);
+						Projectile p0 = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, new Vector2(0, -1), ModContent.ProjectileType<BlueStarFlower>(), StarFlowerDamage, 1, owner: -1);
 						if (p0 != null)
 						{
 							BlueStarFlower bsf = p0.ModProjectile as BlueStarFlower;
@@ -762,11 +766,11 @@ public class CorruptMoth : ModNPC
 				Main.dust[index].velocity = new Vector2(Main.rand.NextFloat(0.0f, 2.5f), Main.rand.NextFloat(1.8f, 5.5f)).RotatedByRandom(Math.PI * 2d);
 				if (Timer % 2 == 0 && Main.netMode != NetmodeID.MultiplayerClient)
 				{
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.05f + new Vector2(0, -2), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
+					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.05f + new Vector2(0, -2), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
 					if (Main.getGoodWorld)
 					{
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.15f + new Vector2(-1.4f, -3), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.15f + new Vector2(1.4f, -3), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.15f + new Vector2(-1.4f, -3), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.15f + new Vector2(1.4f, -3), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
 					}
 				}
 
@@ -811,7 +815,7 @@ public class CorruptMoth : ModNPC
 				for (int i = 0; i < 30; i++)
 				{
 					Vector2 vel = (i * MathHelper.TwoPi / 30).ToRotationVector2();
-					var proj = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, vel, ModContent.ProjectileType<ButterflyDream>(), NPC.damage / 8, 0, Main.maxPlayers, NPC.whoAmI, 1); // This circles around the 4D Cube
+					var proj = Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center, vel, ModContent.ProjectileType<ButterflyDream>(), ButterflyDamage, 0, -1, NPC.whoAmI, 1); // This circles around the 4D Cube
 					proj.timeLeft = 800;
 					proj.netUpdate2 = true;
 				}
@@ -877,7 +881,7 @@ public class CorruptMoth : ModNPC
 						for (int i = 0; i < NPC.ai[2]; i++)
 						{
 							Vector2 vel = (r + i * MathHelper.TwoPi / NPC.ai[2]).ToRotationVector2();
-							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vel * NPC.ai[2] / 2, ModContent.ProjectileType<ButterflyDream>(), NPC.damage / 8, 0, Main.maxPlayers, -vel.Y);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vel * NPC.ai[2] / 2, ModContent.ProjectileType<ButterflyDream>(), ButterflyDamage, 0, -1, -vel.Y);
 
 							for (int z = 0; z < 3; z++)
 							{
@@ -924,7 +928,7 @@ public class CorruptMoth : ModNPC
 			}
 			if (Timer == 60 && Main.netMode != NetmodeID.MultiplayerClient)
 			{
-				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MothBall>(), NPC.damage / 5, 0, Main.maxPlayers);
+				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MothBall>(), MothBallDamage, 0, -1);
 			}
 
 			if (Timer is > 60 and < 700)
@@ -1138,7 +1142,7 @@ public class CorruptMoth : ModNPC
 			{
 				for (int i = -10; i < 10; i++)
 				{
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, new Vector2(Main.rand.NextFloat(-0.3f, 0.3f), i * 10), ModContent.ProjectileType<ButterflyDream>(), NPC.damage / 8, 0, Main.maxPlayers, -i * 0.1f);
+					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, new Vector2(Main.rand.NextFloat(-0.3f, 0.3f), i * 10), ModContent.ProjectileType<ButterflyDream>(), ButterflyDamage, 0, -1, -i * 0.1f);
 				}
 			}
 			Timer++;
@@ -1243,21 +1247,21 @@ public class CorruptMoth : ModNPC
 			{
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
-					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(0, 1), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
+					Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(0, 1), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
 					if (Main.expertMode && !Main.masterMode)
 					{
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(0, -2), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(0, -2), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
 					}
 
 					if (Main.masterMode)
 					{
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(-1.4f, -2), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(1.4f, -2), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(-1.4f, -2), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(1.4f, -2), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
 					}
 					if (Main.getGoodWorld)
 					{
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(-1.8f, -3), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(1.8f, -3), ModContent.ProjectileType<BlackCorruptRain>(), NPC.damage / 6, 0f, Main.maxPlayers, 1);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(-1.8f, -3), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.2f + new Vector2(1.8f, -3), ModContent.ProjectileType<BlackCorruptRain>(), RainDamage, 0f, -1, 1);
 					}
 				}
 			}
@@ -1410,12 +1414,9 @@ public class CorruptMoth : ModNPC
 		}
 	}
 
-	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-	{
-	}
-
 	public override void ModifyNPCLoot(NPCLoot npcLoot)
 	{
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<CorruptMothTrophy>(), 10));
 		npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<CorruptMothTreasureBag>()));
 		npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<MothRelic>()));
 
@@ -1468,7 +1469,7 @@ public class CorruptMoth : ModNPC
 		new Vector3(-1, -1, 1), // |
 	};
 
-	public void DrawCube(bool front = false)
+	private void DrawCube(SpriteBatch spriteBatch, Vector2 screenPos, bool front)
 	{
 		int[][] array = new int[][]
 		{
@@ -1480,8 +1481,8 @@ public class CorruptMoth : ModNPC
 			 new int[] { 1, 2, 5, 6 },
 		};
 		List<Vertex2D> vertices = new();
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+		spriteBatch.End();
+		spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
 		Main.graphics.GraphicsDevice.Textures[0] = ModAsset.CubeTexture.Value;
 		Color color = new Color(lightVisual * lightVisual, lightVisual, 1f) * lightVisual;
@@ -1490,7 +1491,7 @@ public class CorruptMoth : ModNPC
 		float totalMaxZ = 0;
 		for (int j = 0; j < 8; j++)
 		{
-			posCheck = RodriguesRotate(cubeVec[j], axis, (float)Main.time * 0.03f);
+			posCheck = RodriguesRotate(cubeVec[j], axis, (float)Main.timeForVisualEffects * 0.03f);
 			if (posCheck.Z > totalMaxZ)
 			{
 				totalMaxZ = posCheck.Z;
@@ -1506,7 +1507,7 @@ public class CorruptMoth : ModNPC
 			for (int j = 0; j < 4; j++)
 			{
 				Vector3 pos = cubeVec[array[i][j] - 1];
-				posCheck = RodriguesRotate(pos, axis, (float)Main.time * 0.03f);
+				posCheck = RodriguesRotate(pos, axis, (float)Main.timeForVisualEffects * 0.03f);
 				if (posCheck.Z > faceMaxZ)
 				{
 					faceMaxZ = posCheck.Z;
@@ -1557,9 +1558,9 @@ public class CorruptMoth : ModNPC
 				{
 					coord = new Vector3(0, 0, 0);
 				}
-				pos = RodriguesRotate(pos, axis, (float)Main.time * 0.03f) * 140;
-				pos.X += NPC.Center.X - Main.screenPosition.X;
-				pos.Y += NPC.Center.Y - Main.screenPosition.Y;
+				pos = RodriguesRotate(pos, axis, (float)Main.timeForVisualEffects * 0.03f) * 140;
+				pos.X += NPC.Center.X - screenPos.X;
+				pos.Y += NPC.Center.Y - screenPos.Y;
 				Vector2 v2Pos = Projection2(pos, new Vector2(Main.screenWidth, Main.screenHeight) / 2, 1000);
 				vertices.Add(v2Pos, color * alpha, coord);
 			}
@@ -1578,7 +1579,7 @@ public class CorruptMoth : ModNPC
 			for (int j = 0; j < 4; j++)
 			{
 				Vector3 pos = cubeVec[array[i][j] - 1];
-				posCheck = RodriguesRotate(pos, axis, (float)Main.time * 0.03f);
+				posCheck = RodriguesRotate(pos, axis, (float)Main.timeForVisualEffects * 0.03f);
 				if (posCheck.Z > faceMaxZ)
 				{
 					faceMaxZ = posCheck.Z;
@@ -1629,17 +1630,17 @@ public class CorruptMoth : ModNPC
 				{
 					coord = new Vector3(0, 0, 0);
 				}
-				pos = RodriguesRotate(pos, axis, (float)Main.time * 0.03f) * 140;
-				pos.X += NPC.Center.X - Main.screenPosition.X;
-				pos.Y += NPC.Center.Y - Main.screenPosition.Y;
+				pos = RodriguesRotate(pos, axis, (float)Main.timeForVisualEffects * 0.03f) * 140;
+				pos.X += NPC.Center.X - screenPos.X;
+				pos.Y += NPC.Center.Y - screenPos.Y;
 				Vector2 v2Pos = Projection2(pos, new Vector2(Main.screenWidth, Main.screenHeight) / 2, 1000);
 				vertices.Add(v2Pos, color * alpha, coord);
 			}
 			Main.graphics.GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleStrip, vertices.ToArray(), 0, 2);
 			vertices.Clear();
 		}
-		Main.spriteBatch.End();
-		Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+		spriteBatch.End();
+		spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 	}
 
 	private static Vector2 Projection2(Vector3 v3, Vector2 center, float viewZ)
@@ -1651,12 +1652,17 @@ public class CorruptMoth : ModNPC
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		Texture2D tx = ModContent.Request<Texture2D>(Texture).Value;
-		Texture2D GlowTexture = ModAsset.CorruptMoth_Glow.Value;
-		Texture2D WingDustTexture = ModAsset.CorruptMoth_WingEffect.Value;
-		Vector2 origin = new Vector2(tx.Width, tx.Height / 11) / 2;
+		Texture2D tx = TextureAssets.Npc[Type].Value;
 		Color origColor = NPC.GetAlpha(drawColor);
-		SpriteEffects effects = SpriteEffects.None;
+		Vector2 origin = NPC.frame.Size() * 0.5f;
+		SpriteEffects effects = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		if (NPC.IsABestiaryIconDummy)
+		{
+			// 图鉴只绘制振翅和荧光，避免世界中的茧改变预览位置。
+			DrawMoth(spriteBatch, NPC.Center - screenPos, origColor, origin, effects);
+			return false;
+		}
+
 		NPC cocoon = null;
 		bool hasCocoon = false;
 		foreach (var npc in Main.npc)
@@ -1672,29 +1678,25 @@ public class CorruptMoth : ModNPC
 		}
 		if (NPC.ai[0] == 0 && hasCocoon && cocoon != null && cocoon.active)
 		{
-			tx = ModAsset.CorruptMoth_Awake_front.Value;
-			Texture2D bloom = ModAsset.CorruptMoth_Awake_bloom.Value;
-			Texture2D glow = ModAsset.CorruptMoth_Awake_front_glow.Value;
+			tx = ModAsset.CorruptMoth_Awake_Front.Value;
+			Texture2D bloom = ModAsset.CorruptMoth_Awake_Bloom.Value;
+			Texture2D glow = ModAsset.CorruptMoth_Awake_Front_Glow.Value;
 			NPC.rotation = -1.7f;
 			NPC.Center = cocoon.Top + new Vector2(-25, -95) + new Vector2(0, 200).RotatedBy(cocoon.rotation);
 
 			float value = 1 - Timer / 200f;
 			value *= value;
-			spriteBatch.Draw(bloom, NPC.Center - Main.screenPosition, null, new Color(1f, 1f, 1f, 0) * value, NPC.rotation + cocoon.rotation, bloom.Size() / 2, NPC.scale, SpriteEffects.FlipHorizontally, 0f);
+			spriteBatch.Draw(bloom, NPC.Center - screenPos, null, new Color(1f, 1f, 1f, 0) * value, NPC.rotation + cocoon.rotation, bloom.Size() / 2, NPC.scale, SpriteEffects.FlipHorizontally, 0f);
 
-			spriteBatch.Draw(tx, NPC.Center - Main.screenPosition, null, origColor, NPC.rotation + cocoon.rotation, tx.Size() / 2, NPC.scale, SpriteEffects.FlipHorizontally, 0f);
+			spriteBatch.Draw(tx, NPC.Center - screenPos, null, origColor, NPC.rotation + cocoon.rotation, tx.Size() / 2, NPC.scale, SpriteEffects.FlipHorizontally, 0f);
 
-			spriteBatch.Draw(glow, NPC.Center - Main.screenPosition, null, new Color(1f, 1f, 1f, 0) * (1 - value), NPC.rotation + cocoon.rotation, glow.Size() / 2, NPC.scale, SpriteEffects.FlipHorizontally, 0f);
+			spriteBatch.Draw(glow, NPC.Center - screenPos, null, new Color(1f, 1f, 1f, 0) * (1 - value), NPC.rotation + cocoon.rotation, glow.Size() / 2, NPC.scale, SpriteEffects.FlipHorizontally, 0f);
 			return false;
-		}
-		if (NPC.spriteDirection == 1)
-		{
-			effects = SpriteEffects.FlipHorizontally;
 		}
 
 		if (NPC.ai[0] >= 6 && ShieldHealthValue > 0)
 		{
-			DrawCube();
+			DrawCube(spriteBatch, screenPos, false);
 		}
 
 		for (int k = 0; k < NPC.oldPos.Length; k++)
@@ -1710,24 +1712,24 @@ public class CorruptMoth : ModNPC
 				break;
 			}
 			Color color = origColor * fadeValue;
-			spriteBatch.Draw(tx, NPC.oldPos[k] - Main.screenPosition, NPC.frame, color, NPC.rotation, origin, NPC.scale, effects, 0f);
+			spriteBatch.Draw(tx, NPC.oldPos[k] - screenPos, NPC.frame, color, NPC.rotation, origin, NPC.scale, effects, 0f);
 		}
-		spriteBatch.Draw(tx, NPC.Center - Main.screenPosition, NPC.frame, origColor, NPC.rotation, origin, NPC.scale, effects, 0f);
-
-		spriteBatch.Draw(GlowTexture, NPC.Center - Main.screenPosition, new Rectangle?(NPC.frame), new Color(1f, 1f, 1f, 0) * ((255 - NPC.alpha) / 255f), NPC.rotation, origin, NPC.scale, effects, 0f);
-		spriteBatch.Draw(WingDustTexture, NPC.Center - Main.screenPosition, new Rectangle?(NPC.frame), new Color(1f, 1f, 1f, 0) * (MathF.Pow(NPC.velocity.Length() / 20f, 1.0f) * ((255 - NPC.alpha) / 255f)), NPC.rotation, origin, NPC.scale, effects, 0f);
+		DrawMoth(spriteBatch, NPC.Center - screenPos, origColor, origin, effects);
+		Color wingColor = new Color(255, 255, 255, 0) * (NPC.velocity.Length() / 20f * NPC.Opacity);
+		spriteBatch.Draw(ModAsset.CorruptMoth_WingEffect.Value, NPC.Center - screenPos, NPC.frame, wingColor, NPC.rotation, origin, NPC.scale, effects, 0f);
 
 		if (NPC.ai[0] >= 6 && ShieldHealthValue > 0)
 		{
-			DrawCube(true);
+			DrawCube(spriteBatch, screenPos, true);
 		}
 
 		return false;
 	}
 
-	public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
+	private void DrawMoth(SpriteBatch spriteBatch, Vector2 center, Color color, Vector2 origin, SpriteEffects effects)
 	{
-		return base.DrawHealthBar(hbPosition, ref scale, ref position);
+		spriteBatch.Draw(TextureAssets.Npc[Type].Value, center, NPC.frame, color, NPC.rotation, origin, NPC.scale, effects, 0f);
+		spriteBatch.Draw(ModAsset.CorruptMoth_Glow.Value, center, NPC.frame, new Color(255, 255, 255, 0) * NPC.Opacity, NPC.rotation, origin, NPC.scale, effects, 0f);
 	}
 }
 

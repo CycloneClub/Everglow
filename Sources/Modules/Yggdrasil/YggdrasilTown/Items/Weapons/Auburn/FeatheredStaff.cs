@@ -16,7 +16,6 @@ public class FeatheredStaff : ModItem
 		Item.useStyle = ItemUseStyleID.Swing;
 		Item.useAnimation = 35;
 		Item.useTime = 35;
-		Item.UseSound = SoundID.Item20;
 		Item.autoReuse = true;
 		Item.channel = true;
 
@@ -27,9 +26,9 @@ public class FeatheredStaff : ModItem
 		Item.DamageType = DamageClass.Magic;
 		Item.crit = 4;
 		Item.knockBack = 3.25f;
-		Item.mana = 7;
+		Item.mana = 6;
 
-		Item.shoot = ModContent.ProjectileType<FeatheredStaff_staff>();
+		Item.shoot = ModContent.ProjectileType<FeatheredStaff_Staff>();
 		Item.shootSpeed = 10;
 
 		Item.rare = ItemRarityID.Green;

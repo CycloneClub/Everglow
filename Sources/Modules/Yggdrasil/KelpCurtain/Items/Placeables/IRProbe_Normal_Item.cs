@@ -35,6 +35,5 @@ public class IRProbe_Normal_Item : ModItem
 					break;
 			}
 		}
-		base.HoldItem(player);
 	}
 }

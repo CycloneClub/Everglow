@@ -130,14 +130,12 @@ public class FoodModPlayer : ModPlayer
 		Player.buffImmune[BuffID.NeutralHunger] = true;
 		Player.buffImmune[BuffID.Hunger] = true;
 		Player.buffImmune[BuffID.Starving] = true;
-		base.PostUpdateMiscEffects();
 	}
 
 	public override void PostUpdate()
 	{
 		FoodState();
 		UpdateHungerEmote();
-		base.PostUpdate();
 	}
 
 	public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
@@ -146,7 +144,6 @@ public class FoodModPlayer : ModPlayer
 		SatietyLevel = 0;
 		Thirstystate = true;
 		starvationCounter = 0;
-		base.Kill(damage, hitDirection, pvp, damageSource);
 	}
 
 	public override void Initialize()
@@ -160,8 +157,6 @@ public class FoodModPlayer : ModPlayer
 		ThirstyChangeTimer = 0;
 
 		TextTimer = 0;
-
-		base.Initialize();
 	}
 
 	public override void SaveData(TagCompound tag)
@@ -169,7 +164,6 @@ public class FoodModPlayer : ModPlayer
 		tag.Add("CurrentSatiety", CurrentSatiety);
 		tag.Add("Thirstystate", Thirstystate);
 		tag.Add("StarvationCounter", StarvationCounter);
-		base.SaveData(tag);
 	}
 
 	public override void LoadData(TagCompound tag)
@@ -188,8 +182,6 @@ public class FoodModPlayer : ModPlayer
 		{
 			StarvationCounter = tag.GetInt("StarvationCounter");
 		}
-
-		base.LoadData(tag);
 	}
 
 	public void FoodState()
@@ -357,7 +349,6 @@ public class FoodModPlayer : ModPlayer
 		}
 
 		Player.GetModPlayer<StatBonusPlayer>().HungerSatietyLevel = EffectiveSatietyLevel(Player);
-		base.PostUpdateBuffs();
 	}
 
 	private static int EffectiveSatietyLevel(Player player)

@@ -29,7 +29,6 @@ public class StabbingProjectile_HitEffect : Visual
 			Active = false;
 			return;
 		}
-		base.Update();
 	}
 
 	public override void Draw()

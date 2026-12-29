@@ -4,16 +4,13 @@ namespace Everglow.Example.Test;
 
 public class ExampleEverglowYoyo_Projectile : YoyoProjectile
 {
+	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.Examples;
+
 	public override void SetStaticDefaults()
 	{
 		ProjectileID.Sets.YoyosLifeTimeMultiplier[Projectile.type] = 35000000;
 		ProjectileID.Sets.YoyosMaximumRange[Projectile.type] = 2500;
 		ProjectileID.Sets.YoyosTopSpeed[Projectile.type] = 15;
-	}
-
-	public override void YoyoAI()
-	{
-		base.YoyoAI();
 	}
 
 	public override void DrawYoyo_String(Vector2 playerHeldPos = default)

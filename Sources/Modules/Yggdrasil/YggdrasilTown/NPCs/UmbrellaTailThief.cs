@@ -1,3 +1,7 @@
+using Everglow.Commons.Utilities;
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables.Banners;
+using Terraria.GameContent.Bestiary;
 using Everglow.Yggdrasil.Common;
 using Terraria.DataStructures;
 
@@ -15,11 +19,21 @@ public class UmbrellaTailThief : ModNPC
 
 	public override void SetStaticDefaults()
 	{
+		ContentSamples.NpcBestiaryRarityStars[Type] = 1;
+		NPCID.Sets.NPCBestiaryDrawOffset[Type] = new() { Velocity = 1f, Scale = 0.56f };
 		Main.npcFrameCount[NPC.type] = 6;
+	}
+
+	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+	{
+		bestiaryEntry.Info.Add(BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.DayTime);
 	}
 
 	public override void SetDefaults()
 	{
+		SpawnModBiomes = [ModContent.GetInstance<LampWoodForest>().Type];
+		Banner = Type;
+		BannerItem = ModContent.ItemType<UmbrellaTailThiefBanner>();
 		NPC.width = 30;
 		NPC.height = 30;
 		NPC.lifeMax = 75;
@@ -240,51 +254,51 @@ public class UmbrellaTailThief : ModNPC
 
 	public override void OnKill()
 	{
-		for (int i = 0; i < 13; i++)
+		if (!Main.dedServ)
 		{
-			if (i == 5 && Flying)
+			for (int i = 0; i < 13; i++)
 			{
-				continue;
+				if (i == 5 && Flying)
+				{
+					continue;
+				}
+				if (i is >= 1 and <= 3 && !Flying)
+				{
+					continue;
+				}
+				Vector2 v0 = new Vector2(0, Main.rand.NextFloat(0, 6f)).RotatedByRandom(MathHelper.TwoPi);
+				int type = ModContent.Find<ModGore>("Everglow/UmbrellaTailThief_Gore_" + i).Type;
+				Gore.NewGore(NPC.GetSource_Death(), NPC.Center, v0, type, NPC.scale);
 			}
-			if (i is >= 1 and <= 3 && !Flying)
-			{
-				continue;
-			}
-			Vector2 v0 = new Vector2(0, Main.rand.NextFloat(0, 6f)).RotatedByRandom(MathHelper.TwoPi);
-			int type = ModContent.Find<ModGore>("Everglow/UmbrellaTailThief_gore_" + i).Type;
-			Gore.NewGore(NPC.GetSource_Death(), NPC.Center, v0, type, NPC.scale);
 		}
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		// Update rotation
-		Vector2 checkFront = NPC.Bottom + new Vector2(40, 0);
-		Vector2 checkBack = NPC.Bottom + new Vector2(-40, 0);
-		int y0 = CheckSpaceDown_CanBeNeg(checkFront);
-		int y1 = CheckSpaceDown_CanBeNeg(checkBack);
-		checkFront.Y += y0;
-		checkBack.Y += y1;
-		if (!Main.gamePaused)
+		float drawOffsetY = NPC.gfxOffY;
+		float rotation = NPC.rotation;
+		if (!NPC.IsABestiaryIconDummy)
 		{
-			NPC.gfxOffY += (y0 + y1) * 0.25f;
+			Vector2 checkFront = NPC.Bottom + new Vector2(40, 0);
+			Vector2 checkBack = NPC.Bottom + new Vector2(-40, 0);
+			int y0 = CheckSpaceDown_CanBeNeg(checkFront);
+			int y1 = CheckSpaceDown_CanBeNeg(checkBack);
+			checkFront.Y += y0;
+			checkBack.Y += y1;
+			drawOffsetY += (y0 + y1) * 0.25f;
+			rotation = (checkFront - checkBack).ToRotationSafe();
 		}
-		NPC.rotation = (checkFront - checkBack).ToRotationSafe();
-		Vector2 drawPos = NPC.Bottom + new Vector2(0, NPC.gfxOffY) - screenPos;
+		Vector2 drawPos = NPC.Bottom + new Vector2(0, drawOffsetY) - screenPos;
 		if (FlyTimer <= 0)
 		{
-			spriteBatch.Draw(ModAsset.UmbrellaTailThief.Value, drawPos, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+			spriteBatch.Draw(ModAsset.UmbrellaTailThief.Value, drawPos, NPC.frame, drawColor, rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
 		}
 		else
 		{
-			spriteBatch.Draw(ModAsset.UmbrellaTailThief_Fly.Value, drawPos, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
-			spriteBatch.Draw(ModAsset.UmbrellaTailThief_Fly_glow.Value, drawPos, NPC.frame, new Color(1f, 1f, 1f, 0), NPC.rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+			spriteBatch.Draw(ModAsset.UmbrellaTailThief_Fly.Value, drawPos, NPC.frame, drawColor, rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+			spriteBatch.Draw(ModAsset.UmbrellaTailThief_Fly_Glow.Value, drawPos, NPC.frame, new Color(1f, 1f, 1f, 0), rotation, NPC.frame.Size() * new Vector2(0.5f, 1f), NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
 		}
 
 		return false;
-	}
-
-	public override void ModifyNPCLoot(NPCLoot npcLoot)
-	{
 	}
 }

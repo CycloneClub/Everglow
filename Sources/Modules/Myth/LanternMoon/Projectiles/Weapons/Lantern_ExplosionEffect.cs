@@ -6,14 +6,17 @@ namespace Everglow.Myth.LanternMoon.Projectiles.Weapons;
 
 public class Lantern_ExplosionEffect : ModProjectile
 {
-	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.TypelessProjectiles;
+	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MeleeProjectiles;
 
 	public override string Texture => Commons.ModAsset.Empty_Mod;
 
 	public int Timer = 0;
 
+	protected virtual DamageClass ExplosionDamageType => DamageClass.MeleeNoSpeed;
+
 	public override void SetDefaults()
 	{
+		Projectile.DamageType = ExplosionDamageType;
 		Projectile.timeLeft = 10;
 		Projectile.width = 60;
 		Projectile.height = 60;
@@ -98,7 +101,6 @@ public class Lantern_ExplosionEffect : ModProjectile
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		target.AddBuff(BuffID.OnFire3, 200);
-		base.ModifyHitNPC(target, ref modifiers);
 	}
 
 	public override bool PreDraw(ref Color lightColor)

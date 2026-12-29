@@ -5,7 +5,7 @@ namespace Everglow.Myth.TheFirefly.Projectiles.DreamWeaver;
 
 internal class DreamWeaverArray : NoTextureProjectile
 {
-	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.SummonProjectiles;
+	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MagicProjectiles;
 
 	public override void SetDefaults()
 	{
@@ -15,7 +15,7 @@ internal class DreamWeaverArray : NoTextureProjectile
 		Projectile.hostile = false;
 		Projectile.penetrate = -1;
 		Projectile.timeLeft = 10000;
-		Projectile.DamageType = DamageClass.Summon;
+		Projectile.DamageType = DamageClass.Magic;
 		Projectile.tileCollide = false;
 	}
 
@@ -68,7 +68,7 @@ internal class DreamWeaverArray : NoTextureProjectile
 	public void DrawMagicArray()
 	{
 		Player player = Main.player[Projectile.owner];
-		float timeValue = (float)Main.time * 0.05f;
+		float timeValue = (float)Main.timeForVisualEffects * 0.05f;
 		List<Vertex2D> bars = new List<Vertex2D>();
 		Color drawColor = new Color(0, 0.4f, 1f, 0);
 		Vector2 drawPos = player.MountedCenter + ringPos;

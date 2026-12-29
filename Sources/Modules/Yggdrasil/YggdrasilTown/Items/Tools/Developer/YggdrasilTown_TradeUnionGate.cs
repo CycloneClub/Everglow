@@ -26,9 +26,4 @@ public class YggdrasilTown_TradeUnionGate : ModItem
 		Main.NewText(YggdrasilTownCentralSystem.TownPos(Main.MouseWorld));
 		return false;
 	}
-
-	public override bool? UseItem(Player player)
-	{
-		return base.UseItem(player);
-	}
 }

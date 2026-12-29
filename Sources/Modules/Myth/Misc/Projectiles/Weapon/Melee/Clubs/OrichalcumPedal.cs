@@ -6,7 +6,7 @@ namespace Everglow.Myth.Misc.Projectiles.Weapon.Melee.Clubs;
 
 public class OrichalcumPedal : ModProjectile
 {
-	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MagicProjectiles;
+	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.MeleeProjectiles;
 
 	public override void SetDefaults()
 	{
@@ -15,7 +15,7 @@ public class OrichalcumPedal : ModProjectile
 		Projectile.friendly = true;
 		Projectile.tileCollide = false;
 		Projectile.ignoreWater = false;
-		Projectile.DamageType = DamageClass.Magic;
+		Projectile.DamageType = DamageClass.Melee;
 
 		Projectile.timeLeft = 360;
 	}

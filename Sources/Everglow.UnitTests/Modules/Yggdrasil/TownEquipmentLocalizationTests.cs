@@ -133,7 +133,7 @@ public class TownEquipmentLocalizationTests
 	public void ManaBoostersAndScalePotionHaveRuntimeLocalization(string culture)
 	{
 		var texts = LoadLocalization(culture, "Items.PermanentBoosters", "Items.Potions", "Buffs");
-		foreach (var type in new[] { typeof(ActiveMagicSpringPowder), typeof(MagicOrganExtract), typeof(ScalePotion) })
+		foreach (var type in new[] { typeof(ActivatedManaSpringPowder), typeof(MagicOrganExtract), typeof(ScalePotion) })
 		{
 			var item = CreateItem(type);
 			foreach (string field in new[] { "DisplayName", "Tooltip" })
@@ -143,10 +143,10 @@ public class TownEquipmentLocalizationTests
 			}
 			AssertFormatted(item.DisplayName, culture);
 			AssertFormatted(item.Tooltip, culture);
-			if (item is ActiveMagicSpringPowder)
+			if (item is ActivatedManaSpringPowder)
 			{
-				StringAssert.Contains(item.Tooltip.Value, ActiveMagicSpringPowder.ManaPerUse.ToString());
-				StringAssert.Contains(item.Tooltip.Value, ActiveMagicSpringPowder.MaxUse.ToString());
+				StringAssert.Contains(item.Tooltip.Value, ActivatedManaSpringPowder.ManaPerUse.ToString());
+				StringAssert.Contains(item.Tooltip.Value, ActivatedManaSpringPowder.MaxUse.ToString());
 			}
 			if (item is MagicOrganExtract)
 			{
@@ -169,7 +169,7 @@ public class TownEquipmentLocalizationTests
 	[DataRow("en-US")]
 	public void GunOfAvariceFormatsDynamicAmmoAndLevelLabels(string culture)
 	{
-		LoadLocalization(culture, "ExtraTooltip");
+		LoadLocalization(culture, "Items.Weapons.Ranged");
 		var gun = (GunOfAvarice)CreateItem(typeof(GunOfAvarice));
 		foreach (var (ammo, level) in new[] { (14, 1), (3, 7), (0, GunOfAvarice.MaxLevel) })
 		{
@@ -186,7 +186,7 @@ public class TownEquipmentLocalizationTests
 		}
 		Assert.AreEqual(
 			culture == "zh-Hans" ? "最高等级" : "Max level",
-			Language.GetTextValue("Mods.Everglow.ExtraTooltip.GunOfAvarice.MaxLevel"));
+			gun.GetLocalizedValue("MaxLevel"));
 	}
 
 	[TestMethod]

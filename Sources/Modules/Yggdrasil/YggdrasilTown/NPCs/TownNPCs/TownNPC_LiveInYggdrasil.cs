@@ -1,3 +1,4 @@
+using Everglow.Commons.Mechanics.Quest.Core.Dialogue;
 using Everglow.Commons.Coroutines;
 using Everglow.Commons.DataStructures;
 using Everglow.Yggdrasil.WorldGeneration;
@@ -75,11 +76,6 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 		NPC.knockBackResist = 0;
 	}
 
-	public override float SpawnChance(NPCSpawnInfo spawnInfo)
-	{
-		return 0;
-	}
-
 	public override void OnSpawn(IEntitySource source)
 	{
 		_townNPCGeneralCoroutine.StartCoroutine(new Coroutine(BehaviorControl()));
@@ -88,7 +84,6 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 		{
 			SetDefaultsToArena();
 		}
-		base.OnSpawn(source);
 	}
 
 	public override bool PreAI()
@@ -570,7 +565,7 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 		Talking = true;
 		ChallengeClicked = false;
 		YggdrasilTownCentralSystem.FightingRequestPlayerNPCType = new Point(-1, -1);
-		return base.GetChat();
+		return this.GetLocalizedValue("Greeting");
 	}
 
 	public override void SetChatButtons(ref string button, ref string button2)
@@ -585,10 +580,15 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 		}
 
 		button2 = Language.GetTextValue("Help");
+		QuestChat.SetChatButton(NPC, ref button2);
 	}
 
 	public override void OnChatButtonClicked(bool firstButton, ref string shopName)
 	{
+		if (QuestChat.OnChatButtonClicked(NPC, firstButton))
+		{
+			return;
+		}
 		if (firstButton && ChallengeClicked)
 		{
 			YggdrasilTownCentralSystem.TryEnterArena();
@@ -1203,7 +1203,6 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 				modifiers.Knockback *= 0;
 			}
 		}
-		base.ModifyHitByItem(player, item, ref modifiers);
 	}
 
 	public override void ModifyHitByProjectile(Projectile projectile, ref NPC.HitModifiers modifiers)
@@ -1219,19 +1218,16 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 				modifiers.Knockback *= 0;
 			}
 		}
-		base.ModifyHitByProjectile(projectile, ref modifiers);
 	}
 
 	public override void HitEffect(NPC.HitInfo hit)
 	{
 		HitEffectTimer = 10;
-		base.HitEffect(hit);
 	}
 
 	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
 	{
 		HitPlayerCount++;
-		base.OnHitPlayer(target, hurtInfo);
 	}
 
 	public virtual bool BossToPlayerDistanceLowerThan(float value)
@@ -1254,7 +1250,6 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 		{
 			PopSuccessVFX();
 		}
-		base.OnKill();
 	}
 
 	public void PopSuccessVFX()
@@ -1323,7 +1318,7 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 
 	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		if (YggdrasilTownCentralSystem.InArena_YggdrasilTown())
+		if (!NPC.IsABestiaryIconDummy && YggdrasilTownCentralSystem.InArena_YggdrasilTown())
 		{
 			SpriteBatchState sBS = GraphicsUtils.GetState(spriteBatch).Value;
 			spriteBatch.End();
@@ -1344,6 +1339,5 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 			spriteBatch.End();
 			spriteBatch.Begin(sBS);
 		}
-		base.PostDraw(spriteBatch, screenPos, drawColor);
 	}
 }

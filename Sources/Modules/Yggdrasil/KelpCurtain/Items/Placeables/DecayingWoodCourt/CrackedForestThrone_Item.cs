@@ -9,6 +9,5 @@ public class CrackedForestThrone_Item : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToPlaceableTile(ModContent.TileType<CrackedForestThrone>());
-		base.SetDefaults();
 	}
 }

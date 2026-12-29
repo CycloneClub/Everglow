@@ -29,7 +29,6 @@ public class MossySpellBook : MagicBookProjectile
 		BackTexture = ModAsset.MossySpellBack.Value;
 		PaperTexture = ModAsset.MossySpellPaper.Value;
 		FrontTexture = ModAsset.MossySpellFront.Value;
-		base.OnSpawn(source);
 	}
 
 	public int UseCount = 0;
@@ -44,12 +43,9 @@ public class MossySpellBook : MagicBookProjectile
 				Projectile.Kill();
 			}
 		}
-		if (player.itemTime == 2 && player.HeldItem.type == ItemType)
+		if (Projectile.owner == Main.myPlayer && player.itemTime == Math.Min(2, player.itemTimeMax) && player.itemTime > 0 && player.HeldItem.type == ItemType)
 		{
-			Projectile.NewProjectileDirect(player.GetSource_ItemUse(player.HeldItem), Main.MouseWorld, new Vector2(0, 1), ModContent.ProjectileType<MossySpell_proj>(), player.GetWeaponDamage(player.HeldItem) * 2, player.HeldItem.knockBack, player.whoAmI);
-
-			// var p2 = Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, (Main.MouseWorld - Projectile.Center).NormalizeSafe() * 16, ModContent.ProjectileType<MossySpell_proj>(), player.HeldItem.damage * 2, player.HeldItem.knockBack, player.whoAmI);
-			// p2.CritChance = player.GetWeaponCrit(player.HeldItem);
+			Projectile.NewProjectileDirect(player.GetSource_ItemUse(player.HeldItem), Main.MouseWorld, new Vector2(0, 1), ModContent.ProjectileType<MossySpell_Proj>(), player.GetWeaponDamage(player.HeldItem) * 2, player.GetWeaponKnockback(player.HeldItem), player.whoAmI);
 		}
 	}
 }

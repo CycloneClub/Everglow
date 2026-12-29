@@ -14,8 +14,6 @@ public class DarkSmoothieDodgeTests
 	private FoodBuffModPlayer effects = null!;
 	private UnifiedRandom originalRandom = null!;
 	private int originalMyPlayer;
-	private float originalCriticalDamage;
-	private float originalAddCritDamage;
 	private int dodgeEffects;
 
 	[TestInitialize]
@@ -24,8 +22,6 @@ public class DarkSmoothieDodgeTests
 		Program.SavePath = string.Empty;
 		originalRandom = Main.rand;
 		originalMyPlayer = Main.myPlayer;
-		originalCriticalDamage = FoodBuffModPlayer.CriticalDamage;
-		originalAddCritDamage = FoodBuffModPlayer.AddCritDamage;
 		context = new CooldownTestContext();
 		effects = context.Attach<FoodBuffModPlayer>();
 		Main.myPlayer = context.Player.whoAmI;
@@ -38,8 +34,6 @@ public class DarkSmoothieDodgeTests
 		On_Player.NinjaDodge -= CountDodgeWithoutGraphics;
 		Main.rand = originalRandom;
 		Main.myPlayer = originalMyPlayer;
-		FoodBuffModPlayer.CriticalDamage = originalCriticalDamage;
-		FoodBuffModPlayer.AddCritDamage = originalAddCritDamage;
 		context.Dispose();
 	}
 
