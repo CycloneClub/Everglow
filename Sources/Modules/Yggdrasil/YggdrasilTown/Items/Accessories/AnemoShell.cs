@@ -1,6 +1,4 @@
-using Everglow.Commons.DataStructures;
 using Everglow.Commons.Graphics;
-using Everglow.Commons.Interfaces;
 using Everglow.Commons.Mechanics.Cooldown;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -63,6 +61,9 @@ public class AnemoShellCooldown : CooldownBase
 
 public class AnemoPlayer : ModPlayer
 {
+	private Vertex2D[] shellVertices;
+	private Vertex2D[] outlineVertices;
+
 	public bool AnemoEquipped = false;
 	public Item Shell = null;
 
@@ -80,8 +81,6 @@ public class AnemoPlayer : ModPlayer
 
 	public Vector2 CollidePosition = new(0, 0);
 	public bool NeedDraw = false;
-	public RenderTarget2D ShellTarget;
-	public RenderTarget2D OriginTarget;
 
 	// 气囊直径48，这些数表示对应帧时气囊顶部变瘪的像素数
 	public int[] ProtectionAnimation =
@@ -96,40 +95,6 @@ public class AnemoPlayer : ModPlayer
 	// 变瘪后横向拉伸比例
 	public float[] AnimationStretch =
 		[1f, 1f, 1f, 1f, 1.01f, 1.01f, 1.02f, 1.02f, 1.03f, 1.03f, 1.04f, 1.05f, 1.06f, 1.07f, 1.08f, 1.09f, 1.09f, 1.1f, 1.1f, 1.11f, 1.11f, 1.12f, 1.12f, 1.12f, 1.12f];
-
-	private IHookHandler _resizeHook;
-	private IHookHandler _exitHook;
-
-	public override void OnEnterWorld()
-	{
-		Ins.MainThread.AddTask(() =>
-		{
-			AllocateRenderTarget();
-		});
-		_resizeHook = Ins.HookManager.AddHook(CodeLayer.ResolutionChanged, (Vector2 size) =>
-		{
-			ShellTarget?.Dispose();
-			OriginTarget?.Dispose();
-			AllocateRenderTarget();
-		});
-		_exitHook = Ins.HookManager.AddHook(CodeLayer.PreSaveAndQuit, () =>
-		{
-			ShellTarget?.Dispose();
-			OriginTarget?.Dispose();
-			if (_resizeHook != null)
-			{
-				Ins.HookManager.RemoveHook(_resizeHook);
-				_resizeHook = null;
-			}
-		});
-	}
-
-	public void AllocateRenderTarget()
-	{
-		var gd = Main.instance.GraphicsDevice;
-		ShellTarget = new RenderTarget2D(gd, 30, 30);
-		OriginTarget = new RenderTarget2D(gd, Main.screenWidth, Main.screenHeight);
-	}
 
 	public override void ResetEffects()
 	{
@@ -260,7 +225,7 @@ public class AnemoPlayer : ModPlayer
 
 	public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
 	{
-		if (!InEffect)
+		if (Main.dedServ || !InEffect)
 		{
 			return;
 		}
@@ -291,147 +256,108 @@ public class AnemoPlayer : ModPlayer
 				return;
 			}
 			Main.spriteBatch.Draw(texture, CollidePosition - new Vector2(14, 12) - Main.screenPosition, light);
-			SpriteBatchState sBS = Main.spriteBatch.GetState().Value;
-			Main.spriteBatch.End();
-			List<Vertex2D> bars = [];
-			List<Vertex2D> strokes = [];
-			Effect effect = Commons.ModAsset.Shader2D.Value;
-			Texture2D white = Commons.ModAsset.Point.Value;
-
-			if (ProtectionCounter < ProtectionDuration)
-			{
-				float progress = (float)ProtectionCounter / ProtectionDuration;
-				int size = AnimationTopRatio.Length;
-				Color color = default;
-				color.B = color.G = progress > 0.4f ? (byte)(255 - 100 * (progress - 0.4f)) : (byte)255;
-				color.R = (byte)(255 - 200 * progress);
-				color.A = 255;
-
-				float stretch = AnimationStretch[ProtectionCounter];
-				float offset = ProtectionAnimation[ProtectionCounter];
-				var basePos = new Vector2(30 - Radius * stretch, 30);
-
-				bars.Add(basePos + new Vector2(0, offset * AnimationTopRatio[0]), color, new Vector3(.25f, 0.5f, 0f));
-
-				for (int i = 1; i < size - 1; i++)
-				{
-					float fixedX = MathF.Floor(size / 2);
-					float x = (float)(i - fixedX) / fixedX;
-					float n = MathF.Sqrt(1 - x * x);
-					float px = (float)i / (size - 1) * stretch;
-					float vr = progress * progress * 0.25f;
-
-					float topOffset = AnimationTopRatio[i];
-					float bottomOffset = AnimationBottomRatio[i];
-
-					bars.Add(basePos + new Vector2(px * Radius * 2, -n * Radius + offset * topOffset), color, new Vector3(0.5f - px * vr, n * vr + .5f, 0));
-					bars.Add(basePos + new Vector2(px * Radius * 2, n * Radius + offset * bottomOffset), color, new Vector3(0.5f - px * vr, -n * vr + .5f, 0));
-				}
-				bars.Add(basePos + new Vector2(Radius * 2 * stretch, offset * AnimationTopRatio[^1]), color, new Vector3(.75f, 0.5f, 0));
-
-				for (int i = 0; i < bars.Count; i += 2)
-				{
-					strokes.Add(bars[i].position, bars[i].color, new Vector3(0.5f + progress * 0.2f, 0.5f + progress * 0.2f, 1));
-				}
-				for (int i = bars.Count % 2 == 0 ? bars.Count - 1 : bars.Count - 2; i >= 0; i -= 2)
-				{
-					strokes.Add(bars[i].position, bars[i].color, new Vector3(0.5f + progress * 0.2f, 0.5f + progress * 0.2f, 1));
-				}
-				strokes.Add(bars[0].position, bars[0].color, new Vector3(0.5f + progress * 0.2f, 0.5f + progress * 0.2f, 1));
-			}
-			else if (ProtectionCounter < ProtectionDuration + ProtectionEndDuration)
-			{
-				float progress = (float)(ProtectionCounter - ProtectionDuration) / ProtectionEndDuration;
-				Color color = new(110, 255, 150, 255);
-
-				int size = AnimationTopRatio.Length;
-
-				float stretch = AnimationStretch[^1];
-				float offset = ProtectionAnimation[^1];
-				var basePos = new Vector2(30 - Radius * stretch, 30);
-				var refPos = new Vector2(30, 60);
-
-				Vector2 targetLeftPos = refPos + new Vector2(3, 12);
-				Vector2 baseLeftPos = basePos + new Vector2(0, offset * AnimationTopRatio[0]);
-				Vector2 deltaLeftPos = targetLeftPos - baseLeftPos;
-				bars.Add(deltaLeftPos * progress + baseLeftPos, color, new Vector3(.25f, 0.5f, 0f));
-
-				for (int i = 1; i < size - 1; i++)
-				{
-					float fixedX = MathF.Floor(size / 2);
-					float x = (float)(i - fixedX) / fixedX;
-					float n = MathF.Sqrt(1 - x * x);
-					float px = (float)i / (size - 1) * stretch;
-
-					float topOffset = AnimationTopRatio[i];
-					float bottomOffset = AnimationBottomRatio[i];
-
-					Vector2 targetTopPos = refPos + new Vector2(x * 3, n * 4 - 12);
-					Vector2 targetBottomPos = refPos + new Vector2(x * 3, -n * 4 - 12);
-					Vector2 baseTopPos = basePos + new Vector2(px * Radius * 2, -n * Radius + offset * topOffset);
-					Vector2 baseBottomPos = basePos + new Vector2(px * Radius * 2, n * Radius + offset * bottomOffset);
-					Vector2 deltaTopPos = targetTopPos - baseTopPos;
-					Vector2 deltaBottomPos = targetBottomPos - baseBottomPos;
-
-					bars.Add(deltaTopPos * progress + baseTopPos, color, new Vector3(px / 2 + .25f, n / 4 + .5f, 0));
-					bars.Add(deltaBottomPos * progress + baseBottomPos, color, new Vector3(px / 2 + .25f, -n / 4 + .5f, 0));
-				}
-
-				Vector2 targetRightPos = refPos + new Vector2(3, -12);
-				Vector2 baseRightPos = basePos + new Vector2(Radius * 2 * stretch, offset * AnimationTopRatio[^1]);
-				Vector2 deltaRightPos = targetRightPos - baseRightPos;
-				bars.Add(deltaRightPos * progress + baseRightPos, color, new Vector3(.75f, 0.5f, 0f));
-				for (int i = 0; i < bars.Count; i += 2)
-				{
-					strokes.Add(bars[i].position, bars[i].color, new Vector3(0.7f, 0.7f, 1));
-				}
-				for (int i = bars.Count % 2 == 0 ? bars.Count - 1 : bars.Count - 2; i >= 0; i -= 2)
-				{
-					strokes.Add(bars[i].position, bars[i].color, new Vector3(0.7f, 0.7f, 1));
-				}
-				strokes.Add(bars[0].position, bars[0].color, new Vector3(0.7f, 0.7f, 1));
-			}
-
-			var gd = Main.instance.GraphicsDevice;
-			var cur = Main.screenTarget;
-
-			gd.SetRenderTarget(OriginTarget);
-			Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Opaque, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone);
-			Main.spriteBatch.Draw(cur, Vector2.Zero, Color.White);
-			Main.spriteBatch.End();
-
-			gd.SetRenderTarget(ShellTarget);
-			gd.Clear(Color.Transparent);
-
-			if (bars.Count > 0)
-			{
-				Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Opaque, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone);
-				var proj = Matrix.CreateOrthographicOffCenter(0, 60, 60, 0, 0, 1);
-				effect.Parameters["uTransform"].SetValue(proj);
-				effect.CurrentTechnique.Passes[0].Apply();
-				gd.Textures[0] = white;
-				gd.SamplerStates[0] = SamplerState.PointWrap;
-				gd.DrawUserPrimitives(PrimitiveType.TriangleStrip, bars.ToArray(), 0, bars.Count - 2);
-				gd.DrawUserPrimitives(PrimitiveType.LineStrip, strokes.ToArray(), 0, strokes.Count - 1);
-				Main.spriteBatch.End();
-			}
-
-			gd.SetRenderTarget(Main.screenTarget);
-			gd.Clear(Color.Transparent);
-			Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Opaque, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone);
-			Main.spriteBatch.Draw(OriginTarget, Vector2.Zero, Color.White);
-			Main.spriteBatch.End();
-
-			Vector2 center = CollidePosition - Main.screenPosition;
-			Vector2 shellPos = center - new Vector2(30, 60);
-			Main.spriteBatch.Begin(sBS);
-			Main.spriteBatch.Draw(ShellTarget, new Rectangle((int)shellPos.X, (int)shellPos.Y, 60, 60), light);
+			DrawShell(light);
 		}
 		else
 		{
 			float startProgress = (float)EffectStartCounter / EffectDuration;
 			Vector2 accessoryPos = Player.Center + new Vector2(0, (int)(startProgress * 24));
 			Main.spriteBatch.Draw(texture, accessoryPos - new Vector2(14, 0) - Main.screenPosition, light);
+		}
+	}
+
+	private void DrawShell(Color light)
+	{
+		if (ProtectionCounter >= ProtectionDuration + ProtectionEndDuration)
+		{
+			return;
+		}
+
+		bool retracting = ProtectionCounter >= ProtectionDuration;
+		float progress = retracting
+			? (ProtectionCounter - ProtectionDuration) / (float)ProtectionEndDuration
+			: ProtectionCounter / (float)ProtectionDuration;
+		float stretch = retracting ? AnimationStretch[^1] : AnimationStretch[ProtectionCounter];
+		float offset = retracting ? ProtectionAnimation[^1] : ProtectionAnimation[ProtectionCounter];
+		float shrink = retracting ? progress : 0;
+		float shade = 0.5f + (retracting ? 0.2f : progress * 0.2f);
+		byte cyan = (byte)(255 - 100 * MathF.Max(0, progress - 0.4f));
+		Color tint = retracting ? new Color(110, 255, 150) : new Color((byte)(255 - 200 * progress), cyan, cyan);
+		Color color = new(tint.ToVector4() * light.ToVector4());
+
+		int last = AnimationTopRatio.Length - 1;
+		shellVertices ??= new Vertex2D[last * 2];
+		var basePos = new Vector2(30 - Radius * stretch, 30);
+		var left = basePos + new Vector2(0, offset * AnimationTopRatio[0]);
+		var right = basePos + new Vector2(Radius * 2 * stretch, offset * AnimationTopRatio[^1]);
+		left = Vector2.Lerp(left, new Vector2(33, 72), shrink);
+
+		// 回缩时左端会越过接触点，保留原先画布底边的限制。
+		left.Y = Math.Min(left.Y, 60);
+		shellVertices[0] = new Vertex2D(left, color, new Vector3(0.25f, 0.5f, 0));
+		shellVertices[^1] = new Vertex2D(Vector2.Lerp(right, new Vector2(33, 48), shrink), color, new Vector3(0.75f, 0.5f, 0));
+		float v = (retracting ? 1 : progress * progress) * 0.25f;
+		for (int i = 1; i < last; i++)
+		{
+			float x = (i - last / 2) / (float)(last / 2);
+			float n = MathF.Sqrt(1 - x * x);
+			float px = (float)i / last * stretch;
+			var top = basePos + new Vector2(px * Radius * 2, -n * Radius + offset * AnimationTopRatio[i]);
+			var bottom = basePos + new Vector2(px * Radius * 2, n * Radius + offset * AnimationBottomRatio[i]);
+			float u = retracting ? 0.25f + px / 2 : 0.5f - px * v;
+			shellVertices[i * 2 - 1] = new Vertex2D(Vector2.Lerp(top, new Vector2(30 + x * 3, 48 + n * 4), shrink), color, new Vector3(u, 0.5f + n * v, 0));
+			shellVertices[i * 2] = new Vertex2D(Vector2.Lerp(bottom, new Vector2(30 + x * 3, 48 - n * 4), shrink), color, new Vector3(u, 0.5f - n * v, 0));
+		}
+
+		// 三角带交替记录上下边缘，沿下缘正向、上缘反向绕一圈。
+		Vector2 ContourPoint(int i) => shellVertices[i < last ? i * 2 : (shellVertices.Length - i) * 2 - 1].position;
+
+		// 原先的轮廓放大两倍后宽约 2 像素。
+		var edge = new Vector3(shade, shade, 1);
+		outlineVertices ??= new Vertex2D[(shellVertices.Length + 1) * 2];
+		for (int i = 0; i < shellVertices.Length; i++)
+		{
+			var previous = ContourPoint(i == 0 ? shellVertices.Length - 1 : i - 1);
+			var next = ContourPoint((i + 1) % shellVertices.Length);
+			var delta = next - previous;
+			var normal = new Vector2(-delta.Y, delta.X) / MathF.Max(delta.Length(), 0.001f);
+			var point = ContourPoint(i);
+			var a = point - normal;
+			var b = point + normal;
+			a.Y = MathF.Min(a.Y, 60);
+			b.Y = MathF.Min(b.Y, 60);
+			outlineVertices[2 * i] = new Vertex2D(a, color, edge);
+			outlineVertices[2 * i + 1] = new Vertex2D(b, color, edge);
+		}
+		outlineVertices[^2] = outlineVertices[0];
+		outlineVertices[^1] = outlineVertices[1];
+
+		var spriteBatch = Main.spriteBatch;
+		var state = spriteBatch.GetState().Value;
+		var gd = spriteBatch.GraphicsDevice;
+		var effect = Commons.ModAsset.Shader2D.Value;
+		var gradient = Commons.ModAsset.Point.Value;
+		var origin = CollidePosition - Main.screenPosition - new Vector2(30, 60);
+		var viewport = gd.Viewport;
+		var projection = Matrix.CreateOrthographicOffCenter(0, viewport.Width, viewport.Height, 0, 0, 1);
+		var translation = Matrix.CreateTranslation((int)origin.X, (int)origin.Y, 0);
+
+		spriteBatch.End();
+		try
+		{
+			gd.BlendState = BlendState.AlphaBlend;
+			gd.DepthStencilState = DepthStencilState.None;
+			gd.RasterizerState = RasterizerState.CullNone;
+			effect.Parameters["uTransform"].SetValue(translation * state.TransformMatrix * projection);
+			effect.CurrentTechnique.Passes[0].Apply();
+			gd.Textures[0] = gradient;
+			gd.SamplerStates[0] = SamplerState.PointWrap;
+			gd.DrawUserPrimitives(PrimitiveType.TriangleStrip, shellVertices, 0, shellVertices.Length - 2);
+			gd.DrawUserPrimitives(PrimitiveType.TriangleStrip, outlineVertices, 0, outlineVertices.Length - 2);
+		}
+		finally
+		{
+			spriteBatch.Begin(state);
 		}
 	}
 }
