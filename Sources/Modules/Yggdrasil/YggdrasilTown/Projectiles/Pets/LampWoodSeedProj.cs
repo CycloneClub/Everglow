@@ -90,7 +90,7 @@ public class LampWoodSeedProj : ModProjectile
 
 	public override void PostDraw(Color lightColor)
 	{
-		Texture2D glow = ModAsset.LampWoodSeedProj_glow.Value;
+		Texture2D glow = ModAsset.LampWoodSeedProj_Glow.Value;
 		Vector2 drawPos = Projectile.Center - Main.screenPosition;
 		SpriteEffects spriteEffects = Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 		Main.spriteBatch.Draw(glow, drawPos, null, Color.White, Projectile.rotation, glow.Size() * 0.5f, Projectile.scale, spriteEffects, 0);
