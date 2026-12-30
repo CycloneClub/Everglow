@@ -13,6 +13,7 @@ using ReLogic.Utilities;
 using Terraria.DataStructures;
 using Terraria.IO;
 using Terraria.Localization;
+using Terraria.Utilities;
 using Terraria.WorldBuilding;
 using static Everglow.Commons.Utilities.TileUtils;
 using static Everglow.Yggdrasil.WorldGeneration.KelpCurtainGeneration;
@@ -23,6 +24,21 @@ namespace Everglow.Yggdrasil.WorldGeneration;
 public class YggdrasilWorldGeneration : ModSystem
 {
 	public static int Layer1To2BoundaryY => (int)(Main.maxTilesY * 0.9f);
+
+	// 穹顶上下表面共用由世界种子确定的采样偏移，与两层的生成顺序无关。
+	internal static Point GetDomeNoiseOffset()
+	{
+		var random = new UnifiedRandom(Main.ActiveWorldFileData.Seed);
+		return new Point(random.Next(1024), random.Next(1024));
+	}
+
+	internal static float DomeDensity(int x, int y, Point noise)
+	{
+		float value = GetLargeSmokeTexturePixelR(x * 4.3f + noise.X, y * 4.3f + noise.Y);
+		float depth = MathF.Abs((y - Layer1To2BoundaryY) / 100f);
+		float side = (x - Main.maxTilesX / 2f) / (Main.maxTilesX / 2f);
+		return value + (-1 + MathF.Max(0, depth - side * side) * 4);
+	}
 
 	/// <summary>二、三层的固定分界，单位为格。铺设地形使用原始坐标，群系判定按格取整。</summary>
 	public static Lazy<ImmutableArray<Vector2>> Layer2To3Boundary { get; } = new(static () =>
@@ -74,7 +90,6 @@ public class YggdrasilWorldGeneration : ModSystem
 			Main.spawnTileX = 1475;
 			Main.spawnTileY = 20560;
 			BuildYggdrasilTown();
-
 			BuildKelpCurtain();
 			EndGenPass();
 			Main.statusText = string.Empty;

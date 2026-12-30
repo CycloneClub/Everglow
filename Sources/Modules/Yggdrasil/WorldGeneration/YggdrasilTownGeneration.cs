@@ -42,7 +42,7 @@ public partial class YggdrasilTownGeneration
 	private const int MineRoofHeight = 490;
 	private const int LampWoodFoundationDepth = 5;
 
-	// The next layer builds into the first 50 rows of the dome, including its lake bed.
+	// 湖床与天穹镇之间预留 50 格厚的隔水层。
 	internal static int TownTop => Layer1To2BoundaryY + 50;
 
 	private static int DomeBottom => Main.maxTilesY - 1800;
@@ -1631,20 +1631,17 @@ public partial class YggdrasilTownGeneration
 		CircleTileWithRandomNoise(new Vector2(buildX + 480, buildY), 90, ModContent.TileType<StoneScaleWood>(), 30, true);
 
 		// 第一层与第二层交界处的穹顶
+		Point domeNoise = GetDomeNoiseOffset();
 		for (int x = 0; x <= Main.maxTilesX - 1; x += 1)
 		{
 			for (int y = TownTop; y <= DomeBottom; y += 1)
 			{
-				float aValue = GetLargeSmokeTexturePixelR(Math.Abs(x * 4.3f + x0CoordPerlin), Math.Abs(y * 4.3f + y0CoordPerlin));
-				float bValue = MathF.Abs((y - Layer1To2BoundaryY) / 100f);
-				float cValue = (x - Main.maxTilesX / 2f) / (Main.maxTilesX / 2f);
-				cValue *= cValue;
-				bValue = bValue > cValue ? -1 + (bValue - cValue) * 4 : -1;
-				if (aValue + bValue < 0.8f)
+				float density = DomeDensity(x, y, domeNoise);
+				if (density < 0.8f)
 				{
 					Tile tile = SafeGetTile(x, y);
 					tile.TileType = (ushort)ModContent.TileType<StoneScaleWood>();
-					if (aValue + bValue < 0.75f)
+					if (density < 0.75f)
 					{
 						tile.WallType = (ushort)ModContent.WallType<StoneDragonScaleWoodWall_Unsafe>();
 					}
@@ -1756,8 +1753,7 @@ public partial class YggdrasilTownGeneration
 		PlaceFrameImportantTiles(step2X + 236, step2Y - 3, 20, 10, ModContent.TileType<SquamousShellSeal>());
 	}
 
-	// Establish the lake bed before vegetation can grow into it. Never fill an
-	// existing roof again, including its carved passages and submerged rooms.
+	// 植被生成前，仅在分界区域完全空白时铺设隔水层，避免填埋通道和水下房间。
 	private static void EnsureDomeRoof()
 	{
 		for (int y = Layer1To2BoundaryY; y < TownTop; y++)
