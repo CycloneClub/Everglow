@@ -129,25 +129,32 @@ public class SquamousShellSeal : ModTile
 		return false;
 	}
 
+	private bool CanSummon() => ReSpawnTimer <= 0 && NPC.CountNPCS(ModContent.NPCType<SquamousShell>()) == 0;
+
+	public override void MouseOver(int i, int j)
+	{
+		if (!Main.dedServ && YggdrasilWorld.InYggdrasil && CanSummon())
+		{
+			Commons.UI.MouseHintSystem.Instance.ShowRightClick(6);
+		}
+	}
+
 	public override bool RightClick(int i, int j)
 	{
-		if (ReSpawnTimer <= 0)
+		if (CanSummon())
 		{
-			if (NPC.CountNPCS(ModContent.NPCType<SquamousShell>()) == 0)
+			for (int x = -20; x <= 20; x++)
 			{
-				for (int x = -20; x <= 20; x++)
+				for (int y = -10; y <= 10; y++)
 				{
-					for (int y = -10; y <= 10; y++)
+					Tile tile = Main.tile[i + x, j + y];
+					if (tile.TileType == Type)
 					{
-						Tile tile = Main.tile[i + x, j + y];
-						if (tile.TileType == Type)
+						if (tile.TileFrameX == 180 && tile.TileFrameY == 162)
 						{
-							if (tile.TileFrameX == 180 && tile.TileFrameY == 162)
-							{
-								NPC.NewNPC(null, (i + x) * 16 + 8, (j + y) * 16 + 14, ModContent.NPCType<SquamousShell>());
-								ReSpawnTimer = 360000;
-								DissolveTimer = 60;
-							}
+							NPC.NewNPC(null, (i + x) * 16 + 18, (j + y) * 16 + 14, ModContent.NPCType<SquamousShell>());
+							ReSpawnTimer = 360000;
+							DissolveTimer = 60;
 						}
 					}
 				}
