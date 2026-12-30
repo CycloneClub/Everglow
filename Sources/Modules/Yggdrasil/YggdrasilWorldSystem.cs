@@ -299,9 +299,6 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 		Main.raining = false;
 		Main.rainTime = 0;
 		Main.maxRaining = 0;
-		Main.windSpeedCurrent = 0;
-		Main.windSpeedTarget = 0;
-		Main.windCounter = 0;
 		Star.starfallBoost = 1f;
 		Main.invasionType = InvasionID.None;
 		Main.invasionSize = 0;

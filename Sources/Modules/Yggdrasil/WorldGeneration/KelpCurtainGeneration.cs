@@ -15,6 +15,7 @@ using Everglow.Yggdrasil.KelpCurtain.Tiles.GeyserAirBuds;
 using Everglow.Yggdrasil.KelpCurtain.Tiles.IsleOfBloom;
 using Everglow.Yggdrasil.KelpCurtain.Walls;
 using Everglow.Yggdrasil.YggdrasilTown.Tiles;
+using Everglow.Yggdrasil.YggdrasilTown.Walls;
 using Terraria.Localization;
 using Terraria.ObjectData;
 using static Everglow.Commons.Utilities.TileUtils;
@@ -25,6 +26,12 @@ namespace Everglow.Yggdrasil.WorldGeneration;
 public class KelpCurtainGeneration
 {
 	private const int TreasuryRoomHalfHeight = 22;
+	private const int TreasuryRoomHalfWidth = 34;
+	private const int TreasuryWallThickness = 8;
+	private const int VampireCaveRadius = 60;
+	private const int IsleHeightAboveWater = 32;
+	private const int IsleOriginOffset = 20;
+	private const int IsleCaveDepth = 75;
 	internal const int PassageLength = 120;
 	// 为竖井、横道和井底的最大开挖半径分别预留 20 格黑岩和 4 格覆层。
 	internal const int ShaftWallOffset = 58;
@@ -44,13 +51,14 @@ public class KelpCurtainGeneration
 
 	public static List<int> MazeUnderLake_YggdrasilBlackRockChestContents = new List<int>();
 
-	public static int UnderwaterTreasury_Bottom_Room_center_Y;
+	// 宝库底层与藤壶房的中心等高，位于吸血毯洞心下方 72 格。
+	public static int UnderwaterTreasury_Bottom_Room_center_Y => Layer1To2BoundaryY - 54;
 
 	private static Point VampireMatCaveTile => new((int)(Main.maxTilesX * 0.3435f), (int)(Main.maxTilesY * 0.894f));
 
 	public static Vector2 VampireMatCaveCenter => VampireMatCaveTile.ToWorldCoordinates();
 
-	// 原隧道的首个开挖圆心，Y 与石牢走廊的第一行净空齐平。
+	// 石牢封印左上角的默认坐标，隧道入口以此为基准定位。
 	private static Point DefaultSealTopLeft => new(Main.maxTilesX / 2 - 24, Main.maxTilesY - 1960);
 
 	private static readonly Point PassageOffset = new(250, 5);
@@ -63,6 +71,7 @@ public class KelpCurtainGeneration
 	public static void BuildKelpCurtain()
 	{
 		Initialize();
+		int[] lakeBed = BuildLakeBed();
 		BuildLayer1To2Boundary(ChallengerPassageEntrance, Layer1To2BoundaryY, (ushort)ModContent.TileType<YggdrasilBlackRock>(), (ushort)ModContent.TileType<StoneScaleWood>());
 		Main.statusText = Language.GetTextValue("Mods.Everglow.WorldGen.KelpCurtain.BarkCliffs");
 
@@ -73,23 +82,22 @@ public class KelpCurtainGeneration
 		UnforcablePlaceAreaOfTile(Main.maxTilesX - 125, (int)(Main.maxTilesY * 0.72f), Main.maxTilesX - 20, (int)(Main.maxTilesY * 0.9f), ModContent.TileType<DragonScaleWood>());
 		PlaceRectangleAreaOfWall(Main.maxTilesX - 125, (int)(Main.maxTilesY * 0.72f), Main.maxTilesX - 20, (int)(Main.maxTilesY * 0.9f), ModContent.WallType<DragonScaleWoodWall_Unsafe>());
 		BuildBoundOf23Stratum();
-		BuildDeathJadeLake();
+		int lakeSurfaceY = BuildDeathJadeLake(lakeBed, VampireMatCaveTile.Y);
 		BuildTunnelTo2ndStratum();
 		BuildMossyCavesLow();
 		BuildMossyCavesHigh();
 		GreenTundra();
 
 		// ScarletGarden();
-		IsleOfBloomBaseLand();
-		MazeUnderLake();
+		Point isleOrigin = IsleOfBloomBaseLand(lakeSurfaceY, lakeBed[(int)(Main.maxTilesX * 0.4f)]);
+		MazeUnderLake(lakeSurfaceY, lakeBed[Main.maxTilesX / 2]);
 		DragonPond();
-		IsleOfBloom();
+		IsleOfBloom(isleOrigin, lakeSurfaceY);
 		UnderwaterTreasury();
-		VampireMatCave();
+		VampireMatCave(VampireMatCaveTile);
 
 		DeathJadeLakeBiome.GetLiquidSurfaceY();
 
-		// IsleOfBloom();
 		// BuildRainValley();
 	}
 
@@ -107,35 +115,68 @@ public class KelpCurtainGeneration
 		WaterDeliveryHoleTiles.Add(ModContent.TileType<WaterDeliveryHole_TopRight>());
 	}
 
+	// 每列最上方的穹顶方块决定湖床高度，与该列已有的方块无关。
+	public static int[] BuildLakeBed()
+	{
+		Point domeNoise = GetDomeNoiseOffset();
+		int[] bed = new int[Main.maxTilesX];
+		ushort wood = (ushort)ModContent.TileType<StoneScaleWood>();
+		ushort wall = (ushort)ModContent.WallType<StoneDragonScaleWoodWall_Unsafe>();
+		for (int x = 0; x < bed.Length; x++)
+		{
+			bed[x] = Layer1To2BoundaryY;
+			// 两端弧度最多抬升 100 格，噪声项最多再抬升 45 格。
+			for (int y = Layer1To2BoundaryY - 145; y < Layer1To2BoundaryY; y++)
+			{
+				float density = DomeDensity(x, y, domeNoise);
+				if (density >= 0.8f)
+				{
+					continue;
+				}
+				bed[x] = Math.Min(bed[x], y);
+				var tile = SafeGetTile(x, y);
+				tile.ResetToType(wood);
+				if (density < 0.75f)
+				{
+					tile.WallType = wall;
+				}
+			}
+		}
+		return bed;
+	}
+
 	/// <summary>
 	/// 亡碧湖
 	/// </summary>
-	public static void BuildDeathJadeLake()
+	public static int BuildDeathJadeLake(int[] lakeBed, int vampireCaveY)
 	{
-		int startY = (int)(Main.maxTilesY * 0.85f);
-		int startX = GenRand.Next(60, 70);
-		startX += Main.maxTilesX / 2;
-		while (startY < (int)(Main.maxTilesY * 0.9f))
-		{
-			startY++;
-			Tile tile = SafeGetTile(startX, startY);
-			if (tile.HasTile)
-			{
-				startY -= 20;
-				break;
-			}
-		}
+		int startX = Main.maxTilesX / 2 + GenRand.Next(60, 70);
+		int startY = lakeBed[startX] - 20;
 		int randY = GenRand.Next(512);
 		int randX = GenRand.Next(512);
-		int bankWidth = GenRand.Next(220, 240);
+		const int MaxBankWidth = 239;
+		int minBankWidth = GenRand.Next(220, MaxBankWidth + 1);
+		int bankWidth = 0;
 		int peakHeight = 0;
 
-		// Lakeshore
+		// 夭华洲洞心至少高出吸血毯洞穴外壳顶部 28 格。
+		// 先拓宽湖岸以抬高岸峰，达到宽度上限后若水位仍过低，则整体抬高岸线。
+		int centerX = (int)(Main.maxTilesX * 0.31f);
+		int centerRise = (int)MathF.Ceiling(GetPerlinPixelG(centerX, 15) * 16);
+		int lowestCenterY = vampireCaveY - VampireCaveRadius - 28;
+		int lowestSurfaceY = lowestCenterY - IsleCaveDepth + IsleOriginOffset + centerRise + IsleHeightAboveWater - 1;
+		Span<int> heights = stackalloc int[MaxBankWidth];
+		while (bankWidth < MaxBankWidth && (bankWidth < minBankWidth || startY - peakHeight + 7 > lowestSurfaceY))
+		{
+			int step = bankWidth++;
+			heights[step] = (int)(step * step / 270f + GetPerlinPixelB((step + randX) % 512, randY) * 256f / 30f) - 24;
+			peakHeight = Math.Max(peakHeight, heights[step]);
+		}
+		startY = Math.Min(startY, lowestSurfaceY + peakHeight - 7);
 		for (int step = 0; step < bankWidth; step++)
 		{
-			int height = (int)(step * step / 270f + GetPerlinPixelB((step + randX) % 512, randY) * 256f / 30f) - 24;
 			int x = startX + step;
-			int y = startY - height;
+			int y = startY - heights[step];
 			int count = 0;
 			while (!SafeGetTile(x, y).HasTile)
 			{
@@ -148,10 +189,6 @@ public class KelpCurtainGeneration
 					break;
 				}
 				y++;
-			}
-			if (height > peakHeight)
-			{
-				peakHeight = height;
 			}
 		}
 		int countX = 0;
@@ -224,9 +261,10 @@ public class KelpCurtainGeneration
 		}
 
 		// Lake water
+		int liquidSurfaceY = startY - peakHeight + 7;
 		for (int x = 50; x <= startX + bankWidth; x++)
 		{
-			int y = startY - peakHeight + 7;
+			int y = liquidSurfaceY;
 			int count = 0;
 			while (!SafeGetTile(x, y).HasTile)
 			{
@@ -246,7 +284,6 @@ public class KelpCurtainGeneration
 		}
 
 		// Mossy Dock
-		int liquidSurfaceY = startY - peakHeight + 7;
 		Point dockTail = new Point((int)(Main.maxTilesX * 0.5f), liquidSurfaceY - 3);
 		dockTail.X += CheckSpaceRight(dockTail);
 		PlaceRectangleAreaOfBlock(dockTail.X - 18, dockTail.Y, dockTail.X + 2, dockTail.Y, ModContent.TileType<MossyDockWood>(), (int)TileUtils.TileChangeState.NoTile);
@@ -267,6 +304,7 @@ public class KelpCurtainGeneration
 				PlaceTileListTowardDownUntilCollide(new Point(stumpX + dx * 3, stumpY + 3), TileID.WoodenBeam);
 			}
 		}
+		return liquidSurfaceY;
 	}
 
 	// 分界线在井口两侧转向，沿井壁、井底和横道接到门框，预留唯一的门洞。
@@ -282,7 +320,6 @@ public class KelpCurtainGeneration
 		int wallLeft = gate.X - DoorWallWidth / 2;
 		int wallRight = wallLeft + DoorWallWidth - 1;
 
-		// 两条路线均从世界边缘出发，在分界线处转向。井底与横道下沿共用一条水平线。
 		Point[] upperWall = [new(0, boundary), new(left, boundary), new(left, roof), new(wallLeft, roof)];
 		Point[] lowerWall = [new(Main.maxTilesX - 1, boundary), new(right, boundary), new(right, floor), new(wallLeft, floor)];
 
@@ -293,7 +330,7 @@ public class KelpCurtainGeneration
 		BuildBlackRockLayer(upperWall, rock, 0);
 		BuildBlackRockLayer(lowerWall, rock, 0);
 
-		// 竖壁止于原走廊的顶面和地面，门本身占用中间的五格。
+		// 竖壁接到走廊的顶面和地面，中间留出五格高的门洞。
 		PlaceRectangleAreaOfBlock(wallLeft, roof, wallRight, gate.Y - 1, rock);
 		PlaceRectangleAreaOfBlock(wallLeft, gate.Y + KelpCurtainAccessGate.OpeningHeight, wallRight, floor, rock);
 		PlaceFrameImportantTiles(gate.X, gate.Y, 1, KelpCurtainAccessGate.OpeningHeight, ModContent.TileType<KelpCurtainAccessGate>());
@@ -322,14 +359,17 @@ public class KelpCurtainGeneration
 		return new Point(gateX, Main.tile[gateX, ground].HasTile ? entrance.Y : entrance.Y + 1);
 	}
 
-	private static int BlackRockThickness(int distance, int row) => BlackRockMinThickness + (int)Math.Round(
-		8 * GetLargeSmokeTexturePixelG(distance * 1.3, row) + 4 * GetLargeSmokeTexturePixelR(distance * 4.3, row));
+	private static int BlackRockThickness(int distance, int row, bool inDome)
+	{
+		float variation = 8 * GetLargeSmokeTexturePixelG(distance * 1.3, row) + 4 * GetLargeSmokeTexturePixelR(distance * 4.3, row);
+		return BlackRockMinThickness + (int)Math.Round(inDome ? variation / 3 : variation);
+	}
 
 	private static void BuildBlackRockLayer(Point[] nodes, ushort type, int cover)
 	{
 		int boundary = nodes[0].Y;
 		int direction = Math.Sign(nodes[1].X - nodes[0].X);
-		// 在分界线上使用原有的 X 采样坐标，转弯后继续按路径长度采样。
+		// 水平段按世界 X 坐标采样，转弯后按路径长度延续采样坐标。
 		int sample = nodes[0].X;
 		for (int i = 1; i < nodes.Length; i++)
 		{
@@ -344,7 +384,7 @@ public class KelpCurtainGeneration
 				int padding = cover;
 				if (i == 1 && cover > 0)
 				{
-					// 覆层在井口外逐渐收薄，远处的水平层保留原有湖床轮廓。
+					// 覆层从井口向两侧逐渐变薄，避免覆盖远处的湖床。
 					padding = Math.Clamp((40 - (length - j)) / 4, 0, cover);
 					if (padding == 0)
 					{
@@ -353,8 +393,8 @@ public class KelpCurtainGeneration
 				}
 
 				int along = sample + direction * j;
-				int positive = BlackRockThickness(along, boundary);
-				int negative = BlackRockThickness(along, boundary + 512);
+				int positive = BlackRockThickness(along, boundary, i == 1);
+				int negative = BlackRockThickness(along, boundary + 512, i == 1);
 				// 覆层沿切向也要延伸，包住相邻采样厚度突变时露出的侧面。
 				for (int shift = -padding; shift <= padding; shift++)
 				{
@@ -692,11 +732,8 @@ public class KelpCurtainGeneration
 	/// <summary>
 	/// 夭华洲
 	/// </summary>
-	public static void IsleOfBloom()
+	public static void IsleOfBloom(Point tilePos, int lakeSurfaceY)
 	{
-		int startY = (int)(Main.maxTilesY * 0.88f);
-		startY += CheckSpaceDown((int)(Main.maxTilesX * 0.31f), startY) - 20;
-		Point tilePos = new Point((int)(Main.maxTilesX * 0.31f), startY);
 		List<Point> area =
 		[
 			tilePos + new Point(-130, 0),
@@ -779,7 +816,7 @@ public class KelpCurtainGeneration
 		// SubFloor Cave
 		List<Vector2> Cave0_Bound = new List<Vector2>();
 		List<Vector2> Cave0 = new List<Vector2>();
-		int cave0Y = 75;
+		int cave0Y = IsleCaveDepth;
 		int caveHeight = 200;
 		YggdrasilWorld.KelpCurtain_IsleOfBloom_CaveCenter = tilePos + new Point(0, cave0Y);
 		for (int x = -130; x <= 130; x++)
@@ -877,39 +914,43 @@ public class KelpCurtainGeneration
 		IsleOfBloom_PlantPeachTree_ShaftWall(tilePos);
 
 		// Left wing and cave
-		IsleOfBloom_LeftWingAndCave();
+		IsleOfBloom_LeftWingAndCave(lakeSurfaceY);
 		IsleOfBloom_PlantBamboo_LeftWing(tilePos);
 
 		// Float Stone Island
 		IsleOfBloom_FloatStoneIsland(tilePos);
 	}
 
-	public static void IsleOfBloomBaseLand()
+	public static Point IsleOfBloomBaseLand(int lakeSurfaceY, int lakeBottomY)
 	{
-		int lakeSurfaceY = (int)(Main.maxTilesY * 0.88);
-		int lakeCenterX = (int)(Main.maxTilesX * 0.4);
-		lakeSurfaceY += CheckWaterSurfaceDown(lakeCenterX, lakeSurfaceY);
+		int centerX = (int)(Main.maxTilesX * 0.31f);
+		int groundY = lakeSurfaceY - IsleHeightAboveWater;
+		int centerGroundY = lakeBottomY;
 		int xBoundLeft = (int)(Main.maxTilesX * 0.22f);
 		int xBoundRight = (int)(Main.maxTilesX * 0.4f);
 		for (int x = xBoundLeft; x < xBoundRight; x++)
 		{
-			int lakeBottomY = (int)(Main.maxTilesY * 0.88);
-			lakeBottomY += CheckSpaceDown(lakeCenterX, lakeBottomY);
 			float xLength = xBoundRight - xBoundLeft;
 			float height = (MathF.Sin((x - xBoundLeft) / xLength * MathHelper.TwoPi - MathHelper.PiOver2) + 1) * 465f;
-			float heightMax = lakeBottomY - lakeSurfaceY + GetPerlinPixelG(x, 15) * 16 + 32;
-			height = MathF.Min(heightMax, height);
-			for (int y = 0; y < height; y++)
+			float heightMax = lakeBottomY - groundY + GetPerlinPixelG(x, 15) * 16;
+			int rows = (int)MathF.Ceiling(MathF.Min(heightMax, height));
+			if (x == centerX)
+			{
+				centerGroundY = lakeBottomY - rows + 1;
+			}
+			for (int y = 0; y < rows; y++)
 			{
 				var tile = SafeGetTile(x, lakeBottomY - y);
+				tile.LiquidAmount = 0;
 				tile.TileType = (ushort)ModContent.TileType<DarkLakeBottomMud>();
-				if (y < height - 5)
+				if (y < rows - 5)
 				{
 					tile.wall = (ushort)ModContent.WallType<DarkLakeBottomMudWall_Unsafe>();
 				}
 				tile.HasTile = true;
 			}
 		}
+		return new Point(centerX, centerGroundY - IsleOriginOffset);
 	}
 
 	public static void IsleOfBloom_PlantPeachTree_ShaftWall(Point tilePos)
@@ -1132,11 +1173,9 @@ public class KelpCurtainGeneration
 		}
 	}
 
-	public static void IsleOfBloom_LeftWingAndCave()
+	public static void IsleOfBloom_LeftWingAndCave(int waterSurface)
 	{
-		Point p0 = new Point(Main.maxTilesX / 2, (int)(Main.maxTilesY * 0.8857143f));
-		p0.Y += CheckWaterSurfaceDown(p0.X, p0.Y) - 20;
-		int waterSurface = p0.Y + 20;
+		Point p0 = new Point(Main.maxTilesX / 2, waterSurface - 20);
 		IsleOfBloom_RightSideDock(waterSurface);
 		int maze_TopY = waterSurface + 45;
 		p0.X += -CheckSpaceLeft(p0.X, p0.Y) + 30;
@@ -1636,19 +1675,14 @@ public class KelpCurtainGeneration
 	/// <summary>
 	/// 水下迷宫
 	/// </summary>
-	public static void MazeUnderLake()
+	public static void MazeUnderLake(int lakeSurfaceY, int lakeBottomY)
 	{
-		int lakeSurfaceY = (int)(Main.maxTilesY * 0.88);
-		int lakeCenterX = (int)(Main.maxTilesX * 0.4);
-		lakeSurfaceY += CheckWaterSurfaceDown(lakeCenterX, lakeSurfaceY);
+		int lakeCenterX = Main.maxTilesX / 2;
 		int xBoundLeft = (int)(Main.maxTilesX * 0.34f);
 		int xBoundRight = (int)(Main.maxTilesX * 0.64f);
-		lakeCenterX = (int)(Main.maxTilesX * 0.5);
-		int lakeBottomYHalfX = (int)(Main.maxTilesY * 0.88);
-		lakeBottomYHalfX += CheckSpaceDown(lakeCenterX, lakeBottomYHalfX);
 		int yBoundTop = lakeSurfaceY + 45;
 		MazeUnderLake_TopY = yBoundTop;
-		int yBoundBottom = lakeBottomYHalfX + 15;
+		int yBoundBottom = lakeBottomY + 15;
 		MazeUnderLake_YggdrasilBlackChestShrineCount = 0;
 		MazeUnderLake_YggdrasilBlackRockChestContents = new List<int>();
 
@@ -3309,16 +3343,13 @@ public class KelpCurtainGeneration
 	public static void UnderwaterTreasury()
 	{
 		int center_x = (int)(Main.maxTilesX * 0.32f);
-		// 底层房间的外墙恰好止于分界线。
-		int center_y = Layer1To2BoundaryY - TreasuryRoomHalfHeight;
-		UnderwaterTreasury_Bottom_Room_center_Y = center_y;
-		UnderwaterTreasury_GenerateUnderWaterDungeon(center_x, center_y);
+		UnderwaterTreasury_GenerateUnderWaterDungeon(center_x, UnderwaterTreasury_Bottom_Room_center_Y);
 	}
 
 	public static void UnderwaterTreasury_GenerateUnderWaterDungeon(int i, int j)
 	{
 		int cellHeight = TreasuryRoomHalfHeight;
-		int cellWidth = 34;
+		int cellWidth = TreasuryRoomHalfWidth;
 		int cellDistance = 80;
 		int tunnelHeight = 16;
 		for (int xRoom = 0; xRoom < 1; xRoom++)
@@ -3451,7 +3482,7 @@ public class KelpCurtainGeneration
 
 	public static void UnderwaterTreasury_BrickRoom(int centerX, int centerY, int halfWidth, int halfHeight)
 	{
-		int thick = 8;
+		int thick = TreasuryWallThickness;
 
 		// Main structure
 		for (int x = centerX - halfWidth; x <= centerX + halfWidth; x++)
@@ -3810,79 +3841,98 @@ public class KelpCurtainGeneration
 	/// <summary>
 	/// The cave of Vampire Mat
 	/// </summary>
-	public static void VampireMatCave()
+	public static void VampireMatCave(Point caveCenter)
 	{
-		// Tunnel to the Maze;
-		int x = (int)(Main.maxTilesX * 0.388f);
-		int y = (int)(Main.maxTilesY * 0.894f);
-		Point entrance = new Point(x, y);
-		List<Point> cellRoom = BFSContinueEmpty(entrance, false, 1536, WaterDeliveryHoleTiles);
-		if (cellRoom.Count < 100)
+		BuildVampireChamber(caveCenter);
+		ConnectVampireCaveToMaze(caveCenter);
+		BuildBarnacleRoom(caveCenter);
+		DecorateVampireCave(caveCenter);
+	}
+
+	private static void BuildVampireChamber(Point caveCenter)
+	{
+		var cave = GetCircleAreaOfTilePosWithRandomNoise(caveCenter, 54, 3).ToHashSet();
+		var shell = GetCircleAreaOfTilePosWithRandomNoise(caveCenter, VampireCaveRadius, 3);
+		foreach (var pos in shell)
 		{
-			for (int k = 0; k < 100; k++)
+			var tile = SafeGetTile(pos);
+			if (tile.HasTile && tile.TileType != ModContent.TileType<DarkLakeBottomMud>() && tile.TileType != ModContent.TileType<MossProneSandSoil>())
 			{
-				int dk = GenRand.Next(16) - 8;
-				Point newEntrance = entrance + new Point(dk + GenRand.Next(-3, 4), dk * 4 + GenRand.Next(-3, 4));
-				cellRoom = BFSContinueEmpty(newEntrance, false, 1536, WaterDeliveryHoleTiles);
-				if (cellRoom.Count >= 100)
+				continue;
+			}
+			if (cave.Contains(pos))
+			{
+				tile.HasTile = false;
+				tile.WallType = WallID.None;
+				tile.LiquidType = LiquidID.Water;
+				tile.LiquidAmount = 255;
+			}
+			else
+			{
+				tile.ResetToType((ushort)ModContent.TileType<YggdrasilBlackRock>());
+				tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall_Unsafe>();
+			}
+		}
+	}
+
+	private static void ConnectVampireCaveToMaze(Point caveCenter)
+	{
+		// 优先连通带输水孔的迷宫房间。房间质心可能落在墙内，通道终点取离质心最近的可用空格。
+		Point entrance = new((int)(Main.maxTilesX * 0.388f), caveCenter.Y);
+		Point roomCenter = default;
+		Point fallback = default;
+		var visited = new HashSet<Point>();
+		for (int dx = 0; dx <= 120 && roomCenter == default; dx += 4)
+		{
+			for (int dy = 0; dy <= 36; dy = dy > 0 ? -dy : 4 - dy)
+			{
+				Point start = entrance + new Point(dx, dy);
+				if (visited.Contains(start) || SafeGetTile(start).HasTile)
 				{
+					continue;
+				}
+				var room = BFSContinueEmpty(start, false, 1536, WaterDeliveryHoleTiles);
+				visited.UnionWith(room);
+				if (room.Count < 100)
+				{
+					continue;
+				}
+				Point center = GetCentroid(room);
+				Point candidate = room.Where(p => !SafeGetTile(p).HasTile && Math.Abs(p.Y - entrance.Y) <= 40 && p.X >= entrance.X - 16)
+					.DefaultIfEmpty().MinBy(p => (p - center).ToVector2().LengthSquared());
+				if (candidate == default)
+				{
+					continue;
+				}
+				if (room.Any(p => SafeGetTile(p).HasTile && WaterDeliveryHoleTiles.Contains(SafeGetTile(p).TileType)))
+				{
+					roomCenter = candidate;
 					break;
 				}
-			}
-		}
-		bool hasDeliveryHole = false;
-		foreach (var pos in cellRoom)
-		{
-			var tile = SafeGetTile(pos);
-			if (WaterDeliveryHoleTiles.Contains(tile.TileType))
-			{
-				hasDeliveryHole = true;
-				break;
-			}
-		}
-		Point room_centroid = GetCentroid(cellRoom);
-		if (!hasDeliveryHole)
-		{
-			MazeUnderLake_ConnectDeliveryHole(room_centroid.ToWorldCoordinates(), (room_centroid + new Point(1000, 0)).ToWorldCoordinates());
-		}
-
-		// Cave of Vampire Mat.
-		Point caveCenter = VampireMatCaveTile;
-		List<Point> cave = GetCircleAreaOfTilePosWithRandomNoise(caveCenter, 54, 3);
-		List<Point> cave_bound = GetCircleAreaOfTilePosWithRandomNoise(caveCenter, 60, 3);
-		foreach (var pos in cave_bound)
-		{
-			var tile = SafeGetTile(pos);
-			if (tile.TileType == ModContent.TileType<DarkLakeBottomMud>() || tile.TileType == ModContent.TileType<MossProneSandSoil>())
-			{
-				if (cave.Contains(pos))
+				if (fallback == default)
 				{
-					ChangeTile(tile, -1, (int)TileChangeState.Forceful);
-					if ((pos.ToWorldCoordinates() - VampireMatCaveCenter).Length() < 55 * 16)
-					{
-						tile.WallType = WallID.None;
-					}
-					else
-					{
-						tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall_Unsafe>();
-					}
-				}
-				else
-				{
-					ChangeTile(tile, ModContent.TileType<YggdrasilBlackRock>(), (int)TileChangeState.Forceful);
-					tile.WallType = (ushort)ModContent.WallType<YggdrasilBlackRockWall_Unsafe>();
+					fallback = candidate;
 				}
 			}
-			tile.LiquidType = LiquidID.Water;
-			tile.LiquidAmount = 255;
+		}
+		if (roomCenter == default)
+		{
+			// 若候选房间都没有输水孔，从第一个可用房间向右开孔。
+			if (fallback == default)
+			{
+				return;
+			}
+			roomCenter = fallback;
+			MazeUnderLake_ConnectDeliveryHole(roomCenter.ToWorldCoordinates(), (roomCenter + new Point(1000, 0)).ToWorldCoordinates());
 		}
 
-		PlaceLineBlock(caveCenter, room_centroid, 12 * 16, ModContent.TileType<YggdrasilBlackRock>(), (int)TileChangeState.SolidBlock);
-		PlaceLineWall(caveCenter, room_centroid, 12 * 16, ModContent.WallType<YggdrasilBlackRockWall_Unsafe>(), (int)TileChangeState.SolidBlock);
-		PlaceLineBlock(caveCenter, room_centroid, 8 * 16, -1, (int)TileChangeState.SolidBlock);
+		PlaceLineBlock(caveCenter, roomCenter, 12 * 16, ModContent.TileType<YggdrasilBlackRock>(), (int)TileChangeState.SolidBlock);
+		PlaceLineWall(caveCenter, roomCenter, 12 * 16, ModContent.WallType<YggdrasilBlackRockWall_Unsafe>(), (int)TileChangeState.SolidBlock);
+		PlaceLineBlock(caveCenter, roomCenter, 8 * 16, -1, (int)TileChangeState.SolidBlock);
+		FillPassageWater([caveCenter.ToWorldCoordinates(), roomCenter.ToWorldCoordinates()], 4);
 
 		// Board Sign
-		Point boardSignBottom = room_centroid + new Point(3, 0);
+		Point boardSignBottom = roomCenter + new Point(3, 0);
 		for (int k = 0; k < 60; k++)
 		{
 			var tile = SafeGetTile(boardSignBottom);
@@ -3900,35 +3950,26 @@ public class KelpCurtainGeneration
 		}
 
 		// Hanging Sign
-		Point hangingSignTop = room_centroid + new Point(-2, 0);
+		Point hangingSignTop = roomCenter + new Point(-2, 0);
 		hangingSignTop.Y -= CheckSpaceUp(hangingSignTop);
 		VampireMatCave_HangingSign vMCHS = TileLoader.GetTile(ModContent.TileType<VampireMatCave_HangingSign>()) as VampireMatCave_HangingSign;
 		if (vMCHS is not null)
 		{
 			vMCHS.PlaceAtTileObjectDataOrigin(hangingSignTop.X, hangingSignTop.Y);
 		}
+	}
 
-		// Barnacle room.
-		Point barnacle_room_center = new Point((int)(Main.maxTilesX * 0.361f), UnderwaterTreasury_Bottom_Room_center_Y);
-		Point dungeon_bound = barnacle_room_center;
-		for (int dx = 0; dx < 300; dx++)
-		{
-			var tile = SafeGetTile(dungeon_bound.X, dungeon_bound.Y);
-			if (tile.HasTile && tile.TileType == ModContent.TileType<WaterErodedGreenBrick>())
-			{
-				break;
-			}
-			dungeon_bound.X--;
-		}
-		barnacle_room_center = dungeon_bound;
+	private static void BuildBarnacleRoom(Point caveCenter)
+	{
+		Point barnacleRoomCenter = new((int)(Main.maxTilesX * 0.32f) + TreasuryRoomHalfWidth, UnderwaterTreasury_Bottom_Room_center_Y);
 		List<Point> barnaclePolygonRoom = new List<Point>();
 		for (int dx = 0; dx <= 40; dx += 5)
 		{
-			barnaclePolygonRoom.Add(barnacle_room_center + new Point(dx, (int)(-14 - 6 * MathF.Sin(dx / 40f * MathHelper.Pi * 1.5f))));
+			barnaclePolygonRoom.Add(barnacleRoomCenter + new Point(dx, (int)(-14 - 6 * MathF.Sin(dx / 40f * MathHelper.Pi * 1.5f))));
 		}
 		for (int dx = 40; dx >= 0; dx -= 5)
 		{
-			barnaclePolygonRoom.Add(barnacle_room_center + new Point(dx, (int)(14 + 6 * MathF.Sin(dx / 40f * MathHelper.Pi * 1.5f))));
+			barnaclePolygonRoom.Add(barnacleRoomCenter + new Point(dx, (int)(14 + 6 * MathF.Sin(dx / 40f * MathHelper.Pi * 1.5f))));
 		}
 		PlacePolygonAreaOfBlock(barnaclePolygonRoom, -1, (int)TileChangeState.Forceful);
 		PlacePolygonBoundOfBlock(barnaclePolygonRoom, ModContent.TileType<SharpBarnacleLayer>(), 48, (int)TileChangeState.NoTile);
@@ -3940,19 +3981,32 @@ public class KelpCurtainGeneration
 			tile.LiquidType = LiquidID.Water;
 			tile.LiquidAmount = 255;
 		}
+
+		// 藤壶门占据外墙最右列，只打通门内侧的砖墙。
+		for (int x = barnacleRoomCenter.X - TreasuryWallThickness; x < barnacleRoomCenter.X; x++)
+		{
+			for (int y = barnacleRoomCenter.Y - 4; y <= barnacleRoomCenter.Y + 2; y++)
+			{
+				var tile = SafeGetTile(x, y);
+				tile.HasTile = false;
+				tile.WallType = (ushort)ModContent.WallType<WaterErodedGreenBrickWall_Fixed_Unsafe>();
+				tile.LiquidType = LiquidID.Water;
+				tile.LiquidAmount = 255;
+			}
+		}
 		var gGCBCT = TileLoader.GetTile(ModContent.TileType<GiantGhostClawBarnacleCollideTile>()) as GiantGhostClawBarnacleCollideTile;
 		if (gGCBCT != null)
 		{
-			gGCBCT.PlaceOriginAtTopLeft(barnacle_room_center.X, barnacle_room_center.Y - 12);
+			gGCBCT.PlaceOriginAtTopLeft(barnacleRoomCenter.X, barnacleRoomCenter.Y - 12);
 		}
 
 		// Tunnel to the cave of Vampire Mat.
-		List<Vector2> path_to_vampire_cave = new List<Vector2>();
-		Vector2 checkPos = (barnacle_room_center + new Point(37, 0)).ToWorldCoordinates();
+		List<Vector2> pathToVampireCave = new List<Vector2>();
+		Vector2 checkPos = (barnacleRoomCenter + new Point(37, 0)).ToWorldCoordinates();
 		Vector2 checkVel = new Vector2(128, 0);
 		for (int k = 0; k < 40; k++)
 		{
-			path_to_vampire_cave.Add(checkPos);
+			pathToVampireCave.Add(checkPos);
 			checkPos += checkVel;
 			Vector2 toTarget = caveCenter.ToWorldCoordinates() - checkPos;
 			if (toTarget.Length() < 120)
@@ -3962,11 +4016,38 @@ public class KelpCurtainGeneration
 			toTarget = toTarget.NormalizeSafe();
 			checkVel = checkVel * 0.92f + toTarget * 128 * 0.08f;
 		}
-		PlaceCurveBlock(path_to_vampire_cave, 16 * 16, ModContent.TileType<YggdrasilBlackRock>(), (int)TileChangeState.HasTile);
-		PlaceCurveWall(path_to_vampire_cave, 16 * 16, ModContent.WallType<YggdrasilBlackRockWall_Unsafe>(), (int)TileChangeState.HasTile);
-		PlaceCurveBlock(path_to_vampire_cave, 12 * 16, -1, (int)TileChangeState.HasTile);
-		PlaceCurveLiquid(path_to_vampire_cave, 16 * 16, LiquidID.Water, (int)TileChangeState.HasTile);
+		PlaceCurveBlock(pathToVampireCave, 16 * 16, ModContent.TileType<YggdrasilBlackRock>(), (int)TileChangeState.HasTile);
+		PlaceCurveWall(pathToVampireCave, 16 * 16, ModContent.WallType<YggdrasilBlackRockWall_Unsafe>(), (int)TileChangeState.HasTile);
+		PlaceCurveBlock(pathToVampireCave, 12 * 16, -1, (int)TileChangeState.HasTile);
+		FillPassageWater(pathToVampireCave, 6);
+	}
 
+	// 沿通道中心线逐格采样，给半径内的空格注满水。
+	private static void FillPassageWater(List<Vector2> path, int radius)
+	{
+		for (int i = 1; i < path.Count; i++)
+		{
+			Vector2 start = path[i - 1] / 16;
+			Vector2 end = path[i] / 16;
+			int steps = Math.Max(1, (int)MathF.Ceiling(Vector2.Distance(start, end)));
+			for (int step = 0; step <= steps; step++)
+			{
+				Point center = Vector2.Lerp(start, end, step / (float)steps).ToPoint();
+				foreach (Point pos in GetCircleAreaOfTilePos(center, radius))
+				{
+					var tile = SafeGetTile(pos);
+					if (!tile.HasTile)
+					{
+						tile.LiquidType = LiquidID.Water;
+						tile.LiquidAmount = 255;
+					}
+				}
+			}
+		}
+	}
+
+	private static void DecorateVampireCave(Point caveCenter)
+	{
 		// Add DrainOutlet for player breathing.
 		for (int k = 0; k < 5; k++)
 		{
@@ -4052,6 +4133,10 @@ public class KelpCurtainGeneration
 			{
 				int y = j + h;
 				Tile tile = SafeGetTile(x, y);
+				if (tile.HasTile && tile.TileType == ModContent.TileType<YggdrasilBlackRock>())
+				{
+					continue;
+				}
 				if (MathF.Abs(h) < height * hValue)
 				{
 					tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
@@ -4099,6 +4184,10 @@ public class KelpCurtainGeneration
 			{
 				int y = j + h;
 				Tile tile = SafeGetTile(x, y);
+				if (tile.HasTile && tile.TileType == ModContent.TileType<YggdrasilBlackRock>())
+				{
+					continue;
+				}
 				if (MathF.Abs(h) < height * hValue)
 				{
 					tile.WallType = (ushort)ModContent.WallType<OldMossWall_Unsafe>();
@@ -4152,7 +4241,8 @@ public class KelpCurtainGeneration
 					if (shouldKill)
 					{
 						Tile tile = SafeGetTile((int)(x + checkPoint.X), (int)(y + checkPoint.Y));
-						if (tile.HasTile)
+						// 苔穴通道与层间分界相交时，保留黑岩屏障。
+						if (tile.HasTile && tile.TileType != ModContent.TileType<YggdrasilBlackRock>())
 						{
 							if (checkDir.Length() < halfWidth - 1)
 							{

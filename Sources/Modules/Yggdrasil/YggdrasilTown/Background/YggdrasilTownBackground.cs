@@ -14,8 +14,6 @@ public class YggdrasilTownBackground : ModSystem
 
 	public float BackgroundAlpha;
 
-	public float BackgroundAlphaMidnightBayou;
-
 	public float BackgroundAlphaJellyBallHotbed;
 
 	// public override void OnModLoad()

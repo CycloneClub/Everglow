@@ -82,4 +82,18 @@ public class LampWoodSeedProj : ModProjectile
 		Vector2 approachDestination = (destination - Projectile.Center - Projectile.velocity) * 0.05f;
 		Projectile.velocity = Projectile.velocity * 0.85f + approachDestination * 0.15f;
 	}
+
+	public override bool PreDraw(ref Color lightColor)
+	{
+		return base.PreDraw(ref lightColor);
+	}
+
+	public override void PostDraw(Color lightColor)
+	{
+		Texture2D glow = ModAsset.LampWoodSeedProj_Glow.Value;
+		Vector2 drawPos = Projectile.Center - Main.screenPosition;
+		SpriteEffects spriteEffects = Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+		Main.spriteBatch.Draw(glow, drawPos, null, Color.White, Projectile.rotation, glow.Size() * 0.5f, Projectile.scale, spriteEffects, 0);
+		base.PostDraw(lightColor);
+	}
 }

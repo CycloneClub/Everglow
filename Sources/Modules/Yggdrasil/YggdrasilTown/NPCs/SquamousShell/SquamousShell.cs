@@ -1773,7 +1773,7 @@ public class SquamousShell : ModNPC
 		}
 		executer.Execute(cmdList, spriteBatch.GraphicsDevice);
 
-		// Reuse the same UVs for the glow layer. DrawWithOtherTexture applies world zoom.
+		// Both passes are unlit in the bestiary, so only the texture changes.
 		Texture2D glow = ModAsset.monster_glow.Value;
 		foreach (DrawIndexedMesh<Vertex2D> mesh in cmdList)
 		{
