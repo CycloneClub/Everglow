@@ -68,6 +68,11 @@ public class MothBackground : ModSystem
 		}
 	}
 
+	public override void OnWorldUnload()
+	{
+		CorruptMoth.CorruptMothNPC = null;
+	}
+
 	public override void PostUpdateEverything()// 开启地下背景
 	{
 		const float increase = 0.02f;
@@ -102,10 +107,7 @@ public class MothBackground : ModSystem
 		else
 		{
 			luminance = MathHelper.Lerp(luminance, 1, 0.02f);
-			if (luminance == 1)
-			{
-				CorruptMoth.CorruptMothNPC = null;
-			}
+			CorruptMoth.CorruptMothNPC = null;
 		}
 	}
 

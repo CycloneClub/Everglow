@@ -35,7 +35,14 @@ public class EvilCocoon : ModItem
 		}
 		if (Main.netMode == NetmodeID.SinglePlayer)
 		{
-			NPC.SpawnOnPlayer(player.whoAmI, ModContent.NPCType<CorruptMoth>());
+			int mothType = ModContent.NPCType<CorruptMoth>();
+			NPC.SpawnOnPlayer(player.whoAmI, mothType);
+			int index = NPC.FindFirstNPC(mothType);
+			if (index < 0)
+			{
+				return false;
+			}
+			EvilPack.SpawnMothSummonEffects(Main.npc[index]);
 		}
 		else if (Main.netMode == NetmodeID.MultiplayerClient && player.whoAmI == Main.myPlayer)
 		{
