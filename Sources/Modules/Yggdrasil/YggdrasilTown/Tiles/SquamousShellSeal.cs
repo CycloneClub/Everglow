@@ -144,7 +144,7 @@ public class SquamousShellSeal : ModTile
 						{
 							if (tile.TileFrameX == 180 && tile.TileFrameY == 162)
 							{
-								NPC.NewNPC(null, (i + x) * 16 + 18, (j + y) * 16 + 14, ModContent.NPCType<SquamousShell>());
+								NPC.NewNPC(null, (i + x) * 16 + 8, (j + y) * 16 + 14, ModContent.NPCType<SquamousShell>());
 								ReSpawnTimer = 360000;
 								DissolveTimer = 60;
 							}

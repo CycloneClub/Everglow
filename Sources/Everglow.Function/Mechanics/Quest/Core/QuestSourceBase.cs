@@ -4,7 +4,7 @@ public abstract class QuestSourceBase
 {
 	public sealed class SystemQuestSource : QuestSourceBase
 	{
-		public override Texture2D Texture => ModAsset.Point.Value;
+		public override Texture2D Texture => ModAsset.SystemQuestIcon.Value;
 
 		public override string Name => QuestText.Get("Sources.SystemSource");
 	}
