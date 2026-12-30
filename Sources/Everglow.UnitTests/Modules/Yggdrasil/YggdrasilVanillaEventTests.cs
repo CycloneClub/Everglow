@@ -155,8 +155,8 @@ public class YggdrasilVanillaEventTests
 		Assert.AreEqual(expectedActive, Sandstorm.Happening);
 		Assert.AreEqual(expectedActive ? 500d : 0d, Sandstorm.TimeLeft);
 		Assert.AreEqual(expectedActive, DD2Event.Ongoing);
-		Assert.AreEqual(expectedActive ? 0.8f : 0f, Main.windSpeedCurrent);
-		Assert.AreEqual(expectedActive ? 0.8f : 0f, Main.windSpeedTarget);
+		Assert.AreEqual(0.8f, Main.windSpeedCurrent);
+		Assert.AreEqual(0.8f, Main.windSpeedTarget);
 		Assert.AreEqual(expectedActive ? 3f : 1f, Star.starfallBoost);
 		Assert.AreEqual(expectedActive, WorldGen.spawnMeteor);
 		Assert.AreEqual(expectedActive, WorldGen.spawnEye);
