@@ -1,2 +1,13 @@
+v0.9.1 - Yggdrasil Town (Preview)
+ - Fixed Blood Tusk failing to despawn and the Tusk Relic pedestal displaying incorrectly.
+ - Improved compatibility with popular QoL mods and fixed issues with food buffs and boss treasure bags.
+ - Disabled natural NPC spawns in the Kelp Curtain.
+ - Fixed players getting stuck in blocks after NPC challenges.
+ - Increased base damage for the Tooth Knife (24 to 32) and Spine Gun (15 to 23).
+ - Fixed a mod loading error during cooldown registration.
+ - Added a one-time hint for the quest button.
+ - Fixed backgrounds turning black near reflective windows.
+ - Fixed world generation getting stuck at the Firefly Cocoon and stray vegetation in Blood Tusk ruins.
+
 v0.9.0 - Yggdrasil Town (Preview)
  - Released the first public preview of Everglow.
