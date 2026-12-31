@@ -4,7 +4,6 @@ using Everglow.Myth.TheFirefly.Tiles;
 using Everglow.Myth.TheFirefly.Walls;
 using Terraria.DataStructures;
 using Terraria.IO;
-using Terraria.ModLoader.Default;
 using Terraria.ObjectData;
 using Terraria.WorldBuilding;
 
@@ -35,32 +34,52 @@ public class MothLand : ModSystem
 		string Path = "MapIOResources/ShabbyCastle0" + (WorldGen.genRand.Next(7) + 1) + ".mapio";
 		var mapIO = new Commons.TileHelper.MapIO(sbpp.X, sbpp.Y);
 		int Height = mapIO.ReadHeight(ModIns.Mod.GetFileStream("Myth/" + Path));
-		QuickBuild(sbpp.X, sbpp.Y - Height / 2, Path);
+		int top = sbpp.Y - Height / 2;
+		QuickBuild(sbpp.X, top, Path);
 
-		var pylonBottom = new Point(sbpp.X + WorldGen.genRand.Next(8, 16), sbpp.Y - Height / 2 + 8);
-		ushort PylonType = (ushort)ModContent.TileType<ShabbyPylon>();
 		PylonSystem.Instance.shabbyPylonEnable = false;
-		for (int a = 0; a < 12; a++)
+		// 部分城堡模板有立柱，先确认晶塔的三列都能放下，再铺设地基。
+		const int columnCount = 8;
+		int firstColumn = WorldGen.genRand.Next(columnCount);
+		for (int offset = 0; offset < columnCount; offset++)
 		{
-			pylonBottom.Y++;
-			if (Main.tile[pylonBottom.X, pylonBottom.Y].HasTile)
+			int x = sbpp.X + 8 + (firstColumn + offset) % columnCount;
+			int floorY = top + 9;
+			while (floorY <= top + 20 && !Main.tile[x, floorY].HasTile)
 			{
-				pylonBottom.Y -= 1;
-				break;
+				floorY++;
 			}
+			if (floorY > top + 20 || !WorldGen.EmptyTileCheck(x - 1, x + 1, floorY - 4, floorY - 1))
+			{
+				continue;
+			}
+
+			PlacePylon(new Point(x, floorY - 1), ModContent.TileType<ShabbyPylon>(), TileID.GrayBrick);
+			return;
 		}
+		Ins.Logger.Warn($"No space for the Shabby Pylon in {Path}.");
+	}
+
+	// 两种晶塔都使用 Style3x4 的底部中心作为放置原点。
+	private static void PlacePylon(Point bottom, int pylonType, int supportType)
+	{
 		for (int i = -2; i <= 2; i++)
 		{
-			var PylonTile = Main.tile[pylonBottom.X + i, pylonBottom.Y + 1];
-			PylonTile.TileType = TileID.GrayBrick;
-			PylonTile.HasTile = true;
-			PylonTile.Slope = SlopeType.Solid;
-			PylonTile.IsHalfBlock = false;
+			var support = Main.tile[bottom.X + i, bottom.Y + 1];
+			support.TileType = (ushort)supportType;
+			support.HasTile = true;
+			support.Slope = SlopeType.Solid;
+			support.IsHalfBlock = false;
+			WorldGen.TileFrame(bottom.X + i, bottom.Y + 1);
 		}
 
-		TileObject.CanPlace(pylonBottom.X, pylonBottom.Y, PylonType, 0, 0, out var tileObject);
-		TileObject.Place(tileObject);
-		TileObjectData.CallPostPlacementPlayerHook(pylonBottom.X, pylonBottom.Y, PylonType, 0, 0, 0, tileObject);
+		if (!TileObject.CanPlace(bottom.X, bottom.Y, pylonType, 0, 0, out var tileObject) || !TileObject.Place(tileObject))
+		{
+			Ins.Logger.Warn($"Failed to place pylon {pylonType} at {bottom}.");
+			return;
+		}
+
+		TileObjectData.CallPostPlacementPlayerHook(bottom.X, bottom.Y, pylonType, 0, 0, 0, tileObject);
 	}
 
 	internal class MothLandGenPass : GenPass
@@ -226,26 +245,7 @@ public class MothLand : ModSystem
 
 							if (pixel.R == 45 && pixel.G == 49 && pixel.B == 255)
 							{
-								TileUtils.PlaceFrameImportantTiles(a + x, b + y, 3, 4, ModContent.TileType<FireflyPylon>());
-								TEModdedPylon moddedPylon = ModContent.GetInstance<FireflyPylonTileEntity>();
-								moddedPylon.Position = new Point16(a + x, b + y);
-
-								// TODO:I need help to generate map Icon;
-								ushort PylonType = (ushort)ModContent.TileType<FireflyPylon>();
-								var bottom = new Point(a + x, b + y);
-								for (int i = -2; i <= 2; i++)
-								{
-									var PylonTile = Main.tile[bottom.X + i, bottom.Y + 1];
-									PylonTile.TileType = (ushort)ModContent.TileType<DarkCocoon>();
-									PylonTile.HasTile = true;
-									PylonTile.Slope = SlopeType.Solid;
-									PylonTile.IsHalfBlock = false;
-									WorldGen.TileFrame(bottom.X + i, bottom.Y + 1);
-								}
-
-								TileObject.CanPlace(bottom.X, bottom.Y, PylonType, 0, 0, out var tileObject);
-								TileObject.Place(tileObject);
-								TileObjectData.CallPostPlacementPlayerHook(bottom.X, bottom.Y, PylonType, 0, 0, 0, tileObject);
+								PlacePylon(new Point(a + x, b + y), ModContent.TileType<FireflyPylon>(), ModContent.TileType<DarkCocoon>());
 							}
 							break;
 					}
