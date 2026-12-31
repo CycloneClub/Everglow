@@ -1,0 +1,16 @@
+{
+	BossChecklist: {
+		KingJellyBall: 在天穹树使用球冻大福。可在工作台用 60 个球冻方块制作。
+		SquamousShell: 在天穹树第一层的顶部找到龙鳞古壳的封印。
+		BloodTusk: 在地表寻找血牙遗迹，解开其中的谜题。
+		CorruptMoth: 击败任意邪恶Boss后进入流萤世界，或使用邪茧召唤腐檀巨蛾。
+		VampireMat: "在亡碧湖的水下迷宫宝库中受伤后召唤，或使用{$Mods.Everglow.Items.SummonItems.MossyRuby.DisplayName}。"
+		AcytaeaBoss: 与雅斯塔亚对话。
+		LanternMoon: 在夜晚使用血灯笼开启灯笼月。
+		LanternGhostKing: 在夜晚使用血灯笼开启灯笼月，坚持到第 15 波。
+	}
+
+	Fargowiltas: {
+		DownedLanternGhostKing: 击败灯笼鬼王后
+	}
+}

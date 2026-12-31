@@ -756,92 +756,34 @@ public class FoodGlobalItem : GlobalItem
 		}
 	}
 
-	public override void OnConsumeItem(Item item, Player player)
+	internal static FoodInfo GetFoodInfo(Item item)
 	{
-		// 如果是原版的食物，那么就手动处理，因为已经使用了物品，说明玩家满足饱食度要求
-		if (VanillaFoodInfos.ContainsKey(item.type))
-		{
-			var FoodInfo = VanillaFoodInfos[item.type];
-			var FoodPlayer = player.GetModPlayer<FoodModPlayer>();
-
-			// 增加饱食度
-			FoodPlayer.CurrentSatiety += FoodInfo.Satiety;
-			// 加上Buff
-			player.AddBuff(FoodInfo.BuffType, FoodInfo.BuffTime.TotalFrames);
-		}
-		else if (item.ModItem is FoodBase)
-		{
-			var foodItem = item.ModItem as FoodBase;
-			var FoodInfo = foodItem.FoodInfo;
-			var FoodPlayer = player.GetModPlayer<FoodModPlayer>();
-			// 增加饱食度
-			FoodPlayer.CurrentSatiety += FoodInfo.Satiety;
-			// 加上Buff
-			player.AddBuff(FoodInfo.BuffType, FoodInfo.BuffTime.TotalFrames);
-		}
+		return item.ModItem == null ? VanillaFoodInfos.GetValueOrDefault(item.type) : (item.ModItem as FoodBase)?.FoodInfo;
 	}
 
 	public override bool CanUseItem(Item item, Player player)
 	{
+		var info = GetFoodInfo(item);
+		if (info == null)
+		{
+			return true;
+		}
+
 		var foodPlayer = player.GetModPlayer<FoodModPlayer>();
-		// 判断能否吃下物品
-		if (VanillaFoodInfos.ContainsKey(item.type))
+		if (foodPlayer.CanEat(info))
 		{
-			var FoodInfo = VanillaFoodInfos[item.type];
-			if (!foodPlayer.CanEat(FoodInfo) && foodPlayer.CanText())
-			{
-				CombatText.NewText(
-					new Rectangle((int)player.position.X, (int)player.position.Y, player.width, player.height),
-					new Color(255, 0, 0),
-					Language.GetTextValue("Mods.Everglow.Common.FoodSystem.CannotEat"),
-					true, false);
+			return true;
+		}
 
-				foodPlayer.TextTimer = FoodUtils.GetFrames(0, 0, 2, 30);
-				return false;
-			}
-		}
-		else if (item.ModItem is FoodBase)
+		if (!Main.dedServ && player.whoAmI == Main.myPlayer && !foodPlayer.UsingQuickBuff && foodPlayer.CanText())
 		{
-			var foodItem = item.ModItem as FoodBase;
-			var FoodInfo = foodItem.FoodInfo;
-			if (!foodPlayer.CanEat(FoodInfo) && foodPlayer.CanText())
-			{
-				CombatText.NewText(
-					new Rectangle((int)player.position.X, (int)player.position.Y, player.width, player.height),
-					new Color(255, 0, 0),
-					Language.GetTextValue("Mods.Everglow.Common.FoodSystem.CannotEat"),
-					true, false);
-
-				foodPlayer.TextTimer = FoodUtils.GetFrames(0, 0, 2, 30);
-				return false;
-			}
+			CombatText.NewText(
+				player.Hitbox,
+				new Color(255, 0, 0),
+				Language.GetTextValue("Mods.Everglow.Common.FoodSystem.CannotEat"),
+				true, false);
+			foodPlayer.TextTimer = FoodUtils.GetFrames(0, 0, 2, 30);
 		}
-		return base.CanUseItem(item, player);
-	}
-
-	public override bool ConsumeItem(Item item, Player player)
-	{
-		var foodPlayer = player.GetModPlayer<FoodModPlayer>();
-		// 判断能否吃下物品
-		if (VanillaFoodInfos.ContainsKey(item.type))
-		{
-			var foodInfo = VanillaFoodInfos[item.type];
-			if (!foodPlayer.CanEat(foodInfo))
-			{
-				// Main.NewText($"Cannot eat this!");
-				return false;
-			}
-		}
-		else if (item.ModItem is FoodBase)
-		{
-			var foodItem = item.ModItem as FoodBase;
-			var foodInfo = foodItem.FoodInfo;
-			if (!foodPlayer.CanEat(foodInfo))
-			{
-				// Main.NewText($"Cannot eat this!");
-				return false;
-			}
-		}
-		return true;
+		return false;
 	}
 }

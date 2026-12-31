@@ -280,95 +280,34 @@ public class DrinkGlobalItem : GlobalItem
 		}
 	}
 
-	public override void OnConsumeItem(Item item, Player player)
+	internal static DrinkInfo GetDrinkInfo(Item item)
 	{
-		// 如果是原版的饮料，那么就手动处理，因为已经使用了物品，说明玩家满足饱食度要求
-		if (VanillaDrinkInfos.ContainsKey(item.type))
-		{
-			var drinkInfo = VanillaDrinkInfos[item.type];
-			var FoodPlayer = player.GetModPlayer<FoodModPlayer>();
-
-			// 变得不渴
-			FoodPlayer.Thirstystate = drinkInfo.Thirsty;
-			// 加上Buff
-			player.AddBuff(drinkInfo.BuffType, drinkInfo.BuffTime.TotalFrames);
-		}
-		else if (item.ModItem is DrinkBase)
-		{
-			var drinkItem = item.ModItem as DrinkBase;
-			var drinkInfo = drinkItem.DrinkInfo;
-			var FoodPlayer = player.GetModPlayer<FoodModPlayer>();
-			// 变得不渴
-			FoodPlayer.Thirstystate = drinkInfo.Thirsty;
-			// 加上Buff
-			player.AddBuff(drinkInfo.BuffType, drinkInfo.BuffTime.TotalFrames);
-		}
+		return item.ModItem == null ? VanillaDrinkInfos.GetValueOrDefault(item.type) : (item.ModItem as DrinkBase)?.DrinkInfo;
 	}
 
 	public override bool CanUseItem(Item item, Player player)
 	{
-		bool CanText = true;
+		var info = GetDrinkInfo(item);
+		if (info == null)
+		{
+			return true;
+		}
+
 		var foodPlayer = player.GetModPlayer<FoodModPlayer>();
-		// 判断能否喝下物品
-		if (VanillaDrinkInfos.ContainsKey(item.type) && CanText == true)
+		if (foodPlayer.CanDrink(info))
 		{
-			var drinkInfo = VanillaDrinkInfos[item.type];
-			if (!foodPlayer.CanDrink(drinkInfo) && foodPlayer.CanText())
-			{
-				CombatText.NewText(
-					new Rectangle((int)player.position.X, (int)player.position.Y, player.width, player.height),
-					new Color(255, 0, 0),
-					Language.GetTextValue("Mods.Everglow.Common.FoodSystem.CannotDrink"),
-					true, false);
-
-				foodPlayer.TextTimer = FoodUtils.GetFrames(0, 0, 2, 30);
-				return false;
-			}
-		}
-		else if (item.ModItem is DrinkBase && CanText == true)
-		{
-			var foodItem = item.ModItem as DrinkBase;
-			var drinkInfo = foodItem.DrinkInfo;
-			if (!foodPlayer.CanDrink(drinkInfo) && foodPlayer.CanText())
-			{
-				CombatText.NewText(
-					new Rectangle((int)player.position.X, (int)player.position.Y, player.width, player.height),
-					new Color(255, 0, 0),
-					Language.GetTextValue("Mods.Everglow.Common.FoodSystem.CannotDrink"),
-					true, false);
-
-				foodPlayer.TextTimer = FoodUtils.GetFrames(0, 0, 2, 30);
-				return false;
-			}
+			return true;
 		}
 
-		return base.CanUseItem(item, player);
-	}
-
-	public override bool ConsumeItem(Item item, Player player)
-	{
-		var foodPlayer = player.GetModPlayer<FoodModPlayer>();
-		// 判断能否喝下物品
-		if (VanillaDrinkInfos.ContainsKey(item.type))
+		if (!Main.dedServ && player.whoAmI == Main.myPlayer && !foodPlayer.UsingQuickBuff && foodPlayer.CanText())
 		{
-			var drinkInfo = VanillaDrinkInfos[item.type];
-			if (!foodPlayer.CanDrink(drinkInfo))
-			{
-				// Main.NewText(Language.GetTextValue("Mods.Everglow.Common.FoodSystem.CannotDrink"));
-
-				return false;
-			}
+			CombatText.NewText(
+				player.Hitbox,
+				new Color(255, 0, 0),
+				Language.GetTextValue("Mods.Everglow.Common.FoodSystem.CannotDrink"),
+				true, false);
+			foodPlayer.TextTimer = FoodUtils.GetFrames(0, 0, 2, 30);
 		}
-		else if (item.ModItem is DrinkBase)
-		{
-			var foodItem = item.ModItem as DrinkBase;
-			var drinkInfo = foodItem.DrinkInfo;
-			if (!foodPlayer.CanDrink(drinkInfo))
-			{
-				// Main.NewText(Language.GetTextValue("Mods.Everglow.Common.FoodSystem.CannotDrink"));
-				return false;
-			}
-		}
-		return base.ConsumeItem(item, player);
+		return false;
 	}
 }

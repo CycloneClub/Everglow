@@ -1,23 +1,44 @@
+using SubworldLibrary;
 using Terraria.Localization;
 using Terraria.ModLoader.IO;
 
 namespace Everglow.Myth;
 
-// Acts as a container for "downed boss" flags.
-// Set a flag like this in your bosses OnKill hook:
-//    NPC.SetEventFlagCleared(ref DownedBossSystem.downedMinionBoss, -1);
-
-// Saving and loading these flags requires TagCompounds, a guide exists on the wiki: https://github.com/tModLoader/tModLoader/wiki/Saving-and-loading-using-TagCompound
-public class DownedBossSystem : ModSystem
+public class DownedBossSystem : ModSystem, ICopyWorldData
 {
+	private const string ProgressKey = "EverglowMythBossProgress";
+
 	public static bool downedTusk = false;
 	public static bool downedMoth = false;
 	public static bool downedAcytaea = false;
+	public static bool downedLanternGhostKing = false;
 	public static string TuskName;
 	public static string MothName;
 	public static string AcyName;
 
-	// public static bool downedOtherBoss = false;
+	// 仅在单机往返子世界时保留击败记录。
+	void ICopyWorldData.CopyMainWorldData()
+	{
+		if (Main.netMode == NetmodeID.SinglePlayer)
+		{
+			int progress = (downedTusk ? 1 : 0) | (downedMoth ? 2 : 0) | (downedAcytaea ? 4 : 0) | (downedLanternGhostKing ? 8 : 0);
+			SubworldSystem.CopyWorldData(ProgressKey, progress);
+		}
+	}
+
+	void ICopyWorldData.ReadCopiedMainWorldData()
+	{
+		if (Main.netMode != NetmodeID.SinglePlayer)
+		{
+			return;
+		}
+		int progress = SubworldSystem.ReadCopiedWorldData<int>(ProgressKey);
+		downedTusk |= (progress & 1) != 0;
+		downedMoth |= (progress & 2) != 0;
+		downedAcytaea |= (progress & 4) != 0;
+		downedLanternGhostKing |= (progress & 8) != 0;
+	}
+
 	public override void OnWorldLoad()
 	{
 		if (Language.ActiveCulture.Name == "zh-Hans")
@@ -32,28 +53,24 @@ public class DownedBossSystem : ModSystem
 			MothName = "Corrupt Moth";
 			AcyName = "Acytaea";
 		}
-		downedTusk = false;
-		downedMoth = false;
-		downedAcytaea = false;
-		// downedOtherBoss = false;
 	}
 
-	public override void OnWorldUnload()
+	public override void ClearWorld()
 	{
 		downedTusk = false;
 		downedMoth = false;
 		downedAcytaea = false;
-		// downedOtherBoss = false;
+		downedLanternGhostKing = false;
 	}
 
 	// We save our data sets using TagCompounds.
 	// NOTE: The tag instance provided here is always empty by default.
 	public override void LoadWorldData(TagCompound tag)
 	{
-		downedTusk = tag.ContainsKey("downedTusk");
-		downedMoth = tag.ContainsKey("downedMoth");
-		downedAcytaea = tag.ContainsKey("downedAcytaea");
-		// downedOtherBoss = tag.ContainsKey("downedOtherBoss");
+		downedTusk |= tag.ContainsKey("downedTusk");
+		downedMoth |= tag.ContainsKey("downedMoth");
+		downedAcytaea |= tag.ContainsKey("downedAcytaea");
+		downedLanternGhostKing |= tag.ContainsKey("downedLanternGhostKing") || tag.ContainsKey("DownedLanternGhostKing");
 	}
 
 	public override void SaveWorldData(TagCompound tag)
@@ -73,8 +90,9 @@ public class DownedBossSystem : ModSystem
 			tag["downedAcytaea"] = true;
 		}
 
-		// if (downedOtherBoss) {
-		// tag["downedOtherBoss"] = true;
-		// }
+		if (downedLanternGhostKing)
+		{
+			tag["downedLanternGhostKing"] = true;
+		}
 	}
 }

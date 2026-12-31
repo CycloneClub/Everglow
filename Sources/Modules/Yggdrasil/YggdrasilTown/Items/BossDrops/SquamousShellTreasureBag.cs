@@ -11,6 +11,12 @@ public class SquamousShellTreasureBag : ModItem
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.TreasureBags;
 
+	public override void SetStaticDefaults()
+	{
+		ItemID.Sets.BossBag[Type] = true;
+		ItemID.Sets.PreHardmodeLikeBossBag[Type] = true;
+	}
+
 	public override void SetDefaults()
 	{
 		Item.maxStack = 999;

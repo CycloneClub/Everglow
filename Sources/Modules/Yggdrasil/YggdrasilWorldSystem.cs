@@ -24,6 +24,7 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 	// 同一存档内共享进度；主服持有权威状态，任务、商店和其他内容只读取。
 	public static bool DownedSquamousShell;
 	public static bool DownedKingJellyBall;
+	public static bool DownedVampireMat;
 	public static bool EnteredKelpCurtain;
 
 	public override void PostSetupContent()
@@ -41,13 +42,13 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 		if (NetUtils.IsSubServer)
 		{
 			// 新启动的子服向主服获取最新进度，同时兼容旧子世界存档中的记录。
-			ModIns.PacketResolver.Route(new YggdrasilProgressSyncPacket(DownedSquamousShell, DownedKingJellyBall, EnteredKelpCurtain), RouteDestination.MainServer);
+			ModIns.PacketResolver.Route(new YggdrasilProgressSyncPacket(DownedSquamousShell, DownedKingJellyBall, EnteredKelpCurtain, DownedVampireMat), RouteDestination.MainServer);
 		}
 	}
 
 	void ICopyWorldData.CopyMainWorldData()
 	{
-		int progress = (DownedSquamousShell ? 1 : 0) | (DownedKingJellyBall ? 2 : 0) | (EnteredKelpCurtain ? 4 : 0);
+		int progress = (DownedSquamousShell ? 1 : 0) | (DownedKingJellyBall ? 2 : 0) | (EnteredKelpCurtain ? 4 : 0) | (DownedVampireMat ? 8 : 0);
 		SubworldSystem.CopyWorldData(ProgressKey, progress);
 	}
 
@@ -58,6 +59,7 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 		DownedSquamousShell |= (progress & 1) != 0;
 		DownedKingJellyBall |= (progress & 2) != 0;
 		EnteredKelpCurtain |= (progress & 4) != 0;
+		DownedVampireMat |= (progress & 8) != 0;
 	}
 
 	public override void ClearWorld()
@@ -65,6 +67,7 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 		ClearSubworldData();
 		DownedSquamousShell = false;
 		DownedKingJellyBall = false;
+		DownedVampireMat = false;
 		EnteredKelpCurtain = false;
 	}
 
@@ -89,6 +92,7 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 		{
 			tag[nameof(DownedSquamousShell)] = DownedSquamousShell;
 			tag[nameof(DownedKingJellyBall)] = DownedKingJellyBall;
+			tag[nameof(DownedVampireMat)] = DownedVampireMat;
 			tag[nameof(EnteredKelpCurtain)] = EnteredKelpCurtain;
 		}
 
@@ -111,6 +115,7 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 	{
 		DownedSquamousShell = tag.GetBool(nameof(DownedSquamousShell));
 		DownedKingJellyBall = tag.GetBool(nameof(DownedKingJellyBall));
+		DownedVampireMat = tag.GetBool(nameof(DownedVampireMat));
 		EnteredKelpCurtain = tag.GetBool(nameof(EnteredKelpCurtain));
 		if (!YggdrasilWorld.InYggdrasil)
 		{
@@ -132,6 +137,7 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 		writer.Write(DownedSquamousShell);
 		writer.Write(DownedKingJellyBall);
 		writer.Write(EnteredKelpCurtain);
+		writer.Write(DownedVampireMat);
 	}
 
 	public override void NetReceive(BinaryReader reader)
@@ -139,6 +145,7 @@ public class YggdrasilWorldSystem : ModSystem, ICopyWorldData
 		DownedSquamousShell |= reader.ReadBoolean();
 		DownedKingJellyBall |= reader.ReadBoolean();
 		EnteredKelpCurtain |= reader.ReadBoolean();
+		DownedVampireMat |= reader.ReadBoolean();
 	}
 
 	public override void Load()

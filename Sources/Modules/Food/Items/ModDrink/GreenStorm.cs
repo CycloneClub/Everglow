@@ -15,7 +15,7 @@ public class GreenStorm : DrinkBase
 			{
 				Thirsty = false,
 				BuffType = ModContent.BuffType<GreenStormBuff>(),
-				BuffTime = new FoodDuration(0, 10, 0),
+				BuffTime = new FoodDuration(1, 0, 0),
 				Name = "GreenStormBuff",
 			};
 		}
@@ -37,10 +37,5 @@ public class GreenStorm : DrinkBase
 		ItemID.Sets.IsFood[Type] = true;
 	}
 
-	public override void SetDefaults()
-	{
-		Item.DefaultToFood(22, 22, BuffID.WellFed3, 57600);
-		Item.value = Item.buyPrice(0, 3);
-		Item.rare = ItemRarityID.Blue;
-	}
+	protected override bool UseGulpSound => false;
 }

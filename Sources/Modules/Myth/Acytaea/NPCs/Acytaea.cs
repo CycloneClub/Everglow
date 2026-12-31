@@ -742,13 +742,4 @@ public class Acytaea : VisualNPC
 	{
 		return canDespawn;
 	}
-
-	public override void OnKill()
-	{
-		NPC.SetEventFlagCleared(ref DownedBossSystem.downedAcytaea, -1);
-		if (Main.netMode == NetmodeID.Server)
-		{
-			NetMessage.SendData(MessageID.WorldData);
-		}
-	}
 }

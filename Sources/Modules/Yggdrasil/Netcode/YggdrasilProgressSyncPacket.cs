@@ -12,16 +12,18 @@ public class YggdrasilProgressSyncPacket : IPacket
 	private bool downedSquamousShell;
 	private bool downedKingJellyBall;
 	private bool enteredKelpCurtain;
+	private bool downedVampireMat;
 
 	public YggdrasilProgressSyncPacket()
 	{
 	}
 
-	public YggdrasilProgressSyncPacket(bool downedSquamousShell = false, bool downedKingJellyBall = false, bool enteredKelpCurtain = false)
+	public YggdrasilProgressSyncPacket(bool downedSquamousShell = false, bool downedKingJellyBall = false, bool enteredKelpCurtain = false, bool downedVampireMat = false)
 	{
 		this.downedSquamousShell = downedSquamousShell;
 		this.downedKingJellyBall = downedKingJellyBall;
 		this.enteredKelpCurtain = enteredKelpCurtain;
+		this.downedVampireMat = downedVampireMat;
 	}
 
 	public void Send(BinaryWriter writer)
@@ -29,6 +31,7 @@ public class YggdrasilProgressSyncPacket : IPacket
 		writer.Write(downedSquamousShell);
 		writer.Write(downedKingJellyBall);
 		writer.Write(enteredKelpCurtain);
+		writer.Write(downedVampireMat);
 	}
 
 	public void Receive(BinaryReader reader, int whoAmI)
@@ -36,6 +39,7 @@ public class YggdrasilProgressSyncPacket : IPacket
 		downedSquamousShell = reader.ReadBoolean();
 		downedKingJellyBall = reader.ReadBoolean();
 		enteredKelpCurtain = reader.ReadBoolean();
+		downedVampireMat = reader.ReadBoolean();
 	}
 
 	[HandlePacket(typeof(YggdrasilProgressSyncPacket))]
@@ -52,12 +56,13 @@ public class YggdrasilProgressSyncPacket : IPacket
 			YggdrasilWorldSystem.DownedSquamousShell |= data.downedSquamousShell;
 			YggdrasilWorldSystem.DownedKingJellyBall |= data.downedKingJellyBall;
 			YggdrasilWorldSystem.EnteredKelpCurtain |= data.enteredKelpCurtain;
+			YggdrasilWorldSystem.DownedVampireMat |= data.downedVampireMat;
 			if (NetUtils.IsMainServer)
 			{
 				ModIns.PacketResolver.Route(
 					new YggdrasilProgressSyncPacket(
 						YggdrasilWorldSystem.DownedSquamousShell,
-						YggdrasilWorldSystem.DownedKingJellyBall, YggdrasilWorldSystem.EnteredKelpCurtain),
+						YggdrasilWorldSystem.DownedKingJellyBall, YggdrasilWorldSystem.EnteredKelpCurtain, YggdrasilWorldSystem.DownedVampireMat),
 					RouteDestination.AllDownstream);
 			}
 		}

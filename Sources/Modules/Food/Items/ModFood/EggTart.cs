@@ -36,11 +36,4 @@ public class EggTart : FoodBase
 
 		ItemID.Sets.IsFood[Type] = true;
 	}
-
-	public override void SetDefaults()
-	{
-		Item.DefaultToFood(22, 22, BuffID.WellFed3, 57600);
-		Item.value = Item.buyPrice(0, 3);
-		Item.rare = ItemRarityID.Blue;
-	}
 }
