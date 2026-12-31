@@ -232,14 +232,14 @@ $params.OutputDirectory = "$root/retry"
 $params.WorkshopDirectory = "$root/pkg/Workshop"
 if (!(& "$PSScriptRoot/New-WorkshopPackage.ps1" @params).AlreadyPublished) { throw 'Retry is not idempotent.' }
 Assert-Blocked 'Workshop file mismatch' { Assert-WorkshopReadback $package $current }
-if (Test-WorkshopReadback $package $current -AllowOlder) { throw 'Old public package accepted.' }
+if (Test-WorkshopReadback $package $current -AllowPrevious) { throw 'Previous build accepted as current.' }
 $mismatch = "$root/mismatch"
-Copy-Item -LiteralPath "$root/pkg/Workshop" -Destination $mismatch -Recurse
-Write-TestMod "$mismatch/$($package.Target)" '0.9.1' '2026.10.3.2'
-Assert-Blocked 'Unexpected public Workshop build' { Test-WorkshopReadback $package $mismatch -AllowOlder }
-Write-TestMod "$mismatch/$($package.Target)" '0.9.0' '2026.10.3.1'
+Copy-Item -LiteralPath $current -Destination $mismatch -Recurse
 Write-TestMod "$mismatch/2026.9/Everglow.tmod" '0.8.8' '2026.9.1.2'
-Assert-Blocked 'Workshop file mismatch' { Test-WorkshopReadback $package $mismatch -AllowOlder }
+Assert-Blocked 'Workshop file mismatch' { Test-WorkshopReadback $package $mismatch -AllowPrevious }
+Write-TestMod "$mismatch/2026.9/Everglow.tmod" '0.8.9' '2026.9.1.2'
+Write-TestMod "$mismatch/$($package.Target)" '0.9.1' '2026.10.3.2'
+Assert-Blocked 'Workshop file mismatch' { Test-WorkshopReadback $package $mismatch -AllowPrevious }
 Assert-Blocked 'identity' { Get-WorkshopFiles $current 123 Everglow }
 Assert-Blocked 'Testing requires' { Assert-WorkshopTarget 1281930 2906178094 TestMod steam-testing }
 Assert-Blocked 'Testing requires' { Assert-WorkshopTarget 1281930 123 Everglow steam-testing }
@@ -254,13 +254,14 @@ Assert-Blocked 'must exceed' { Get-WorkshopPlan $current $files (Read-TModMetada
 Write-TestMod $mod '0.9.2' '2026.10.3.1'
 Assert-Blocked 'future release' { Get-WorkshopPlan $current $files (Read-TModMetadata $mod) (Get-FileSha256 $mod) }
 
+if (!(Test-SteamUploadRequired $false $false)) { throw 'New release blocked.' }
+if ((Test-SteamUploadRequired $false $true) -or (Test-SteamUploadRequired $true $false)) { throw 'Duplicate or dry run upload.' }
 $env:GITHUB_REF = 'refs/pull/42/merge'
-Assert-Blocked 'dispatch' { Get-SteamSession }
+Assert-Blocked 'dispatch' { Test-SteamUploadRequired $false $false }
 $env:GITHUB_REF = 'refs/heads/1.4.4'
 $env:GITHUB_EVENT_NAME = 'push'
-Assert-Blocked 'dispatch' { Get-SteamSession }
+Assert-Blocked 'dispatch' { Test-SteamUploadRequired $false $false }
 $env:GITHUB_EVENT_NAME = 'workflow_dispatch'
-Assert-Blocked 'credentials missing' { Get-SteamSession }
 
 # SteamCMD may only report a successful commit, without printing the item ID again.
 Assert-SteamUploadResult 'Success. Published File 2906178094' '2906178094'
@@ -271,13 +272,12 @@ Assert-Blocked 'did not confirm' { Assert-SteamUploadResult 'Committing update..
 Assert-Blocked 'did not confirm' { Assert-SteamUploadResult 'Success. Published File 29061780940' '2906178094' }
 Assert-Blocked 'did not confirm' { Assert-SteamUploadResult "Success. Published File 123`nCommitting update...Success." '2906178094' }
 
-# Run all stages against local stand-ins for every external operation.
+Assert-Blocked 'did not confirm' { Assert-SteamUploadResult "Committing update...FAILED`nCommitting update...Success." '2906178094' }
+
+# Run the actual three stages against local stand-ins for every external operation.
 $env:GITHUB_OUTPUT = "$root/outputs.txt"
 $env:GITHUB_STEP_SUMMARY = "$root/summary.md"
-$sim = @{
-	Uploaded = 0; Description = $before.Description; Root = $root; Source = $current; Preview = $before.Preview
-	PublicSource = $current; AuthDownloads = 0; AnonymousDownloads = 0; Result = 1
-}
+$sim = @{ Uploaded = 0; Description = $before.Description; Root = $root; Source = $current; Preview = $before.Preview; Result = 1 }
 function Start-Sleep { }
 function Invoke-WebRequest {
 	param($Uri, $OutFile, $TimeoutSec, $MaximumRedirection)
@@ -296,22 +296,11 @@ function Invoke-RestMethod {
 }
 function Start-Process {
 	param($FilePath,$ArgumentList,$WorkingDirectory,$WindowStyle,[switch]$Wait,[switch]$PassThru,$RedirectStandardOutput,$RedirectStandardError)
-	if ($env:STEAM_CONFIG_VDF -or $env:STEAM_USERNAME) { throw 'Child process inherited secrets.' }
 	'' | Set-Content $RedirectStandardError
 	if ($ArgumentList -like '*workshop_download_item*') {
-		$auth = "$WorkingDirectory/config/config.vdf"
-		if ($ArgumentList -like '*+login offline_user *' -and (Get-Content $auth -Raw) -ceq 'offline') {
-			$sim.AuthDownloads++
-			$source = $sim.Source
-			if ($sim.AuthFailure) { throw 'Steam authentication failed.' }
-		}
-		elseif ($ArgumentList -like '*+login anonymous *' -and !(Test-Path $auth)) {
-			$sim.AnonymousDownloads++
-			$source = $sim.PublicSource
-		}
-		else { throw 'Unexpected Steam download credentials.' }
+		if ($ArgumentList -notlike '*+login anonymous *' -or $env:STEAM_USERNAME -or $env:STEAM_CONFIG_VDF) { throw 'Expected anonymous download.' }
 		$parent = New-Item -ItemType Directory "$WorkingDirectory/steamapps/workshop/content/1281930"
-		Copy-Item -LiteralPath $source -Destination "$($parent.FullName)/2906178094" -Recurse
+		Copy-Item -LiteralPath $sim.Source -Destination "$($parent.FullName)/2906178094" -Recurse
 		'downloaded' | Set-Content $RedirectStandardOutput
 	}
 	elseif ($ArgumentList -like '*workshop_build_item*') {
@@ -327,11 +316,6 @@ function Start-Process {
 }
 $stage = @{ Root = $root; Environment = 'steam-production'; ModName = 'Everglow' }
 $publisher = "$PSScriptRoot/Publish-WorkshopItem.ps1"
-function Invoke-TestStage([string]$Name, $Parameters = $stage) {
-	$env:STEAM_USERNAME = 'offline_user'
-	$env:STEAM_CONFIG_VDF = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('offline'))
-	& $publisher @Parameters -Stage $Name
-}
 $dry = $stage.Clone()
 $dry.Root = "$root/dry"
 $null = New-Item -ItemType Directory $dry.Root
@@ -341,60 +325,60 @@ if ('upload=false' -notin (Get-Content $env:GITHUB_OUTPUT) -or (Test-Path "$root
 	throw 'Dry run prepared an upload.'
 }
 Assert-Blocked 'Upload disabled' { & $publisher @dry -Stage Upload }
-if ($sim.Uploaded -ne 0 -or $sim.AnonymousDownloads -ne 1 -or $sim.AuthDownloads) { throw 'Dry run used credentials or uploaded content.' }
+if ($sim.Uploaded -ne 0) { throw 'Dry run uploaded content.' }
 $stale = $stage.Clone()
 $stale.Root = "$root/stale"
 $null = New-Item -ItemType Directory $stale.Root
 Copy-Item -LiteralPath "$root/Release" -Destination $stale.Root -Recurse
 $sim.Description = $before.Description.Replace('0.9.0', '0.9.2')
-Assert-Blocked 'newer version' { Invoke-TestStage Prepare $stale }
+Assert-Blocked 'newer version' { & $publisher @stale -Stage Prepare }
 $sim.Description = 'Previous English description'
-Invoke-TestStage Prepare
+& $publisher @stage -Stage Prepare
 if ('upload=true' -notin (Get-Content $env:GITHUB_OUTPUT)) { throw 'Simulated upload was not prepared.' }
+function Invoke-TestUpload {
+	$env:STEAM_USERNAME = 'offline_user'
+	$env:STEAM_CONFIG_VDF = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('offline'))
+	& $publisher @stage -Stage Upload
+}
 foreach ($file in 'publish.vdf','icon_workshop.png') {
 	$path = "$root/Publish/$file"
 	$original = [IO.File]::ReadAllBytes($path)
 	Set-Content -LiteralPath $path -Value 'changed'
 	$expected = if ($file -eq 'publish.vdf') { 'VDF changed' } else { 'preview changed' }
-	Assert-Blocked $expected { Invoke-TestStage Upload }
+	Assert-Blocked $expected { Invoke-TestUpload }
 	[IO.File]::WriteAllBytes($path, $original)
 }
-Invoke-TestStage Upload
+if (Test-Path "$root/Publish/steam-submitted.json") { throw 'Rejected upload issued a receipt.' }
+Invoke-TestUpload
+$submitted = Get-Content "$root/Publish/steam-submitted.json" -Raw | ConvertFrom-Json
+if ($submitted.sha256 -cne $manifest.sha256 -or $submitted.workshopId -cne '2906178094') { throw 'Bad submission receipt.' }
 if (Test-Path "$root/Publish/steam-verified.json") {
 	throw 'An upload alone must not produce verification evidence.'
 }
-Assert-Blocked 'credentials missing' { & $publisher @stage -Stage Verify }
-$sim.AuthFailure = $true
-Assert-Blocked 'authentication failed' { Invoke-TestStage Verify }
-$sim.AuthFailure = $false
-$sim.Source = $current
-Assert-Blocked 'Workshop file mismatch' { Invoke-TestStage Verify }
-$sim.Source = "$root/Publish/Workshop"
-if ($sim.AnonymousDownloads -ne 1) { throw 'Authenticated failure fell back to anonymous.' }
 $sim.Result = 9
-Invoke-TestStage Verify
-if (Test-Path "$root/Publish/steam-verified.json") { throw 'Publisher-only readback issued a public receipt.' }
-& $publisher @stage -Stage Public
+& $publisher @stage -Stage Verify
 $sim.Result = 1
 $sim.Description = 'Previous English description'
-& $publisher @stage -Stage Public
+& $publisher @stage -Stage Verify
 $sim.Description = $english
-& $publisher @stage -Stage Public
-if ($sim.Uploaded -ne 1 -or $sim.AnonymousDownloads -lt 2 -or (Test-Path "$root/Publish/steam-verified.json")) {
-	throw 'Pending approval produced a receipt or duplicate upload.'
-}
+$sim.Source = $current
+& $publisher @stage -Stage Verify
+if ((Test-Path "$root/Publish/steam-verified.json") -or !(Test-Path "$root/Publish/steam-submitted.json") -or
+	!(Select-String -Path $env:GITHUB_STEP_SUMMARY -SimpleMatch 'Do not re-upload.')) { throw 'Invalid pending state.' }
+Write-Host 'PASS: Steam accepted submission while public metadata or downloads still lagged'
+$sim.Source = "$root/Publish/Workshop"
+& $publisher @stage -Stage Verify
+if ($sim.Uploaded -ne 1) { throw 'Unexpected upload count.' }
+if ((Get-Content "$root/Publish/steam-verified.json" -Raw | ConvertFrom-Json).sha256 -ne $manifest.sha256) { throw 'Bad receipt.' }
 if (Test-Path "$root/*/config/config.vdf") { throw 'Temporary authentication file retained.' }
 $stage.Root = "$root/second"
 $null = New-Item -ItemType Directory $stage.Root
 Copy-Item -LiteralPath "$root/Release" -Destination $stage.Root -Recurse
-Invoke-TestStage Prepare
+& $publisher @stage -Stage Prepare
 if ('existing=true' -notin (Get-Content $env:GITHUB_OUTPUT)) { throw 'No idempotent retry.' }
 Assert-Blocked 'Upload disabled' { & $publisher @stage -Stage Upload }
-Invoke-TestStage Verify
-$sim.PublicSource = $sim.Source
-& $publisher @stage -Stage Public
-if ((Get-Content "$($stage.Root)/Publish/steam-verified.json" -Raw | ConvertFrom-Json).sha256 -ne $manifest.sha256) { throw 'Bad receipt.' }
-if ($sim.Uploaded -ne 1 -or (Test-Path "$root/second/*/config/config.vdf")) { throw 'Duplicate upload or leaked session.' }
+& $publisher @stage -Stage Verify
+if ($sim.Uploaded -ne 1) { throw 'Duplicate upload.' }
 Write-Host 'PASS: simulated upload, credential isolation, readback, and retry without upload'
 
 $after = $before.PSObject.Copy()
@@ -411,10 +395,10 @@ function Get-SteamDownload {
 	return "$script:root/pkg/Workshop"
 }
 function Get-SteamItem { $script:after }
-if (!(Confirm-SteamRelease $root $before $package -Attempts 2 -Delay 0)) { throw 'Retry did not verify.' }
+if (!(Confirm-SteamRelease $root $before $package 2 0)) { throw 'Retry did not verify.' }
 if ($attemptsMade -ne 2) { throw 'Expected fresh download retry.' }
 $after.Description = "[quote=GithubActions(Don't Modify)]Version Summary: 2026.10:0.9.1 [/quote]`n$english"
-Assert-Blocked 'Steam description mismatch' { Confirm-SteamRelease $root $before $package -Attempts 1 }
+Assert-Blocked 'Steam description mismatch' { Confirm-SteamRelease $root $before $package 1 0 }
 $after.Visibility = 0
 Assert-Blocked 'Visibility changed' { Test-SteamMetadata $before $after $package }
 function Start-Process { [pscustomobject]@{ ExitCode = 5 } }

@@ -87,19 +87,14 @@ function ConvertTo-WorkshopVdf([System.Collections.IDictionary]$Fields) {
 	($lines + '}') -join [char]10
 }
 
-function Test-WorkshopReadback($Package, [string]$Directory, [switch]$AllowOlder) {
+function Test-WorkshopReadback($Package, [string]$Directory, [switch]$AllowPrevious) {
 	$actual = Get-WorkshopFiles $Directory $Package.WorkshopId $Package.ModName
-	if ($AllowOlder -and $actual[$Package.Target] -cne $Package.Sha256) {
-		# Only the target package can differ. Never accept a corrupt or divergent same-version build.
-		$expected = [ordered]@{} + $Package.Files
-		$expected.Remove($Package.Target)
-		if ($actual.Contains($Package.Target)) {
-			$old = Read-TModMetadata "$Directory/$($Package.Target)"
-			if ("$($old.Channel)/$($old.Name).tmod" -cne $Package.Target -or
-				$old.Version -ge [version]$Package.Version) { throw 'Unexpected public Workshop build.' }
-			$actual.Remove($Package.Target)
-		}
-		Assert-WorkshopFiles $expected $actual
+	# During review only the exact files downloaded before this upload may count as pending.
+	if ($AllowPrevious -and !$Package.AlreadyPublished -and $actual[$Package.Target] -ceq $Package.PreviousSha256) {
+		$previous = [ordered]@{} + $Package.Files
+		if ($Package.PreviousSha256) { $previous[$Package.Target] = $Package.PreviousSha256 }
+		else { $previous.Remove($Package.Target) }
+		Assert-WorkshopFiles $previous $actual
 		return $false
 	}
 	Assert-WorkshopFiles $Package.Files $actual
