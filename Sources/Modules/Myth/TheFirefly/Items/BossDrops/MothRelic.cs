@@ -10,7 +10,6 @@ public class MothRelic : ModItem
 		Item.width = 38;
 		Item.height = 50;
 		Item.master = true;
-		Item.maxStack = 99;
 		Item.rare = ItemRarityID.White;
 		Item.value = Item.sellPrice(0, 1, 0, 0);
 	}
