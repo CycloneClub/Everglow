@@ -248,10 +248,10 @@ public class BloodyMossWheel : ModTile
 				}
 			}
 		}
-		spriteBatch.Draw(SpIC, new Vector2(i * 16 + 6, j * 16 - 68) + zero + new Vector2(0, -46) - Main.screenPosition, null, color, rot[0], new Vector2(12), 1f, SpriteEffects.None, 0f);
-		spriteBatch.Draw(SpIC, new Vector2(i * 16 + 6, j * 16 - 68) + zero + new Vector2(46, 0) - Main.screenPosition, null, color, rot[1], new Vector2(12), 1f, SpriteEffects.None, 0f);
-		spriteBatch.Draw(SpIC, new Vector2(i * 16 + 6, j * 16 - 68 - 4) + zero + new Vector2(0, 50) - Main.screenPosition, null, color, rot[2], new Vector2(12), 1f, SpriteEffects.None, 0f);
-		spriteBatch.Draw(SpIC, new Vector2(i * 16 + 6, j * 16 - 68) + zero + new Vector2(-46, 0) - Main.screenPosition, null, color, rot[3], new Vector2(12), 1f, SpriteEffects.None, 0f);
+		spriteBatch.Draw(SpIC, new Vector2(i * 16 + 6, j * 16 - 68) + zero + new Vector2(0, -46) - Main.screenPosition, null, Color.White, rot[0], new Vector2(12), 1f, SpriteEffects.None, 0f);
+		spriteBatch.Draw(SpIC, new Vector2(i * 16 + 6, j * 16 - 68) + zero + new Vector2(46, 0) - Main.screenPosition, null, Color.White, rot[1], new Vector2(12), 1f, SpriteEffects.None, 0f);
+		spriteBatch.Draw(SpIC, new Vector2(i * 16 + 6, j * 16 - 68 - 4) + zero + new Vector2(0, 50) - Main.screenPosition, null, Color.White, rot[2], new Vector2(12), 1f, SpriteEffects.None, 0f);
+		spriteBatch.Draw(SpIC, new Vector2(i * 16 + 6, j * 16 - 68) + zero + new Vector2(-46, 0) - Main.screenPosition, null, Color.White, rot[3], new Vector2(12), 1f, SpriteEffects.None, 0f);
 		for (int l = 0; l < 4; l++)
 		{
 			if (cooling[l] > 0)
