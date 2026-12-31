@@ -2,14 +2,17 @@
 . "$PSScriptRoot/Release.ps1"
 
 function Assert-WorkshopTarget([string]$AppId, [string]$WorkshopId, [string]$ModName, [string]$Environment) {
-	if ($AppId -cne '1281930' -or $WorkshopId -notmatch '\A[1-9][0-9]{0,18}\z' -or
-		$ModName -cnotmatch '\A[A-Za-z][A-Za-z0-9_]*\z') { throw 'Invalid Workshop target.' }
+	if ($AppId -cne '1281930') { throw 'STEAM_APP_ID must be 1281930 for tModLoader.' }
+	if ($WorkshopId -notmatch '\A[1-9][0-9]{0,18}\z') { throw 'STEAM_WORKSHOP_ID must contain 1 to 19 digits without leading zeros.' }
+	if ($ModName -cnotmatch '\A[A-Za-z][A-Za-z0-9_]*\z') { throw 'Invalid mod name. Check STEAM_TEST_MOD for a leading letter followed by letters, digits or underscores.' }
 	switch -CaseSensitive ($Environment) {
 		'steam-testing' {
-			if ($WorkshopId -eq '2906178094' -or $ModName -eq 'Everglow') { throw 'Testing requires a separate item and mod name.' }
+			if ($WorkshopId -eq '2906178094') { throw 'Testing requires a separate STEAM_WORKSHOP_ID.' }
+			if ($ModName -eq 'Everglow') { throw 'Testing requires a STEAM_TEST_MOD other than Everglow.' }
 		}
 		'steam-production' {
-			if ($WorkshopId -ne '2906178094' -or $ModName -cne 'Everglow') { throw 'Wrong production item.' }
+			if ($WorkshopId -ne '2906178094') { throw 'Wrong production item. STEAM_WORKSHOP_ID must be 2906178094.' }
+			if ($ModName -cne 'Everglow') { throw 'Production mod name must be Everglow.' }
 		}
 		default { throw 'Unknown Steam environment.' }
 	}
@@ -24,8 +27,9 @@ function Get-WorkshopFiles([string]$Directory, [string]$WorkshopId, [string]$Mod
 		if ($entry.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) { throw 'Workshop links are forbidden.' }
 		if (!$entry.PSIsContainer -and $entry.Name -ceq 'workshop.json') {
 			$manifest = Get-Content -LiteralPath $entry.FullName -Raw | ConvertFrom-Json
-			if ($manifest.ContentType -cne 'Mod' -or [string]$manifest.SteamEntryId -cne $WorkshopId -or
-				[string]$manifest.WorkshopPublishedVersion -cne '1') { throw 'Unexpected workshop.json identity or schema.' }
+			if ($manifest.ContentType -cne 'Mod') { throw 'workshop.json ContentType must be Mod.' }
+			if ([string]$manifest.SteamEntryId -cne $WorkshopId) { throw "workshop.json SteamEntryId must match item $WorkshopId." }
+			if ([string]$manifest.WorkshopPublishedVersion -cne '1') { throw 'workshop.json WorkshopPublishedVersion must be 1.' }
 			$files.Add('workshop.json', (Get-FileSha256 $entry.FullName))
 			continue
 		}
@@ -34,10 +38,11 @@ function Get-WorkshopFiles([string]$Directory, [string]$WorkshopId, [string]$Mod
 		}
 		$children = @(Get-ChildItem -LiteralPath $entry.FullName -Force)
 		if ($children.Count -ne 1 -or $children[0].PSIsContainer -or $children[0].Name -cne "$ModName.tmod" -or
-			$children[0].Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) { throw 'Unexpected Workshop version folder contents.' }
+			$children[0].Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) { throw "Expected only $ModName.tmod in Workshop folder $($entry.Name)." }
 		$files.Add("$($entry.Name)/$ModName.tmod", (Get-FileSha256 $children[0].FullName))
 	}
-	if (!$files.Contains('workshop.json') -or $files.Count -lt 2) { throw 'An existing Workshop item with at least one mod is required.' }
+	if (!$files.Contains('workshop.json')) { throw 'Workshop root is missing workshop.json.' }
+	if ($files.Count -lt 2) { throw "Workshop item $WorkshopId has no tML version folder containing $ModName.tmod." }
 	$files
 }
 
@@ -75,7 +80,7 @@ function ConvertTo-WorkshopVdf([System.Collections.IDictionary]$Fields) {
 	$lines = @('"workshopitem"', '{')
 	foreach ($key in $Fields.Keys) {
 		$value = [string]$Fields[$key]
-		if ($value -match '[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]') { throw 'Control character in VDF.' }
+		if ($value -match '[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]') { throw "Control character in VDF field $key." }
 		$value = ($value -replace '\r\n?', [char]10).Replace('\', '\\').Replace('"', '\"')
 		$lines += '"{0}" "{1}"' -f $key, $value
 	}
@@ -87,6 +92,7 @@ function Assert-WorkshopPackage($Package, [string]$Directory) {
 	Assert-WorkshopFiles $Package.Files $actual
 	if ($actual[$Package.Target] -cne $Package.Sha256) { throw 'Package hash mismatch.' }
 	$mod = Read-TModMetadata "$Directory/$($Package.Target)"
-	if ($mod.Version.ToString() -cne $Package.Version -or $mod.Name -cne $Package.ModName -or
-		$mod.TmlVersion.ToString() -cne $Package.TmlVersion) { throw 'Package identity mismatch.' }
+	if ($mod.Version.ToString() -cne $Package.Version) { throw "Package mod version differs from report.json ($($Package.Version))." }
+	if ($mod.Name -cne $Package.ModName) { throw "Package internal name differs from report.json ($($Package.ModName))." }
+	if ($mod.TmlVersion.ToString() -cne $Package.TmlVersion) { throw "Package tML version differs from report.json ($($Package.TmlVersion))." }
 }

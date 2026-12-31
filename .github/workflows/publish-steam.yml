@@ -82,7 +82,7 @@ jobs:
           . ./.github/workflows/scripts/Workshop.ps1
           $name = if ($env:TARGET -ceq 'steam-production') { 'Everglow' } else { $env:TEST_NAME }
           Assert-WorkshopTarget $env:APP_ID $env:ITEM_ID $name $env:TARGET
-          if ($env:TARGET -ceq 'steam-testing' -and $env:TEST_HASH -notmatch '\A[0-9a-fA-F]{64}\z') { throw 'Missing approved test hash.' }
+          if ($env:TARGET -ceq 'steam-testing' -and $env:TEST_HASH -notmatch '\A[0-9a-fA-F]{64}\z') { throw 'STEAM_TEST_SHA256 must contain 64 hexadecimal digits.' }
           "STEAM_APP_ID=$env:APP_ID" >> $env:GITHUB_ENV
           "STEAM_WORKSHOP_ID=$env:ITEM_ID" >> $env:GITHUB_ENV
           "STEAM_MOD_NAME=$name" >> $env:GITHUB_ENV

@@ -8,6 +8,7 @@ $null = New-Item -ItemType Directory -Path "$root/input","$root/current/2026.9",
 function Assert-Blocked([string]$Expected, [scriptblock]$Action) {
 	try { $null = & $Action }
 	catch {
+		if ($_.Exception.Message -match 'offline_user|private_marker') { throw 'Diagnostic exposed a mock credential or raw Steam output.' }
 		if ($_.Exception.Message -notmatch $Expected) { throw }
 		Write-Host "PASS: blocked $Expected"
 		return
@@ -50,7 +51,7 @@ foreach ($invalid in 'dev','0.9.1','V0.9.1','v01.2.3','v0.9','v0.9.1.1','v0.9.1-
 	Assert-Blocked 'Expected vX' { Get-ReleaseVersion $invalid }
 }
 if ((Get-ReleaseVersion 'v10.20.30') -ne [version]'10.20.30') { throw 'Invalid release version.' }
-Assert-Blocked 'build.txt' { Get-ReleaseBuild 'v0.9.2' $build }
+Assert-Blocked 'v0.9.2.*build.txt.*0.9.1' { Get-ReleaseBuild 'v0.9.2' $build }
 
 $changelog = "$root/changelog.txt"
 $template = "## 中文更新日志`n`n## English Changelog`n"
@@ -84,9 +85,9 @@ if ((Get-ReleaseDraft $tag $changelog).Body -cne $template) { throw 'Empty entry
 Write-Host 'PASS: draft title, changelog version boundaries, Markdown and fallback template'
 
 $mod = "$root/input/Everglow.tmod"
-foreach ($bad in @(@('0.9.2','Everglow','ModLiquidLib'),@('0.9.1','Impostor','ModLiquidLib'),@('0.9.1','Everglow','Other'))) {
+foreach ($bad in @(@('0.9.2','Everglow','ModLiquidLib','version'),@('0.9.1','Impostor','ModLiquidLib','internal name'),@('0.9.1','Everglow','Other','dependencies'))) {
 	Write-TestMod $mod $bad[0] '2026.10.3.1' $bad[1] $bad[2]
-	Assert-Blocked 'Packaged mod' { Get-ReleaseManifest $tag $commit 123 $mod $build }
+	Assert-Blocked "Packaged mod $($bad[3])" { Get-ReleaseManifest $tag $commit 123 $mod $build }
 }
 Write-TestMod $mod '0.9.1' '2026.10.3.1'
 $manifest = Get-ReleaseManifest $tag $commit 123 $mod $build
@@ -147,7 +148,11 @@ function gh {
 			if ($scenario -eq 'forged') { $global:LASTEXITCODE = 1 }
 			return
 		}
-		'api */actions/runs/123' { return (@{head_sha = $fixture.Commit; event = 'push'; conclusion = 'success'; path = '.github/workflows/publish-tmod.yml'} | ConvertTo-Json) }
+		'api */actions/runs/123' {
+			$run = @{head_sha = $fixture.Commit; event = 'push'; conclusion = 'success'; path = '.github/workflows/publish-tmod.yml'}
+			if ($run.ContainsKey($scenario)) { $run[$scenario] = 'wrong' }
+			return ($run | ConvertTo-Json)
+		}
 		'api */contents/*' {
 			if ($args[1] -cnotmatch '/contents/Sources/Everglow/(build\.txt|changelog\.txt|description_workshop\.txt|icon_workshop\.png)\?ref=([a-f0-9]+)$' -or
 				$Matches[2] -cne $fixture.Commit) { throw 'Unexpected release file or commit.' }
@@ -164,15 +169,19 @@ Assert-Blocked 'ancestor' { Get-VerifiedReleaseCommit $tag $commit }
 $scenario = 'duplicate'
 Assert-Blocked 'already exists' { Get-VerifiedReleaseCommit $tag $commit -NewRelease }
 $scenario = 'prerelease'
-Assert-Blocked 'published stable' { & "$PSScriptRoot/Get-WorkshopRelease.ps1" $tag "$root/prerelease" steam-production Everglow }
+Assert-Blocked 'is a prerelease' { & "$PSScriptRoot/Get-WorkshopRelease.ps1" $tag "$root/prerelease" steam-production Everglow }
 $scenario = 'draft'
-Assert-Blocked 'published stable' { Get-PublishedReleaseCommit $tag $commit }
+Assert-Blocked 'still a draft' { Get-PublishedReleaseCommit $tag $commit }
 foreach ($invalid in 'v0.9.1.1','v0.9.1-beta.1') {
 	Assert-Blocked 'Expected vX' { & "$PSScriptRoot/Get-WorkshopRelease.ps1" $invalid "$root/invalid" steam-production Everglow }
 }
 Assert-Blocked 'tag moved' { & "$PSScriptRoot/Get-WorkshopRelease.ps1" $tag "$root/moved" steam-production Everglow ('b' * 40) }
 $scenario = 'forged'
-Assert-Blocked 'GitHub CLI failed' { & "$PSScriptRoot/Get-WorkshopRelease.ps1" $tag "$root/forged" steam-production Everglow }
+Assert-Blocked 'gh attestation verify release-manifest.json .*exit 1' { & "$PSScriptRoot/Get-WorkshopRelease.ps1" $tag "$root/forged" steam-production Everglow }
+$runErrors = @{ conclusion = 'conclusion'; head_sha = 'did not build'; event = 'push event'; path = 'publish-tmod.yml' }
+foreach ($scenario in $runErrors.Keys) {
+	Assert-Blocked "run 123.*$($runErrors[$scenario])" { & "$PSScriptRoot/Get-WorkshopRelease.ps1" $tag "$root/$scenario" steam-production Everglow }
+}
 $scenario = 'ok'
 Write-TestMod "$root/input/TestMod.tmod" '0.9.1' '2026.10.3.1' 'TestMod'
 $env:STEAM_WORKSHOP_ID = '123'
@@ -218,13 +227,13 @@ Write-Host 'PASS: tagged English description, full changelog, and separate Works
 $badSource = $params.Clone()
 $badSource.SourceDirectory = $root
 $badSource.OutputDirectory = "$root/invalid-package"
-foreach ($invalid in '   ',('界' * 2667)) {
-	[IO.File]::WriteAllText("$root/description_workshop.txt", $invalid)
-	Assert-Blocked 'oversized Steam description_workshop' { & "$PSScriptRoot/New-WorkshopPackage.ps1" @badSource }
-}
+[IO.File]::WriteAllText("$root/description_workshop.txt", '  ')
+Assert-Blocked 'description_workshop.txt is empty' { & "$PSScriptRoot/New-WorkshopPackage.ps1" @badSource }
+[IO.File]::WriteAllText("$root/description_workshop.txt", ('界' * 2667))
+Assert-Blocked 'description_workshop.txt is 8001 UTF-8 bytes' { & "$PSScriptRoot/New-WorkshopPackage.ps1" @badSource }
 [IO.File]::WriteAllText("$root/description_workshop.txt", $english)
-Set-Content -LiteralPath $changelog -Value ('x' * 8000)
-Assert-Blocked 'oversized Steam changelog' { & "$PSScriptRoot/New-WorkshopPackage.ps1" @badSource }
+[IO.File]::WriteAllText($changelog, ('x' * 8000))
+Assert-Blocked 'changelog.txt is 8000 UTF-8 bytes' { & "$PSScriptRoot/New-WorkshopPackage.ps1" @badSource }
 [IO.File]::WriteAllText($changelog, $fullNotes)
 Set-Content -LiteralPath "$root/icon_workshop.png" -Value 'not PNG'
 Assert-Blocked 'Expected icon_workshop.png' { & "$PSScriptRoot/New-WorkshopPackage.ps1" @badSource }
@@ -232,11 +241,13 @@ $params.OutputDirectory = "$root/retry"
 $params.WorkshopDirectory = "$root/pkg/Workshop"
 if (!(& "$PSScriptRoot/New-WorkshopPackage.ps1" @params).AlreadyPublished) { throw 'Retry is not idempotent.' }
 Assert-Blocked 'Workshop file mismatch' { Assert-WorkshopPackage $package $current }
-Assert-Blocked 'identity' { Get-WorkshopFiles $current 123 Everglow }
+Assert-Blocked 'workshop.json SteamEntryId.*123' { Get-WorkshopFiles $current 123 Everglow }
 Assert-Blocked 'Testing requires' { Assert-WorkshopTarget 1281930 2906178094 TestMod steam-testing }
 Assert-Blocked 'Testing requires' { Assert-WorkshopTarget 1281930 123 Everglow steam-testing }
 Assert-Blocked 'production item' { Assert-WorkshopTarget 1281930 123 Everglow steam-production }
-Assert-Blocked 'Invalid Workshop target' { Assert-WorkshopTarget 480 2906178094 Everglow steam-production }
+Assert-Blocked 'STEAM_APP_ID.*1281930' { Assert-WorkshopTarget 480 2906178094 Everglow steam-production }
+Assert-Blocked 'STEAM_WORKSHOP_ID' { Assert-WorkshopTarget 1281930 '' Everglow steam-production }
+Assert-Blocked 'STEAM_TEST_MOD' { Assert-WorkshopTarget 1281930 123 '' steam-testing }
 Assert-Blocked 'Control character' { ConvertTo-WorkshopVdf @{changenote = [string][char]0} }
 'forbidden' | Set-Content "$root/retry/Workshop/config.vdf"
 Assert-Blocked 'Unexpected file' { Get-WorkshopFiles "$root/retry/Workshop" 2906178094 Everglow }
@@ -256,29 +267,54 @@ Assert-Blocked 'dispatch' { Test-SteamUploadRequired $false $false }
 $env:GITHUB_EVENT_NAME = 'workflow_dispatch'
 
 # SteamCMD may only report a successful commit, without printing the item ID again.
-Assert-SteamUploadResult 'Success. Published File 2906178094' '2906178094'
-Assert-SteamUploadResult 'Success. Published File ID: 2906178094' '2906178094'
-Assert-SteamUploadResult "Uploading content...`nCommitting update...Success.Unloading Steam API...OK" '2906178094'
-Assert-Blocked 'did not confirm' { Assert-SteamUploadResult 'Success.' '2906178094' }
-Assert-Blocked 'did not confirm' { Assert-SteamUploadResult 'Committing update...FAILED' '2906178094' }
-Assert-Blocked 'did not confirm' { Assert-SteamUploadResult 'Success. Published File 29061780940' '2906178094' }
-Assert-Blocked 'did not confirm' { Assert-SteamUploadResult "Success. Published File 123`nCommitting update...Success." '2906178094' }
-
-Assert-Blocked 'did not confirm' { Assert-SteamUploadResult "Committing update...FAILED`nCommitting update...Success." '2906178094' }
+$itemId = '2906178094'
+$success = "Success. Published File ID: $itemId"
+$commitOk = 'Committing update...Success.Unloading Steam API...OK'
+Assert-SteamResult "Success. Published File $itemId" 0 Upload $itemId
+Assert-SteamResult $success 0 Upload $itemId
+Assert-SteamResult "Steam Guard enabled`n$success" 0 Upload $itemId
+Assert-Blocked 'Steam Guard code' { Assert-SteamResult 'Steam Guard code: private_marker' 5 Upload $itemId }
+Assert-SteamResult "Uploading content...`n$commitOk" 0 Upload $itemId
+Assert-Blocked 'different item .*29061780940' { Assert-SteamResult "Success. Published File 29061780940" 0 Upload $itemId }
+$other = 'Success. Published File 123'
+foreach ($reply in "$other`n$commitOk","$success`n$other","$other`n$success") {
+	Assert-Blocked 'different item .*123' { Assert-SteamResult $reply 0 Upload $itemId }
+}
+Assert-Blocked 'commit failure' { Assert-SteamResult "Committing update...FAILED`n$commitOk" 0 Upload $itemId }
+Assert-Blocked 'Anonymous login failed .*Logon Failure' { Assert-SteamResult 'Logon Failure' 1 Download $itemId }
+Assert-Blocked 'without a recognized reason' { Assert-SteamResult "$commitOk`nERROR: private_marker" 0 Upload $itemId }
+Assert-Blocked 'Download.*2906178094.*exit 5.*timeout' { Assert-SteamResult 'ERROR! Download failed (Timeout).' 5 Download $itemId }
+$failures = @{
+	'License expired' = 'expired.*STEAM_CONFIG_VDF'
+	'Invalid Password' = 'Invalid Password.*STEAM_USERNAME'
+	'Steam Guard' = 'Steam Guard.*STEAM_CONFIG_VDF'
+	'Logon Failure' = 'login failed'
+	'Access Denied' = 'Access denied'
+	'Insufficient Privilege' = 'Insufficient Privilege'
+	'Rate Limit Exceeded' = 'rate limit'
+	'File Not Found' = 'File Not Found'
+	'No Connection' = 'connection failed'
+	'private_marker' = 'without a recognized reason'
+}
+foreach ($reason in $failures.Keys) {
+	Assert-Blocked "Upload.*2906178094.*exit 1.*$($failures[$reason])" {
+		Assert-SteamResult "offline_user private_marker`nERROR! Failed ($reason)" 1 Upload $itemId
+	}
+}
 
 # Only preparation and upload may contact Steam. An upload must end on the SteamCMD result.
 $env:GITHUB_OUTPUT = "$root/outputs.txt"
 $env:GITHUB_STEP_SUMMARY = "$root/summary.md"
-$sim = @{ Uploaded = 0; Description = $before.Description; Source = $current; Preview = $before.Preview; ExitCode = 0; Reply = 'Committing update...Success.Unloading Steam API...OK' }
+$sim = @{ Attempts = 0; Description = $before.Description; Source = $current; Preview = $before.Preview; ExitCode = 0; Reply = $commitOk; Result = 1 }
 function Invoke-WebRequest {
 	param($Uri, $OutFile, $TimeoutSec)
-	if (!$OutFile -or $sim.Uploaded) { throw 'Unexpected HTTP request after preparation.' }
+	if (!$OutFile -or $sim.Attempts) { throw 'Unexpected HTTP request after preparation.' }
 }
 function Expand-Archive { }
 function Invoke-RestMethod {
-	if ($sim.Uploaded) { throw 'Unexpected metadata request after submission.' }
+	if ($sim.Attempts) { throw 'Unexpected metadata request after submission.' }
 	@{response = @{publishedfiledetails = @(@{
-		publishedfileid = '2906178094'; consumer_app_id = 1281930; result = 1; title = 'Test'; visibility = 2
+		publishedfileid = '2906178094'; consumer_app_id = 1281930; result = $sim.Result; title = 'Test'; visibility = 2
 		description = $sim.Description; time_updated = 123; preview_url = $sim.Preview
 	})}}
 }
@@ -286,7 +322,7 @@ function Start-Process {
 	param($FilePath,$ArgumentList,$WorkingDirectory,$WindowStyle,[switch]$Wait,[switch]$PassThru,$RedirectStandardOutput,$RedirectStandardError)
 	'' | Set-Content $RedirectStandardError
 	if ($ArgumentList -like '*workshop_download_item*') {
-		if ($sim.Uploaded) { throw 'Unexpected download after submission.' }
+		if ($sim.Attempts) { throw 'Unexpected download after submission.' }
 		if ($ArgumentList -notlike '*+login anonymous *' -or $env:STEAM_USERNAME -or $env:STEAM_CONFIG_VDF) { throw 'Expected anonymous download.' }
 		$parent = New-Item -ItemType Directory "$WorkingDirectory/steamapps/workshop/content/1281930"
 		Copy-Item -LiteralPath $sim.Source -Destination "$($parent.FullName)/2906178094" -Recurse
@@ -295,7 +331,7 @@ function Start-Process {
 	elseif ($ArgumentList -like '*workshop_build_item*') {
 		if ($env:STEAM_CONFIG_VDF -or $env:STEAM_USERNAME -or !(Test-Path "$WorkingDirectory/config/config.vdf")) { throw 'Credential isolation failed.' }
 		$sim.Reply | Set-Content $RedirectStandardOutput
-		if ($sim.ExitCode -eq 0 -and $sim.Reply -match 'Committing update\.\.\.Success\.') { $sim.Uploaded++ }
+		$sim.Attempts++
 		return [pscustomobject]@{ ExitCode = $sim.ExitCode }
 	}
 	elseif ($ArgumentList -ne '+quit') { throw 'Unexpected SteamCMD command.' }
@@ -312,7 +348,7 @@ if ('upload=false' -notin (Get-Content $env:GITHUB_OUTPUT) -or (Test-Path "$root
 	throw 'Dry run prepared an upload.'
 }
 Assert-Blocked 'Upload disabled' { & $publisher @dry -Stage Upload }
-if ($sim.Uploaded -ne 0) { throw 'Dry run uploaded content.' }
+if ($sim.Attempts -ne 0) { throw 'Dry run uploaded content.' }
 $stale = $stage.Clone()
 $stale.Root = "$root/stale"
 $null = New-Item -ItemType Directory $stale.Root
@@ -322,11 +358,22 @@ Assert-Blocked 'newer version' { & $publisher @stale -Stage Prepare }
 $sim.Description = 'Previous English description'
 & $publisher @stage -Stage Prepare
 if ('upload=true' -notin (Get-Content $env:GITHUB_OUTPUT)) { throw 'Simulated upload was not prepared.' }
-function Invoke-TestUpload {
-	$env:STEAM_USERNAME = 'offline_user'
-	$env:STEAM_CONFIG_VDF = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('offline'))
+function Invoke-TestUpload([string]$Username = 'offline_user', [string]$Config = 'b2ZmbGluZQ==') {
+	$sim.Attempts = 0
+	$env:STEAM_USERNAME = $Username
+	$env:STEAM_CONFIG_VDF = $Config
 	& $publisher @stage -Stage Upload
 }
+Assert-Blocked 'Missing STEAM_USERNAME' { Invoke-TestUpload -Username '' }
+Assert-Blocked 'Invalid STEAM_USERNAME' { Invoke-TestUpload -Username 'offline_user!' }
+Assert-Blocked 'Missing STEAM_CONFIG_VDF' { Invoke-TestUpload -Config '' }
+Assert-Blocked 'STEAM_CONFIG_VDF.*Base64' { Invoke-TestUpload -Config 'private_marker' }
+$sim.Result = 9
+Assert-Blocked 'item 2906178094.*Steam result 9' { Invoke-TestUpload }
+$sim.Result = 1
+$sim.Description = 'changed'
+Assert-Blocked 'changed during preparation .*Description' { Invoke-TestUpload }
+$sim.Description = 'Previous English description'
 foreach ($file in 'publish.vdf','icon_workshop.png') {
 	$path = "$root/Publish/$file"
 	$original = [IO.File]::ReadAllBytes($path)
@@ -336,23 +383,23 @@ foreach ($file in 'publish.vdf','icon_workshop.png') {
 	[IO.File]::WriteAllBytes($path, $original)
 }
 $sim.ExitCode = 1
-Assert-Blocked 'SteamCMD failed' { Invoke-TestUpload }
+Assert-Blocked 'Upload.*exit 1.*Nonzero exit' { Invoke-TestUpload }
 $sim.ExitCode = 0
 $sim.Reply = 'Success.'
 Assert-Blocked 'did not confirm' { Invoke-TestUpload }
 $sim.Reply = 'Committing update...FAILED'
-Assert-Blocked 'did not confirm' { Invoke-TestUpload }
+Assert-Blocked 'commit failure' { Invoke-TestUpload }
 if (Test-Path "$root/upload-client/config/config.vdf") { throw 'Session retained after failure.' }
-$sim.Reply = 'Committing update...Success.Unloading Steam API...OK'
+$sim.Reply = $commitOk
 Invoke-TestUpload
-if ($sim.Uploaded -ne 1 -or !(Select-String -Path $env:GITHUB_STEP_SUMMARY -SimpleMatch 'SteamCMD confirmed submission')) {
+if ($sim.Attempts -ne 1 -or !(Select-String -Path $env:GITHUB_STEP_SUMMARY -SimpleMatch 'SteamCMD confirmed submission')) {
 	throw 'SteamCMD success was not recorded.'
 }
 if (Test-Path "$root/upload-client/config/config.vdf") { throw 'Session retained after success.' }
 Write-Host 'PASS: only SteamCMD exit code and acknowledgement determine submission success'
 
 # A later run skips an identical package without opening the upload session.
-$sim.Uploaded = 0
+$sim.Attempts = 0
 $sim.Source = "$root/Publish/Workshop"
 $stage.Root = "$root/second"
 $null = New-Item -ItemType Directory $stage.Root
@@ -361,8 +408,8 @@ Copy-Item -LiteralPath "$root/Release" -Destination $stage.Root -Recurse
 if ((Get-Content $env:GITHUB_OUTPUT -Tail 1) -cne 'upload=false') { throw 'Duplicate upload scheduled.' }
 Assert-Blocked 'Upload disabled' { & $publisher @stage -Stage Upload }
 
-function Start-Process { [pscustomobject]@{ ExitCode = 5 } }
-'License expired' | Set-Content "$root/out.log"
-'' | Set-Content "$root/error.log"
-Assert-Blocked 'Refresh' { Invoke-SteamClient $root 'mock' }
+function Start-Process { [pscustomobject]@{ ExitCode = 0 } }
+$success | Set-Content "$root/out.log"
+'ERROR: private_marker (Access Denied)' | Set-Content "$root/error.log"
+Assert-Blocked 'Upload.*exit 0.*Access denied' { Invoke-SteamClient $root 'mock' Upload $itemId }
 Write-Host 'PASS: release provenance, Workshop dry run, version checks and upload policy'

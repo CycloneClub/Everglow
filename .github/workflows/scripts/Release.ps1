@@ -43,10 +43,11 @@ function Get-ReleaseBuild([string]$Tag, [string]$BuildFile) {
 			$fields.Add($Matches[1], $Matches[2])
 		}
 	}
-	if ($fields.version -cne $version.ToString()) { throw "Version mismatch between $Tag and build.txt." }
+	if (!$fields.version) { throw "Missing version in build.txt. Tag $Tag requires $version." }
+	if ($fields.version -cne $version.ToString()) { throw "Tag $Tag requires version $version in build.txt, found '$($fields.version)'." }
 	$dependencies = $fields.modReferences -split '\s*,\s*'
 	if (($dependencies -join ',') -cne 'SubworldLibrary,ModLiquidLib') {
-		throw 'Review the Workshop dependencies and CI load inputs before changing modReferences.'
+		throw 'Expected modReferences = SubworldLibrary, ModLiquidLib in build.txt. Review Workshop dependencies and CI load inputs.'
 	}
 	[pscustomobject]@{ Version = $version; Dependencies = $dependencies }
 }
@@ -132,11 +133,13 @@ function Read-TModMetadata([string]$ModFile) {
 function Get-ReleaseManifest([string]$Tag, [string]$Commit, [string]$RunId, [string]$ModFile, [string]$BuildFile) {
 	$build = Get-ReleaseBuild $Tag $BuildFile
 	$mod = Read-TModMetadata $ModFile
-	if ($mod.Name -cne 'Everglow' -or $mod.Version -ne $build.Version -or
-		($mod.Dependencies -join ',') -cne ($build.Dependencies -join ',')) {
-		throw 'Packaged mod identity, version or dependencies do not match build.txt.'
+	if ($mod.Name -cne 'Everglow') { throw 'Packaged mod internal name must be Everglow.' }
+	if ($mod.Version -ne $build.Version) { throw "Packaged mod version $($mod.Version) differs from build.txt version $($build.Version)." }
+	if (($mod.Dependencies -join ',') -cne ($build.Dependencies -join ',')) {
+		throw "Packaged mod dependencies differ from build.txt. Expected $($build.Dependencies -join ', ')."
 	}
-	if ($Commit -cnotmatch '\A[0-9a-f]{40}\z' -or $RunId -notmatch '\A[1-9][0-9]*\z') { throw 'Invalid build identity.' }
+	if ($Commit -cnotmatch '\A[0-9a-f]{40}\z') { throw 'Invalid release commit SHA.' }
+	if ($RunId -notmatch '\A[1-9][0-9]*\z') { throw 'Invalid release workflowRunId.' }
 	[ordered]@{
 		mod = $mod.Name
 		version = $mod.Version.ToString()
@@ -156,13 +159,17 @@ function Get-VerifiedReleaseManifest([string]$Directory, [string]$Tag, [string]$
 		if (($expected[$key] -join ',') -cne ($manifest[$key] -join ',')) { throw "Release manifest mismatch: $key" }
 	}
 	$checksum = (Get-Content -LiteralPath "$Directory/Everglow.tmod.sha256" -Raw).TrimEnd()
-	if ($checksum -cne "$($expected.sha256)  Everglow.tmod") { throw 'Invalid release checksum.' }
+	if ($checksum -cne "$($expected.sha256)  Everglow.tmod") { throw "Everglow.tmod.sha256 must contain '$($expected.sha256)  Everglow.tmod'." }
 	$expected
 }
 
 function Invoke-ReleaseGh {
 	$result = & gh @args
-	if ($LASTEXITCODE -ne 0) { throw "GitHub CLI failed ($($args[0]))." }
+	if ($LASTEXITCODE -ne 0) {
+		$operation = "gh $($args[0]) $($args[1])"
+		if ($args[0] -eq 'attestation') { $operation += " $([IO.Path]::GetFileName($args[2]))" }
+		throw "GitHub CLI failed running $operation (exit $LASTEXITCODE)."
+	}
 	$result
 }
 
@@ -175,7 +182,7 @@ function Get-VerifiedReleaseCommit([string]$Tag, [string]$ExpectedCommit, [switc
 	}
 	if ($object.type -ne 'commit' -or $object.sha -cnotmatch '\A[0-9a-f]{40}\z') { throw 'Invalid tag target.' }
 	$commit = $object.sha
-	if ($ExpectedCommit -and $commit -cne $ExpectedCommit) { throw 'The release tag moved.' }
+	if ($ExpectedCommit -and $commit -cne $ExpectedCommit) { throw "The release tag moved. $Tag now points to $commit." }
 	$status = Invoke-ReleaseGh api "$repo/compare/$commit...1.4.4" --jq .status
 	if ($status -notin 'ahead','identical') { throw 'The tagged commit is not an ancestor of 1.4.4.' }
 	if ($NewRelease) {
@@ -188,6 +195,8 @@ function Get-VerifiedReleaseCommit([string]$Tag, [string]$ExpectedCommit, [switc
 function Get-PublishedReleaseCommit([string]$Tag, [string]$ExpectedCommit) {
 	$commit = Get-VerifiedReleaseCommit $Tag $ExpectedCommit
 	$release = Invoke-ReleaseGh release view $Tag --json 'tagName,isDraft,isPrerelease' | ConvertFrom-Json
-	if ($release.tagName -cne $Tag -or $release.isDraft -or $release.isPrerelease) { throw 'Expected a published stable release.' }
+	if ($release.tagName -cne $Tag) { throw "GitHub returned a release with a different tag than $Tag." }
+	if ($release.isDraft) { throw "Expected a published stable release. $Tag is still a draft." }
+	if ($release.isPrerelease) { throw "Expected a published stable release. $Tag is a prerelease." }
 	$commit
 }

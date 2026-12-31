@@ -31,13 +31,15 @@ foreach ($file in 'build.txt','changelog.txt','description_workshop.txt','icon_w
 }
 $manifest = Get-VerifiedReleaseManifest $Directory $Tag $commit
 $run = Invoke-ReleaseGh api "repos/$repo/actions/runs/$($manifest.workflowRunId)" | ConvertFrom-Json
-if ($run.conclusion -ne 'success' -or $run.head_sha -cne $commit -or $run.event -ne 'push' -or
-	$run.path -cne '.github/workflows/publish-tmod.yml') { throw 'Untrusted release workflow run.' }
+$context = "Release workflow run $($manifest.workflowRunId)"
+if ($run.conclusion -ne 'success') { throw "$context must have succeeded, got conclusion '$($run.conclusion)'." }
+if ($run.head_sha -cne $commit) { throw "$context did not build $Tag at $commit." }
+if ($run.event -ne 'push') { throw "$context expected a push event, got '$($run.event)'." }
+if ($run.path -cne '.github/workflows/publish-tmod.yml') { throw "$context did not use .github/workflows/publish-tmod.yml." }
 if ($Environment -ceq 'steam-testing') {
 	# The separately built test mod must be pinned by the testing environment administrator.
 	$test = Read-TModMetadata "$Directory/$ModName.tmod"
-	if ((Get-FileSha256 "$Directory/$ModName.tmod") -ne $env:STEAM_TEST_SHA256 -or
-		$test.Name -cne $ModName -or $test.Version.ToString() -cne $manifest.version) {
-		throw 'Test mod identity, version or approved hash mismatch.'
-	}
+	if ((Get-FileSha256 "$Directory/$ModName.tmod") -ne $env:STEAM_TEST_SHA256) { throw "Test mod approved hash mismatch. Check STEAM_TEST_SHA256 for $ModName.tmod." }
+	if ($test.Name -cne $ModName) { throw "Test mod internal name differs from STEAM_TEST_MOD ($ModName)." }
+	if ($test.Version.ToString() -cne $manifest.version) { throw "Test mod version $($test.Version) differs from release version $($manifest.version)." }
 }

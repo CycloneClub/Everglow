@@ -24,17 +24,19 @@ if (!$SourceDirectory) {
 	if (!$DryRun) { throw 'Release source directory required.' }
 	$SourceDirectory = "$PSScriptRoot/../../../Sources/Everglow"
 }
-$description = Get-Content -LiteralPath "$SourceDirectory/description_workshop.txt" -Raw
-if ([string]::IsNullOrWhiteSpace($description) -or [Text.Encoding]::UTF8.GetByteCount($description) -ge 8000) {
-	throw 'Missing or oversized Steam description_workshop.txt.'
+function Read-WorkshopText([string]$File) {
+	$text = Get-Content -LiteralPath "$SourceDirectory/$File" -Raw
+	if ([string]::IsNullOrWhiteSpace($text)) { throw "$File is empty." }
+	$bytes = [Text.Encoding]::UTF8.GetByteCount($text)
+	if ($bytes -ge 8000) { throw "$File is $bytes UTF-8 bytes. Steam requires fewer than 8000." }
+	$text
 }
-$notes = Get-Content -LiteralPath "$SourceDirectory/changelog.txt" -Raw
-if ([string]::IsNullOrWhiteSpace($notes) -or [Text.Encoding]::UTF8.GetByteCount($notes) -ge 8000) {
-	throw 'Missing or oversized Steam changelog.txt.'
-}
+$description = Read-WorkshopText 'description_workshop.txt'
+$notes = Read-WorkshopText 'changelog.txt'
 $icon = [IO.File]::ReadAllBytes("$SourceDirectory/icon_workshop.png")
-if ($icon.Length -le 8 -or $icon.Length -ge 1MB -or [Convert]::ToHexString($icon, 0, 8) -cne '89504E470D0A1A0A') {
-	throw 'Expected icon_workshop.png to be a PNG under 1 MiB.'
+if ($icon.Length -ge 1MB) { throw "icon_workshop.png is $($icon.Length) bytes. Expected less than 1 MiB." }
+if ($icon.Length -le 8 -or [Convert]::ToHexString($icon, 0, 8) -cne '89504E470D0A1A0A') {
+	throw 'Expected icon_workshop.png to have a valid PNG signature and image data.'
 }
 
 # Always build a clean output, including in dry runs. Nothing here starts SteamCMD.
