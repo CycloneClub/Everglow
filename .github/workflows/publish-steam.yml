@@ -1,0 +1,144 @@
+name: Publish Steam Workshop
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published stable release tag
+        required: true
+        type: string
+      target:
+        description: Protected Workshop environment
+        type: choice
+        options: [steam-testing, steam-production]
+        default: steam-testing
+        required: true
+      dry_run:
+        description: Prepare only, without uploading
+        type: boolean
+        default: true
+        required: true
+      expected_commit:
+        description: Original event SHA (automatic dispatch only)
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  # A release event runs on the tag. The credential-bearing job must run on 1.4.4.
+  dispatch:
+    if: github.event_name == 'release' && !github.event.release.prerelease && !github.event.release.draft
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Dispatch stable releases on the protected branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [[ "$TAG" =~ ^v(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}$ ]]; then
+            gh workflow run publish-steam.yml --ref 1.4.4 -f tag="$TAG" \
+              -f target=steam-production -f dry_run=false -f expected_commit="$GITHUB_SHA"
+          fi
+
+  workshop:
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/1.4.4' &&
+      (inputs.target == 'steam-production' || inputs.target == 'steam-testing')
+    runs-on: windows-latest
+    timeout-minutes: 45
+    environment: ${{ inputs.target }}
+    concurrency:
+      group: workshop-${{ inputs.target }}
+      cancel-in-progress: false
+    permissions:
+      actions: read
+      attestations: read
+      contents: read
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/workflows/scripts
+
+      - name: Load environment policy
+        env:
+          TARGET: ${{ inputs.target }}
+          APP_ID: ${{ vars.STEAM_APP_ID }}
+          ITEM_ID: ${{ vars.STEAM_WORKSHOP_ID }}
+          TEST_NAME: ${{ vars.STEAM_TEST_MOD }}
+          TEST_HASH: ${{ vars.STEAM_TEST_SHA256 }}
+        run: |
+          . ./.github/workflows/scripts/Workshop.ps1
+          $name = if ($env:TARGET -ceq 'steam-production') { 'Everglow' } else { $env:TEST_NAME }
+          Assert-WorkshopTarget $env:APP_ID $env:ITEM_ID $name $env:TARGET
+          if ($env:TARGET -ceq 'steam-testing' -and $env:TEST_HASH -notmatch '\A[0-9a-fA-F]{64}\z') { throw 'Missing approved test hash.' }
+          "STEAM_APP_ID=$env:APP_ID" >> $env:GITHUB_ENV
+          "STEAM_WORKSHOP_ID=$env:ITEM_ID" >> $env:GITHUB_ENV
+          "STEAM_MOD_NAME=$name" >> $env:GITHUB_ENV
+          "STEAM_TARGET=$env:TARGET" >> $env:GITHUB_ENV
+          if ($env:TARGET -ceq 'steam-testing') { "STEAM_TEST_SHA256=$env:TEST_HASH" >> $env:GITHUB_ENV }
+          "STEAM_ROOT=$env:RUNNER_TEMP/steam-release" >> $env:GITHUB_ENV
+
+      - name: Verify release provenance and download tagged files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+          EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+        run: |
+          ./.github/workflows/scripts/Get-WorkshopRelease.ps1 -Tag $env:TAG -Directory "$env:STEAM_ROOT/Release" `
+            -Environment $env:STEAM_TARGET -ModName $env:STEAM_MOD_NAME -ExpectedCommit $env:EXPECTED_COMMIT
+
+      - name: Prepare Workshop content
+        id: prepare
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ./.github/workflows/scripts/Publish-WorkshopItem.ps1 -Stage Prepare -Root $env:STEAM_ROOT `
+            -Environment $env:STEAM_TARGET -ModName $env:STEAM_MOD_NAME -DryRun:($env:DRY_RUN -ne 'false')
+
+      - name: Recheck release immediately before upload
+        if: steps.prepare.outputs.upload == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          . ./.github/workflows/scripts/Release.ps1
+          $manifest = Get-Content "$env:STEAM_ROOT/Release/release-manifest.json" -Raw | ConvertFrom-Json
+          Get-PublishedReleaseCommit $manifest.tag $manifest.commit
+
+      - name: Upload once to the existing Workshop item
+        if: steps.prepare.outputs.upload == 'true' && !inputs.dry_run
+        env:
+          STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
+          STEAM_CONFIG_VDF: ${{ secrets.STEAM_CONFIG_VDF }}
+        run: |
+          ./.github/workflows/scripts/Publish-WorkshopItem.ps1 -Stage Upload -Root $env:STEAM_ROOT `
+            -Environment $env:STEAM_TARGET -ModName $env:STEAM_MOD_NAME
+
+      - name: Verify fresh Steam downloads
+        if: steps.prepare.outputs.upload == 'true' || steps.prepare.outputs.existing == 'true'
+        run: |
+          ./.github/workflows/scripts/Publish-WorkshopItem.ps1 -Stage Verify -Root $env:STEAM_ROOT `
+            -Environment $env:STEAM_TARGET -ModName $env:STEAM_MOD_NAME
+
+      - name: Save non-secret package report
+        if: always() && steps.prepare.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: steam-report-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/steam-release/Publish/report.json
+            ${{ runner.temp }}/steam-release/Publish/steam-verified.json
+          if-no-files-found: error
