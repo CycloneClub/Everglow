@@ -333,7 +333,17 @@ public class TuskGen : ModSystem
 			for (int j = -30; j < 31; j++)
 			{
 				float Length = new Vector2(i, j).Length();
-				var tile = Main.tile[x + i, y + j];
+				var tile = TileUtils.SafeGetTile(x + i, y + j);
+				var tile_up = TileUtils.SafeGetTile(x + i, y + j - 1);
+				if (TileID.Sets.IsATreeTrunk[tile_up.TileType])
+				{
+					List<Point> treeTiles = TileUtils.BFSContinueTile(new Point(x + i, y + j - 1), false, 512, [tile_up.TileType]);
+					foreach(var treeTile in treeTiles)
+					{
+						var tileTree = TileUtils.SafeGetTile(treeTile.X, treeTile.Y);
+						tileTree.ClearEverything();
+					}
+				}
 				if (Length is < 30f and > 18f)
 				{
 					if (tile.HasTile)
