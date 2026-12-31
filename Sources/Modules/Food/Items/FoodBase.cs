@@ -11,6 +11,14 @@ public abstract class FoodBase : ModItem
 	{
 		get;
 	}
+
+	public override void SetDefaults()
+	{
+		var info = FoodInfo;
+		Item.DefaultToFood(22, 22, info.BuffType, info.BuffTime.TotalFrames);
+		Item.value = Item.buyPrice(0, 3);
+		Item.rare = ItemRarityID.Blue;
+	}
 }
 
 /// <summary>
@@ -23,5 +31,15 @@ public abstract class DrinkBase : ModItem
 	public abstract DrinkInfo DrinkInfo
 	{
 		get;
+	}
+
+	protected virtual bool UseGulpSound => true;
+
+	public override void SetDefaults()
+	{
+		var info = DrinkInfo;
+		Item.DefaultToFood(22, 22, info.BuffType, info.BuffTime.TotalFrames, useGulpSound: UseGulpSound);
+		Item.value = Item.buyPrice(0, 3);
+		Item.rare = ItemRarityID.Blue;
 	}
 }
