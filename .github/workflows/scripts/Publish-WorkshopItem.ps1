@@ -1,7 +1,7 @@
 #Requires -Version 7.4
 [CmdletBinding()]
 param(
-	[Parameter(Mandatory)][ValidateSet('Prepare','Upload','Verify')][string]$Stage,
+	[Parameter(Mandatory)][ValidateSet('Prepare','Upload')][string]$Stage,
 	[Parameter(Mandatory)][string]$Root,
 	[Parameter(Mandatory)][string]$Environment,
 	[Parameter(Mandatory)][string]$ModName,
@@ -47,7 +47,6 @@ if ($Stage -eq 'Prepare') {
 		$null = New-SteamClient $Root 'upload-client'
 	}
 	"upload=$($upload.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
-	"existing=$($package.AlreadyPublished.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
 	"## $Environment / $($manifest.tag)" >> $env:GITHUB_STEP_SUMMARY
 	"Dry run = $($package.DryRun), already published = $($package.AlreadyPublished)" >> $env:GITHUB_STEP_SUMMARY
 	"$($package.Target) / SHA256 $($package.Sha256)" >> $env:GITHUB_STEP_SUMMARY
@@ -57,27 +56,6 @@ if ($Stage -eq 'Prepare') {
 $package = Get-Content -LiteralPath "$publish/report.json" -Raw | ConvertFrom-Json -AsHashtable
 $before = Get-Content -LiteralPath "$Root/before.json" -Raw | ConvertFrom-Json
 if ($package.WorkshopId -cne $id -or $package.ModName -cne $ModName -or $package.Sha256 -ne $hash) { throw 'Package mismatch.' }
-if ($Stage -eq 'Verify') {
-	if (!(Confirm-SteamRelease $Root $before $package)) {
-		$message = "Public availability of $($manifest.tag) not confirmed. Steam review or propagation may still be pending. Do not re-upload."
-		Write-Warning $message
-		$message >> $env:GITHUB_STEP_SUMMARY
-		return
-	}
-	"Public download and metadata verified for $($manifest.tag)." >> $env:GITHUB_STEP_SUMMARY
-	if (!$package.DryRun -and $Environment -ceq 'steam-production') {
-		[ordered]@{
-			tag = $manifest.tag
-			commit = $manifest.commit
-			sha256 = $package.Sha256
-			workshopId = $id
-			releaseRunId = $manifest.workflowRunId
-			steamRunId = $env:GITHUB_RUN_ID
-			verifiedAt = [datetime]::UtcNow.ToString('o')
-		} | ConvertTo-Json | Set-Content -LiteralPath "$publish/steam-verified.json"
-	}
-	return
-}
 
 # Only this step is given credentials. Do not pass either secret to child processes.
 $username = $env:STEAM_USERNAME
@@ -90,7 +68,7 @@ if (!$client.PSIsContainer -or $client.Attributes.HasFlag([IO.FileAttributes]::R
 $vdf = (Get-Item -LiteralPath "$publish/publish.vdf").FullName
 if ((Get-FileSha256 $vdf) -ne $package.VdfSha256) { throw 'VDF changed.' }
 if ((Get-FileSha256 "$publish/icon_workshop.png") -ne $package.PreviewSha256) { throw 'Workshop preview changed.' }
-Assert-WorkshopReadback $package "$publish/Workshop"
+Assert-WorkshopPackage $package "$publish/Workshop"
 $latest = Get-SteamItem $id
 if ($latest.Updated -ne $before.Updated -or $latest.Description -cne $before.Description -or $latest.Preview -cne $before.Preview) {
 	throw 'Workshop changed during preparation.'
@@ -104,13 +82,4 @@ try {
 }
 finally { [IO.File]::Delete($auth) }
 
-# Record submission separately. This receipt cannot authorize public release notifications.
-[ordered]@{
-	tag = $manifest.tag
-	commit = $manifest.commit
-	sha256 = $package.Sha256
-	workshopId = $id
-	steamRunId = $env:GITHUB_RUN_ID
-	submittedAt = [datetime]::UtcNow.ToString('o')
-} | ConvertTo-Json | Set-Content -LiteralPath "$publish/steam-submitted.json"
 "SteamCMD confirmed submission of $($manifest.tag) to Workshop item $id." >> $env:GITHUB_STEP_SUMMARY

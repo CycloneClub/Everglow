@@ -108,6 +108,13 @@ jobs:
           ./.github/workflows/scripts/Publish-WorkshopItem.ps1 -Stage Prepare -Root $env:STEAM_ROOT `
             -Environment $env:STEAM_TARGET -ModName $env:STEAM_MOD_NAME -DryRun:($env:DRY_RUN -ne 'false')
 
+      - name: Save non-secret package report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: steam-report-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/steam-release/Publish/report.json
+          if-no-files-found: error
+
       - name: Recheck release immediately before upload
         if: steps.prepare.outputs.upload == 'true'
         env:
@@ -126,20 +133,3 @@ jobs:
         run: |
           ./.github/workflows/scripts/Publish-WorkshopItem.ps1 -Stage Upload -Root $env:STEAM_ROOT `
             -Environment $env:STEAM_TARGET -ModName $env:STEAM_MOD_NAME
-
-      - name: Check public Workshop availability
-        if: steps.prepare.outputs.upload == 'true' || steps.prepare.outputs.existing == 'true'
-        run: |
-          ./.github/workflows/scripts/Publish-WorkshopItem.ps1 -Stage Verify -Root $env:STEAM_ROOT `
-            -Environment $env:STEAM_TARGET -ModName $env:STEAM_MOD_NAME
-
-      - name: Save non-secret package report
-        if: always() && steps.prepare.outcome == 'success'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: steam-report-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/steam-release/Publish/report.json
-            ${{ runner.temp }}/steam-release/Publish/steam-submitted.json
-            ${{ runner.temp }}/steam-release/Publish/steam-verified.json
-          if-no-files-found: error

@@ -71,11 +71,6 @@ function Get-WorkshopPlan([string]$Directory, $Files, $Mod, [string]$ModHash) {
 	}
 }
 
-function Get-WorkshopDescriptionHash([string]$Description) {
-	$text = $Description.TrimEnd() -replace '\r\n?', [char]10
-	[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($text)))
-}
-
 function ConvertTo-WorkshopVdf([System.Collections.IDictionary]$Fields) {
 	$lines = @('"workshopitem"', '{')
 	foreach ($key in $Fields.Keys) {
@@ -87,24 +82,11 @@ function ConvertTo-WorkshopVdf([System.Collections.IDictionary]$Fields) {
 	($lines + '}') -join [char]10
 }
 
-function Test-WorkshopReadback($Package, [string]$Directory, [switch]$AllowPrevious) {
+function Assert-WorkshopPackage($Package, [string]$Directory) {
 	$actual = Get-WorkshopFiles $Directory $Package.WorkshopId $Package.ModName
-	# During review only the exact files downloaded before this upload may count as pending.
-	if ($AllowPrevious -and !$Package.AlreadyPublished -and $actual[$Package.Target] -ceq $Package.PreviousSha256) {
-		$previous = [ordered]@{} + $Package.Files
-		if ($Package.PreviousSha256) { $previous[$Package.Target] = $Package.PreviousSha256 }
-		else { $previous.Remove($Package.Target) }
-		Assert-WorkshopFiles $previous $actual
-		return $false
-	}
 	Assert-WorkshopFiles $Package.Files $actual
-	if ($actual[$Package.Target] -cne $Package.Sha256) { throw 'Readback hash mismatch.' }
+	if ($actual[$Package.Target] -cne $Package.Sha256) { throw 'Package hash mismatch.' }
 	$mod = Read-TModMetadata "$Directory/$($Package.Target)"
 	if ($mod.Version.ToString() -cne $Package.Version -or $mod.Name -cne $Package.ModName -or
-		$mod.TmlVersion.ToString() -cne $Package.TmlVersion) { throw 'Readback identity mismatch.' }
-	return $true
-}
-
-function Assert-WorkshopReadback($Package, [string]$Directory) {
-	$null = Test-WorkshopReadback $Package $Directory
+		$mod.TmlVersion.ToString() -cne $Package.TmlVersion) { throw 'Package identity mismatch.' }
 }

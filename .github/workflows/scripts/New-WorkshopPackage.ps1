@@ -74,7 +74,6 @@ $report = [ordered]@{
 	PreviousSha256 = $oldHash
 	Sha256 = $modHash
 	AlreadyPublished = $plan.AlreadyPublished
-	DescriptionSha256 = Get-WorkshopDescriptionHash $description
 	PreviewSha256 = Get-FileSha256 $preview
 	VdfSha256 = Get-FileSha256 "$root/publish.vdf"
 	Files = $files
