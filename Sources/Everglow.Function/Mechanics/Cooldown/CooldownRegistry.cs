@@ -1,3 +1,5 @@
+using Terraria.ModLoader.Core;
+
 namespace Everglow.Commons.Mechanics.Cooldown;
 
 public class CooldownRegistry : ModSystem
@@ -42,7 +44,8 @@ public class CooldownRegistry : ModSystem
 	public static void RegisterCooldowns()
 	{
 		Type baseType = typeof(CooldownBase);
-		var dict = ModLoader.Mods.Select(m => (m.Name, m.Code.GetTypes().AsEnumerable()))
+		var dict = ModLoader.Mods
+			.Select(m => (m.Name, AssemblyManager.GetLoadableTypes(m.Code).AsEnumerable()))
 			.Concat([(nameof(Everglow), Ins.ModuleManager.Types)]);
 		foreach (var (modName, modTypes) in dict)
 		{
