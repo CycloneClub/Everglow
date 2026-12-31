@@ -129,7 +129,11 @@ function gh {
 		'api */git/tags/*' { return (@{object = @{ type = 'commit'; sha = $fixture.Commit }} | ConvertTo-Json) }
 		'api */compare/*' { if ($scenario -eq 'diverged') { return 'diverged' }; return 'ahead' }
 		'api */releases?*' { if ($scenario -eq 'duplicate') { return $fixture.Tag }; return }
-		'release view *' { return (@{tagName = $fixture.Tag; isDraft = ($scenario -eq 'draft'); isPrerelease = ($scenario -eq 'prerelease')} | ConvertTo-Json) }
+		'release view *' {
+			if ($args.Count -ne 5 -or $args[3] -cne '--json' -or $args[4] -isnot [string] -or
+				$args[4] -cne 'tagName,isDraft,isPrerelease') { throw 'Expected a single comma-separated --json argument.' }
+			return (@{tagName = $fixture.Tag; isDraft = ($scenario -eq 'draft'); isPrerelease = ($scenario -eq 'prerelease')} | ConvertTo-Json)
+		}
 		'release download *' {
 			if ($args[3] -ne '--dir') { throw 'Missing download destination.' }
 			for ($i = 5; $i -lt $args.Count; $i += 2) {

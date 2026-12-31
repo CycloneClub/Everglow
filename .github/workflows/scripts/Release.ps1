@@ -187,7 +187,7 @@ function Get-VerifiedReleaseCommit([string]$Tag, [string]$ExpectedCommit, [switc
 
 function Get-PublishedReleaseCommit([string]$Tag, [string]$ExpectedCommit) {
 	$commit = Get-VerifiedReleaseCommit $Tag $ExpectedCommit
-	$release = Invoke-ReleaseGh release view $Tag --json tagName,isDraft,isPrerelease | ConvertFrom-Json
+	$release = Invoke-ReleaseGh release view $Tag --json 'tagName,isDraft,isPrerelease' | ConvertFrom-Json
 	if ($release.tagName -cne $Tag -or $release.isDraft -or $release.isPrerelease) { throw 'Expected a published stable release.' }
 	$commit
 }
