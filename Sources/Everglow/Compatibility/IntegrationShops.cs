@@ -1,5 +1,7 @@
 using Everglow.Commons.Utilities;
 using Everglow.Food.Items;
+using Everglow.Myth;
+using Everglow.Myth.LanternMoon.Items;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -20,6 +22,14 @@ public sealed class IntegrationShops : GlobalNPC
 				break;
 			case "AlchemistNPCLite/Brewer/UnuBattleRods/Tacklebox/Tremor":
 				AddStock(item => item is FoodBase);
+				break;
+			case "Fargowiltas/Abominationn/Shop":
+				int lamp = ModContent.ItemType<BloodLamp>();
+				if (!shop.TryGetEntry(lamp, out _))
+				{
+					var lanternMoon = new Condition("Mods.Everglow.Integrations.Fargowiltas.DownedLanternGhostKing", () => DownedBossSystem.downedLanternGhostKing);
+					shop.Add(new Item(lamp) { shopCustomPrice = Item.buyPrice(gold: 50) }, lanternMoon);
+				}
 				break;
 		}
 

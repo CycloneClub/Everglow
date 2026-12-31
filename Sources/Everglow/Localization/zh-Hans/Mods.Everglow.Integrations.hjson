@@ -9,4 +9,8 @@
 		LanternMoon: 在夜晚使用血灯笼开启灯笼月。
 		LanternGhostKing: 在夜晚使用血灯笼开启灯笼月，坚持到第 15 波。
 	}
+
+	Fargowiltas: {
+		DownedLanternGhostKing: 击败灯笼鬼王后
+	}
 }

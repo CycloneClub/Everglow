@@ -9,4 +9,8 @@
 		LanternMoon: Use a Blood Lamp at night to start the Lantern Moon.
 		LanternGhostKing: Use a Blood Lamp at night to start the Lantern Moon and survive until wave 15.
 	}
+
+	Fargowiltas: {
+		DownedLanternGhostKing: After defeating the Lantern Ghost King
+	}
 }
