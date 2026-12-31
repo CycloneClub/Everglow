@@ -1,0 +1,12 @@
+{
+	BossChecklist: {
+		KingJellyBall: Use Jelly Ball Daifuku in Yggdrasil. Craft it at a Work Bench with 60 Jelly Ball Cubes.
+		SquamousShell: Find the Squamous Shell's seal at the top of Yggdrasil's first layer.
+		BloodTusk: Find the Blood Tusk ruins on the surface and solve the puzzle inside.
+		CorruptMoth: Enter the Firefly Cocoon after defeating the Eater of Worlds or the Brain of Cthulhu, or use an Evil Cocoon to summon the Corrupt Moth.
+		VampireMat: "Take damage in the treasure room of Death Jade Lake's underwater maze, or use a {$Mods.Everglow.Items.SummonItems.MossyRuby.DisplayName}."
+		AcytaeaBoss: Talk to Acytaea.
+		LanternMoon: Use a Blood Lamp at night to start the Lantern Moon.
+		LanternGhostKing: Use a Blood Lamp at night to start the Lantern Moon and survive until wave 15.
+	}
+}

@@ -1,6 +1,7 @@
 using Everglow.Commons.Coroutines;
 using Everglow.Commons.DataStructures;
 using Everglow.Commons.Mechanics.Miscs;
+using Everglow.Commons.Netcode;
 using Everglow.Commons.Physics.MassSpringSystem;
 using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.KelpCurtain.Items.BossDrops;
@@ -995,6 +996,17 @@ public class VampireMat : ModNPC
 	public override void OnKill()
 	{
 		VampireMat_Summon.VampireMatSummonCD = 600;
+		if (YggdrasilWorld.InYggdrasil && !NetUtils.IsClient && !YggdrasilWorldSystem.DownedVampireMat)
+		{
+			if (NetUtils.IsSingle)
+			{
+				YggdrasilWorldSystem.DownedVampireMat = true;
+			}
+			else
+			{
+				ModIns.PacketResolver.Route(new YggdrasilProgressSyncPacket(downedVampireMat: true), RouteDestination.MainServer);
+			}
+		}
 	}
 
 	public override void ModifyNPCLoot(NPCLoot npcLoot)
