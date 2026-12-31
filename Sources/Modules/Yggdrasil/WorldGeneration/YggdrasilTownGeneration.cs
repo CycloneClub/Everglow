@@ -1695,6 +1695,38 @@ public partial class YggdrasilTownGeneration
 			}
 		}
 
+		// 琥珀洞穴
+		int caveY = TownTop - 60;
+		Point amberCaveCenter = new Point(step2X + 240, (int)(caveY + (step2Y - caveY) * 0.3f));
+		for (int x = step2X; x <= step2X + 480; x += 1)
+		{
+			for (int y = caveY; y <= step2Y + 1; y += 1)
+			{
+				float aValue = 1 - GetCellPixel(Math.Abs(x * 4.3f + x0CoordPerlin), Math.Abs(y * 8.6f + y0CoordPerlin));
+				Vector2 distance = new Vector2(x, y) - amberCaveCenter.ToVector2();
+				distance.Y *= 3;
+				float bValue = (100 - distance.Length()) / 100f;
+				Tile tile = SafeGetTile(x, y);
+				if (tile.HasTile)
+				{
+					float cValue = aValue + bValue;
+					if (cValue > 0.4f)
+					{
+						tile.TileType = (ushort)ModContent.TileType<YggdrasilTown.Tiles.Eldamber>();
+						tile.HasTile = true;
+					}
+					if (cValue > 0.6f)
+					{
+						tile.WallType = (ushort)ModContent.WallType<EldamberWall>();
+					}
+					if (cValue > 0.7f)
+					{
+						tile.HasTile = false;
+					}
+				}
+			}
+		}
+
 		// 下半部分石壁
 		for (int x = step2X; x <= step2X + 480; x += 1)
 		{
@@ -1746,6 +1778,42 @@ public partial class YggdrasilTownGeneration
 						tile.TileType = (ushort)ModContent.TileType<StoneScaleWood>();
 						tile.HasTile = true;
 					}
+				}
+			}
+		}
+
+		// 台阶
+		for (int k = 0;k < 32; k++)
+		{
+			Point center = new Point(buildX + 35, step2Y + 8 + k * 16);
+			if (k > 2)
+			{
+				center.X += Main.rand.Next(-8, 9);
+			}
+			if (k > 4)
+			{
+				center.X += Main.rand.Next(-16, 17);
+			}
+			if (k > 4 && (CheckSpaceLeft(center) < 10 || CheckSpaceRight(center) < 10))
+			{
+				break;
+			}
+			int width = Main.rand.Next(6, 8);
+			Point pos0 = center + new Point(-width, 0);
+			Point pos1 = center + new Point(-width + 2, -1);
+			Point pos2 = center + new Point(width - 2, -1);
+
+			Point pos3 = center + new Point(width, 0);
+			Point pos4 = center + new Point(width - 2, 1);
+			Point pos5 = center + new Point(-width + 2, 1);
+			List<Point> stepTiles = GetPolygonAreaOfTilePos([pos0, pos1, pos2, pos3, pos4, pos5]);
+			foreach (var pos in stepTiles)
+			{
+				var tile = SafeGetTile(pos);
+				if (!tile.HasTile)
+				{
+					tile.TileType = (ushort)ModContent.TileType<YggdrasilTown.Tiles.StoneScaleWood>();
+					tile.HasTile = true;
 				}
 			}
 		}

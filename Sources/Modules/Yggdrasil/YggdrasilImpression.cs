@@ -47,9 +47,9 @@ public class YggdrasilImpression : ModItem
 		return false;
 	}
 
-	public override void AddRecipes()
-	{
-		CreateRecipe()
-			.Register();
-	}
+	//public override void AddRecipes()
+	//{
+	//	CreateRecipe()
+	//		.Register();
+	//}
 }
