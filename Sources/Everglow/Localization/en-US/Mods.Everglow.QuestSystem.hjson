@@ -42,6 +42,7 @@ Actions: {
 
 UI: {
 	OpenPanel: "Quests"
+	OpenPanelHint: "Here's your quest panel!"
 	Close: "Close"
 	Maximize: "Maximize"
 	Restore: "Restore"

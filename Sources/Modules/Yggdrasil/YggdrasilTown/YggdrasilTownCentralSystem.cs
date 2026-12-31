@@ -42,8 +42,39 @@ public class YggdrasilTownCentralSystem : ModSystem
 
 	public override void Load()
 	{
+		if (!Main.dedServ)
+		{
+			Player.Hooks.OnEnterWorld += RestoreChallengePosition;
+		}
 		Ins.HookManager.AddHook(CodeLayer.PreDrawMinimapAndOverlayIcons, DrawMap_YggdrasilTown);
 		Ins.HookManager.AddHook(CodeLayer.PreDrawFullscreenMapIcons, DrawMap_YggdrasilTown);
+	}
+
+	public override void Unload()
+	{
+		Player.Hooks.OnEnterWorld -= RestoreChallengePosition;
+	}
+
+	private static void RestoreChallengePosition(Player player)
+	{
+		if (SubworldSystem.IsActive<RoomWorld>())
+		{
+			return;
+		}
+
+		var arena = player.GetModPlayer<ArenaPlayer>();
+		if (!YggdrasilWorld.InYggdrasil)
+		{
+			arena.ChallengeReturn = null;
+			return;
+		}
+
+		var room = player.GetModPlayer<RoomPlayer>();
+		var destination = arena.TakeReturnPosition(room, pos => Collision.SolidCollision(pos, player.width, player.height));
+		if (destination is Vector2 position)
+		{
+			player.Teleport(position);
+		}
 	}
 
 	private void DrawMap_YggdrasilTown(Vector2 mapTopLeft, Vector2 mapX2Y2AndOff, Rectangle? mapRect, float mapScale)
@@ -247,6 +278,7 @@ public class YggdrasilTownCentralSystem : ModSystem
 	{
 		if (FightingRequestPlayerNPCType.X >= 0 && FightingRequestPlayerNPCType.Y >= 0)
 		{
+			// 沿用路牌坐标定位竞技场存档，玩家的位置单独记录。
 			int i = 595;
 			int j = 20674;
 			for (int x = -8; x < 9; x++)
@@ -267,6 +299,10 @@ public class YggdrasilTownCentralSystem : ModSystem
 				}
 			}
 			Point point = new Point(i, j);
+			if (YggdrasilWorld.InYggdrasil)
+			{
+				Main.LocalPlayer.GetModPlayer<ArenaPlayer>().ChallengeReturn = (point, Main.LocalPlayer.position);
+			}
 			RoomManager.EnterNextLevelRoom(point, new Point(60, 144), RoadSignPost_ToArenaVFX.BuildArenaGen);
 			ResetedArena = false;
 		}
@@ -289,6 +325,32 @@ public class ArenaPlayer : ModPlayer
 	public float DamageReduce = 0f;
 
 	public bool MouseInTagUIPanel = false;
+
+	internal (Point Anchor, Vector2 Position)? ChallengeReturn;
+
+	internal Vector2? TakeReturnPosition(RoomPlayer room, Func<Vector2, bool> isBlocked)
+	{
+		var saved = ChallengeReturn;
+		ChallengeReturn = null;
+		// 从子世界菜单直接返回时不会经过 RoomManager，需用进入房间时保存的锚点。
+		Point anchor = room.RoomPosition == Point.zeroPoint ? RoomWorld.AnchorWorldCoordinate : room.RoomPosition;
+		if (saved is not { } challenge || anchor != challenge.Anchor)
+		{
+			return null;
+		}
+
+		// Player.Hooks.OnEnterWorld 先于 RoomPlayer.OnEnterWorld，仅取消本次挑战的门口传送。
+		room.RoomPosition = Point.zeroPoint;
+		for (int offset = 0; offset <= 6; offset++)
+		{
+			Vector2 candidate = challenge.Position - new Vector2(0, offset * 16);
+			if (!isBlocked(candidate))
+			{
+				return candidate;
+			}
+		}
+		return null;
+	}
 
 	public override void OnRespawn()
 	{

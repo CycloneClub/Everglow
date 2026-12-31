@@ -61,9 +61,9 @@ public class FoodModPlayer : ModPlayer
 		get; set;
 	}
 
-	public FoodModPlayer()
-	{
-	}
+	internal bool UsingQuickBuff { get; set; }
+
+	internal bool AteDuringQuickBuff { get; set; }
 
 	/// <summary>
 	/// 如果能吃下，返回true，否则为false
@@ -72,12 +72,7 @@ public class FoodModPlayer : ModPlayer
 	/// <returns></returns>
 	public bool CanEat(FoodInfo foodInfo)
 	{
-		if (CurrentSatiety + foodInfo.Satiety <= MaximumSatiety)
-		{
-			return true;
-		}
-
-		return false;
+		return !AteDuringQuickBuff && CurrentSatiety + foodInfo.Satiety <= MaximumSatiety;
 	}
 
 	/// <summary>
@@ -85,8 +80,30 @@ public class FoodModPlayer : ModPlayer
 	/// </summary>
 	public bool CanDrink(DrinkInfo drinkInfo)
 	{
-		if (Thirstystate)
+		return Thirstystate;
+	}
+
+	// 自定义物品已由 tML 施加真实 Buff，只有原版物品需要补上对应的模组效果。
+	public bool TryApplyFoodEffect(Item item)
+	{
+		if (FoodGlobalItem.GetFoodInfo(item) is { } food && CanEat(food))
 		{
+			AteDuringQuickBuff = UsingQuickBuff;
+			CurrentSatiety += food.Satiety;
+			if (item.ModItem == null)
+			{
+				Player.AddBuff(food.BuffType, food.BuffTime.TotalFrames);
+			}
+			return true;
+		}
+
+		if (DrinkGlobalItem.GetDrinkInfo(item) is { } drink && CanDrink(drink))
+		{
+			Thirstystate = drink.Thirsty;
+			if (item.ModItem == null)
+			{
+				Player.AddBuff(drink.BuffType, drink.BuffTime.TotalFrames);
+			}
 			return true;
 		}
 
@@ -130,6 +147,16 @@ public class FoodModPlayer : ModPlayer
 		Player.buffImmune[BuffID.NeutralHunger] = true;
 		Player.buffImmune[BuffID.Hunger] = true;
 		Player.buffImmune[BuffID.Starving] = true;
+
+		// 其他模组可能在 PostUpdateBuffs 同时补上饱食和醉酒。原版正序删除会漏掉
+		// 前移的相邻 Buff，导致下次 QuickBuff 误以为已经进食。
+		for (int i = Player.buffType.Length - 1; i >= 0; i--)
+		{
+			if (Player.buffType[i] is BuffID.WellFed or BuffID.WellFed2 or BuffID.WellFed3 or BuffID.Tipsy)
+			{
+				Player.DelBuff(i);
+			}
+		}
 	}
 
 	public override void PostUpdate()

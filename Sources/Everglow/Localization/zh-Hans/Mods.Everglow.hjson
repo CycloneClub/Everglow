@@ -1,6 +1,7 @@
 // 共享本地化条目；游戏内容条目位于各自的分类文件中。
 Common.Message.HasAwoken: 已苏醒！
 Common.Message.LayerUnlocked: 某处的迷雾散去了
+Common.Message.InnoVaultWarning: "流光无际检测到 InnoVault。进出天穹树时游戏可能崩溃。如遇此问题，请尝试禁用 InnoVault 及依赖它的模组。"
 Common.BannerNameFormat: "{0}旗帜"
 
 Common.Duration: 持续时间：{0}

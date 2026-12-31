@@ -42,6 +42,7 @@ Actions: {
 
 UI: {
 	OpenPanel: "任务"
+	OpenPanelHint: "任务面板在这里哦！"
 	Close: "关闭"
 	Maximize: "最大化"
 	Restore: "还原"

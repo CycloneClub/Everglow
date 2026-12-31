@@ -1,6 +1,7 @@
 // Shared localization entries; content keys live in their category files.
 Common.Message.HasAwoken: has awoken!
 Common.Message.LayerUnlocked: Somewhere, the mist has lifted.
+Common.Message.InnoVaultWarning: "Everglow detected InnoVault. Entering or leaving Yggdrasil may cause a crash. If this happens, try disabling InnoVault and any mods that depend on it."
 Common.BannerNameFormat: "{0} Banner"
 
 Common.Duration: "{0} duration"

@@ -1424,6 +1424,7 @@ public class LanternGhostKing : LanternMoonNPC
 
 	public override void OnKill()
 	{
+		DownedBossSystem.downedLanternGhostKing = true;
 		for (int g = 0; g < 24; g++)
 		{
 			Vector2 vel = new Vector2(MathF.Sqrt(Main.rand.NextFloat()) * 36f, 0).RotatedByRandom(MathHelper.TwoPi);

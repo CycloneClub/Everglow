@@ -15,7 +15,7 @@ public class WaterMelonJuice : DrinkBase
 			{
 				Thirsty = false,
 				BuffType = ModContent.BuffType<WaterMelonJuiceBuff>(),
-				BuffTime = new FoodDuration(0, 10, 0),
+				BuffTime = new FoodDuration(1, 0, 0),
 				Name = "WaterMelonJuiceBuff",
 			};
 		}
@@ -32,12 +32,5 @@ public class WaterMelonJuice : DrinkBase
 			new Color(255, 0, 12),
 		};
 		ItemID.Sets.IsFood[Type] = true;
-	}
-
-	public override void SetDefaults()
-	{
-		Item.DefaultToFood(22, 22, BuffID.WellFed3, 57600, useGulpSound: true);
-		Item.value = Item.buyPrice(0, 3);
-		Item.rare = ItemRarityID.Blue;
 	}
 }

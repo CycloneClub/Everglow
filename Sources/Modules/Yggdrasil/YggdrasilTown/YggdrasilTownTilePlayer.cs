@@ -1,3 +1,9 @@
+using Everglow.Yggdrasil.YggdrasilTown.Biomes;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Fishing;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Fishing.Trash;
+using Everglow.Yggdrasil.YggdrasilTown.Items.Placeables;
+using Terraria.DataStructures;
+
 namespace Everglow.Yggdrasil.YggdrasilTown;
 
 public class YggdrasilTownTilePlayer : ModPlayer

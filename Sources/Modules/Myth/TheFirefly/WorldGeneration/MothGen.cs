@@ -12,6 +12,9 @@ namespace Everglow.Myth.TheFirefly.WorldGeneration;
 
 public class MothLand : ModSystem
 {
+	private const int CocoonWidth = 28;
+	private const int CocoonHeight = 24;
+
 	public static void QuickBuild(int x, int y, string Path)
 	{
 		var mapIO = new Commons.TileHelper.MapIO(x, y);
@@ -292,9 +295,13 @@ public class MothLand : ModSystem
 
 	public static void BuildWorldMothCave()
 	{
-		Point16 AB = CocoonPos();
-		int a = AB.X;
-		int b = AB.Y;
+		if (CocoonPos() is not Point16 position)
+		{
+			Ins.Logger.Warn("No unprotected underground site found for the Firefly Cocoon.");
+			return;
+		}
+		int a = position.X;
+		int b = position.Y;
 		MothLand mothLand = ModContent.GetInstance<MothLand>();
 		mothLand.fireflyCenterX = a;
 		mothLand.fireflyCenterY = b;
@@ -304,86 +311,58 @@ public class MothLand : ModSystem
 		ShapeTile("WorldCocoon.bmp", a, b, 3);
 		SmoothMothTile(a, b);
 
-		for (int x = 0; x < 28; x++)
+		GenVars.structures.AddProtectedStructure(new Rectangle(a, b, CocoonWidth, CocoonHeight), 2);
+		for (int x = 0; x < CocoonWidth; x++)
 		{
-			for (int y = 0; y < 24; y++)
+			for (int y = 0; y < CocoonHeight; y++)
 			{
 				RandomUpdate(a + x, b + y, ModContent.TileType<DarkCocoon>());
 			}
 		}
 	}
 
-	private static int GetCrash(int PoX, int PoY)
+	// 从丛林中心向两侧逐列搜索，每列从随机深度开始，检查所有可用高度。
+	private static Point16? CocoonPos()
 	{
-		int CrashCount = 0;
-		ushort[] DangerTileType = new ushort[]
+		int originX = Math.Clamp(GenVars.jungleOriginX - CocoonWidth / 2, 300, Main.maxTilesX - 601);
+		int minY = (int)Main.rockLayer;
+		int depth = Main.UnderworldLayer - 128 - minY;
+		if (depth <= 0)
 		{
-			41, // 蓝地牢砖
-			43, // 绿地牢砖
-			44, // 粉地牢砖
-			48, // 尖刺
-			49, // 水蜡烛
-			50, // 书
-			137, // 神庙机关
-			226, // 神庙石砖
-			232, // 木刺
-			237, // 神庙祭坛
-			481, // 碎蓝地牢砖
-			482, // 碎绿地牢砖
-			483, // 碎粉地牢砖
-		};
-		for (int x = -256; x < 257; x += 8)
+			return null;
+		}
+
+		int start = WorldGen.genRand.Next(depth);
+		var allowed = (bool[])TileID.Sets.GeneralPlacementTiles.Clone();
+		foreach (int type in new[] { TileID.Spikes, TileID.WaterCandle, TileID.Books, TileID.Traps, TileID.WoodenSpikes, TileID.LihzahrdAltar })
 		{
-			for (int y = -128; y < 129; y += 8)
+			allowed[type] = false;
+		}
+
+		Point16? FindInColumn(int x)
+		{
+			if (x < 300 || x >= Main.maxTilesX - 600)
 			{
-				if (Array.Exists(DangerTileType, Ttype => Ttype == Main.tile[x + PoX, y + PoY].TileType))
+				return null;
+			}
+
+			for (int i = 0; i < depth; i++)
+			{
+				int y = minY + (start + i) % depth;
+				if (GenVars.structures.CanPlace(new Rectangle(x, y, CocoonWidth, CocoonHeight), allowed, 2))
 				{
-					CrashCount++;
+					return new Point16(x, y);
 				}
 			}
+			return null;
 		}
-		return CrashCount;
-	}
 
-	private static int GetMergeToJungle(int PoX, int PoY)
-	{
-		int CrashCount = 0;
-		ushort[] MustHaveTileType = new ushort[]
+		var position = FindInColumn(originX);
+		for (int dx = 1; !position.HasValue && dx < Main.maxTilesX; dx++)
 		{
-			TileID.JungleGrass, // 丛林草方块
-			TileID.JunglePlants, // 丛林草
-			TileID.JungleVines, // 丛林藤
-			TileID.JunglePlants2, // 高大丛林草
-			TileID.PlantDetritus, // 丛林花
-		};
-		for (int x = -256; x < 257; x += 8)
-		{
-			for (int y = -128; y < 129; y += 8)
-			{
-				if (Array.Exists(MustHaveTileType, Ttype => Ttype == Main.tile[x + PoX, y + PoY].TileType))
-				{
-					CrashCount++;
-				}
-			}
+			position = FindInColumn(originX + dx) ?? FindInColumn(originX - dx);
 		}
-		return CrashCount;
-	}
-
-	/// <summary>
-	/// 获取一个不与原版地形冲突的点
-	/// </summary>
-	/// <returns></returns>
-	private static Point16 CocoonPos()
-	{
-		int PoX = WorldGen.genRand.Next(300, Main.maxTilesX - 600);
-		int PoY = WorldGen.genRand.Next(500, Main.maxTilesY - 700);
-
-		while (GetCrash(PoX, PoY) > 0 || GetMergeToJungle(PoX, PoY) <= 10)
-		{
-			PoX = WorldGen.genRand.Next(300, Main.maxTilesX - 600);
-			PoY = WorldGen.genRand.Next(500, Main.maxTilesY - 700);
-		}
-		return new Point16(PoX, PoY);
+		return position;
 	}
 
 	/// <summary>

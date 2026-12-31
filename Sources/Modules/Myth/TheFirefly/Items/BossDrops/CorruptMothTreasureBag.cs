@@ -1,9 +1,6 @@
 using Everglow.Myth.OmniElementItems.Vanities;
 using Everglow.Myth.TheFirefly.Items.Accessories;
 using Everglow.Myth.TheFirefly.Items.Weapons;
-using Everglow.Myth.TheFirefly.NPCs.Bosses;
-using Everglow.Myth.TheTusk.Items.Accessories;
-using Everglow.Myth.TheTusk.Items.Weapons;
 using Terraria.GameContent;
 using Terraria.GameContent.Creative;
 using Terraria.GameContent.ItemDropRules;
@@ -17,8 +14,8 @@ public class CorruptMothTreasureBag : ModItem
 
 	public override void SetStaticDefaults()
 	{
-		ItemID.Sets.BossBag[Type] = true; // This set is one that every boss bag should have, it, for example, lets our boss bag drop dev armor..
-		ItemID.Sets.PreHardmodeLikeBossBag[Type] = true; // ..But this set ensures that dev armor will only be dropped on special world seeds, since that's the behavior of pre-hardmode boss bags.
+		ItemID.Sets.BossBag[Type] = true;
+		ItemID.Sets.PreHardmodeLikeBossBag[Type] = true;
 
 		CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 3;
 	}
@@ -38,44 +35,6 @@ public class CorruptMothTreasureBag : ModItem
 		return true;
 	}
 
-	public override void RightClick(Player player)
-	{
-		switch (Main.rand.Next(10))
-		{
-			case 0:
-				player.QuickSpawnItem(null, ModContent.ItemType<ShadowWingBow>(), 1);
-				break;
-			case 1:
-				player.QuickSpawnItem(null, ModContent.ItemType<ScaleWingBlade>(), 1);
-				break;
-			case 2:
-				player.QuickSpawnItem(null, ModContent.ItemType<PhosphorescenceGun>(), 1);
-				break;
-			case 3:
-				player.QuickSpawnItem(null, ModContent.ItemType<EvilChrysalis>(), 1);
-				break;
-			case 4:
-				player.QuickSpawnItem(null, ModContent.ItemType<DustOfCorrupt>(), 1);
-				break;
-			case 5:
-				player.QuickSpawnItem(null, ModContent.ItemType<MothYoyo>(), 1);
-				break;
-			case 6:
-				player.QuickSpawnItem(null, ModContent.ItemType<GlowBeadGun>(), 1);
-				break;
-			case 7:
-				player.QuickSpawnItem(null, ModContent.ItemType<DreamWeaver>(), 1);
-				break;
-			case 8:
-				player.QuickSpawnItem(null, ModContent.ItemType<FlowLightMissile>(), 1);
-				break;
-			case 9:
-				player.QuickSpawnItem(null, ModContent.ItemType<NavyThunder>(), 1);
-				break;
-		}
-		player.QuickSpawnItem(null, ItemID.GoldCoin, 7);
-	}
-
 	public override void ModifyItemLoot(ItemLoot itemLoot)
 	{
 		itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<MothEye>(), 3));
@@ -86,6 +45,19 @@ public class CorruptMothTreasureBag : ModItem
 		itemLoot.Add(new DropBasedOnMasterMode(
 			ItemDropRule.Common(ModContent.ItemType<DarknessFan>(), 25),
 			ItemDropRule.Common(ModContent.ItemType<DarknessFan>(), 10)));
+		itemLoot.Add(ItemDropRule.OneFromOptionsNotScalingWithLuck(
+			1,
+			ModContent.ItemType<ShadowWingBow>(),
+			ModContent.ItemType<ScaleWingBlade>(),
+			ModContent.ItemType<PhosphorescenceGun>(),
+			ModContent.ItemType<EvilChrysalis>(),
+			ModContent.ItemType<DustOfCorrupt>(),
+			ModContent.ItemType<MothYoyo>(),
+			ModContent.ItemType<GlowBeadGun>(),
+			ModContent.ItemType<DreamWeaver>(),
+			ModContent.ItemType<FlowLightMissile>(),
+			ModContent.ItemType<NavyThunder>()));
+		itemLoot.Add(ItemDropRule.Common(ItemID.GoldCoin, 1, 7, 7));
 	}
 
 	// Below is code for the visuals

@@ -12,6 +12,12 @@ public class KingJellyBallTreasureBag : ModItem
 {
 	public override string LocalizationCategory => LocalizationUtils.Categories.TreasureBags;
 
+	public override void SetStaticDefaults()
+	{
+		ItemID.Sets.BossBag[Type] = true;
+		ItemID.Sets.PreHardmodeLikeBossBag[Type] = true;
+	}
+
 	public override void SetDefaults()
 	{
 		Item.maxStack = 999;

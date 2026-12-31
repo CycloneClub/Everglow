@@ -1,5 +1,6 @@
 using Everglow.Commons.Mechanics.Quest.PlayerSide;
 using Everglow.Commons.Mechanics.Quest.PlayerSide.Abstractions;
+using Everglow.Commons.Mechanics.Quest.UI.SidebarElements;
 using Everglow.Commons.Utilities;
 using Terraria.ModLoader.IO;
 
@@ -18,6 +19,8 @@ public class QuestPlayer : ModPlayer
 	public static event Action<Player, Item> OnDropSelectedItemEvent;
 
 	private PlayerQuestManagerData questManagerData;
+	private bool hasSeenQuestPanelHint;
+	private uint? questPanelHintStartedAt;
 
 	/// <summary>
 	/// Indicate to apply player quest info into <see cref="PlayerQuestManager"/>. Defaults to <c>false</c>.
@@ -32,6 +35,12 @@ public class QuestPlayer : ModPlayer
 
 	public override void OnEnterWorld()
 	{
+		questPanelHintStartedAt = null;
+		if (!Main.dedServ && !hasSeenQuestPanelHint && Player?.whoAmI == Main.myPlayer)
+		{
+			OpenQuest.AttachHint();
+		}
+
 		if (!questManagerDataInitialized) // Prevent load being called when OnEnterWorld is called by subworldlibrary
 		{
 			PlayerQuestManager.Instance.ApplyData(questManagerData);
@@ -41,13 +50,34 @@ public class QuestPlayer : ModPlayer
 
 	public override void SaveData(TagCompound tag)
 	{
+		tag[nameof(hasSeenQuestPanelHint)] = hasSeenQuestPanelHint;
 		PlayerQuestManager.Instance.SaveData(tag);
 	}
 
 	public override void LoadData(TagCompound tag)
 	{
+		hasSeenQuestPanelHint = tag.GetBool(nameof(hasSeenQuestPanelHint));
 		questManagerData = PlayerQuestManager.Instance.LoadData(tag);
 		questManagerDataInitialized = false;
+	}
+
+	/// <summary>仅在任务按钮可见、能够绘制气泡时调用。只保存是否展示过，不保存计时。</summary>
+	public bool TryShowQuestPanelHint(uint tick)
+	{
+		const uint duration = 10 * 60;
+		if (questPanelHintStartedAt is uint start)
+		{
+			return tick - start < duration;
+		}
+
+		if (hasSeenQuestPanelHint)
+		{
+			return false;
+		}
+
+		hasSeenQuestPanelHint = true;
+		questPanelHintStartedAt = tick;
+		return true;
 	}
 
 	public override bool OnPickup(Item item)

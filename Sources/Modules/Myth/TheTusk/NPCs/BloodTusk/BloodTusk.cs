@@ -9,7 +9,6 @@ using Everglow.Myth.TheTusk.Items.BossDrops;
 using Everglow.Myth.TheTusk.Items.Weapons;
 using Everglow.Myth.TheTusk.Projectiles;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
 using static Everglow.Myth.TheTusk.NPCs.BloodTusk.BloodTuskAtlas;
 
@@ -216,10 +215,25 @@ public class BloodTusk : ModNPC
 		{
 			Music = fightingMusic;
 			NPC.TargetClosest();
-			BloodTuskCoroutine.Update();
-			if (CoroutineList.Count <= 1)
+			if (NPC.target >= 0)
 			{
-				SwitchAction();
+				Player target = Main.player[NPC.target];
+				BloodTuskCoroutine.Update();
+				if (CoroutineList.Count <= 1)
+				{
+					if (!target.active || target.dead)
+					{
+						CoroutineList.Add(CowerAndDespawn());
+					}
+					else
+					{
+						SwitchAction();
+					}
+				}
+			}
+			else
+			{
+				CoroutineList.Add(CowerAndDespawn());
 			}
 		}
 		if (State == (int)States.Phase2)
@@ -423,6 +437,36 @@ public class BloodTusk : ModNPC
 		NPC.alpha = 255;
 		NPC.Bottom = vector;
 		RelocationToCenter();
+	}
+
+	public IEnumerator<ICoroutineInstruction> CowerAndDespawn()
+	{
+		Vector2 vector = NPC.Bottom;
+		for (int i = 0; i <= 60; i++)
+		{
+			CowerValue = MathHelper.Lerp(CowerValue, 1f, 0.1f);
+			if (i == 60)
+			{
+				CowerValue = 1;
+			}
+			NPC.height = (int)MathHelper.Lerp(StandingHeight, 10, CowerValue);
+			NPC.Bottom = vector;
+			if (i > 13)
+			{
+				NPC.alpha += 10;
+				NPC.dontTakeDamage = true;
+			}
+			yield return new SkipThisFrame();
+		}
+		if (Main.netMode != NetmodeID.MultiplayerClient)
+		{
+			NPC.damage = 0;
+			NPC.netUpdate = true;
+		}
+		NPC.height = 10;
+		NPC.alpha = 255;
+		NPC.Bottom = vector;
+		NPC.active = false;
 	}
 
 	/// <summary>
@@ -1297,11 +1341,7 @@ public class BloodTusk : ModNPC
 		{
 			return (int)(origValue * 2.4f);
 		}
-		if (Main.expertMode)
-		{
-			return (int)(origValue * 1.6f);
-		}
-		return origValue;
+		return Main.expertMode ? (int)(origValue * 1.6f) : origValue;
 	}
 
 	public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)

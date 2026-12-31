@@ -127,29 +127,29 @@ public static class KelpCurtainSpawnTable
 		// 		? 0.75f : 0f,
 		// });
 
-		rules.Add(new SubworldSpawnRule
-		{
-			Type = ModContent.NPCType<GiantDandelion>(),
-			SpawnChance = spawnInfo => InKelpCurtain(spawnInfo) &&
-				SpawnConditions.IsDry(spawnInfo) && SpawnConditions.OnGround(spawnInfo)
-				? 0.25f : 0f,
-		});
+		// rules.Add(new SubworldSpawnRule
+		// {
+		// 	Type = ModContent.NPCType<GiantDandelion>(),
+		// 	SpawnChance = spawnInfo => InKelpCurtain(spawnInfo) &&
+		// 		SpawnConditions.IsDry(spawnInfo) && SpawnConditions.OnGround(spawnInfo)
+		// 		? 0.25f : 0f,
+		// });
 
-		rules.Add(new SubworldSpawnRule
-		{
-			Type = ModContent.NPCType<GuppyConch>(),
-			SpawnChance = spawnInfo => InKelpCurtain(spawnInfo) &&
-				SpawnConditions.IsDry(spawnInfo) && SpawnConditions.OnGround(spawnInfo)
-				? 0.75f : 0f,
-		});
+		// rules.Add(new SubworldSpawnRule
+		// {
+		// 	Type = ModContent.NPCType<GuppyConch>(),
+		// 	SpawnChance = spawnInfo => InKelpCurtain(spawnInfo) &&
+		// 		SpawnConditions.IsDry(spawnInfo) && SpawnConditions.OnGround(spawnInfo)
+		// 		? 0.75f : 0f,
+		// });
 
-		rules.Add(new SubworldSpawnRule
-		{
-			Type = ModContent.NPCType<MossyThornTurtle>(),
-			SpawnChance = spawnInfo => InKelpCurtain(spawnInfo) &&
-				SpawnConditions.IsDry(spawnInfo) && SpawnConditions.OnGround(spawnInfo)
-				? 1.5f : 0f,
-		});
+		// rules.Add(new SubworldSpawnRule
+		// {
+		// 	Type = ModContent.NPCType<MossyThornTurtle>(),
+		// 	SpawnChance = spawnInfo => InKelpCurtain(spawnInfo) &&
+		// 		SpawnConditions.IsDry(spawnInfo) && SpawnConditions.OnGround(spawnInfo)
+		// 		? 1.5f : 0f,
+		// });
 
 		// rules.Add(new SubworldSpawnRule
 		// {
@@ -248,12 +248,12 @@ public static class KelpCurtainSpawnTable
 		// 		? 1f : 0f,
 		// });
 
-		rules.Add(new SubworldSpawnRule
-		{
-			Type = ModContent.NPCType<VerdantRods>(),
-			SpawnChance = spawnInfo => InKelpCurtain(spawnInfo) &&
-				SpawnConditions.IsDry(spawnInfo)
-				? 1f : 0f,
-		});
+		// rules.Add(new SubworldSpawnRule
+		// {
+		// 	Type = ModContent.NPCType<VerdantRods>(),
+		// 	SpawnChance = spawnInfo => InKelpCurtain(spawnInfo) &&
+		// 		SpawnConditions.IsDry(spawnInfo)
+		// 		? 1f : 0f,
+		// });
 	}
 }

@@ -31,6 +31,8 @@ public class FoodInfo
 
 public class DrinkInfo
 {
+	public bool IsShortDuration => BuffTime.TotalFrames <= FoodUtils.GetFrames(0, 1, 0, 0);
+
 	public bool Thirsty
 	{
 		get;

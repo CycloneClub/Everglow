@@ -15,7 +15,7 @@ public class B_52 : DrinkBase
 			{
 				Thirsty = false,
 				BuffType = ModContent.BuffType<B_52Buff>(),
-				BuffTime = new FoodDuration(0, 10, 0),
+				BuffTime = new FoodDuration(1, 0, 0),
 				Name = "B_52Buff",
 			};
 		}
@@ -35,12 +35,5 @@ public class B_52 : DrinkBase
 		};
 
 		ItemID.Sets.IsFood[Type] = true;
-	}
-
-	public override void SetDefaults()
-	{
-		Item.DefaultToFood(22, 22, BuffID.WellFed3, 57600, useGulpSound: true);
-		Item.value = Item.buyPrice(0, 3);
-		Item.rare = ItemRarityID.Blue;
 	}
 }
