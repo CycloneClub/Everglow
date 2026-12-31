@@ -104,8 +104,8 @@ public class BloomPipeline : PostPipeline
 		gd.BlendState = BlendState.AlphaBlend;
 		sb.Draw(rt2D, Vector2.Zero, Color.White);
 
-		gd.BlendState = BlendState.Additive;
-		sb.Draw(blurScreens[0], cur.Bounds, Color.White);
+		// 模糊图的 Alpha 恒为 1。用预乘混合叠加 RGB，保留反射捕获时的前景透明度。
+		sb.Draw(blurScreens[0], cur.Bounds, new Color(255, 255, 255, 0));
 		sb.End();
 	}
 }
