@@ -8,6 +8,9 @@ on:
 permissions:
   contents: read
 
+env:
+  DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+
 concurrency:
   group: draft-${{ github.ref }}
   cancel-in-progress: false

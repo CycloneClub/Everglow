@@ -90,7 +90,8 @@ Write-TestMod $mod '0.9.1' '2026.10.3.1'
 $env:GITHUB_REPOSITORY = 'example/Everglow'
 $env:STEAM_APP_ID = '1281930'
 $env:STEAM_WORKSHOP_ID = '2906178094'
-$env:GITHUB_REF = 'refs/heads/1.4.4'
+$env:DEFAULT_BRANCH = '1.4.5'
+$env:GITHUB_REF = "refs/heads/$env:DEFAULT_BRANCH"
 $env:GITHUB_EVENT_NAME = 'workflow_dispatch'
 $scenario = 'ok'
 # Never use a real GitHub account. Exercise both lightweight and annotated tags.
@@ -100,17 +101,23 @@ $fullNotes = @('v0.9.1','## 中文 "test" \path','','v0.9.0',' - First preview')
 [IO.File]::WriteAllText($changelog, $fullNotes)
 [IO.File]::WriteAllText("$root/description_workshop.txt", $english)
 Copy-Item -LiteralPath "$PSScriptRoot/../../../Sources/Everglow/icon_workshop.png" -Destination $root
-$fixture = @{ Root = $root; Commit = $commit; Tag = $tag }
+$fixture = @{ Root = $root; Commit = $commit; Tag = $tag; DefaultBranch = $env:DEFAULT_BRANCH }
 function gh {
 	$global:LASTEXITCODE = 0
 	$command = $args -join ' '
 	switch -Wildcard ($command) {
+		'api repos/example/Everglow --jq .default_branch' { return $fixture.DefaultBranch }
 		'api */git/ref/tags/*' {
 			if ($scenario -eq 'annotated') { return '{"object":{"type":"tag","sha":"test"}}' }
 			return (@{object = @{ type = 'commit'; sha = $fixture.Commit }} | ConvertTo-Json)
 		}
 		'api */git/tags/*' { return (@{object = @{ type = 'commit'; sha = $fixture.Commit }} | ConvertTo-Json) }
-		'api */compare/*' { if ($scenario -eq 'diverged') { return 'diverged' }; return 'ahead' }
+		'api */compare/*' {
+			$expected = "repos/example/Everglow/compare/$($fixture.Commit)...$([Uri]::EscapeDataString($fixture.DefaultBranch))"
+			if ($args[1] -cne $expected) { throw "Wrong branch comparison endpoint. Expected $expected." }
+			if ($scenario -in 'diverged','behind','identical') { return $scenario }
+			return 'ahead'
+		}
 		'api */releases?*' { if ($scenario -eq 'duplicate') { return $fixture.Tag }; return }
 		'release view *' {
 			if ($args.Count -ne 5 -or $args[3] -cne '--json' -or $args[4] -isnot [string] -or
@@ -146,8 +153,21 @@ function gh {
 $scenario = 'annotated'
 if ((Get-VerifiedReleaseCommit $tag $commit -NewRelease) -cne $commit) { throw 'Wrong annotated tag commit.' }
 Assert-Blocked 'tag moved' { Get-VerifiedReleaseCommit $tag ('b' * 40) }
-$scenario = 'diverged'
-Assert-Blocked 'ancestor' { Get-VerifiedReleaseCommit $tag $commit }
+foreach ($scenario in 'diverged','behind') {
+	Assert-Blocked "ancestor of 1.4.5.*$scenario" { Get-VerifiedReleaseCommit $tag $commit }
+}
+$scenario = 'identical'
+$fixture.DefaultBranch = 'release/1.4.6'
+Assert-Blocked 'Default branch changed' { Get-VerifiedReleaseCommit $tag $commit -NewRelease }
+Assert-Blocked 'Default branch changed' { Get-PublishedReleaseCommit $tag $commit }
+$env:DEFAULT_BRANCH = $fixture.DefaultBranch
+Assert-Blocked 'dispatch on the default branch' { Assert-WorkshopDispatch }
+$env:GITHUB_REF = "refs/heads/$env:DEFAULT_BRANCH"
+Assert-WorkshopDispatch
+if ((Get-VerifiedReleaseCommit $tag $commit -NewRelease) -cne $commit) { throw 'Rejected the default branch tip.' }
+$fixture.DefaultBranch = ''
+Assert-Blocked 'did not return the default branch' { Get-VerifiedReleaseCommit $tag $commit }
+$fixture.DefaultBranch = $env:DEFAULT_BRANCH
 $scenario = 'duplicate'
 Assert-Blocked 'already exists' { Get-VerifiedReleaseCommit $tag $commit -NewRelease }
 $scenario = 'prerelease'
@@ -189,12 +209,15 @@ Assert-Blocked 'production item' { Assert-WorkshopTarget 1281930 123 Everglow st
 Assert-Blocked 'STEAM_APP_ID.*1281930' { Assert-WorkshopTarget 480 2906178094 Everglow steam-production }
 Assert-Blocked 'STEAM_WORKSHOP_ID' { Assert-WorkshopTarget 1281930 '' Everglow steam-production }
 Assert-Blocked 'STEAM_TEST_MOD' { Assert-WorkshopTarget 1281930 123 '' steam-testing }
-$env:GITHUB_REF = 'refs/pull/42/merge'
-Assert-Blocked 'dispatch' { Assert-WorkshopDispatch }
-$env:GITHUB_REF = 'refs/heads/1.4.4'
+foreach ($env:GITHUB_REF in 'refs/pull/42/merge',"refs/tags/$env:DEFAULT_BRANCH",'refs/heads/1.4.5') {
+	Assert-Blocked 'dispatch' { Assert-WorkshopDispatch }
+}
+$env:GITHUB_REF = "refs/heads/$env:DEFAULT_BRANCH"
 $env:GITHUB_EVENT_NAME = 'push'
 Assert-Blocked 'dispatch' { Assert-WorkshopDispatch }
 $env:GITHUB_EVENT_NAME = 'workflow_dispatch'
+$env:DEFAULT_BRANCH = $null
+Assert-Blocked 'did not provide the default branch' { Assert-WorkshopDispatch }
 Write-Host 'PASS: release provenance, environment policy and verified Action inputs'
 
 # Both workflows must use the same major line for metadata and publication.

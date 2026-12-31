@@ -106,8 +106,15 @@ function Get-VerifiedReleaseCommit([string]$Tag, [string]$ExpectedCommit, [switc
 	if ($object.type -ne 'commit' -or $object.sha -cnotmatch '\A[0-9a-f]{40}\z') { throw 'Invalid tag target.' }
 	$commit = $object.sha
 	if ($ExpectedCommit -and $commit -cne $ExpectedCommit) { throw "The release tag moved. $Tag now points to $commit." }
-	$status = Invoke-ReleaseGh api "$repo/compare/$commit...1.4.4" --jq .status
-	if ($status -notin 'ahead','identical') { throw 'The tagged commit is not an ancestor of 1.4.4.' }
+	# A queued or rerun workflow can outlive a default branch migration.
+	$branch = Invoke-ReleaseGh api $repo --jq .default_branch
+	if (!$branch) { throw 'GitHub did not return the default branch.' }
+	if ($branch -cne $env:DEFAULT_BRANCH) {
+		throw "Default branch changed from '$env:DEFAULT_BRANCH' to '$branch'. Start a new workflow run."
+	}
+	$encoded = [Uri]::EscapeDataString($branch)
+	$status = Invoke-ReleaseGh api "$repo/compare/$commit...$encoded" --jq .status
+	if ($status -notin 'ahead','identical') { throw "The tagged commit $commit is not an ancestor of $branch (compare status '$status')." }
 	if ($NewRelease) {
 		$tags = @(Invoke-ReleaseGh api "$repo/releases?per_page=100" --paginate --jq '.[].tag_name')
 		if ($tags -ccontains $Tag) { throw 'This release or draft already exists.' }
@@ -125,8 +132,9 @@ function Get-PublishedReleaseCommit([string]$Tag, [string]$ExpectedCommit) {
 }
 
 function Assert-WorkshopDispatch {
-	if ($env:GITHUB_REF -cne 'refs/heads/1.4.4' -or $env:GITHUB_EVENT_NAME -cne 'workflow_dispatch') {
-		throw 'Uploads require a dispatch on 1.4.4.'
+	if (!$env:DEFAULT_BRANCH) { throw 'GitHub did not provide the default branch.' }
+	if ($env:GITHUB_REF -cne "refs/heads/$env:DEFAULT_BRANCH" -or $env:GITHUB_EVENT_NAME -cne 'workflow_dispatch') {
+		throw "Uploads require a dispatch on the default branch '$env:DEFAULT_BRANCH'."
 	}
 }
 
