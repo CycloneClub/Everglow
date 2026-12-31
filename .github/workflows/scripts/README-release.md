@@ -10,35 +10,13 @@
 4. 工作流从标签对应提交的 `Sources/Everglow/changelog.txt` 中精确匹配版本。整行标题（如 `v0.9.1 - Yggdrasil Town (Preview)`）用作草稿标题，正文取到下一个版本标题之前，支持中英文 Markdown。缺少对应日志或正文为空时使用双语模板，同一版本重复出现时停止创建草稿。
 5. 核对或编辑草稿，点击 **Publish release** 才会公开。编辑 GitHub 草稿不会改变 Steam 的更新日志。手动标记为预发布的 Release 不会上传 Steam。
 
-## Steam 工坊内容
+## 工坊发布 Action
 
-工作流从已核验的标签提交读取 `Sources/Everglow/` 下的三个文件。发布前请在该提交中确认内容。
+两个工作流固定引用 [CycloneClub/tmodloader-workshop-publish](https://github.com/CycloneClub/tmodloader-workshop-publish) 的同一完整提交 SHA。升级时同步核对两个 `setup` 和两次发布调用。草稿和来源验证通过 `setup` 提供的 PowerShell 模块读取包内元数据。Everglow 负责 Release 来源证明、哈希、目标条目、环境和分支策略。
 
-| 工坊字段 | 来源 | 处理方式 |
-| --- | --- | --- |
-| 更新日志 | `changelog.txt` | 读取全文，保留历史版本和原有格式 |
-| 默认英文描述 | `description_workshop.txt` | 直接采用原文，不自动添加版本摘要 |
-| 工坊封面 | `icon_workshop.png` | 通过 `previewfile` 单独上传，不改变游戏内图标 |
+Steam 工作流从标签提交的 `Sources/Everglow/` 读取完整 `changelog.txt`、英文 `description_workshop.txt` 和 `icon_workshop.png`，与通过验证的模组一起交给 Action。中文描述保持原样。工坊目录结构、版本限制、离线打包和回执诊断见 [Action 手册](https://github.com/CycloneClub/tmodloader-workshop-publish#content-and-version-checks)。
 
-日志和英文描述各自须少于 8000 个 UTF-8 字节，PNG 封面须小于 1 MiB。缺少文件或超限会停止发布，日志不会自动截断。中文描述 `description_workshop_zh-Hans.txt` 暂不上传。
-
-## 离线打包
-
-在仓库根目录使用 PowerShell 7.4 以上版本。提供现有 Workshop 条目根目录和一个全新的输出路径。下面的命令只操作本地文件。
-
-```powershell
-./.github/workflows/scripts/Test-CiChecks.ps1
-./.github/workflows/scripts/New-WorkshopPackage.ps1 `
-    -ModFile ./Everglow.tmod `
-    -WorkshopDirectory ./CurrentWorkshop `
-    -OutputDirectory ./Publish `
-    -DryRun
-```
-
-- 本地演练默认读取工作区 `Sources/Everglow/` 中的三个工坊文件，也可用 `-SourceDirectory` 指定包含这些文件的目录。禁止将演练目录手动上传。
-- 输入需含 `workshop.json` 和至少一个 `年.月/内部名.tmod`。脚本校验条目 ID、格式、包内名称、版本、文件长度、内部校验值和 Info 依赖列表。遇到链接、额外文件、旧式根目录包或未知布局时中止，先人工核实，避免删掉兼容内容。
-- 输出的 `Workshop/` 保留原始清单和其他版本，只更新包头指定的 tML Major.Minor。新版本必须高于较早和同一 tML 上的版本，且不得高于更新 tML 的版本。同目录同 SHA256 视为已上传，同版本不同文件会拒绝。查看 `report.json` 的目标路径、旧新版本、哈希和所有保留文件。可在 `publish.vdf` 中核对更新日志、英文描述和封面路径。
-- 版本比较参考 [CalculateVersionsData](https://github.com/tModLoader/tModLoader/blob/34c42cdbe34c8f7c4eff72d318710768acd31928/patches/tModLoader/Terraria/Social/Steam/WorkshopSocialModule.TML.cs#L222-L255)。[官方示例](https://github.com/tModLoader/tModLoader/blob/34c42cdbe34c8f7c4eff72d318710768acd31928/.github/workflows/build.yml#L647-L665) 提醒 SteamCMD 会跳过原生发布检查。VDF 不设置标题、标签、可见性、依赖、其他语言或 tML 键值元数据。发布前根据下载的 `.tmod` 检查版本。若旧条目已有版本摘要且显示同一 tML 分支已发布相同或更高版本，也会阻止重复上传或降级。新描述不再提供版本摘要，因此需在游戏内确认 Mod Browser 能识别更新。
+所有参数均通过 `with` 显式传入。准备步骤使用已验证的版本、目标模组哈希和文件目录，不接收 Steam Secret。只有需要更新且关闭演练时才再次检查发布来源并向上传步骤传递凭据。仅存档准备步骤返回的 `report.json`。
 
 ## GitHub 与 Steam 配置
 
@@ -55,7 +33,7 @@
 | Secret `STEAM_USERNAME` | 测试发布账号 | 正式发布账号 |
 | Secret `STEAM_CONFIG_VDF` | 该账号 SteamCMD config.vdf 的 Base64 | 正式账号对应的 Base64 |
 
-按 [Valve 的 CI 登录说明](https://partner.steamgames.com/doc/sdk/uploading) 由账号持有人在隔离目录完成 Steam Guard 登录并确认无需密码可再次使用 SteamCMD。仅将对应配置以单行 Base64 写入目标环境的 Secret，不提交文件、密码或二次验证种子，不将明文或编码内容贴到日志。使用仅具有目标条目更新权限的账号，先确认协作者实际权限。会话失效时在本地重新登录并更换 Secret。发布工作流只在允许写入时把这两项传给 Upload 步骤，认证目录独立于下载和上传目录，结束时移除配置。不要保存客户端目录或原始日志。
+按 [Action 登录说明](https://github.com/CycloneClub/tmodloader-workshop-publish#usage) 准备独立 SteamCMD 会话，只将用户名和单行 Base64 配置写入对应环境的 Secret。会话过期后在本地重新登录并更新 Secret。
 
 ### 独立测试条目和生产验收
 
@@ -66,8 +44,6 @@
 
 ## Steam 提交结果与重试
 
-- 上传前匿名下载一次现有工坊目录，用于保留 `workshop.json` 和其他 tML 版本，并防止版本回退。相同文件会跳过上传。`report.json` 是打包报告。
-- 实际上传仅以 SteamCMD 的进程退出码和返回信息判定。退出码须为 0，并明确返回匹配的条目 ID 和发布成功信息，或确认提交成功。错误提示、其他条目 ID、缺少成功回执都会导致任务失败。
-- SteamCMD 报错会标明下载或上传阶段、App ID、条目 ID、退出码和可识别的原因。即便已有成功提示，标准输出或错误输出中的明确失败、任一回执中的错误条目 ID 都会阻止任务通过。原因不明时仅报告已知信息，不打印原始日志、登录参数或凭据。
+- 成功只表示 SteamCMD 确认提交。若提交失败，在上传步骤查看退出码和可识别的错误原因。
 - 上传后不再下载或查询工坊，不检查更新日志，不轮询审核状态。提交成功时，[Steam 审核](https://help.steampowered.com/en/wizard/HelpWithUGCSubmission/)可能尚未完成，玩家仍可能下载到旧版。
 - 如提交结果不明，先在 Steam 核实状态。审核期间不要重复提交。确需重试时，从 Actions 手动选择同一 tag、正确环境和 `1.4.4` 运行，默认仅演练。Steam 失败不影响 GitHub Release。

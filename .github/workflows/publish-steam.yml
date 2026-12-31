@@ -79,7 +79,7 @@ jobs:
           TEST_NAME: ${{ vars.STEAM_TEST_MOD }}
           TEST_HASH: ${{ vars.STEAM_TEST_SHA256 }}
         run: |
-          . ./.github/workflows/scripts/Workshop.ps1
+          . ./.github/workflows/scripts/Release.ps1
           $name = if ($env:TARGET -ceq 'steam-production') { 'Everglow' } else { $env:TEST_NAME }
           Assert-WorkshopTarget $env:APP_ID $env:ITEM_ID $name $env:TARGET
           if ($env:TARGET -ceq 'steam-testing' -and $env:TEST_HASH -notmatch '\A[0-9a-fA-F]{64}\z') { throw 'STEAM_TEST_SHA256 must contain 64 hexadecimal digits.' }
@@ -90,29 +90,41 @@ jobs:
           if ($env:TARGET -ceq 'steam-testing') { "STEAM_TEST_SHA256=$env:TEST_HASH" >> $env:GITHUB_ENV }
           "STEAM_ROOT=$env:RUNNER_TEMP/steam-release" >> $env:GITHUB_ENV
 
+      - name: Locate tModLoader metadata module
+        id: tools
+        uses: CycloneClub/tmodloader-workshop-publish/setup@4f78655167f158f2eab8e060022bc4ec2ea21999
+
       - name: Verify release provenance and download tagged files
+        id: verified
         env:
+          TMOD_MODULE: ${{ steps.tools.outputs.module }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ inputs.tag }}
           EXPECTED_COMMIT: ${{ inputs.expected_commit }}
         run: |
+          Import-Module $env:TMOD_MODULE
           ./.github/workflows/scripts/Get-WorkshopRelease.ps1 -Tag $env:TAG -Directory "$env:STEAM_ROOT/Release" `
             -Environment $env:STEAM_TARGET -ModName $env:STEAM_MOD_NAME -ExpectedCommit $env:EXPECTED_COMMIT
 
       - name: Prepare Workshop content
         id: prepare
-        env:
-          DRY_RUN: ${{ inputs.dry_run }}
-        run: |
-          ./.github/workflows/scripts/Publish-WorkshopItem.ps1 -Stage Prepare -Root $env:STEAM_ROOT `
-            -Environment $env:STEAM_TARGET -ModName $env:STEAM_MOD_NAME -DryRun:($env:DRY_RUN -ne 'false')
+        uses: CycloneClub/tmodloader-workshop-publish@4f78655167f158f2eab8e060022bc4ec2ea21999
+        with:
+          stage: prepare
+          dry-run: ${{ inputs.dry_run }}
+          app-id: ${{ env.STEAM_APP_ID }}
+          workshop-id: ${{ env.STEAM_WORKSHOP_ID }}
+          mod-name: ${{ env.STEAM_MOD_NAME }}
+          version: ${{ steps.verified.outputs.version }}
+          sha256: ${{ steps.verified.outputs.sha256 }}
+          source-directory: ${{ env.STEAM_ROOT }}/Release
 
       - name: Save non-secret package report
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: steam-report-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/steam-release/Publish/report.json
+          path: ${{ steps.prepare.outputs.report }}
           if-no-files-found: error
 
       - name: Recheck release immediately before upload
@@ -122,14 +134,21 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           . ./.github/workflows/scripts/Release.ps1
+          Assert-WorkshopDispatch
+          Assert-WorkshopTarget $env:STEAM_APP_ID $env:STEAM_WORKSHOP_ID $env:STEAM_MOD_NAME $env:STEAM_TARGET
           $manifest = Get-Content "$env:STEAM_ROOT/Release/release-manifest.json" -Raw | ConvertFrom-Json
           Get-PublishedReleaseCommit $manifest.tag $manifest.commit
 
       - name: Upload once to the existing Workshop item
         if: steps.prepare.outputs.upload == 'true' && !inputs.dry_run
-        env:
-          STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
-          STEAM_CONFIG_VDF: ${{ secrets.STEAM_CONFIG_VDF }}
-        run: |
-          ./.github/workflows/scripts/Publish-WorkshopItem.ps1 -Stage Upload -Root $env:STEAM_ROOT `
-            -Environment $env:STEAM_TARGET -ModName $env:STEAM_MOD_NAME
+        uses: CycloneClub/tmodloader-workshop-publish@4f78655167f158f2eab8e060022bc4ec2ea21999
+        with:
+          stage: upload
+          dry-run: ${{ inputs.dry_run }}
+          app-id: ${{ env.STEAM_APP_ID }}
+          workshop-id: ${{ env.STEAM_WORKSHOP_ID }}
+          mod-name: ${{ env.STEAM_MOD_NAME }}
+          version: ${{ steps.verified.outputs.version }}
+          sha256: ${{ steps.verified.outputs.sha256 }}
+          steam-username: ${{ secrets.STEAM_USERNAME }}
+          steam-config-vdf: ${{ secrets.STEAM_CONFIG_VDF }}

@@ -8,8 +8,9 @@ param(
 	[string]$ExpectedCommit
 )
 $ErrorActionPreference = 'Stop'
-. "$PSScriptRoot/Workshop.ps1"
+. "$PSScriptRoot/Release.ps1"
 
+Assert-WorkshopDispatch
 Assert-WorkshopTarget $env:STEAM_APP_ID $env:STEAM_WORKSHOP_ID $ModName $Environment
 $commit = Get-PublishedReleaseCommit $Tag $ExpectedCommit
 $repo = $env:GITHUB_REPOSITORY
@@ -23,7 +24,7 @@ $options = @('--repo', $repo, '--signer-workflow', "$repo/.github/workflows/publ
 foreach ($file in 'release-manifest.json','Everglow.tmod') {
 	Invoke-ReleaseGh attestation verify "$Directory/$file" @options
 }
-# Fetch data only. All executable code comes from the protected 1.4.4 branch.
+# Fetch release data only. Never execute code from the tag.
 foreach ($file in 'build.txt','changelog.txt','description_workshop.txt','icon_workshop.png') {
 	$content = Invoke-ReleaseGh api "repos/$repo/contents/Sources/Everglow/${file}?ref=$commit" --jq .content
 	if (!$content) { throw "Missing release file: $file" }
@@ -43,3 +44,6 @@ if ($Environment -ceq 'steam-testing') {
 	if ($test.Name -cne $ModName) { throw "Test mod internal name differs from STEAM_TEST_MOD ($ModName)." }
 	if ($test.Version.ToString() -cne $manifest.version) { throw "Test mod version $($test.Version) differs from release version $($manifest.version)." }
 }
+$approvedHash = if ($Environment -ceq 'steam-testing') { $env:STEAM_TEST_SHA256 } else { $manifest.sha256 }
+"sha256=$approvedHash" >> $env:GITHUB_OUTPUT
+"version=$($manifest.version)" >> $env:GITHUB_OUTPUT
