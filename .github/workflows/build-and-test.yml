@@ -4,6 +4,7 @@
 name: .NET Build and Test
 
 on:
+  workflow_call:
   workflow_dispatch:
   push:
     branches: [ "1.4.4"]
@@ -23,6 +24,7 @@ jobs:
       uses: actions/checkout@v6
       
     - name: Fetch full git history
+      if: github.ref_type != 'tag'
       run: |
         # Unshallow current branch to get full commit history
         git fetch --unshallow || true
@@ -30,6 +32,7 @@ jobs:
         git fetch origin 1.4.4
 
     - name: Compare with 1.4.4
+      if: github.ref_type != 'tag'
       run: |
         $count = git rev-list --count HEAD..origin/1.4.4
         Write-Host "Commits behind 1.4.4: $count"
