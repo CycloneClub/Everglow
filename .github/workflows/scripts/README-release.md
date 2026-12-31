@@ -12,7 +12,9 @@
 
 ## 工坊发布 Action
 
-两个工作流固定引用 [CycloneClub/tmodloader-workshop-publish](https://github.com/CycloneClub/tmodloader-workshop-publish) 的同一完整提交 SHA。升级时同步核对两个 `setup` 和两次发布调用。草稿和来源验证通过 `setup` 提供的 PowerShell 模块读取包内元数据。Everglow 负责 Release 来源证明、哈希、目标条目、环境和分支策略。
+两个工作流的 `setup`、准备和上传步骤统一使用 [CycloneClub/tmodloader-workshop-publish@v1](https://github.com/CycloneClub/tmodloader-workshop-publish/tree/v1)。该主版本标签会跟随通过离线测试的稳定 1.x 版本，跨主版本升级需要人工审核并同步修改四处引用。草稿和来源验证通过 `setup` 提供的 PowerShell 模块读取包内元数据。Everglow 负责 Release 来源证明、哈希、目标条目、环境和分支策略。
+
+`@v1` 是可移动引用。Action 仓库的标签写入者能改变接触 Steam 凭据的代码。请限制标签写权限并审查发布变更，详见 [Action 版本与权限说明](https://github.com/CycloneClub/tmodloader-workshop-publish#versioning-and-release-permissions)。如需锁定代码，可将四处引用同步改为已审查的完整提交 SHA。Everglow 的版本标签和包来源证明仍由本仓库校验。
 
 Steam 工作流从标签提交的 `Sources/Everglow/` 读取完整 `changelog.txt`、英文 `description_workshop.txt` 和 `icon_workshop.png`，与通过验证的模组一起交给 Action。中文描述保持原样。工坊目录结构、版本限制、离线打包和回执诊断见 [Action 手册](https://github.com/CycloneClub/tmodloader-workshop-publish#content-and-version-checks)。
 
@@ -33,7 +35,7 @@ Steam 工作流从标签提交的 `Sources/Everglow/` 读取完整 `changelog.tx
 | Secret `STEAM_USERNAME` | 测试发布账号 | 正式发布账号 |
 | Secret `STEAM_CONFIG_VDF` | 该账号 SteamCMD config.vdf 的 Base64 | 正式账号对应的 Base64 |
 
-按 [Action 登录说明](https://github.com/CycloneClub/tmodloader-workshop-publish#usage) 准备独立 SteamCMD 会话，只将用户名和单行 Base64 配置写入对应环境的 Secret。会话过期后在本地重新登录并更新 Secret。
+按 [Action 登录说明](https://github.com/CycloneClub/tmodloader-workshop-publish#inputs) 准备独立 SteamCMD 会话，只将用户名和单行 Base64 配置写入对应环境的 Secret。会话过期后在本地重新登录并更新 Secret。
 
 ### 独立测试条目和生产验收
 

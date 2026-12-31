@@ -92,7 +92,7 @@ jobs:
 
       - name: Locate tModLoader metadata module
         id: tools
-        uses: CycloneClub/tmodloader-workshop-publish/setup@b706c6a2e010e51928bdaf133710583ba06dfc1a
+        uses: CycloneClub/tmodloader-workshop-publish/setup@v1
 
       - name: Verify release provenance and download tagged files
         id: verified
@@ -109,7 +109,7 @@ jobs:
 
       - name: Prepare Workshop content
         id: prepare
-        uses: CycloneClub/tmodloader-workshop-publish@b706c6a2e010e51928bdaf133710583ba06dfc1a
+        uses: CycloneClub/tmodloader-workshop-publish@v1
         with:
           stage: prepare
           dry-run: ${{ inputs.dry_run }}
@@ -144,7 +144,7 @@ jobs:
 
       - name: Upload once to the existing Workshop item
         if: steps.prepare.outputs.upload == 'true' && !inputs.dry_run
-        uses: CycloneClub/tmodloader-workshop-publish@b706c6a2e010e51928bdaf133710583ba06dfc1a
+        uses: CycloneClub/tmodloader-workshop-publish@v1
         with:
           stage: upload
           dry-run: ${{ inputs.dry_run }}

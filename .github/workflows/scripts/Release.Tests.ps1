@@ -196,3 +196,15 @@ $env:GITHUB_EVENT_NAME = 'push'
 Assert-Blocked 'dispatch' { Assert-WorkshopDispatch }
 $env:GITHUB_EVENT_NAME = 'workflow_dispatch'
 Write-Host 'PASS: release provenance, environment policy and verified Action inputs'
+
+# Both workflows must use the same major line for metadata and publication.
+$consumer = 'CycloneClub/tmodloader-workshop-publish'
+foreach ($workflow in 'publish-tmod.yml','publish-steam.yml') {
+	$uses = @(foreach ($line in Get-Content -LiteralPath "$PSScriptRoot/../$workflow") {
+		if ($line -cmatch '^\s*uses:\s+(CycloneClub/tmodloader-workshop-publish\S+)') { $Matches[1] }
+	})
+	$expected = @("$consumer/setup@v1")
+	if ($workflow -eq 'publish-steam.yml') { $expected += "$consumer@v1", "$consumer@v1" }
+	if (($uses -join ',') -cne ($expected -join ',')) { throw "Unexpected Workshop Action references in $workflow." }
+}
+Write-Host 'PASS: draft, prepare and upload use Workshop Action v1'
