@@ -332,7 +332,9 @@ public class ArenaPlayer : ModPlayer
 	{
 		var saved = ChallengeReturn;
 		ChallengeReturn = null;
-		if (saved is not { } challenge || room.RoomPosition != challenge.Anchor)
+		// 从子世界菜单直接返回时不会经过 RoomManager，需用进入房间时保存的锚点。
+		Point anchor = room.RoomPosition == Point.zeroPoint ? RoomWorld.AnchorWorldCoordinate : room.RoomPosition;
+		if (saved is not { } challenge || anchor != challenge.Anchor)
 		{
 			return null;
 		}
