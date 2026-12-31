@@ -1,18 +1,11 @@
 v0.9.1 - Yggdrasil Town (Preview)
- - Restricted building and mining in Yggdrasil Town and added signs explaining the restrictions.
- - Blood Tusk now retreats when no living target remains.
- - Fixed the Tusk Relic pedestal and removed stray tree fragments from Blood Tusk ruins.
-
-Pending changes for v0.9.1
- - Prevent world generation from stalling while placing the Firefly Cocoon on small worlds. Clear vegetation from Blood Tusk ruins without damaging nearby trees.
- - Fix backgrounds turning black when weapon effects appear near reflective windows.
- - Return players to their starting location after NPC challenges, with a safe fallback if the spot is blocked.
- - Show each character a one-time hint pointing to the quest button.
- - Disable natural NPC spawns in the Kelp Curtain.
- - Increase base damage from 24 to 32 for the Tooth Knife and from 15 to 23 for the Spine Gun.
- - Fix a loading error that can occur when Everglow checks other mods for cooldowns.
- - Add support for Boss Checklist, AlchemistNPC Lite and Fargo's Mutant Mod. Improve compatibility with Quality of Terraria.
- - Fix food and drink buffs and make boss treasure bag rewards visible to other mods.
+ - Fixed world generation getting stuck while placing the Firefly Cocoon.
+ - Fixed stray trees and vegetation in Blood Tusk ruins.
+ - Fixed Blood Tusk failing to despawn and the Tusk Relic pedestal displaying incorrectly.
+ - Fixed backgrounds turning black near reflective windows.
+ - Fixed players getting stuck in blocks after NPC challenges.
+ - Fixed a mod loading error during cooldown registration.
+ - Fixed food and drink buffs and boss treasure bag compatibility.
 
 v0.9.0 - Yggdrasil Town (Preview)
  - Released the first public preview of Everglow.
