@@ -26,7 +26,7 @@ public class SpineGun : ModItem
 
 		// Weapon Properties
 		Item.DamageType = DamageClass.Ranged;
-		Item.damage = 15;
+		Item.damage = 23;
 		Item.knockBack = 6f;
 		Item.noMelee = true;
 
