@@ -16,7 +16,7 @@
 
 Steam 工作流从标签提交的 `Sources/Everglow/` 读取完整 `changelog.txt`、英文 `description_workshop.txt` 和 `icon_workshop.png`，与通过验证的模组一起交给 Action。中文描述保持原样。工坊目录结构、版本限制、离线打包和回执诊断见 [Action 手册](https://github.com/CycloneClub/tmodloader-workshop-publish#content-and-version-checks)。
 
-所有参数均通过 `with` 显式传入。准备步骤使用已验证的版本、目标模组哈希和文件目录，不接收 Steam Secret。只有需要更新且关闭演练时才再次检查发布来源并向上传步骤传递凭据。仅存档准备步骤返回的 `report.json`。
+通用 Action 支持单次调用和可选工坊文件。Everglow 分两步调用，通过 `with` 显式传入模组、描述、更新日志和图标的独立路径，以及已批准的内部名、版本和 SHA256。准备步骤不接收 Steam Secret。只有需要更新且关闭演练时才再次检查发布来源并向上传步骤传递凭据。仅存档准备步骤返回的 `report.json`。
 
 ## GitHub 与 Steam 配置
 

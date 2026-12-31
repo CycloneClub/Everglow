@@ -92,7 +92,7 @@ jobs:
 
       - name: Locate tModLoader metadata module
         id: tools
-        uses: CycloneClub/tmodloader-workshop-publish/setup@4f78655167f158f2eab8e060022bc4ec2ea21999
+        uses: CycloneClub/tmodloader-workshop-publish/setup@b706c6a2e010e51928bdaf133710583ba06dfc1a
 
       - name: Verify release provenance and download tagged files
         id: verified
@@ -109,7 +109,7 @@ jobs:
 
       - name: Prepare Workshop content
         id: prepare
-        uses: CycloneClub/tmodloader-workshop-publish@4f78655167f158f2eab8e060022bc4ec2ea21999
+        uses: CycloneClub/tmodloader-workshop-publish@b706c6a2e010e51928bdaf133710583ba06dfc1a
         with:
           stage: prepare
           dry-run: ${{ inputs.dry_run }}
@@ -118,7 +118,10 @@ jobs:
           mod-name: ${{ env.STEAM_MOD_NAME }}
           version: ${{ steps.verified.outputs.version }}
           sha256: ${{ steps.verified.outputs.sha256 }}
-          source-directory: ${{ env.STEAM_ROOT }}/Release
+          mod-file: ${{ env.STEAM_ROOT }}/Release/${{ env.STEAM_MOD_NAME }}.tmod
+          description-file: ${{ env.STEAM_ROOT }}/Release/description_workshop.txt
+          changelog-file: ${{ env.STEAM_ROOT }}/Release/changelog.txt
+          icon-file: ${{ env.STEAM_ROOT }}/Release/icon_workshop.png
 
       - name: Save non-secret package report
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -141,7 +144,7 @@ jobs:
 
       - name: Upload once to the existing Workshop item
         if: steps.prepare.outputs.upload == 'true' && !inputs.dry_run
-        uses: CycloneClub/tmodloader-workshop-publish@4f78655167f158f2eab8e060022bc4ec2ea21999
+        uses: CycloneClub/tmodloader-workshop-publish@b706c6a2e010e51928bdaf133710583ba06dfc1a
         with:
           stage: upload
           dry-run: ${{ inputs.dry_run }}

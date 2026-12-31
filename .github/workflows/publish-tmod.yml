@@ -62,7 +62,7 @@ jobs:
 
       - name: Locate tModLoader metadata module
         id: tools
-        uses: CycloneClub/tmodloader-workshop-publish/setup@4f78655167f158f2eab8e060022bc4ec2ea21999
+        uses: CycloneClub/tmodloader-workshop-publish/setup@b706c6a2e010e51928bdaf133710583ba06dfc1a
 
       - name: Verify packaged metadata and write manifest
         shell: pwsh
