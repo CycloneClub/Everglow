@@ -1,10 +1,11 @@
 #Requires -Version 7.4
 . "$PSScriptRoot/Workshop.ps1"
 
-function Get-SteamItem([string]$WorkshopId) {
+function Get-SteamItem([string]$WorkshopId, [switch]$AllowNotFound) {
 	$uri = 'https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/'
 	$result = Invoke-RestMethod -Uri $uri -Method Post -Body @{ itemcount = 1; 'publishedfileids[0]' = $WorkshopId } -TimeoutSec 30
 	$item = $result.response.publishedfiledetails[0]
+	if ($AllowNotFound -and $item.result -eq 9 -and [string]$item.publishedfileid -ceq $WorkshopId) { return $null }
 	if ($item.result -ne 1 -or [string]$item.publishedfileid -cne $WorkshopId -or
 		$item.consumer_app_id -ne 1281930 -or !$item.description -or !$item.title -or $null -eq $item.visibility) {
 		throw 'Steam did not return the expected existing Workshop item.'
@@ -26,22 +27,32 @@ function Get-SteamPreviewHash([uri]$Uri) {
 	[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([byte[]]$response.Content))
 }
 
-function Assert-SteamMetadata($Before, $After, $Package) {
+function Test-SteamMetadata($Before, $After, $Package) {
 	foreach ($key in 'Title','Visibility','Tags') {
 		if ($Before.$key -cne $After.$key) { throw "Workshop $key changed." }
 	}
 	if ((Get-WorkshopDescriptionHash $After.Description) -ne $Package.DescriptionSha256) {
+		if ($After.Description -ceq $Before.Description) { return $false }
 		throw 'Steam description mismatch.'
 	}
-	if ((Get-SteamPreviewHash $After.Preview) -ne $Package.PreviewSha256) { throw 'Steam preview hash mismatch.' }
-}
-
-function Test-SteamUploadRequired([bool]$DryRun, [bool]$AlreadyPublished) {
-	if ($DryRun -or $AlreadyPublished) { return $false }
-	if ($env:GITHUB_REF -cne 'refs/heads/1.4.4' -or $env:GITHUB_EVENT_NAME -cne 'workflow_dispatch') {
-		throw 'Uploads require a dispatch on 1.4.4.'
+	if ((Get-SteamPreviewHash $After.Preview) -ne $Package.PreviewSha256) {
+		if ($After.Preview -ceq $Before.Preview) { return $false }
+		throw 'Steam preview hash mismatch.'
 	}
 	return $true
+}
+
+function Get-SteamSession {
+	$username = $env:STEAM_USERNAME
+	$config = $env:STEAM_CONFIG_VDF
+	$env:STEAM_USERNAME = $env:STEAM_CONFIG_VDF = $null
+	if ($env:GITHUB_REF -cne 'refs/heads/1.4.4' -or $env:GITHUB_EVENT_NAME -cne 'workflow_dispatch') {
+		throw 'Steam credentials require a dispatch on 1.4.4.'
+	}
+	if ($username -notmatch '\A[a-zA-Z0-9_]{2,64}\z' -or $username -eq 'anonymous' -or !$config) {
+		throw 'Steam credentials missing or invalid.'
+	}
+	@{ Username = $username; Config = [Convert]::FromBase64String($config) }
 }
 
 function New-SteamClient([string]$Root, [string]$Name) {
@@ -65,6 +76,17 @@ function Invoke-SteamClient([string]$Client, [string]$Arguments) {
 	$log
 }
 
+function Invoke-AuthenticatedSteam([string]$Client, [string]$Command, [hashtable]$Session) {
+	if (!$Session) { throw 'Steam session required.' }
+	$null = [IO.Directory]::CreateDirectory("$Client/config")
+	$auth = "$Client/config/config.vdf"
+	try {
+		[IO.File]::WriteAllBytes($auth, $Session.Config)
+		Invoke-SteamClient $Client "+@ShutdownOnFailedCommand 1 +@NoPromptForPassword 1 +login $($Session.Username) $Command +quit"
+	}
+	finally { [IO.File]::Delete($auth) }
+}
+
 function Assert-SteamUploadResult([string]$Log, [string]$WorkshopId) {
 	# Some SteamCMD builds append "Unloading Steam API..." directly after the commit acknowledgement.
 	# Acknowledgement only allows the independent download and verification stage to start.
@@ -77,27 +99,38 @@ function Assert-SteamUploadResult([string]$Log, [string]$WorkshopId) {
 	throw 'Steam did not confirm publication. Recheck online state before retrying.'
 }
 
-function Get-SteamDownload([string]$Root, [string]$WorkshopId) {
+function Get-SteamDownload([string]$Root, [string]$WorkshopId, [hashtable]$Session) {
 	# A fresh installation prevents a cached Workshop manifest satisfying a readback.
 	$client = New-SteamClient $Root "client-$([guid]::NewGuid().ToString('N'))"
-	$null = Invoke-SteamClient $client "+@ShutdownOnFailedCommand 1 +@NoPromptForPassword 1 +login anonymous +workshop_download_item 1281930 $WorkshopId validate +quit"
+	$command = "+workshop_download_item 1281930 $WorkshopId validate"
+	if ($Session) { $null = Invoke-AuthenticatedSteam $client $command $Session }
+	else { $null = Invoke-SteamClient $client "+@ShutdownOnFailedCommand 1 +@NoPromptForPassword 1 +login anonymous $command +quit" }
 	$directory = "$client/steamapps/workshop/content/1281930/$WorkshopId"
 	if (!(Test-Path -LiteralPath "$directory/workshop.json" -PathType Leaf)) { throw 'Steam download incomplete.' }
 	$directory
 }
 
-function Confirm-SteamRelease([string]$Root, $Before, $Package, [int]$Attempts = 4, [int]$Delay = 30) {
+function Confirm-SteamRelease([string]$Root, $Before, $Package, [hashtable]$Session, [int]$Attempts = 4, [int]$Delay = 30) {
 	for ($i = 1; $i -le $Attempts; $i++) {
 		try {
-			$download = Get-SteamDownload $Root $Package.WorkshopId
-			Assert-WorkshopReadback $Package $download
-			Assert-SteamMetadata $Before (Get-SteamItem $Package.WorkshopId) $Package
-			return
+			if ($Session) {
+				$download = Get-SteamDownload $Root $Package.WorkshopId $Session
+				Assert-WorkshopReadback $Package $download
+				return $true
+			}
+
+			# The public API and anonymous downloads can still serve the previous approved release.
+			$item = Get-SteamItem $Package.WorkshopId -AllowNotFound
+			if ($item -and (Test-SteamMetadata $Before $item $Package)) {
+				$download = Get-SteamDownload $Root $Package.WorkshopId
+				if (Test-WorkshopReadback $Package $download -AllowOlder) { return $true }
+			}
+			if ($i -eq $Attempts) { return $false }
 		}
 		catch {
 			if ($i -eq $Attempts) { throw }
-			Write-Warning "Workshop readback $i failed. Retrying without another upload."
-			Start-Sleep -Seconds $Delay
 		}
+		Write-Warning "Workshop readback $i incomplete. Retrying without another upload."
+		Start-Sleep -Seconds $Delay
 	}
 }

@@ -104,6 +104,8 @@ jobs:
         id: prepare
         env:
           DRY_RUN: ${{ inputs.dry_run }}
+          STEAM_USERNAME: ${{ !inputs.dry_run && secrets.STEAM_USERNAME || '' }}
+          STEAM_CONFIG_VDF: ${{ !inputs.dry_run && secrets.STEAM_CONFIG_VDF || '' }}
         run: |
           ./.github/workflows/scripts/Publish-WorkshopItem.ps1 -Stage Prepare -Root $env:STEAM_ROOT `
             -Environment $env:STEAM_TARGET -ModName $env:STEAM_MOD_NAME -DryRun:($env:DRY_RUN -ne 'false')
@@ -127,10 +129,19 @@ jobs:
           ./.github/workflows/scripts/Publish-WorkshopItem.ps1 -Stage Upload -Root $env:STEAM_ROOT `
             -Environment $env:STEAM_TARGET -ModName $env:STEAM_MOD_NAME
 
-      - name: Verify fresh Steam downloads
-        if: steps.prepare.outputs.upload == 'true' || steps.prepare.outputs.existing == 'true'
+      - name: Verify fresh download as the Steam publisher
+        if: "!inputs.dry_run && (steps.prepare.outputs.upload == 'true' || steps.prepare.outputs.existing == 'true')"
+        env:
+          STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
+          STEAM_CONFIG_VDF: ${{ secrets.STEAM_CONFIG_VDF }}
         run: |
           ./.github/workflows/scripts/Publish-WorkshopItem.ps1 -Stage Verify -Root $env:STEAM_ROOT `
+            -Environment $env:STEAM_TARGET -ModName $env:STEAM_MOD_NAME
+
+      - name: Check public Workshop availability without credentials
+        if: steps.prepare.outputs.upload == 'true' || steps.prepare.outputs.existing == 'true'
+        run: |
+          ./.github/workflows/scripts/Publish-WorkshopItem.ps1 -Stage Public -Root $env:STEAM_ROOT `
             -Environment $env:STEAM_TARGET -ModName $env:STEAM_MOD_NAME
 
       - name: Save non-secret package report
