@@ -1,13 +1,18 @@
 using Everglow.Myth.TheTusk.Items.Accessories;
 using Everglow.Myth.TheTusk.Items.Weapons;
-using Everglow.Myth.TheTusk.NPCs.BloodTusk;
-using Terraria.Localization;
+using Terraria.GameContent.ItemDropRules;
 
 namespace Everglow.Myth.TheTusk.Items.BossDrops;
 
 public class TuskTreasureBag : ModItem
 {
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.TreasureBags;
+
+	public override void SetStaticDefaults()
+	{
+		ItemID.Sets.BossBag[Type] = true;
+		ItemID.Sets.PreHardmodeLikeBossBag[Type] = true;
+	}
 
 	public override void SetDefaults()
 	{
@@ -24,40 +29,20 @@ public class TuskTreasureBag : ModItem
 		return true;
 	}
 
-	public override void RightClick(Player player)
+	public override void ModifyItemLoot(ItemLoot itemLoot)
 	{
-		switch (Main.rand.Next(8))
-		{
-			case 0:
-				player.QuickSpawnItem(null, ModContent.ItemType<ToothKnife>(), 1);
-				break;
-			case 1:
-				player.QuickSpawnItem(null, ModContent.ItemType<TuskLace>(), 1);
-				break;
-			case 2:
-				player.QuickSpawnItem(null, ModContent.ItemType<ToothStaff>(), 1);
-				break;
-			case 3:
-				player.QuickSpawnItem(null, ModContent.ItemType<ToothMagicBall>(), 1);
-				break;
-			case 4:
-				player.QuickSpawnItem(null, ModContent.ItemType<BloodyBoneYoyo>(), 1);
-				break;
-			case 5:
-				player.QuickSpawnItem(null, ModContent.ItemType<SpineGun>(), 1);
-				break;
-			case 6:
-				player.QuickSpawnItem(null, ModContent.ItemType<ToothSpear>(), 1);
-				break;
-			case 7:
-				player.QuickSpawnItem(null, ModContent.ItemType<ToothBow>(), 1);
-				break;
-		}
-		if (player.RollLuck(5) == 0)
-		{
-			player.QuickSpawnItem(null, ModContent.ItemType<TuskMirror>(), 1);
-		}
-		player.QuickSpawnItem(null, ItemID.GoldCoin, 15);
+		itemLoot.Add(ItemDropRule.OneFromOptionsNotScalingWithLuck(
+			1,
+			ModContent.ItemType<ToothKnife>(),
+			ModContent.ItemType<TuskLace>(),
+			ModContent.ItemType<ToothStaff>(),
+			ModContent.ItemType<ToothMagicBall>(),
+			ModContent.ItemType<BloodyBoneYoyo>(),
+			ModContent.ItemType<SpineGun>(),
+			ModContent.ItemType<ToothSpear>(),
+			ModContent.ItemType<ToothBow>()));
+		itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<TuskMirror>(), 5));
+		itemLoot.Add(ItemDropRule.Common(ItemID.GoldCoin, 1, 15, 15));
 	}
 
 	private int myLightTimer = 0;
