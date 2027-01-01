@@ -105,6 +105,20 @@ jobs:
       shell: pwsh
       run: ./.github/workflows/scripts/Test-CiChecks.ps1
 
+    - name: Collect compiled shaders and build-time FNA3D libraries
+      shell: pwsh
+      run: |
+        ./.github/workflows/scripts/Export-ShaderInputs.ps1 `
+          -TmlDirectory ../tmod -OutputDirectory "$env:RUNNER_TEMP/shader-inputs"
+
+    - name: Upload shader test inputs
+      uses: actions/upload-artifact@v4
+      with:
+        name: shader-inputs
+        path: ${{ runner.temp }}/shader-inputs/
+        if-no-files-found: error
+        retention-days: 7
+
     - name: Download runtime mod dependencies
       shell: pwsh
       timeout-minutes: 10
@@ -155,6 +169,65 @@ jobs:
           ${{ runner.temp }}/steamcmd/logs/workshop_log.txt
           ${{ runner.temp }}/steamcmd/download*.log
           ${{ runner.temp }}/steamcmd/bootstrap*.log
+
+  shader-test:
+    name: Shader conversion (${{ matrix.os }} ${{ matrix.arch }})
+    needs: build-and-test
+    runs-on: ${{ matrix.runner }}
+    # Homebrew may need to compile the validators from source on Intel Macs.
+    timeout-minutes: ${{ matrix.runner == 'macos-15-intel' && 45 || 15 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: Linux
+            arch: x64
+            runner: ubuntu-24.04
+          - os: Linux
+            arch: arm64
+            runner: ubuntu-24.04-arm
+          - os: macOS
+            arch: x64
+            runner: macos-15-intel
+          - os: macOS
+            arch: arm64
+            runner: macos-15
+    env:
+      SHADER_TARGET: ${{ matrix.os }}-${{ matrix.arch }}
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        sparse-checkout: .github/workflows/scripts
+        persist-credentials: false
+    - uses: actions/download-artifact@v4
+      with:
+        name: shader-inputs
+        path: ${{ runner.temp }}/shader-inputs
+    - name: Install Linux shader validators
+      if: runner.os == 'Linux'
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends glslang-tools spirv-tools
+    - name: Install macOS shader validators
+      if: runner.os == 'macOS'
+      run: brew install glslang spirv-tools spirv-cross
+    - name: Test shader extraction, validation and crash handling
+      run: python3 .github/workflows/scripts/test_shader_check.py
+    - name: Convert and validate shaders with the target tML library
+      run: |
+        # FNA3D resolves SDL2 via @rpath. Set the search path before Python starts.
+        if [[ "$RUNNER_OS" == "macOS" ]]; then
+          export DYLD_LIBRARY_PATH="$RUNNER_TEMP/shader-inputs/OSX"
+        fi
+        python3 .github/workflows/scripts/shader_check.py \
+          "$RUNNER_TEMP/shader-inputs" "$SHADER_TARGET" "$RUNNER_TEMP/shaders-$SHADER_TARGET.csv"
+    - name: Upload shader conversion report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: shader-results-${{ env.SHADER_TARGET }}
+        path: ${{ runner.temp }}/shaders-${{ env.SHADER_TARGET }}.csv
+        if-no-files-found: error
 
   asset-test:
     name: Content names, textures and map templates
