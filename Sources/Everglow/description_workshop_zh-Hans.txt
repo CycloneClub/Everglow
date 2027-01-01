@@ -28,7 +28,7 @@
 音乐:
 東の明るさ, 脏渔歌, Setnour6, SquidSine, als2336
 音效:
-Setnour6, 万象元素
+Setnour6, 万象元素, SquidSine
 建筑:
 青枫
 文案:
