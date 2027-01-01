@@ -19,22 +19,37 @@ The helper accesses tML's internal equipment registry using reflection. If its s
 
 ## Shader conversion
 
-`Export-ShaderInputs.ps1` reads each effect from the built mod using tML's package reader. Example effects come from their separate Release output. The `shader-inputs` artifact includes the FX sources, compiled XNBs and the Linux FNA3D and SDL libraries from the same tML download.
+The Windows job runs `Export-ShaderInputs.ps1` once. It reads packaged effects with tML's reader and takes Example effects from their separate Release output. All four jobs use the same `shader-inputs` artifact, including the FX sources, compiled XNBs and matching tML FNA3D and SDL libraries. The two macOS jobs load different slices of the universal dylibs.
 
-Linux x64 and ARM64 runners each convert every vertex and pixel program to GLSL ES (`glsles`), GLSL and SPIR-V. Each conversion runs in a child process so that a native crash leaves the other checks running. A missing stage, timeout, conversion error or crash fails the job. The `shader-results-x64` and `shader-results-arm64` CSV artifacts identify the file, technique, pass, shader model, entry point and output profile.
+| Target | Runner | Additional check |
+| --- | --- | --- |
+| Linux-x64 | ubuntu-24.04 | Translate to HLSL and compile with glslang |
+| Linux-arm64 | ubuntu-24.04-arm | Run the shared profiles on native ARM64 |
+| macOS-x64 | macos-15-intel | Translate validated SPIR-V to Metal source |
+| macOS-arm64 | macos-15 | Translate validated SPIR-V to Metal source |
 
-The extractor expects uncompressed Windows XNB v5 effects with explicit `technique`, `pass` and `compile` declarations for shader models 2.0 or 3.0. If the source and bytecode disagree, inspect the declarations and XNA format before changing the check. This test stops before GPU compilation, linking and rendering. Android launcher builds using `glsles3` still need device testing.
+Each job checks the host OS and CPU architecture and converts every vertex and pixel program to GLSL ES 1.00 (`glsles`), GLSL 1.10 (`glsl`), GLSL 1.20 (`glsl120`), Vulkan SPIR-V (`spirv`) and OpenGL SPIR-V (`glspirv`). The Linux x64 library also implements the HLSL emitter. These profiles are required on their designated targets. A newly unsupported profile fails the job.
 
-To rerun locally, extract `shader-inputs` into a directory named `shader-inputs` at the repository root on Linux. Use `arm64` in place of `x64` on ARM64.
+- glslang checks the emitted source for the corresponding shader stage. HLSL validation uses its SPIR-V compilation mode.
+- SPIRV-Tools checks both binary formats using `spirv-val`. The bundled MojoShader appends a 287-word `SpirvPatchTable` for linking. The extractor recognizes this layout only after an `OpFunctionEnd` instruction. Check the tML library version and table layout if the binary format changes.
+- On macOS, SPIRV-Cross translates the validated Vulkan module to Metal Shading Language and the test checks the vertex or fragment entry point. This does not invoke Apple's Metal compiler.
+
+A dedicated child process isolates each native conversion. Missing stages, crashes, timeouts and invalid outputs fail the job after the remaining cases run. The `shader-results-<OS>-<arch>` CSV artifacts identify the file, technique, pass, shader model, entry point, profile and error. Metal translation failures appear on the corresponding `spirv` row.
+
+The extractor expects uncompressed Windows XNB v5 effects with explicit `technique`, `pass` and `compile` declarations for shader models 2.0 or 3.0. Validation is offline and per stage. Driver compilation, stage linking, rendering and Android launcher builds using `glsles3` still need client or device tests.
+
+### Run locally
+
+Extract `shader-inputs` into the repository root. Install Python 3 and the validation tools with `sudo apt-get install glslang-tools spirv-tools` on Ubuntu or `brew install glslang spirv-tools spirv-cross` on macOS. Choose the matching target from the table.
 
 ```sh
 python3 .github/workflows/scripts/test_shader_check.py
-python3 .github/workflows/scripts/shader_check.py shader-inputs x64 shaders.csv
+python3 .github/workflows/scripts/shader_check.py shader-inputs Linux-x64 shaders.csv
 ```
 
-## Coverage limits
+## Asset audit coverage limits
 
-This is a packaged-file existence check, not a graphical client test. It does not decode images, verify sprite dimensions or frame layout, run shaders, or discover arbitrary `Request` calls in drawing/gameplay code. Beyond the primary `Texture` properties and equipment registry above, other framework-managed paths (NPC head/boss icons, water `BlockTexture`, mount layers) are not covered. Vanilla assets and registrations skipped on a dedicated server are not checked. Custom content-source redirects or dynamically generated textures would need corresponding audit support.
+The asset audit checks for files in the package. It does not decode images, verify sprite dimensions or frame layout, run shaders, or discover arbitrary `Request` calls in drawing/gameplay code. Beyond the primary `Texture` properties and equipment registry above, other framework-managed paths (NPC head/boss icons, water `BlockTexture`, mount layers) are not covered. Vanilla assets and registrations skipped on a dedicated server are not checked. Custom content-source redirects or dynamically generated textures would need corresponding audit support.
 
 A hosted Ubuntu client probe in [PR #443](https://github.com/CycloneClub/Everglow/pull/443) confirmed that Xvfb/Mesa software OpenGL and SDL initialization work. The unmodified release client then failed Steam initialization before loading mods. Full client testing additionally needs a supported Terraria installation and client authentication; `-nosteam` does not disable release-client Steam initialization. The audit avoids those requirements without changing Everglow or tML.
 

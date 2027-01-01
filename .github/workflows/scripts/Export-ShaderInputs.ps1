@@ -51,3 +51,9 @@ foreach ($platform in 'Linux', 'Linux-arm64') {
 	$sdl = if (Test-Path -LiteralPath "$native/libSDL2-2.0.so.0") { 'libSDL2-2.0.so.0' } else { 'libSDL2-2.0.so' }
 	Copy-Item -LiteralPath "$native/$sdl" -Destination "$target/libSDL2-2.0.so.0"
 }
+
+# Both macOS architectures are slices of the same universal libraries.
+$osx = New-Item -ItemType Directory -Path "$output/OSX"
+foreach ($library in 'libFNA3D.0.dylib','libSDL2-2.0.0.dylib') {
+	Copy-Item -LiteralPath "$TmlDirectory/Libraries/Native/OSX/$library" -Destination $osx.FullName
+}

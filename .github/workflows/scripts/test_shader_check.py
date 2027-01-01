@@ -1,9 +1,11 @@
 import os
+import shutil
 import signal
 import struct
 import unittest
+from unittest.mock import patch
 
-from shader_check import isolated, programs
+from shader_check import isolated, programs, spirv_module, target_config, validate
 
 
 def xnb(*stages):
@@ -50,9 +52,55 @@ class ShaderCheckTests(unittest.TestCase):
 			if os.getpid() != parent:
 				signal.raise_signal(signal.SIGTERM)
 
-		self.assertIn("SIGTERM", isolated(terminate_worker))
-		self.assertIn("invalid shader", isolated(lambda: int("invalid shader")))
-		self.assertEqual(isolated(lambda: None), "")
+		with self.assertRaisesRegex(ValueError, "SIGTERM"):
+			isolated(terminate_worker)
+		with self.assertRaisesRegex(ValueError, "invalid shader"):
+			isolated(lambda: int("invalid shader"))
+		# More than a pipe buffer must survive a crash in the preceding case.
+		data = b"01234567" * 65536
+		self.assertEqual(isolated(lambda: data), data)
+
+	def test_supported_profiles_and_native_architectures(self):
+		for target, system, arch, directory in (
+			("linux-x64", "Linux", "x86_64", "Linux"),
+			("linux-arm64", "Linux", "aarch64", "Linux-arm64"),
+			("macos-x64", "Darwin", "x86_64", "OSX"),
+			("macos-arm64", "Darwin", "arm64", "OSX"),
+		):
+			with self.subTest(target=target), patch("platform.system", return_value=system), patch("platform.machine", return_value=arch):
+				native, profiles = target_config(target)
+				self.assertEqual(native, directory)
+				self.assertEqual("hlsl" in profiles, target == "linux-x64")
+				self.assertTrue({"glsl", "glsles", "glsl120", "spirv", "glspirv"}.issubset(profiles))
+				with self.assertRaisesRegex(ValueError, "Expected"):
+					target_config("macos-x64" if target == "linux-x64" else "linux-x64")
+
+	def test_spirv_patch_table_is_only_removed_after_function_end(self):
+		end = struct.pack("<I", 0x10038)
+		module = struct.pack("<5I", 0x07230203, 0x10000, 0, 2, 0) + end
+		self.assertEqual(spirv_module(module), module)
+		self.assertEqual(spirv_module(module + bytes(287 * 4)), module)
+		for bad in (b"", module[:-1], module + bytes(4), module[:-4] + bytes(287 * 4)):
+			with self.assertRaises(ValueError):
+				spirv_module(bad)
+
+	def test_real_validators_reject_marked_but_invalid_outputs(self):
+		# Exercise the installed tools. A recognizable entry point or magic alone is insufficient.
+		glslang = shutil.which("glslangValidator") or shutil.which("glslang")
+		validate("glsl120", "vs_3_0", b"#version 120\nvoid main(){gl_Position=vec4(0.0);}", glslang, False)
+		with self.assertRaisesRegex(ValueError, "exited"):
+			validate("glsles", "ps_3_0", b"#version 100\nvoid main(){invalid;}", glslang, False)
+		with self.assertRaisesRegex(ValueError, "exited"):
+			validate("spirv", "vs_3_0", struct.pack("<6I", 0x07230203, 0x10000, 0, 2, 0, 0x10038), glslang, False)
+
+	def test_metal_translation_checks_stage_and_validates_binary_first(self):
+		module = struct.pack("<6I", 0x07230203, 0x10000, 0, 2, 0, 0x10038)
+		with patch("shader_check.run_tool", side_effect=[b"", b"fragment Result main0()"]) as run:
+			validate("spirv", "ps_3_0", module, None, True)
+			self.assertEqual([c.args[0][0] for c in run.call_args_list], ["spirv-val", "spirv-cross"])
+		with patch("shader_check.run_tool", side_effect=[b"", b"fragment Result main0()"]):
+			with self.assertRaisesRegex(ValueError, "Metal"):
+				validate("spirv", "vs_3_0", module, None, True)
 
 
 if __name__ == "__main__":
