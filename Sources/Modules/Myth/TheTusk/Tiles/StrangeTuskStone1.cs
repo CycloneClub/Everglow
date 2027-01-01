@@ -1,5 +1,3 @@
-using Everglow.Myth.TheTusk.Items;
-using Terraria.Localization;
 using Terraria.ObjectData;
 
 namespace Everglow.Myth.TheTusk.Tiles;
@@ -66,5 +64,6 @@ public class StrangeTuskStone1 : ModTile
 		}
 
 		spriteBatch.Draw(ModAsset.StrangeTuskStoneGlow.Value, new Vector2(i * 16 - 24 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero, new Rectangle(0, tile.TileFrameY, 64, 18), new Color(C, C, C, 0), 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+		spriteBatch.Draw(ModAsset.StrangeTuskStone_Pin_Glow.Value, new Vector2(i * 16 - 24 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero, new Rectangle(0, tile.TileFrameY, 64, 18), new Color(255 - C, 255 - C, 255 - C, 0), 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
 	}
 }
