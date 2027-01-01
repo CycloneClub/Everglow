@@ -1,6 +1,6 @@
 # tModLoader load checks
 
-`build-and-test.yml` runs in order: repository checks, build and unit tests, content audit, then the server-load matrix. Both load stages use the same packaged `Everglow.tmod`, tML archive and Workshop dependencies produced by the build. If the audit fails, the server-load matrix is skipped.
+After the Windows build and unit tests, `build-and-test.yml` runs shader conversion and the content audit in parallel. The audit and server-load matrix use the same packaged `Everglow.tmod`, tML archive and Workshop dependencies produced by the build. If the audit fails, the server-load matrix is skipped.
 
 - `Content names, textures and map templates` runs on Ubuntu with `Test-TModLoaderLoad.ps1 -AuditAssets`. It builds the small `../asset-audit/` helper into a fresh temporary save directory and loads it alongside Everglow. The helper is never added to the shared inputs or the published mod.
 - After the audit succeeds, the existing server matrix checks loading on each supported environment in parallel.
@@ -16,6 +16,21 @@ A failed audit fails the job. One completion marker reports positive counts for 
 Repository checks reject UTF-8 BOMs and invalid code/resource filenames while preserving external asset and publishing conventions. Roslyn checks type names using `.editorconfig`: PascalCase, uppercase underscore segments and numeric segments are accepted. Naming diagnostics appear as IDE warnings and are enforced as build errors in CI.
 
 The helper accesses tML's internal equipment registry using reflection. If its shape changes, the check fails explicitly and must be updated for that tML version.
+
+## Shader conversion
+
+`Export-ShaderInputs.ps1` reads each effect from the built mod using tML's package reader. Example effects come from their separate Release output. The `shader-inputs` artifact includes the FX sources, compiled XNBs and the Linux FNA3D and SDL libraries from the same tML download.
+
+Linux x64 and ARM64 runners each convert every vertex and pixel program to GLSL ES (`glsles`), GLSL and SPIR-V. Each conversion runs in a child process so that a native crash leaves the other checks running. A missing stage, timeout, conversion error or crash fails the job. The `shader-results-x64` and `shader-results-arm64` CSV artifacts identify the file, technique, pass, shader model, entry point and output profile.
+
+The extractor expects uncompressed Windows XNB v5 effects with explicit `technique`, `pass` and `compile` declarations for shader models 2.0 or 3.0. If the source and bytecode disagree, inspect the declarations and XNA format before changing the check. This test stops before GPU compilation, linking and rendering. Android launcher builds using `glsles3` still need device testing.
+
+To rerun locally, extract `shader-inputs` into a directory named `shader-inputs` at the repository root on Linux. Use `arm64` in place of `x64` on ARM64.
+
+```sh
+python3 .github/workflows/scripts/test_shader_check.py
+python3 .github/workflows/scripts/shader_check.py shader-inputs x64 shaders.csv
+```
 
 ## Coverage limits
 

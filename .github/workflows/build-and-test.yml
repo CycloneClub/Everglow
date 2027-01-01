@@ -106,6 +106,20 @@ jobs:
       shell: pwsh
       run: ./.github/workflows/scripts/Test-CiChecks.ps1
 
+    - name: Collect compiled shaders and build-time FNA3D libraries
+      shell: pwsh
+      run: |
+        ./.github/workflows/scripts/Export-ShaderInputs.ps1 `
+          -TmlDirectory ../tmod -OutputDirectory "$env:RUNNER_TEMP/shader-inputs"
+
+    - name: Upload shader test inputs
+      uses: actions/upload-artifact@v4
+      with:
+        name: shader-inputs
+        path: ${{ runner.temp }}/shader-inputs/
+        if-no-files-found: error
+        retention-days: 7
+
     - name: Download runtime mod dependencies
       shell: pwsh
       timeout-minutes: 10
@@ -156,6 +170,42 @@ jobs:
           ${{ runner.temp }}/steamcmd/logs/workshop_log.txt
           ${{ runner.temp }}/steamcmd/download*.log
           ${{ runner.temp }}/steamcmd/bootstrap*.log
+
+  shader-test:
+    name: Shader conversion (Linux ${{ matrix.arch }})
+    needs: build-and-test
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        sparse-checkout: .github/workflows/scripts
+        persist-credentials: false
+    - uses: actions/download-artifact@v4
+      with:
+        name: shader-inputs
+        path: ${{ runner.temp }}/shader-inputs
+    - name: Test shader extraction and crash handling
+      run: python3 .github/workflows/scripts/test_shader_check.py
+    - name: Convert every shader to GLSL ES, GLSL and SPIR-V
+      run: |
+        python3 .github/workflows/scripts/shader_check.py \
+          "$RUNNER_TEMP/shader-inputs" "${{ matrix.arch }}" "$RUNNER_TEMP/shaders-${{ matrix.arch }}.csv"
+    - name: Upload shader conversion report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: shader-results-${{ matrix.arch }}
+        path: ${{ runner.temp }}/shaders-${{ matrix.arch }}.csv
+        if-no-files-found: error
 
   asset-test:
     name: Content names, textures and map templates
