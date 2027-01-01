@@ -7,47 +7,46 @@ on:
   workflow_call:
   workflow_dispatch:
   push:
-    branches: [ "1.4.4"]
+    branches: ['**']
   pull_request:
-    branches: [ "1.4.4"]
 
 permissions:
   contents: read
 
 jobs:
   build-and-test:
-
+    # Tag builds enter through workflow_call from publish-tmod.yml.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && !github.event.deleted &&
+       (github.ref_type == 'tag' || github.ref_name == github.event.repository.default_branch)) ||
+      (github.event_name == 'pull_request' && github.base_ref == github.event.repository.default_branch)
     runs-on: windows-latest
 
     steps:
     - name: Checkout
       uses: actions/checkout@v6
-      
-    - name: Fetch full git history
-      if: github.ref_type != 'tag'
-      run: |
-        # Unshallow current branch to get full commit history
-        git fetch --unshallow || true
-        # Fetch latest 1.4.4 for comparison
-        git fetch origin 1.4.4
+      with:
+        fetch-depth: ${{ github.ref_type == 'tag' && 1 || 0 }}
 
-    - name: Compare with 1.4.4
+    - name: Compare with the default branch
       if: github.ref_type != 'tag'
+      env:
+        DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
       run: |
-        $count = git rev-list --count HEAD..origin/1.4.4
-        Write-Host "Commits behind 1.4.4: $count"
-
+        $branch = $env:DEFAULT_BRANCH
+        if (!$branch) { throw 'GitHub did not provide the default branch.' }
+        $count = git rev-list --count "HEAD..refs/remotes/origin/$branch"
+        if ($LASTEXITCODE) { throw "Cannot compare HEAD with origin/$branch." }
         if ($count -ne 0) {
-          Write-Error "❌ This branch is behind origin/1.4.4"
-          exit 1
+          throw "This branch is $count commit(s) behind origin/$branch."
         }
-
-        Write-Host "✅ Branch is up to date with origin/1.4.4"
+        Write-Host "Branch is up to date with origin/$branch."
 
     - name: Check UTF-8 BOM
       shell: pwsh
       run: |
-        # Scan the checkout, including pushes where origin/1.4.4 already equals HEAD.
+        # Scan the checkout even when the remote branch already equals HEAD.
         $files = @(git -c core.quotepath=false ls-files)
         if ($LASTEXITCODE -ne 0) { throw 'Cannot enumerate tracked files for the BOM check.' }
         $bom = @($files | Where-Object {

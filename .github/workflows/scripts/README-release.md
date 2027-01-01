@@ -1,48 +1,38 @@
 # Everglow 发布手册
 
+两个发布工作流通过 GitHub Release 衔接。推送版本标签只会创建草稿。维护者发布正式版后，Steam 工作流读取该 Release 并更新现有工坊条目。任一步骤失败都不会删除已有 Release 或标签。
+
+## 默认分支与迁移
+
+普通构建自动运行于默认分支的推送和以默认分支为目标的 PR，其他分支的自动任务会跳过。手动构建仍可选择分支。分支构建与默认分支比较，标签发布在验证提交归属后复用同一套构建和测试。
+
+工作流从 GitHub 事件读取默认分支，无需额外配置变量。创建草稿和上传前会向 GitHub 复核当前默认分支。若等待期间切换了分支，旧任务会停止。请在新默认分支上重新发起操作，避免重跑保留旧事件的任务。
+
+迁移时先确认新分支包含这套工作流和脚本，再切换 GitHub 默认分支。同步调整分支保护和两个 Steam Environment 的部署分支限制，移除存档分支的部署权限。存档分支以及旧标签内的历史工作流不会随默认分支设置自动改写。
+
 ## 从版本标签到草稿
 
-1. 在 `1.4.4` 上合入发布代码，确认 `Sources/Everglow/build.txt` 中的版本和依赖。限制该分支和 `v*` tag 的创建、移动和删除权限，对工作流及脚本启用受保护的代码审查。两个发布工作流必须在默认分支上可用。
+1. 在 GitHub 默认分支上合入发布代码，确认 `Sources/Everglow/build.txt` 中的版本和依赖。限制该分支和 `v*` tag 的创建、移动和删除权限，对工作流及脚本启用受保护的代码审查。两个发布工作流必须在默认分支上可用。
 2. 给已合入的提交推送一个新的 `vX.Y.Z` 标签。只接受小写 `v` 和三段数字，每段不能有多余前导零。比如 `v0.9.1` 要求 `build.txt` 和包内版本均为 `0.9.1`。普通分支推送和移动标签不会创建草稿。
-3. 等待 **Draft tagged tmod release** 完成。它要求标签提交是 `1.4.4` 的祖先或当前提交，运行现有构建、单元测试、资源审计和服务器加载矩阵，只使用本次运行中经过测试的包。草稿包含 `Everglow.tmod`、`Everglow.tmod.sha256` 和 `release-manifest.json`。工作流为包和清单生成 GitHub 来源证明，需允许 OIDC 和 attestations 写入，创建草稿需 contents 写入。重新执行不会覆盖已有草稿。若上传附件中断，先核对已有草稿和日志，保留人工编辑的内容。
+3. 等待 **Draft tagged tmod release** 完成。它要求标签提交是默认分支的祖先或当前提交，运行现有构建、单元测试、资源审计和服务器加载矩阵，只使用本次运行中经过测试的包。草稿包含 `Everglow.tmod`、`Everglow.tmod.sha256` 和 `release-manifest.json`。工作流为包和清单生成 GitHub 来源证明，需允许 OIDC 和 attestations 写入，创建草稿需 contents 写入。重新执行不会覆盖已有草稿。若上传附件中断，先核对已有草稿和日志，保留人工编辑的内容。
 4. 工作流从标签对应提交的 `Sources/Everglow/changelog.txt` 中精确匹配版本。整行标题（如 `v0.9.1 - Yggdrasil Town (Preview)`）用作草稿标题，正文取到下一个版本标题之前，支持中英文 Markdown。缺少对应日志或正文为空时使用双语模板，同一版本重复出现时停止创建草稿。
 5. 核对或编辑草稿，点击 **Publish release** 才会公开。编辑 GitHub 草稿不会改变 Steam 的更新日志。手动标记为预发布的 Release 不会上传 Steam。
 
-## Steam 工坊内容
+## 工坊发布 Action
 
-工作流从已核验的标签提交读取 `Sources/Everglow/` 下的三个文件。发布前请在该提交中确认内容。
+两个工作流的 `setup`、准备和上传步骤统一使用 [CycloneClub/tmodloader-workshop-publish@v1](https://github.com/CycloneClub/tmodloader-workshop-publish/tree/v1)。该主版本标签会跟随通过离线测试的稳定 1.x 版本，跨主版本升级需要人工审核并同步修改四处引用。草稿和来源验证通过 `setup` 提供的 PowerShell 模块读取包内元数据。Everglow 负责 Release 来源证明、哈希、目标条目、环境和分支策略。
 
-| 工坊字段 | 来源 | 处理方式 |
-| --- | --- | --- |
-| 更新日志 | `changelog.txt` | 读取全文，保留历史版本和原有格式 |
-| 默认英文描述 | `description_workshop.txt` | 直接采用原文，不自动添加版本摘要 |
-| 工坊封面 | `icon_workshop.png` | 通过 `previewfile` 单独上传，不改变游戏内图标 |
+`@v1` 是可移动引用。Action 仓库的标签写入者能改变接触 Steam 凭据的代码。请限制标签写权限并审查发布变更，详见 [Action 版本与权限说明](https://github.com/CycloneClub/tmodloader-workshop-publish#versioning-and-release-permissions)。如需锁定代码，可将四处引用同步改为已审查的完整提交 SHA。Everglow 的版本标签和包来源证明仍由本仓库校验。
 
-日志和英文描述各自须少于 8000 个 UTF-8 字节，PNG 封面须小于 1 MiB。缺少文件或超限会停止发布，日志不会自动截断。中文描述 `description_workshop_zh-Hans.txt` 暂不上传。回读时将英文描述与标签提交中的原文比对，忽略换行符差异和末尾空白，并下载工坊封面比对 SHA256。
+Steam 工作流从标签提交的 `Sources/Everglow/` 读取完整 `changelog.txt`、英文 `description_workshop.txt` 和 `icon_workshop.png`，与通过验证的模组一起交给 Action。中文描述保持原样。工坊目录结构、版本限制、离线打包和回执诊断见 [Action 手册](https://github.com/CycloneClub/tmodloader-workshop-publish#content-and-version-checks)。
 
-## 离线打包
-
-在仓库根目录使用 PowerShell 7.4 以上版本。提供现有 Workshop 条目根目录和一个全新的输出路径。下面的命令只操作本地文件。
-
-```powershell
-./.github/workflows/scripts/Test-CiChecks.ps1
-./.github/workflows/scripts/New-WorkshopPackage.ps1 `
-    -ModFile ./Everglow.tmod `
-    -WorkshopDirectory ./CurrentWorkshop `
-    -OutputDirectory ./Publish `
-    -DryRun
-```
-
-- 本地演练默认读取工作区 `Sources/Everglow/` 中的三个工坊文件，也可用 `-SourceDirectory` 指定包含这些文件的目录。禁止将演练目录手动上传。
-- 输入需含 `workshop.json` 和至少一个 `年.月/内部名.tmod`。脚本校验条目 ID、格式、包内名称、版本、文件长度、内部校验值和 Info 依赖列表。遇到链接、额外文件、旧式根目录包或未知布局时中止，先人工核实，避免删掉兼容内容。
-- 输出的 `Workshop/` 保留原始清单和其他版本，只更新包头指定的 tML Major.Minor。新版本必须高于较早和同一 tML 上的版本，且不得高于更新 tML 的版本。同目录同 SHA256 视为已上传，同版本不同文件会拒绝。查看 `report.json` 的目标路径、旧新版本、哈希和所有保留文件。可在 `publish.vdf` 中核对更新日志、英文描述和封面路径。
-- 版本比较参考 [CalculateVersionsData](https://github.com/tModLoader/tModLoader/blob/34c42cdbe34c8f7c4eff72d318710768acd31928/patches/tModLoader/Terraria/Social/Steam/WorkshopSocialModule.TML.cs#L222-L255)。[官方示例](https://github.com/tModLoader/tModLoader/blob/34c42cdbe34c8f7c4eff72d318710768acd31928/.github/workflows/build.yml#L647-L665) 提醒 SteamCMD 会跳过原生发布检查。VDF 不设置标题、标签、可见性、依赖、其他语言或 tML 键值元数据。发布前根据下载的 `.tmod` 检查版本。若旧条目已有版本摘要且显示同一 tML 分支已发布相同或更高版本，也会阻止重复上传或降级。新描述不再提供版本摘要，因此需在游戏内确认 Mod Browser 能识别更新。
+通用 Action 支持单次调用和可选工坊文件。Everglow 分两步调用，通过 `with` 显式传入模组、描述、更新日志和图标的独立路径，以及已批准的内部名、版本和 SHA256。准备步骤不接收 Steam Secret。只有需要更新且关闭演练时才再次检查发布来源并向上传步骤传递凭据。仅存档准备步骤返回的 `report.json`。
 
 ## GitHub 与 Steam 配置
 
 **启用 Publish Steam Workshop 后，公开符合标签规则的正式版会自动触发生产上传。** 暂停时在 Actions → Publish Steam Workshop → 右上角菜单选择 **Disable workflow**，恢复时选择 **Enable workflow**。另行检查并取消不再需要的排队中、待审批或运行中的任务。停用 Steam 工作流不影响 GitHub 草稿的生成。
 
-发布事件需要 Actions 写权限来调度 `1.4.4` 上的工作流。实际部署仅在该分支的 dispatch 上运行，使用只读的 Actions、attestations 和 contents 权限。每个环境串行执行。在 Settings → Environments 中配置对应环境，仅允许 `1.4.4` 分支部署，禁止标签、PR 和其他分支。建议配置必需审核人并禁止自行审批。环境审核在作业开始前发生，包含该环境的在线演练。正式环境只需下表中的两个 ID 和两个 Secret，演练也需显式配置目标 ID。
+发布事件需要 Actions 写权限来调度默认分支上的工作流。实际部署仅在该分支的 dispatch 上运行，使用只读的 Actions、attestations 和 contents 权限。每个环境串行执行。在 Settings → Environments 中配置对应环境，仅允许当前默认分支部署，禁止标签、PR 和其他分支。建议配置必需审核人并禁止自行审批。环境审核在作业开始前发生，包含该环境的在线演练。正式环境只需下表中的两个 ID 和两个 Secret，演练也需显式配置目标 ID。
 
 | 环境内的配置 | steam-testing | steam-production |
 | --- | --- | --- |
@@ -53,16 +43,17 @@
 | Secret `STEAM_USERNAME` | 测试发布账号 | 正式发布账号 |
 | Secret `STEAM_CONFIG_VDF` | 该账号 SteamCMD config.vdf 的 Base64 | 正式账号对应的 Base64 |
 
-按 [Valve 的 CI 登录说明](https://partner.steamgames.com/doc/sdk/uploading) 由账号持有人在隔离目录完成 Steam Guard 登录并确认无需密码可再次使用 SteamCMD。仅将对应配置以单行 Base64 写入目标环境的 Secret，不提交文件、密码或二次验证种子，不将明文或编码内容贴到日志。使用仅具有目标条目更新权限的账号，先确认协作者实际权限。会话失效时在本地重新登录并更换 Secret。发布工作流只在允许写入时把这两项传给 Upload 步骤，认证目录独立于下载和上传目录，结束时移除配置。不要保存客户端目录或原始日志。
+按 [Action 登录说明](https://github.com/CycloneClub/tmodloader-workshop-publish#inputs) 准备独立 SteamCMD 会话，只将用户名和单行 Base64 配置写入对应环境的 Secret。会话过期后在本地重新登录并更新 Secret。
 
 ### 独立测试条目和生产验收
 
 1. 经授权后另行创建测试模组和测试条目，选择可匿名下载、公开接口可读取的测试可见性。内部名、条目 ID 均须与正式版不同。先通过 tML 原生发布建立旧版本及元数据。
 2. 准备匹配稳定版数字版本的独立测试包，由审核人将其 SHA256 固定到测试环境。在发布前将 `<测试内部名>.tmod` 作为额外附件加入已签名的稳定版草稿。请注意此测试附件随 Release 公开。建议在独立演练仓库进行，在发布测试 Release 前禁用 Steam 工作流，发布后再启用并手动选择测试环境。正常 Everglow 三个附件仍须通过来源验证，测试包需要额外核对名称、版本和独立哈希，生产流程永远不选取测试附件。
-3. 在 Actions → Publish Steam Workshop → Run workflow 选择 `1.4.4` 和 `steam-testing`，指定已发布稳定版 tag，先保留 `dry_run`。线上演练会读取 Steam 公共信息、匿名下载当前文件、生成差异报告，不需要上传凭据。核对报告后，取消勾选 `dry_run` 再执行即可上传到所选测试条目。
-4. 记录三项独立证据。第一，SteamCMD 明确返回目标条目上传成功。第二，干净目录回读的包、版本、清单及全部兼容文件与预期一致，默认语言介绍、标题、预览、标签、可见性通过核对。第三，实际打开 tML Mod Browser，验证订阅客户端能看到、安装并加载更新，核对中英文介绍、日志和依赖。测试重复运行、失效会话、旧版本和网络失败。必要时通过 tML 原生发布修复元数据。
+3. 在 Actions → Publish Steam Workshop → Run workflow 选择当前默认分支和 `steam-testing`，指定已发布稳定版 tag，先保留 `dry_run`。线上演练会读取 Steam 公共信息、匿名下载当前文件、生成差异报告，不需要上传凭据。核对报告后，取消勾选 `dry_run` 再执行即可上传到所选测试条目。
+4. 在运行摘要中查看 SteamCMD 的提交结果。若需要确认玩家体验，可在审核通过后手动打开 tML Mod Browser 测试安装和加载。
 
-## 失败恢复和通知
+## Steam 提交结果与重试
 
-- 在 Actions 中手动选择同一 tag、正确环境和 `1.4.4` 重跑，默认仅演练。每次都核对标签、原始成功运行、签名工作流、提交、附件和最新工坊状态，无需重新构建。上传失败不会在同一运行重复写入。下载验证失败会用新目录重试，最多四次。若超时或 CDN 尚未同步，先等待 Steam 稳定再重试；发现相同哈希仅回读。文件已更新但描述或封面不匹配时停止，人工核查元数据。回退功能需发布更高版本的修复包。
-- 仅正式且非演练的 Steam 回读成功后，报告中才有 `steam-verified.json`。后续网站、Discord 和飞书消费者应核实该工作流、受保护分支、运行成功状态和验证记录，按 tag、SHA256、渠道去重，独立读取 GitHub Release 双语正文并重试。仅有 `report.json` 不代表发布成功。接入还需确认站点 API、目标频道、飞书群、授权和各渠道独立凭据。目前未配置外发。
+- 成功只表示 SteamCMD 确认提交。若提交失败，在上传步骤查看退出码和可识别的错误原因。
+- 上传后不再下载或查询工坊，不检查更新日志，不轮询审核状态。提交成功时，[Steam 审核](https://help.steampowered.com/en/wizard/HelpWithUGCSubmission/)可能尚未完成，玩家仍可能下载到旧版。
+- 如提交结果不明，先在 Steam 核实状态。审核期间不要重复提交。确需重试时，从 Actions 手动选择同一 tag、正确环境和当前默认分支运行，默认仅演练。Steam 失败不影响 GitHub Release。

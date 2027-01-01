@@ -8,6 +8,9 @@ on:
 permissions:
   contents: read
 
+env:
+  DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+
 concurrency:
   group: draft-${{ github.ref }}
   cancel-in-progress: false
@@ -60,9 +63,16 @@ jobs:
           name: tmodloader-load-inputs
           path: ${{ runner.temp }}/tested-build
 
+      - name: Locate tModLoader metadata module
+        id: tools
+        uses: CycloneClub/tmodloader-workshop-publish/setup@v1
+
       - name: Verify packaged metadata and write manifest
         shell: pwsh
+        env:
+          TMOD_MODULE: ${{ steps.tools.outputs.module }}
         run: |
+          Import-Module $env:TMOD_MODULE
           . ./.github/workflows/scripts/Release.ps1
           $dir = "$env:RUNNER_TEMP/tested-build"
           $manifest = Get-ReleaseManifest $env:GITHUB_REF_NAME $env:GITHUB_SHA $env:GITHUB_RUN_ID "$dir/Everglow.tmod" Sources/Everglow/build.txt
