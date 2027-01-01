@@ -357,7 +357,8 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 
 	public virtual void CheckInArena()
 	{
-		if (YggdrasilTownCentralSystem.InArena_YggdrasilTown())
+		// 暂时只允许酒馆老板进入竞技场战斗状态。
+		if (this is InnKeeper && YggdrasilTownCentralSystem.InArena_YggdrasilTown())
 		{
 			ArenaFighting = true;
 			return;
@@ -570,7 +571,12 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 
 	public override void SetChatButtons(ref string button, ref string button2)
 	{
-		if (!ChallengeClicked)
+		// 暂时隐藏酒馆老板以外的挑战按钮。
+		if (this is not InnKeeper)
+		{
+			button = string.Empty;
+		}
+		else if (!ChallengeClicked)
 		{
 			button = Language.GetTextValue("Challenge");
 		}
@@ -586,6 +592,11 @@ public abstract class TownNPC_LiveInYggdrasil : ModNPC
 	public override void OnChatButtonClicked(bool firstButton, ref string shopName)
 	{
 		if (QuestChat.OnChatButtonClicked(NPC, firstButton))
+		{
+			return;
+		}
+		// 暂时只接受酒馆老板的挑战请求。
+		if (this is not InnKeeper)
 		{
 			return;
 		}

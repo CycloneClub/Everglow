@@ -4,6 +4,7 @@ v0.9.2 - Yggdrasil Town (Preview)
 [list]
 [*]Added an Eldamber cave and stepping platforms to the Stone Cage of Challenges.
 [*]Improved building and mining restrictions in Yggdrasil Town.
+[*]Temporarily limited Yggdrasil Town arena challenges.
 [*]Added an unfinished content notice near the Kelp Curtain entrance.
 [*]Updated the Toxic Toad's appearance, jumping animation and attack behavior.
 [*]Improved visual clues for the Blood Tusk entrance puzzle.
