@@ -1,7 +1,5 @@
-using Everglow.Yggdrasil.Common;
 using Everglow.Yggdrasil.KelpCurtain.Dusts;
 using Everglow.Yggdrasil.KelpCurtain.Projectiles.Enemies;
-using Terraria.GameContent.ItemDropRules;
 
 namespace Everglow.Yggdrasil.KelpCurtain.NPCs.DeathJadeLake;
 
@@ -32,10 +30,10 @@ public class ToxicToad : ModNPC
 	private const int RetargetInterval = 30;
 
 	/// <summary>毒泡泡 attack range: inside this range the toad stops and fires instead of walking (D-54 default).</summary>
-	private const float FireRange = 30f * 16f;
+	public float FireRange = 20f * 16f;
 
 	/// <summary>The aggro range from which the toad starts approaching a target at all (D-54 default).</summary>
-	private const float AggroRange = 50f * 16f;
+	public float AggroRange = 75f * 16f;
 
 	/// <summary>通过发射毒泡泡攻击: the gap between bubbles (D-54 default: the design gives no cadence).</summary>
 	private const int FireInterval = 90;
@@ -64,6 +62,12 @@ public class ToxicToad : ModNPC
 
 	/// <summary>接触后造成10伤害: the death cloud's contact damage (the design's own number).</summary>
 	private const int PoisonCloudDamage = 10;
+
+	public int JumpCooling = 0;
+
+	public int JumpingTimer = 0;
+
+	public int ContinueFireCount = 0;
 
 	/// <summary>
 	/// The three states of the design's behaviour (D-31): nothing aggroed, closing the distance, and
@@ -111,14 +115,10 @@ public class ToxicToad : ModNPC
 	// No HJSON key is created for this class; localization stays deferred (D-20).
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.NPCs;
 
-	// Approved artwork is missing from the repository (D-48). The shared fallback keeps the class
-	// loadable, and the beside-.png the phase's gate asserts arrives with the D-49 migration.
-	public override string Texture => Commons.ModAsset.White_Mod;
-
 	public override void SetStaticDefaults()
 	{
 		// No approved sprite exists, so there is nothing to slice: the whole texture is one frame.
-		Main.npcFrameCount[NPC.type] = 1;
+		Main.npcFrameCount[NPC.type] = 5;
 
 		// 免疫 中毒、酸性毒液 (the design row's 免疫 cell): exactly these two. 酸性毒液 maps to the vanilla
 		// BuffID.Venom, because BuffID.AcidVenom does not exist in this tML build and creating a debuff
@@ -207,13 +207,9 @@ public class ToxicToad : ModNPC
 		{
 			state = ToxicToadState.Idle;
 		}
-		else if (distance <= FireRange)
-		{
-			state = ToxicToadState.Firing;
-		}
 		else
 		{
-			state = ToxicToadState.Approaching;
+			state = distance <= FireRange && NPC.collideY && ContinueFireCount <= 3 ? ToxicToadState.Firing : ToxicToadState.Approaching;
 		}
 
 		if (State != state)
@@ -228,12 +224,14 @@ public class ToxicToad : ModNPC
 				NPC.velocity.X *= 0.9f;
 				NPC.velocity.Y *= inLiquid ? 0.9f : 1f;
 				TryFireBubble(targetCenter);
+				JumpingTimer = 0;
 				break;
 			case ToxicToadState.Approaching:
 				MoveToward(targetCenter, inLiquid);
 				break;
 			default:
 				NPC.velocity.X *= 0.9f;
+				JumpingTimer = 0;
 				break;
 		}
 
@@ -448,7 +446,8 @@ public class ToxicToad : ModNPC
 	/// <param name="inLiquid">Whether the toad is currently in liquid.</param>
 	private void MoveToward(Vector2 targetCenter, bool inLiquid)
 	{
-		Vector2 direction = (targetCenter - NPC.Center).SafeNormalize(Vector2.UnitX * NPC.direction);
+		Vector2 toTarget = targetCenter - NPC.Center;
+		Vector2 direction = toTarget.SafeNormalize(Vector2.UnitX * NPC.direction);
 		if (inLiquid)
 		{
 			// 落入水中的话会游泳: no gravity, no drowning, just a swim toward the target.
@@ -456,11 +455,27 @@ public class ToxicToad : ModNPC
 			return;
 		}
 
-		NPC.velocity.X = MathHelper.Lerp(NPC.velocity.X, direction.X * WalkSpeed, 0.08f);
-		if (NPC.collideX && NPC.collideY)
+		if (JumpCooling == 0)
 		{
-			// A lip of ground it cannot walk over: a small hop, so it is not stranded.
-			NPC.velocity.Y = -HopSpeedY;
+			NPC.velocity.Y -= Main.rand.NextFloat(8f, 10f);
+			NPC.velocity.X += Math.Sign(toTarget.X) * Main.rand.NextFloat(4f, 6f);
+			JumpCooling = 30;
+			ContinueFireCount = 0;
+		}
+		else
+		{
+			if (!NPC.collideY)
+			{
+				JumpingTimer++;
+				NPC.velocity.Y += 0.15f;
+				NPC.velocity.Y *= 0.99f;
+			}
+			else
+			{
+				JumpingTimer = 0;
+				NPC.velocity *= 0f;
+				JumpCooling--;
+			}
 		}
 	}
 
@@ -486,6 +501,7 @@ public class ToxicToad : ModNPC
 		FireTimer = FireInterval;
 		Vector2 direction = (targetCenter - NPC.Center).SafeNormalize(Vector2.UnitX * NPC.direction);
 		Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, direction * BubbleSpeed, ModContent.ProjectileType<ToxicToad_PoisonBubble>(), NPC.damage, 0f, Owner: -1);
+		ContinueFireCount++;
 		NPC.netUpdate = true;
 	}
 
@@ -494,12 +510,7 @@ public class ToxicToad : ModNPC
 	{
 		int tileX = (int)(NPC.Center.X / 16f);
 		int tileY = (int)(NPC.Center.Y / 16f);
-		if (!WorldGen.InWorld(tileX, tileY, 1))
-		{
-			return false;
-		}
-
-		return Main.tile[tileX, tileY].LiquidAmount > 0;
+		return !WorldGen.InWorld(tileX, tileY, 1) ? false : Main.tile[tileX, tileY].LiquidAmount > 0;
 	}
 
 	/// <summary>
@@ -510,7 +521,7 @@ public class ToxicToad : ModNPC
 	{
 		if (MathF.Abs(NPC.velocity.X) > 0.05f)
 		{
-			NPC.direction = NPC.velocity.X > 0f ? 1 : -1;
+			NPC.direction = NPC.velocity.X > 0f ? -1 : 1;
 		}
 
 		NPC.spriteDirection = NPC.direction;
@@ -528,4 +539,24 @@ public class ToxicToad : ModNPC
 		State = state;
 		NPC.netUpdate = true;
 	}
+
+	public override void FindFrame(int frameHeight)
+	{
+		if (JumpingTimer > 0)
+		{
+			if (JumpingTimer % 8 == 7)
+			{
+				if (NPC.frame.Y <= frameHeight * 3)
+				{
+					NPC.frame.Y += frameHeight;
+				}
+			}
+		}
+		else
+		{
+			NPC.frame.Y = 0;
+		}
+	}
+
+	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) => base.PreDraw(spriteBatch, screenPos, drawColor);
 }

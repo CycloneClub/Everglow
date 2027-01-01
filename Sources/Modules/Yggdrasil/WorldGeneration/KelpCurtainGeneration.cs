@@ -334,6 +334,11 @@ public class KelpCurtainGeneration
 		PlaceRectangleAreaOfBlock(wallLeft, roof, wallRight, gate.Y - 1, rock);
 		PlaceRectangleAreaOfBlock(wallLeft, gate.Y + KelpCurtainAccessGate.OpeningHeight, wallRight, floor, rock);
 		PlaceFrameImportantTiles(gate.X, gate.Y, 1, KelpCurtainAccessGate.OpeningHeight, ModContent.TileType<KelpCurtainAccessGate>());
+
+		// TODO:二层完善后删除以下代码
+		var hintTile = SafeGetTile(gate.X + 24, gate.Y + 3);
+		hintTile.TileType = (ushort)ModContent.TileType<Temporary_IncompleteContents_KelpCurtain>();
+		hintTile.HasTile = true;
 	}
 
 	private static Point FindPassageGate(Point entrance)

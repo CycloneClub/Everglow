@@ -19,4 +19,16 @@ public class YggdrasilTownTilePlayer : ModPlayer
 		}
 		return base.CanUseItem(item);
 	}
+
+	public override bool? CanAutoReuseItem(Item item)
+	{
+		if (YggdrasilTownCentralSystem.InYggdrasilTown(Player.Center))
+		{
+			if (item.createTile > -1 || item.pick > 0 || item.axe > 0 || item.hammer > 0)
+			{
+				return false;
+			}
+		}
+		return base.CanAutoReuseItem(item);
+	}
 }
