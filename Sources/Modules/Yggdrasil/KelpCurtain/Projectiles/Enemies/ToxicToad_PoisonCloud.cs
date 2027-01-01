@@ -1,4 +1,6 @@
 using Everglow.Yggdrasil.KelpCurtain.Dusts;
+using Everglow.Yggdrasil.KelpCurtain.VFXs.Enemies;
+using Terraria.DataStructures;
 
 namespace Everglow.Yggdrasil.KelpCurtain.Projectiles.Enemies;
 
@@ -15,9 +17,6 @@ namespace Everglow.Yggdrasil.KelpCurtain.Projectiles.Enemies;
 /// </summary>
 public class ToxicToad_PoisonCloud : ModProjectile
 {
-	/// <summary>持续3秒: the cloud's lifetime, in frames (3 s * 60).</summary>
-	private const int Lifetime = 180;
-
 	/// <summary>接触后造成10伤害: the contact damage, matching the value the toad passes when it spawns the cloud.</summary>
 	private const int ContactDamage = 10;
 
@@ -39,13 +38,12 @@ public class ToxicToad_PoisonCloud : ModProjectile
 
 	// Approved artwork is missing from the repository (D-48); reuse the existing shared fallback texture
 	// rather than create placeholder art.
-	public override string Texture => Commons.ModAsset.White_Mod;
 
 	public override void SetDefaults()
 	{
 		// 一小团: a small cloud, close to two tiles across.
-		Projectile.width = 32;
-		Projectile.height = 32;
+		Projectile.width = 160;
+		Projectile.height = 160;
 
 		Projectile.aiStyle = -1;
 		Projectile.friendly = false;
@@ -58,8 +56,28 @@ public class ToxicToad_PoisonCloud : ModProjectile
 
 		Projectile.damage = ContactDamage;
 		Projectile.knockBack = 0f;
-		Projectile.timeLeft = Lifetime;
+		Projectile.timeLeft = 30;
 		LifetimeCounter = 0;
+	}
+
+	public override void OnSpawn(IEntitySource source)
+	{
+		for (int k = 0; k < 24; k++)
+		{
+			Vector2 startVel = new Vector2(0, MathF.Sqrt(Main.rand.NextFloat(1))).RotatedBy(Main.rand.NextFloat(MathHelper.TwoPi));
+			var gas = new ToxicToad_PoisonGas
+			{
+				Velocity = startVel * 6f,
+				Active = true,
+				Visible = true,
+				Position = Projectile.Center + startVel,
+				MaxTime = Main.rand.Next(90, 120),
+				Scale = Main.rand.Next(10, 16),
+				Rotation = Main.rand.NextFloat(MathHelper.TwoPi),
+				ai = new float[] { Main.rand.NextFloat(), Projectile.timeLeft },
+			};
+			Ins.VFXManager.Add(gas);
+		}
 	}
 
 	public override void AI()
@@ -67,31 +85,6 @@ public class ToxicToad_PoisonCloud : ModProjectile
 		// Stationary: 产生一小团剧毒云, it hangs where the creature died.
 		Projectile.velocity = Vector2.Zero;
 		LifetimeCounter++;
-
-		if (!Main.dedServ)
-		{
-			UpdateVisual();
-		}
-	}
-
-	/// <summary>
-	/// The cloud's own puffing. Client-only work, so it sits behind the dedicated-server guard
-	/// (D-35/D-55) and reuses an existing Kelp Curtain dust rather than creating a new dust class (D-51).
-	/// </summary>
-	private void UpdateVisual()
-	{
-		// 一小团剧毒云 slowly thins out as its 3 seconds run down, so the cloud reads its own fade from
-		// the named lifetime counter.
-		float remaining = MathHelper.Clamp(1f - LifetimeCounter / (float)Lifetime, 0f, 1f);
-		Projectile.scale = MathHelper.Lerp(0.6f, 1f, remaining);
-
-		int puffs = 1 + (int)(remaining * 2f);
-		for (int i = 0; i < puffs; i++)
-		{
-			int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, ModContent.DustType<JadeLakeGreenAlgaeDust>(), 0f, -0.3f);
-			Main.dust[dust].noGravity = true;
-			Main.dust[dust].scale = Main.rand.NextFloat(0.8f, 1.4f) * Projectile.scale;
-		}
 	}
 
 	/// <summary>
@@ -105,26 +98,5 @@ public class ToxicToad_PoisonCloud : ModProjectile
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		target.AddBuff(BuffID.Venom, VenomTicks);
-	}
-
-	/// <summary>
-	/// The cloud dissipating. Client-only work, so it sits behind the dedicated-server guard (D-35/D-55)
-	/// and reuses an existing Kelp Curtain dust rather than creating a new dust class (D-51).
-	/// </summary>
-	/// <param name="timeLeft">The projectile's remaining lifetime.</param>
-	public override void OnKill(int timeLeft)
-	{
-		if (Main.dedServ)
-		{
-			return;
-		}
-
-		for (int i = 0; i < 10; i++)
-		{
-			int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, ModContent.DustType<JadeLakeGreenAlgaeDust>(), 0f, -0.3f);
-			Main.dust[dust].velocity *= 0.4f;
-			Main.dust[dust].noGravity = true;
-			Main.dust[dust].scale = Main.rand.NextFloat(0.8f, 1.5f);
-		}
 	}
 }

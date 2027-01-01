@@ -38,15 +38,6 @@ public class ToxicToad : ModNPC
 	/// <summary>通过发射毒泡泡攻击: the gap between bubbles (D-54 default: the design gives no cadence).</summary>
 	private const int FireInterval = 90;
 
-	/// <summary>在地表生成: the walking speed used on dry land (D-54 default).</summary>
-	private const float WalkSpeed = 1.1f;
-
-	/// <summary>落入水中的话会游泳: the swim speed used once it is in liquid (D-54 default).</summary>
-	private const float SwimSpeed = 1.9f;
-
-	/// <summary>A small hop so a lip of ground does not strand the toad (D-54 default).</summary>
-	private const float HopSpeedY = 4.2f;
-
 	/// <summary>The poison bubble's launch speed, in pixels per tick (D-54 default).</summary>
 	private const float BubbleSpeed = 6.5f;
 
@@ -68,6 +59,18 @@ public class ToxicToad : ModNPC
 	public int JumpingTimer = 0;
 
 	public int ContinueFireCount = 0;
+
+	public int ContinueFireMax = 3;
+
+	public int FireChargeTimer = 0;
+
+	public int SwimMoveTimer = 0;
+
+	public int SwimMoveMaxTime = 60;
+
+	public int JustLeaveWaterTimer = 0;
+
+	public bool JumpAtACollideX = false;
 
 	/// <summary>
 	/// The three states of the design's behaviour (D-31): nothing aggroed, closing the distance, and
@@ -118,7 +121,7 @@ public class ToxicToad : ModNPC
 	public override void SetStaticDefaults()
 	{
 		// No approved sprite exists, so there is nothing to slice: the whole texture is one frame.
-		Main.npcFrameCount[NPC.type] = 5;
+		Main.npcFrameCount[NPC.type] = 9;
 
 		// 免疫 中毒、酸性毒液 (the design row's 免疫 cell): exactly these two. 酸性毒液 maps to the vanilla
 		// BuffID.Venom, because BuffID.AcidVenom does not exist in this tML build and creating a debuff
@@ -134,8 +137,8 @@ public class ToxicToad : ModNPC
 		NPC.aiStyle = -1;
 
 		// No sprite exists to measure, so a conservative toad-sized box is used (D-54 default).
-		NPC.width = 46;
-		NPC.height = 32;
+		NPC.width = 66;
+		NPC.height = 66;
 
 		NPC.lifeMax = 80; // 生命 80
 		NPC.life = 80;
@@ -164,6 +167,7 @@ public class ToxicToad : ModNPC
 		PreyIndex = -1;
 
 		SpawnModBiomes = [ModContent.GetInstance<KelpCurtainBiome>().Type];
+		NPC.scale = Main.rand.NextFloat(0.9f, 1.1f);
 	}
 
 	/// <summary>
@@ -209,7 +213,7 @@ public class ToxicToad : ModNPC
 		}
 		else
 		{
-			state = distance <= FireRange && NPC.collideY && ContinueFireCount <= 3 ? ToxicToadState.Firing : ToxicToadState.Approaching;
+			state = distance <= FireRange && NPC.collideY && ContinueFireCount <= ContinueFireMax ? ToxicToadState.Firing : ToxicToadState.Approaching;
 		}
 
 		if (State != state)
@@ -232,6 +236,22 @@ public class ToxicToad : ModNPC
 			default:
 				NPC.velocity.X *= 0.9f;
 				JumpingTimer = 0;
+				if (inLiquid)
+				{
+					float surface = GetLiquidSurface() + 32;
+					if (NPC.Center.Y < surface - 8)
+					{
+						NPC.velocity.Y = 1.5f;
+					}
+					if (NPC.Center.Y > surface)
+					{
+						NPC.velocity.Y = -1.5f;
+					}
+					if (NPC.Center.Y > surface + 16)
+					{
+						NPC.velocity.Y = -4.5f;
+					}
+				}
 				break;
 		}
 
@@ -314,6 +334,11 @@ public class ToxicToad : ModNPC
 					Main.dust[dust].noGravity = true;
 					Main.dust[dust].scale = Main.rand.NextFloat(0.8f, 1.3f);
 				}
+			}
+
+			for (int f = 0; f < 6; f++)
+			{
+				Gore.NewGore(NPC.GetSource_Death(), NPC.position + new Vector2(Main.rand.Next(NPC.width), Main.rand.Next(NPC.height)), NPC.velocity + new Vector2(0, Main.rand.NextFloat(0f, 3f)).RotatedByRandom(MathHelper.TwoPi), ModContent.Find<ModGore>("Everglow/ToxicToadGore_" + f).Type, NPC.scale);
 			}
 		}
 	}
@@ -450,17 +475,53 @@ public class ToxicToad : ModNPC
 		Vector2 direction = toTarget.SafeNormalize(Vector2.UnitX * NPC.direction);
 		if (inLiquid)
 		{
-			// 落入水中的话会游泳: no gravity, no drowning, just a swim toward the target.
-			NPC.velocity = Vector2.Lerp(NPC.velocity, direction * SwimSpeed, 0.06f);
+			float surface = GetLiquidSurface() + 32;
+			if (NPC.Center.Y < surface - 8)
+			{
+				NPC.velocity.Y = 1.5f;
+			}
+			if (NPC.Center.Y > surface)
+			{
+				NPC.velocity.Y = -1.5f;
+			}
+			if (NPC.Center.Y > surface + 16)
+			{
+				NPC.velocity.Y = -4.5f;
+			}
+			if (SwimMoveTimer > SwimMoveMaxTime)
+			{
+				SwimMoveMaxTime = Main.rand.Next(50, 70);
+				NPC.velocity.X = direction.X * 9f * NPC.scale;
+				SwimMoveTimer = 0;
+			}
+			else
+			{
+				SwimMoveTimer++;
+				NPC.velocity.X *= MathF.Pow(0.9999f, SwimMoveMaxTime);
+				if (NPC.collideX)
+				{
+					NPC.velocity.Y -= Main.rand.NextFloat(8f, 10f) * NPC.scale;
+					NPC.velocity.X += Math.Sign(toTarget.X) * Main.rand.NextFloat(4f, 6f) * NPC.scale;
+					JustLeaveWaterTimer = 30;
+				}
+			}
 			return;
+		}
+
+		if (JustLeaveWaterTimer > 0)
+		{
+			JustLeaveWaterTimer--;
+			NPC.velocity.X = -NPC.direction * NPC.scale;
 		}
 
 		if (JumpCooling == 0)
 		{
-			NPC.velocity.Y -= Main.rand.NextFloat(8f, 10f);
-			NPC.velocity.X += Math.Sign(toTarget.X) * Main.rand.NextFloat(4f, 6f);
+			JumpAtACollideX = NPC.collideX;
+			NPC.velocity.Y -= Main.rand.NextFloat(8f, 10f) * NPC.scale;
+			NPC.velocity.X += Math.Sign(toTarget.X) * Main.rand.NextFloat(4f, 6f) * NPC.scale;
 			JumpCooling = 30;
 			ContinueFireCount = 0;
+			ContinueFireMax = Main.rand.Next(2, 6);
 		}
 		else
 		{
@@ -469,6 +530,10 @@ public class ToxicToad : ModNPC
 				JumpingTimer++;
 				NPC.velocity.Y += 0.15f;
 				NPC.velocity.Y *= 0.99f;
+				if (JumpAtACollideX)
+				{
+					NPC.velocity.X = Math.Sign(toTarget.X) * 3f;
+				}
 			}
 			else
 			{
@@ -492,16 +557,24 @@ public class ToxicToad : ModNPC
 			return;
 		}
 
+		if (FireChargeTimer < 60)
+		{
+			FireChargeTimer++;
+			if (FireChargeTimer == 12)
+			{
+				Vector2 direction = (targetCenter - NPC.Center).SafeNormalize(Vector2.UnitX * NPC.direction);
+				Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center + new Vector2(20 * NPC.direction, -16), direction * BubbleSpeed, ModContent.ProjectileType<ToxicToad_PoisonBubble>(), NPC.damage, 0f, Owner: -1, NPC.direction);
+			}
+		}
 		FireTimer--;
 		if (FireTimer > 0)
 		{
 			return;
 		}
 
-		FireTimer = FireInterval;
-		Vector2 direction = (targetCenter - NPC.Center).SafeNormalize(Vector2.UnitX * NPC.direction);
-		Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, direction * BubbleSpeed, ModContent.ProjectileType<ToxicToad_PoisonBubble>(), NPC.damage, 0f, Owner: -1);
+		FireTimer = Main.rand.Next(-10, 10) + FireInterval;
 		ContinueFireCount++;
+		FireChargeTimer = 0;
 		NPC.netUpdate = true;
 	}
 
@@ -511,6 +584,25 @@ public class ToxicToad : ModNPC
 		int tileX = (int)(NPC.Center.X / 16f);
 		int tileY = (int)(NPC.Center.Y / 16f);
 		return !WorldGen.InWorld(tileX, tileY, 1) ? false : Main.tile[tileX, tileY].LiquidAmount > 0;
+	}
+
+	private float GetLiquidSurface()
+	{
+		if (IsInLiquid())
+		{
+			int tileX = (int)(NPC.Center.X / 16f);
+			int tileY = (int)(NPC.Center.Y / 16f);
+			if (!WorldGen.InWorld(tileX, tileY, 1))
+			{
+				return -1;
+			}
+			while (tileY > 20 && Main.tile[tileX, tileY].LiquidAmount >= 255)
+			{
+				tileY--;
+			}
+			return tileY * 16 + 16 - Main.tile[tileX, tileY].LiquidAmount / 16f;
+		}
+		return -1;
 	}
 
 	/// <summary>
@@ -542,21 +634,57 @@ public class ToxicToad : ModNPC
 
 	public override void FindFrame(int frameHeight)
 	{
-		if (JumpingTimer > 0)
+		if (IsInLiquid())
 		{
-			if (JumpingTimer % 8 == 7)
+			if (SwimMoveTimer is < 6)
 			{
-				if (NPC.frame.Y <= frameHeight * 3)
-				{
-					NPC.frame.Y += frameHeight;
-				}
+				NPC.frame.Y = frameHeight * 6;
+			}
+			else if (SwimMoveTimer is < 12)
+			{
+				NPC.frame.Y = frameHeight * 7;
+			}
+			else if (SwimMoveTimer is < 18)
+			{
+				NPC.frame.Y = frameHeight * 8;
+			}
+			else
+			{
+				NPC.frame.Y = frameHeight * 5;
 			}
 		}
 		else
 		{
-			NPC.frame.Y = 0;
+			if (JumpingTimer > 0)
+			{
+				if (JumpingTimer % 8 == 7)
+				{
+					if (NPC.frame.Y <= frameHeight * 3)
+					{
+						NPC.frame.Y += frameHeight;
+					}
+				}
+			}
+			else
+			{
+				NPC.frame.Y = 0;
+			}
 		}
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) => base.PreDraw(spriteBatch, screenPos, drawColor);
+
+	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+	{
+		Texture2D glow = ModAsset.ToxicToad_glow.Value;
+		Vector2 drawPos = NPC.Center - screenPos + new Vector2(0, -12);
+		SpriteEffects spriteEffects = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		if (FireChargeTimer > 0 && State == ToxicToadState.Firing)
+		{
+			float glowValue = FireChargeTimer / 60f;
+			glowValue = MathF.Pow(glowValue, 0.5f);
+			glowValue = MathF.Sin(glowValue * MathHelper.Pi);
+			spriteBatch.Draw(glow, drawPos, NPC.frame, Color.White * glowValue, NPC.rotation, NPC.frame.Size() / 2f, 1f, spriteEffects, 0f);
+		}
+	}
 }
