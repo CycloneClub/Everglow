@@ -44,7 +44,11 @@ Extract `shader-inputs` into the repository root. Install Python 3 and the valid
 
 ```sh
 python3 .github/workflows/scripts/test_shader_check.py
+# Linux x64
 python3 .github/workflows/scripts/shader_check.py shader-inputs Linux-x64 shaders.csv
+
+# Apple Silicon (use macOS-x64 on Intel). FNA3D needs the bundled SDL2 at startup.
+DYLD_LIBRARY_PATH="$PWD/shader-inputs/OSX" python3 .github/workflows/scripts/shader_check.py shader-inputs macOS-arm64 shaders.csv
 ```
 
 ## Asset audit coverage limits

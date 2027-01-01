@@ -215,6 +215,10 @@ jobs:
       run: python3 .github/workflows/scripts/test_shader_check.py
     - name: Convert and validate shaders with the target tML library
       run: |
+        # FNA3D resolves SDL2 via @rpath. Set the search path before Python starts.
+        if [[ "$RUNNER_OS" == "macOS" ]]; then
+          export DYLD_LIBRARY_PATH="$RUNNER_TEMP/shader-inputs/OSX"
+        fi
         python3 .github/workflows/scripts/shader_check.py \
           "$RUNNER_TEMP/shader-inputs" "$SHADER_TARGET" "$RUNNER_TEMP/shaders-$SHADER_TARGET.csv"
     - name: Upload shader conversion report
