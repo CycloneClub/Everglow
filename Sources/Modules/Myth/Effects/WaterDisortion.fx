@@ -74,16 +74,7 @@ float4 PixelShaderFunction(float2 texCoord : TEXCOORD) : COLOR0
 	r1.w = r0.y * cb9.x;
 	r5.y = r0.w + r1.w;
 	r5.x = r0.x * cb9.x;
-	r0.x = dot(r0.xy, r0.xy);
-	r0.x = r3.z + r0.x;
-	r0.y = (r0.x == 0.000000);
-	r0.w = -r0.x;
-	r0.x = max(r0.w, r0.x);
-	r0.x = 1 / sqrt(r0.x);
-	r0.x = r0.y ? 99999996802856924650656260769173209088.000000 : r0.x;
-	r0.y = (r0.x == 0.000000);
-	r0.x = 1.000000 / r0.x;
-	r0.x = r0.y ? 99999996802856924650656260769173209088.000000 : r0.x;
+	r0.x = length(r0.xy);
 	r0.y = r0.z * 0.300000;
 	r0.x = r0.x + r0.y;
 	r0.yz = r1.yz * r5.xy;
