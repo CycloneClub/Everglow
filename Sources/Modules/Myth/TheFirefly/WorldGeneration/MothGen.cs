@@ -4,7 +4,6 @@ using Everglow.Myth.TheFirefly.Tiles;
 using Everglow.Myth.TheFirefly.Walls;
 using Terraria.DataStructures;
 using Terraria.IO;
-using Terraria.ModLoader.Default;
 using Terraria.ObjectData;
 using Terraria.WorldBuilding;
 
@@ -58,9 +57,10 @@ public class MothLand : ModSystem
 			PylonTile.IsHalfBlock = false;
 		}
 
-		TileObject.CanPlace(pylonBottom.X, pylonBottom.Y, PylonType, 0, 0, out var tileObject);
-		TileObject.Place(tileObject);
-		TileObjectData.CallPostPlacementPlayerHook(pylonBottom.X, pylonBottom.Y, PylonType, 0, 0, 0, tileObject);
+		if (TileObject.CanPlace(pylonBottom.X, pylonBottom.Y, PylonType, 0, 0, out var tileObject) && TileObject.Place(tileObject))
+		{
+			TileObjectData.CallPostPlacementPlayerHook(pylonBottom.X, pylonBottom.Y, PylonType, 0, 0, 0, tileObject);
+		}
 	}
 
 	internal class MothLandGenPass : GenPass
@@ -226,11 +226,6 @@ public class MothLand : ModSystem
 
 							if (pixel.R == 45 && pixel.G == 49 && pixel.B == 255)
 							{
-								TileUtils.PlaceFrameImportantTiles(a + x, b + y, 3, 4, ModContent.TileType<FireflyPylon>());
-								TEModdedPylon moddedPylon = ModContent.GetInstance<FireflyPylonTileEntity>();
-								moddedPylon.Position = new Point16(a + x, b + y);
-
-								// TODO:I need help to generate map Icon;
 								ushort PylonType = (ushort)ModContent.TileType<FireflyPylon>();
 								var bottom = new Point(a + x, b + y);
 								for (int i = -2; i <= 2; i++)
@@ -243,9 +238,10 @@ public class MothLand : ModSystem
 									WorldGen.TileFrame(bottom.X + i, bottom.Y + 1);
 								}
 
-								TileObject.CanPlace(bottom.X, bottom.Y, PylonType, 0, 0, out var tileObject);
-								TileObject.Place(tileObject);
-								TileObjectData.CallPostPlacementPlayerHook(bottom.X, bottom.Y, PylonType, 0, 0, 0, tileObject);
+								if (TileObject.CanPlace(bottom.X, bottom.Y, PylonType, 0, 0, out var tileObject) && TileObject.Place(tileObject))
+								{
+									TileObjectData.CallPostPlacementPlayerHook(bottom.X, bottom.Y, PylonType, 0, 0, 0, tileObject);
+								}
 							}
 							break;
 					}
