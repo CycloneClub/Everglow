@@ -46,7 +46,8 @@ public class Restauranteur : TownNPC_LiveInYggdrasil
 		base.SetChatButtons(ref button, ref button2);
 		if (!showingDialogueActions)
 		{
-			button2 = $"{button} / {button2}";
+			// 暂时禁用挑战，保留帮助和任务按钮。
+			// button2 = $"{button} / {button2}";
 			button = Language.GetTextValue("LegacyInterface.28");
 		}
 	}
@@ -65,7 +66,8 @@ public class Restauranteur : TownNPC_LiveInYggdrasil
 			return;
 		}
 
-		showingDialogueActions = true;
+		// showingDialogueActions = true;
+		base.OnChatButtonClicked(firstButton, ref shopName);
 	}
 
 	public override void SetStaticDefaults()

@@ -522,6 +522,8 @@ public class TuskGen : ModSystem
 					var tileDown = Main.tile[x + dx, y + j];
 					tileDown.TileType = (ushort)ModContent.TileType<TuskFlesh>();
 					tileDown.HasTile = true;
+					tileDown.Slope = SlopeType.Solid;
+					tileDown.IsHalfBlock = false;
 				}
 				switch (stonetype)
 				{

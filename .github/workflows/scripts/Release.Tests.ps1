@@ -1,9 +1,9 @@
 #Requires -Version 7.4
 # Offline integration tests. Test-CiChecks.ps1 runs this in a dedicated process.
 $ErrorActionPreference = 'Stop'
-. "$PSScriptRoot/Steam.ps1"
+. "$PSScriptRoot/Release.ps1"
 $root = Join-Path ([IO.Path]::GetTempPath()) ('everglow-release-' + [guid]::NewGuid().ToString('N'))
-$null = New-Item -ItemType Directory -Path "$root/input","$root/current/2026.9","$root/current/2026.10","$root/current/2026.11"
+$null = New-Item -ItemType Directory -Path "$root/input"
 
 function Assert-Blocked([string]$Expected, [scriptblock]$Action) {
 	try { $null = & $Action }
@@ -15,31 +15,19 @@ function Assert-Blocked([string]$Expected, [scriptblock]$Action) {
 	throw "Expected rejection: $Expected"
 }
 
+# Stub the pinned module's metadata interface. Binary format tests live with the Action.
 function Write-TestMod([string]$Path, [string]$Version, [string]$Tml, [string]$Name = 'Everglow', [string]$Dependency = 'ModLiquidLib') {
-	$info = [IO.BinaryWriter]::new([IO.MemoryStream]::new())
-	foreach ($s in 'modReferences','SubworldLibrary',$Dependency,'','author','Test','version',$Version,'') { $info.Write([string]$s) }
-	$bytes = $info.BaseStream.ToArray()
-	$info.Dispose()
-	$data = [IO.BinaryWriter]::new([IO.MemoryStream]::new())
-	$data.Write($Name)
-	$data.Write($Version)
-	$data.Write(1)
-	$data.Write('Info')
-	$data.Write($bytes.Length)
-	$data.Write($bytes.Length)
-	$data.Write($bytes)
-	$payload = $data.BaseStream.ToArray()
-	$data.Dispose()
-	$writer = [IO.BinaryWriter]::new([IO.File]::Create($Path))
-	try {
-		$writer.Write([Text.Encoding]::ASCII.GetBytes('TMOD'))
-		$writer.Write($Tml)
-		$writer.Write([Security.Cryptography.SHA1]::HashData($payload))
-		$writer.Write([byte[]]::new(256))
-		$writer.Write($payload.Length)
-		$writer.Write($payload)
-	}
-	finally { $writer.Dispose() }
+	@{ Name = $Name; Version = $Version; TmlVersion = $Tml; Dependencies = @('SubworldLibrary', $Dependency) } |
+		ConvertTo-Json | Set-Content -LiteralPath $Path
+}
+function Read-TModMetadata([string]$Path) {
+	$metadata = Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json
+	$metadata.Version = [version]$metadata.Version
+	$metadata.TmlVersion = [version]$metadata.TmlVersion
+	$metadata
+}
+function Get-FileSha256([string]$Path) {
+	(Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 
 $tag = 'v0.9.1'
@@ -50,7 +38,7 @@ foreach ($invalid in 'dev','0.9.1','V0.9.1','v01.2.3','v0.9','v0.9.1.1','v0.9.1-
 	Assert-Blocked 'Expected vX' { Get-ReleaseVersion $invalid }
 }
 if ((Get-ReleaseVersion 'v10.20.30') -ne [version]'10.20.30') { throw 'Invalid release version.' }
-Assert-Blocked 'build.txt' { Get-ReleaseBuild 'v0.9.2' $build }
+Assert-Blocked 'v0.9.2.*build.txt.*0.9.1' { Get-ReleaseBuild 'v0.9.2' $build }
 
 $changelog = "$root/changelog.txt"
 $template = "## 中文更新日志`n`n## English Changelog`n"
@@ -84,9 +72,9 @@ if ((Get-ReleaseDraft $tag $changelog).Body -cne $template) { throw 'Empty entry
 Write-Host 'PASS: draft title, changelog version boundaries, Markdown and fallback template'
 
 $mod = "$root/input/Everglow.tmod"
-foreach ($bad in @(@('0.9.2','Everglow','ModLiquidLib'),@('0.9.1','Impostor','ModLiquidLib'),@('0.9.1','Everglow','Other'))) {
+foreach ($bad in @(@('0.9.2','Everglow','ModLiquidLib','version'),@('0.9.1','Impostor','ModLiquidLib','internal name'),@('0.9.1','Everglow','Other','dependencies'))) {
 	Write-TestMod $mod $bad[0] '2026.10.3.1' $bad[1] $bad[2]
-	Assert-Blocked 'Packaged mod' { Get-ReleaseManifest $tag $commit 123 $mod $build }
+	Assert-Blocked "Packaged mod $($bad[3])" { Get-ReleaseManifest $tag $commit 123 $mod $build }
 }
 Write-TestMod $mod '0.9.1' '2026.10.3.1'
 $manifest = Get-ReleaseManifest $tag $commit 123 $mod $build
@@ -97,37 +85,39 @@ $null = Get-VerifiedReleaseManifest "$root/input" $tag $commit
 Assert-Blocked 'manifest mismatch' { Get-VerifiedReleaseManifest "$root/input" $tag ('b' * 40) }
 Write-TestMod $mod '0.9.1' '2026.10.3.2'
 Assert-Blocked 'manifest mismatch' { Get-VerifiedReleaseManifest "$root/input" $tag $commit }
-$bytes = [IO.File]::ReadAllBytes($mod)
-$bytes[-1] = 12
-[IO.File]::WriteAllBytes($mod, $bytes)
-Assert-Blocked 'Corrupt TMOD' { Read-TModMetadata $mod }
-[IO.File]::WriteAllBytes($mod, $bytes[0..($bytes.Length - 2)])
-Assert-Blocked 'data length' { Read-TModMetadata $mod }
 Write-TestMod $mod '0.9.1' '2026.10.3.1'
 
 $env:GITHUB_REPOSITORY = 'example/Everglow'
 $env:STEAM_APP_ID = '1281930'
 $env:STEAM_WORKSHOP_ID = '2906178094'
-$env:GITHUB_REF = 'refs/heads/1.4.4'
+$env:DEFAULT_BRANCH = '1.4.5'
+$env:GITHUB_REF = "refs/heads/$env:DEFAULT_BRANCH"
 $env:GITHUB_EVENT_NAME = 'workflow_dispatch'
 $scenario = 'ok'
 # Never use a real GitHub account. Exercise both lightweight and annotated tags.
+$env:GITHUB_OUTPUT = "$root/outputs.txt"
 $english = '[h1]Workshop "title"[/h1]'
 $fullNotes = @('v0.9.1','## 中文 "test" \path','','v0.9.0',' - First preview') -join [char]10
 [IO.File]::WriteAllText($changelog, $fullNotes)
 [IO.File]::WriteAllText("$root/description_workshop.txt", $english)
 Copy-Item -LiteralPath "$PSScriptRoot/../../../Sources/Everglow/icon_workshop.png" -Destination $root
-$fixture = @{ Root = $root; Commit = $commit; Tag = $tag }
+$fixture = @{ Root = $root; Commit = $commit; Tag = $tag; DefaultBranch = $env:DEFAULT_BRANCH }
 function gh {
 	$global:LASTEXITCODE = 0
 	$command = $args -join ' '
 	switch -Wildcard ($command) {
+		'api repos/example/Everglow --jq .default_branch' { return $fixture.DefaultBranch }
 		'api */git/ref/tags/*' {
 			if ($scenario -eq 'annotated') { return '{"object":{"type":"tag","sha":"test"}}' }
 			return (@{object = @{ type = 'commit'; sha = $fixture.Commit }} | ConvertTo-Json)
 		}
 		'api */git/tags/*' { return (@{object = @{ type = 'commit'; sha = $fixture.Commit }} | ConvertTo-Json) }
-		'api */compare/*' { if ($scenario -eq 'diverged') { return 'diverged' }; return 'ahead' }
+		'api */compare/*' {
+			$expected = "repos/example/Everglow/compare/$($fixture.Commit)...$([Uri]::EscapeDataString($fixture.DefaultBranch))"
+			if ($args[1] -cne $expected) { throw "Wrong branch comparison endpoint. Expected $expected." }
+			if ($scenario -in 'diverged','behind','identical') { return $scenario }
+			return 'ahead'
+		}
 		'api */releases?*' { if ($scenario -eq 'duplicate') { return $fixture.Tag }; return }
 		'release view *' {
 			if ($args.Count -ne 5 -or $args[3] -cne '--json' -or $args[4] -isnot [string] -or
@@ -147,7 +137,11 @@ function gh {
 			if ($scenario -eq 'forged') { $global:LASTEXITCODE = 1 }
 			return
 		}
-		'api */actions/runs/123' { return (@{head_sha = $fixture.Commit; event = 'push'; conclusion = 'success'; path = '.github/workflows/publish-tmod.yml'} | ConvertTo-Json) }
+		'api */actions/runs/123' {
+			$run = @{head_sha = $fixture.Commit; event = 'push'; conclusion = 'success'; path = '.github/workflows/publish-tmod.yml'}
+			if ($run.ContainsKey($scenario)) { $run[$scenario] = 'wrong' }
+			return ($run | ConvertTo-Json)
+		}
 		'api */contents/*' {
 			if ($args[1] -cnotmatch '/contents/Sources/Everglow/(build\.txt|changelog\.txt|description_workshop\.txt|icon_workshop\.png)\?ref=([a-f0-9]+)$' -or
 				$Matches[2] -cne $fixture.Commit) { throw 'Unexpected release file or commit.' }
@@ -159,20 +153,37 @@ function gh {
 $scenario = 'annotated'
 if ((Get-VerifiedReleaseCommit $tag $commit -NewRelease) -cne $commit) { throw 'Wrong annotated tag commit.' }
 Assert-Blocked 'tag moved' { Get-VerifiedReleaseCommit $tag ('b' * 40) }
-$scenario = 'diverged'
-Assert-Blocked 'ancestor' { Get-VerifiedReleaseCommit $tag $commit }
+foreach ($scenario in 'diverged','behind') {
+	Assert-Blocked "ancestor of 1.4.5.*$scenario" { Get-VerifiedReleaseCommit $tag $commit }
+}
+$scenario = 'identical'
+$fixture.DefaultBranch = 'release/1.4.6'
+Assert-Blocked 'Default branch changed' { Get-VerifiedReleaseCommit $tag $commit -NewRelease }
+Assert-Blocked 'Default branch changed' { Get-PublishedReleaseCommit $tag $commit }
+$env:DEFAULT_BRANCH = $fixture.DefaultBranch
+Assert-Blocked 'dispatch on the default branch' { Assert-WorkshopDispatch }
+$env:GITHUB_REF = "refs/heads/$env:DEFAULT_BRANCH"
+Assert-WorkshopDispatch
+if ((Get-VerifiedReleaseCommit $tag $commit -NewRelease) -cne $commit) { throw 'Rejected the default branch tip.' }
+$fixture.DefaultBranch = ''
+Assert-Blocked 'did not return the default branch' { Get-VerifiedReleaseCommit $tag $commit }
+$fixture.DefaultBranch = $env:DEFAULT_BRANCH
 $scenario = 'duplicate'
 Assert-Blocked 'already exists' { Get-VerifiedReleaseCommit $tag $commit -NewRelease }
 $scenario = 'prerelease'
-Assert-Blocked 'published stable' { & "$PSScriptRoot/Get-WorkshopRelease.ps1" $tag "$root/prerelease" steam-production Everglow }
+Assert-Blocked 'is a prerelease' { & "$PSScriptRoot/Get-WorkshopRelease.ps1" $tag "$root/prerelease" steam-production Everglow }
 $scenario = 'draft'
-Assert-Blocked 'published stable' { Get-PublishedReleaseCommit $tag $commit }
+Assert-Blocked 'still a draft' { Get-PublishedReleaseCommit $tag $commit }
 foreach ($invalid in 'v0.9.1.1','v0.9.1-beta.1') {
 	Assert-Blocked 'Expected vX' { & "$PSScriptRoot/Get-WorkshopRelease.ps1" $invalid "$root/invalid" steam-production Everglow }
 }
 Assert-Blocked 'tag moved' { & "$PSScriptRoot/Get-WorkshopRelease.ps1" $tag "$root/moved" steam-production Everglow ('b' * 40) }
 $scenario = 'forged'
-Assert-Blocked 'GitHub CLI failed' { & "$PSScriptRoot/Get-WorkshopRelease.ps1" $tag "$root/forged" steam-production Everglow }
+Assert-Blocked 'gh attestation verify release-manifest.json .*exit 1' { & "$PSScriptRoot/Get-WorkshopRelease.ps1" $tag "$root/forged" steam-production Everglow }
+$runErrors = @{ conclusion = 'conclusion'; head_sha = 'did not build'; event = 'push event'; path = 'publish-tmod.yml' }
+foreach ($scenario in $runErrors.Keys) {
+	Assert-Blocked "run 123.*$($runErrors[$scenario])" { & "$PSScriptRoot/Get-WorkshopRelease.ps1" $tag "$root/$scenario" steam-production Everglow }
+}
 $scenario = 'ok'
 Write-TestMod "$root/input/TestMod.tmod" '0.9.1' '2026.10.3.1' 'TestMod'
 $env:STEAM_WORKSHOP_ID = '123'
@@ -180,200 +191,43 @@ $env:STEAM_TEST_SHA256 = '0' * 64
 Assert-Blocked 'approved hash mismatch' { & "$PSScriptRoot/Get-WorkshopRelease.ps1" $tag "$root/unapproved" steam-testing TestMod }
 $env:STEAM_TEST_SHA256 = Get-FileSha256 "$root/input/TestMod.tmod"
 & "$PSScriptRoot/Get-WorkshopRelease.ps1" $tag "$root/testing" steam-testing TestMod
+$outputs = Get-Content $env:GITHUB_OUTPUT
+if ("sha256=$env:STEAM_TEST_SHA256" -cnotin $outputs -or 'version=0.9.1' -cnotin $outputs) { throw 'Test Action inputs differ from the approved test package.' }
+Clear-Content $env:GITHUB_OUTPUT
 $env:STEAM_WORKSHOP_ID = '2906178094'
 & "$PSScriptRoot/Get-WorkshopRelease.ps1" $tag "$root/Release" steam-production Everglow
 if (Test-Path "$root/Release/TestMod.tmod") { throw 'Production downloaded a test attachment.' }
+$outputs = Get-Content $env:GITHUB_OUTPUT
+if ("sha256=$($manifest.sha256)" -cnotin $outputs -or 'version=0.9.1' -cnotin $outputs) { throw 'Production Action inputs differ from the verified release.' }
+foreach ($file in 'description_workshop.txt','changelog.txt','icon_workshop.png','Everglow.tmod') {
+	if (!(Test-Path -LiteralPath "$root/Release/$file" -PathType Leaf)) { throw "Missing Action input $file." }
+}
 
-$current = "$root/current"
-'{"WorkshopPublishedVersion":1,"ContentType":"Mod","SteamEntryId":2906178094,"Tags":["Chinese"],"Publicity":2}' | Set-Content "$current/workshop.json"
-Write-TestMod "$current/2026.9/Everglow.tmod" '0.8.9' '2026.9.1.2'
-Write-TestMod "$current/2026.10/Everglow.tmod" '0.9.0' '2026.10.0.1'
-Write-TestMod "$current/2026.11/Everglow.tmod" '0.9.1' '2026.11.1.2'
-$before = [pscustomobject]@{
-	Description = "[quote=GithubActions(Don't Modify)]Version Summary 2026.10:0.9.0[/quote]原介绍"
-	Title = 'Test'; Visibility = 2; Preview = 'https://images.steamusercontent.com/old'
-}
-$params = @{
-	ModFile = $mod; WorkshopDirectory = $current; OutputDirectory = "$root/pkg"; DryRun = $true
-	SourceDirectory = "$root/Release"
-}
-$package = & "$PSScriptRoot/New-WorkshopPackage.ps1" @params
-Assert-WorkshopReadback $package "$root/pkg/Workshop"
-$wrongHash = $package.PSObject.Copy()
-$wrongHash.Sha256 = '0' * 64
-Assert-Blocked 'Readback hash mismatch' { Assert-WorkshopReadback $wrongHash "$root/pkg/Workshop" }
-if ($package.AlreadyPublished -or $package.PreviousVersion -ne '0.9.0' -or $package.Files.Count -ne 4) { throw 'Unexpected plan.' }
-$vdf = Get-Content "$root/pkg/publish.vdf" -Raw
-if (!$vdf.Contains('"description" "[h1]Workshop \"title\"[/h1]"') -or
-	$vdf -match 'Version Summary|原介绍|"(visibility|title|tags|language)"') {
-	throw 'Unexpected Workshop description or metadata.'
-}
-$expectedNotes = @('"changenote" "v0.9.1','## 中文 \"test\" \\path','','v0.9.0',' - First preview"') -join [char]10
-if (!$vdf.Contains($expectedNotes)) { throw 'Expected the complete, unformatted changelog.' }
-$preview = (Get-Item -LiteralPath "$root/pkg/icon_workshop.png").FullName.Replace('\', '/')
-if (!$vdf.Contains('"previewfile" "' + $preview + '"') -or $package.PreviewSha256 -ne (Get-FileHash "$root/icon_workshop.png").Hash) {
-	throw 'Wrong Workshop preview.'
-}
-Write-Host 'PASS: tagged English description, full changelog, and separate Workshop icon'
-$badSource = $params.Clone()
-$badSource.SourceDirectory = $root
-$badSource.OutputDirectory = "$root/invalid-package"
-foreach ($invalid in '   ',('界' * 2667)) {
-	[IO.File]::WriteAllText("$root/description_workshop.txt", $invalid)
-	Assert-Blocked 'oversized Steam description_workshop' { & "$PSScriptRoot/New-WorkshopPackage.ps1" @badSource }
-}
-[IO.File]::WriteAllText("$root/description_workshop.txt", $english)
-Set-Content -LiteralPath $changelog -Value ('x' * 8000)
-Assert-Blocked 'oversized Steam changelog' { & "$PSScriptRoot/New-WorkshopPackage.ps1" @badSource }
-[IO.File]::WriteAllText($changelog, $fullNotes)
-Set-Content -LiteralPath "$root/icon_workshop.png" -Value 'not PNG'
-Assert-Blocked 'Expected icon_workshop.png' { & "$PSScriptRoot/New-WorkshopPackage.ps1" @badSource }
-$params.OutputDirectory = "$root/retry"
-$params.WorkshopDirectory = "$root/pkg/Workshop"
-if (!(& "$PSScriptRoot/New-WorkshopPackage.ps1" @params).AlreadyPublished) { throw 'Retry is not idempotent.' }
-Assert-Blocked 'Workshop file mismatch' { Assert-WorkshopReadback $package $current }
-Assert-Blocked 'identity' { Get-WorkshopFiles $current 123 Everglow }
 Assert-Blocked 'Testing requires' { Assert-WorkshopTarget 1281930 2906178094 TestMod steam-testing }
 Assert-Blocked 'Testing requires' { Assert-WorkshopTarget 1281930 123 Everglow steam-testing }
 Assert-Blocked 'production item' { Assert-WorkshopTarget 1281930 123 Everglow steam-production }
-Assert-Blocked 'Invalid Workshop target' { Assert-WorkshopTarget 480 2906178094 Everglow steam-production }
-Assert-Blocked 'Control character' { ConvertTo-WorkshopVdf @{changenote = [string][char]0} }
-'forbidden' | Set-Content "$root/retry/Workshop/config.vdf"
-Assert-Blocked 'Unexpected file' { Get-WorkshopFiles "$root/retry/Workshop" 2906178094 Everglow }
-$files = Get-WorkshopFiles $current 2906178094 Everglow
-Write-TestMod $mod '0.9.0' '2026.10.3.1'
-Assert-Blocked 'must exceed' { Get-WorkshopPlan $current $files (Read-TModMetadata $mod) (Get-FileSha256 $mod) }
-Write-TestMod $mod '0.9.2' '2026.10.3.1'
-Assert-Blocked 'future release' { Get-WorkshopPlan $current $files (Read-TModMetadata $mod) (Get-FileSha256 $mod) }
-
-if (!(Test-SteamUploadRequired $false $false)) { throw 'New release blocked.' }
-if ((Test-SteamUploadRequired $false $true) -or (Test-SteamUploadRequired $true $false)) { throw 'Duplicate or dry run upload.' }
-$env:GITHUB_REF = 'refs/pull/42/merge'
-Assert-Blocked 'dispatch' { Test-SteamUploadRequired $false $false }
-$env:GITHUB_REF = 'refs/heads/1.4.4'
+Assert-Blocked 'STEAM_APP_ID.*1281930' { Assert-WorkshopTarget 480 2906178094 Everglow steam-production }
+Assert-Blocked 'STEAM_WORKSHOP_ID' { Assert-WorkshopTarget 1281930 '' Everglow steam-production }
+Assert-Blocked 'STEAM_TEST_MOD' { Assert-WorkshopTarget 1281930 123 '' steam-testing }
+foreach ($env:GITHUB_REF in 'refs/pull/42/merge',"refs/tags/$env:DEFAULT_BRANCH",'refs/heads/1.4.5') {
+	Assert-Blocked 'dispatch' { Assert-WorkshopDispatch }
+}
+$env:GITHUB_REF = "refs/heads/$env:DEFAULT_BRANCH"
 $env:GITHUB_EVENT_NAME = 'push'
-Assert-Blocked 'dispatch' { Test-SteamUploadRequired $false $false }
+Assert-Blocked 'dispatch' { Assert-WorkshopDispatch }
 $env:GITHUB_EVENT_NAME = 'workflow_dispatch'
+$env:DEFAULT_BRANCH = $null
+Assert-Blocked 'did not provide the default branch' { Assert-WorkshopDispatch }
+Write-Host 'PASS: release provenance, environment policy and verified Action inputs'
 
-# SteamCMD may only report a successful commit, without printing the item ID again.
-Assert-SteamUploadResult 'Success. Published File 2906178094' '2906178094'
-Assert-SteamUploadResult 'Success. Published File ID: 2906178094' '2906178094'
-Assert-SteamUploadResult "Uploading content...`nCommitting update...Success.Unloading Steam API...OK" '2906178094'
-Assert-Blocked 'did not confirm' { Assert-SteamUploadResult 'Success.' '2906178094' }
-Assert-Blocked 'did not confirm' { Assert-SteamUploadResult 'Committing update...FAILED' '2906178094' }
-Assert-Blocked 'did not confirm' { Assert-SteamUploadResult 'Success. Published File 29061780940' '2906178094' }
-Assert-Blocked 'did not confirm' { Assert-SteamUploadResult "Success. Published File 123`nCommitting update...Success." '2906178094' }
-
-# Run the actual three stages against local stand-ins for every external operation.
-$env:GITHUB_OUTPUT = "$root/outputs.txt"
-$env:GITHUB_STEP_SUMMARY = "$root/summary.md"
-$sim = @{ Uploaded = 0; Description = $before.Description; Root = $root; Source = $current; Preview = $before.Preview }
-function Invoke-WebRequest {
-	param($Uri, $OutFile, $TimeoutSec, $MaximumRedirection)
-	if ($OutFile) { return }
-	if ($Uri -eq 'https://images.steamusercontent.com/new') {
-		return @{ Content = [IO.File]::ReadAllBytes("$($sim.Root)/Release/icon_workshop.png") }
-	}
-	return @{ Content = [byte[]]@(1,2,3) }
+# Both workflows must use the same major line for metadata and publication.
+$consumer = 'CycloneClub/tmodloader-workshop-publish'
+foreach ($workflow in 'publish-tmod.yml','publish-steam.yml') {
+	$uses = @(foreach ($line in Get-Content -LiteralPath "$PSScriptRoot/../$workflow") {
+		if ($line -cmatch '^\s*uses:\s+(CycloneClub/tmodloader-workshop-publish\S+)') { $Matches[1] }
+	})
+	$expected = @("$consumer/setup@v1")
+	if ($workflow -eq 'publish-steam.yml') { $expected += "$consumer@v1", "$consumer@v1" }
+	if (($uses -join ',') -cne ($expected -join ',')) { throw "Unexpected Workshop Action references in $workflow." }
 }
-function Expand-Archive { }
-function Invoke-RestMethod {
-	@{response = @{publishedfiledetails = @(@{
-		publishedfileid = '2906178094'; consumer_app_id = 1281930; result = 1; title = 'Test'; visibility = 2
-		description = $sim.Description; time_updated = 123; preview_url = $sim.Preview
-	})}}
-}
-function Start-Process {
-	param($FilePath,$ArgumentList,$WorkingDirectory,$WindowStyle,[switch]$Wait,[switch]$PassThru,$RedirectStandardOutput,$RedirectStandardError)
-	'' | Set-Content $RedirectStandardError
-	if ($ArgumentList -like '*workshop_download_item*') {
-		$parent = New-Item -ItemType Directory "$WorkingDirectory/steamapps/workshop/content/1281930"
-		Copy-Item -LiteralPath $sim.Source -Destination "$($parent.FullName)/2906178094" -Recurse
-		'downloaded' | Set-Content $RedirectStandardOutput
-	}
-	elseif ($ArgumentList -like '*workshop_build_item*') {
-		if ($env:STEAM_CONFIG_VDF -or $env:STEAM_USERNAME -or !(Test-Path "$WorkingDirectory/config/config.vdf")) { throw 'Credential isolation failed.' }
-		$sim.Uploaded++
-		$sim.Source = "$($sim.Root)/Publish/Workshop"
-		$sim.Description = $english
-		$sim.Preview = 'https://images.steamusercontent.com/new'
-		'Committing update...Success.Unloading Steam API...OK' | Set-Content $RedirectStandardOutput
-	}
-	elseif ($ArgumentList -ne '+quit') { throw 'Unexpected SteamCMD command.' }
-	[pscustomobject]@{ ExitCode = 0 }
-}
-$stage = @{ Root = $root; Environment = 'steam-production'; ModName = 'Everglow' }
-$publisher = "$PSScriptRoot/Publish-WorkshopItem.ps1"
-$dry = $stage.Clone()
-$dry.Root = "$root/dry"
-$null = New-Item -ItemType Directory $dry.Root
-Copy-Item -LiteralPath "$root/Release" -Destination $dry.Root -Recurse
-& $publisher @dry -Stage Prepare -DryRun
-if ('upload=false' -notin (Get-Content $env:GITHUB_OUTPUT) -or (Test-Path "$root/dry/upload-client")) {
-	throw 'Dry run prepared an upload.'
-}
-Assert-Blocked 'Upload disabled' { & $publisher @dry -Stage Upload }
-if ($sim.Uploaded -ne 0) { throw 'Dry run uploaded content.' }
-$stale = $stage.Clone()
-$stale.Root = "$root/stale"
-$null = New-Item -ItemType Directory $stale.Root
-Copy-Item -LiteralPath "$root/Release" -Destination $stale.Root -Recurse
-$sim.Description = $before.Description.Replace('0.9.0', '0.9.2')
-Assert-Blocked 'newer version' { & $publisher @stale -Stage Prepare }
-$sim.Description = 'Previous English description'
-& $publisher @stage -Stage Prepare
-if ('upload=true' -notin (Get-Content $env:GITHUB_OUTPUT)) { throw 'Simulated upload was not prepared.' }
-function Invoke-TestUpload {
-	$env:STEAM_USERNAME = 'offline_user'
-	$env:STEAM_CONFIG_VDF = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('offline'))
-	& $publisher @stage -Stage Upload
-}
-foreach ($file in 'publish.vdf','icon_workshop.png') {
-	$path = "$root/Publish/$file"
-	$original = [IO.File]::ReadAllBytes($path)
-	Set-Content -LiteralPath $path -Value 'changed'
-	$expected = if ($file -eq 'publish.vdf') { 'VDF changed' } else { 'preview changed' }
-	Assert-Blocked $expected { Invoke-TestUpload }
-	[IO.File]::WriteAllBytes($path, $original)
-}
-Invoke-TestUpload
-if (Test-Path "$root/Publish/steam-verified.json") {
-	throw 'An upload alone must not produce verification evidence.'
-}
-& $publisher @stage -Stage Verify
-if ($sim.Uploaded -ne 1) { throw 'Unexpected upload count.' }
-if ((Get-Content "$root/Publish/steam-verified.json" -Raw | ConvertFrom-Json).sha256 -ne $manifest.sha256) { throw 'Bad receipt.' }
-if (Test-Path "$root/*/config/config.vdf") { throw 'Temporary authentication file retained.' }
-$stage.Root = "$root/second"
-$null = New-Item -ItemType Directory $stage.Root
-Copy-Item -LiteralPath "$root/Release" -Destination $stage.Root -Recurse
-& $publisher @stage -Stage Prepare
-if ('existing=true' -notin (Get-Content $env:GITHUB_OUTPUT)) { throw 'No idempotent retry.' }
-Assert-Blocked 'Upload disabled' { & $publisher @stage -Stage Upload }
-& $publisher @stage -Stage Verify
-if ($sim.Uploaded -ne 1) { throw 'Duplicate upload.' }
-Write-Host 'PASS: simulated upload, credential isolation, readback, and retry without upload'
-
-$after = $before.PSObject.Copy()
-$after.Description = $english
-Assert-Blocked 'preview hash mismatch' { Assert-SteamMetadata $before $after $package }
-Assert-Blocked 'Unexpected Steam preview URL' { Get-SteamPreviewHash 'https://images.steamusercontent.com.example.com/new' }
-$after.Preview = $sim.Preview
-$attemptsMade = 0
-function Get-SteamDownload {
-	$script:attemptsMade++
-	if ($script:attemptsMade -eq 1) { throw 'Steam network failure' }
-	return "$script:root/pkg/Workshop"
-}
-function Get-SteamItem { $script:after }
-Confirm-SteamRelease $root $before $package 2 0
-if ($attemptsMade -ne 2) { throw 'Expected fresh download retry.' }
-$after.Description = "[quote=GithubActions(Don't Modify)]Version Summary: 2026.10:0.9.1 [/quote]`n$english"
-Assert-Blocked 'Steam description mismatch' { Confirm-SteamRelease $root $before $package 1 0 }
-$after.Visibility = 0
-Assert-Blocked 'Visibility changed' { Assert-SteamMetadata $before $after $package }
-function Start-Process { [pscustomobject]@{ ExitCode = 5 } }
-'License expired' | Set-Content "$root/out.log"
-'' | Set-Content "$root/error.log"
-Assert-Blocked 'Refresh' { Invoke-SteamClient $root 'mock' }
-Write-Host 'PASS: release provenance, Workshop dry run, version checks, upload policy and readback'
+Write-Host 'PASS: draft, prepare and upload use Workshop Action v1'

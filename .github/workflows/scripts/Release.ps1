@@ -43,100 +43,26 @@ function Get-ReleaseBuild([string]$Tag, [string]$BuildFile) {
 			$fields.Add($Matches[1], $Matches[2])
 		}
 	}
-	if ($fields.version -cne $version.ToString()) { throw "Version mismatch between $Tag and build.txt." }
+	if (!$fields.version) { throw "Missing version in build.txt. Tag $Tag requires $version." }
+	if ($fields.version -cne $version.ToString()) { throw "Tag $Tag requires version $version in build.txt, found '$($fields.version)'." }
 	$dependencies = $fields.modReferences -split '\s*,\s*'
 	if (($dependencies -join ',') -cne 'SubworldLibrary,ModLiquidLib') {
-		throw 'Review the Workshop dependencies and CI load inputs before changing modReferences.'
+		throw 'Expected modReferences = SubworldLibrary, ModLiquidLib in build.txt. Review Workshop dependencies and CI load inputs.'
 	}
 	[pscustomobject]@{ Version = $version; Dependencies = $dependencies }
 }
 
-function Get-FileSha256([string]$Path) {
-	(Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
-}
-
-function Read-TModMetadata([string]$ModFile) {
-	# TmodFile: uncompressed header, signed data length, mod identity, file table, payloads.
-	$reader = [IO.BinaryReader]::new([IO.File]::OpenRead((Resolve-Path -LiteralPath $ModFile).Path))
-	try {
-		if ([Text.Encoding]::ASCII.GetString($reader.ReadBytes(4)) -cne 'TMOD') { throw 'Invalid TMOD magic.' }
-		$tml = [version]$reader.ReadString()
-		if ($tml.Major -lt 2022 -or $tml.Major -ge 9999 -or $tml.Minor -notin (1..12)) { throw 'Unsupported tML version.' }
-		$hash = $reader.ReadBytes(20)
-		$null = $reader.ReadBytes(256)
-		$length = $reader.ReadInt32()
-		$stream = $reader.BaseStream
-		$start = $stream.Position
-		if ($length -le 0 -or $length -ne ($stream.Length - $start)) { throw 'Invalid TMOD data length.' }
-		# SHA-1 is the format's internal integrity check. Release provenance uses SHA-256.
-		if ([Convert]::ToHexString([Security.Cryptography.SHA1]::HashData($stream)) -cne [Convert]::ToHexString($hash)) {
-			throw 'Corrupt TMOD payload.'
-		}
-		$stream.Position = $start
-		$name = $reader.ReadString()
-		$version = [version]$reader.ReadString()
-		$count = $reader.ReadInt32()
-		if ($count -lt 1 -or $count -gt 100000) { throw 'Invalid TMOD entry count.' }
-		$offset = 0L
-		$info = $null
-		for ($i = 0; $i -lt $count; $i++) {
-			$entry = $reader.ReadString()
-			$size = $reader.ReadInt32()
-			$stored = $reader.ReadInt32()
-			if ($size -lt 0 -or $stored -lt 0) { throw 'Invalid TMOD entry length.' }
-			if ($entry -ceq 'Info') {
-				if ($info -or $size -gt 1MB -or $stored -gt 1MB) { throw 'Invalid TMOD Info entry.' }
-				$info = @{ Offset = $offset; Size = $size; Stored = $stored }
-			}
-			$offset += $stored
-		}
-		if (!$info -or $stream.Position + $offset -ne $stream.Length) { throw 'Invalid TMOD file table.' }
-		$stream.Position += $info.Offset
-		$payload = [IO.MemoryStream]::new($reader.ReadBytes($info.Stored))
-		if ($info.Stored -ne $info.Size) {
-			$payload = [IO.Compression.DeflateStream]::new($payload, [IO.Compression.CompressionMode]::Decompress)
-		}
-		try {
-			$bytes = [byte[]]::new($info.Size)
-			$payload.ReadExactly($bytes, 0, $bytes.Length)
-			if ($payload.ReadByte() -ne -1) { throw 'Invalid TMOD Info length.' }
-		}
-		finally { $payload.Dispose() }
-		# Solaestas ModBuilder writes reference lists before version in BuildProperties.
-		$properties = [IO.BinaryReader]::new([IO.MemoryStream]::new($bytes))
-		$dependencies = @()
-		try {
-			while (($key = $properties.ReadString()) -cne 'version') {
-				if ($key -cin 'dllReferences','modReferences','weakReferences','sortAfter','sortBefore') {
-					while ($value = $properties.ReadString()) {
-						if ($key -ceq 'modReferences') { $dependencies += $value }
-					}
-				}
-				elseif ($key -ceq 'author') { $null = $properties.ReadString() }
-				else { throw "Unsupported Info key before version: $key" }
-			}
-			if ($properties.ReadString() -cne $version.ToString()) { throw 'TMOD Info version mismatch.' }
-		}
-		finally { $properties.Dispose() }
-		[pscustomobject]@{
-			Name = $name
-			Version = $version
-			TmlVersion = $tml
-			Channel = [version]$tml.ToString(2)
-			Dependencies = $dependencies
-		}
-	}
-	finally { $reader.Dispose() }
-}
-
+# The pinned tmodloader-workshop-publish/setup module supplies Read-TModMetadata and Get-FileSha256.
 function Get-ReleaseManifest([string]$Tag, [string]$Commit, [string]$RunId, [string]$ModFile, [string]$BuildFile) {
 	$build = Get-ReleaseBuild $Tag $BuildFile
 	$mod = Read-TModMetadata $ModFile
-	if ($mod.Name -cne 'Everglow' -or $mod.Version -ne $build.Version -or
-		($mod.Dependencies -join ',') -cne ($build.Dependencies -join ',')) {
-		throw 'Packaged mod identity, version or dependencies do not match build.txt.'
+	if ($mod.Name -cne 'Everglow') { throw 'Packaged mod internal name must be Everglow.' }
+	if ($mod.Version -ne $build.Version) { throw "Packaged mod version $($mod.Version) differs from build.txt version $($build.Version)." }
+	if (($mod.Dependencies -join ',') -cne ($build.Dependencies -join ',')) {
+		throw "Packaged mod dependencies differ from build.txt. Expected $($build.Dependencies -join ', ')."
 	}
-	if ($Commit -cnotmatch '\A[0-9a-f]{40}\z' -or $RunId -notmatch '\A[1-9][0-9]*\z') { throw 'Invalid build identity.' }
+	if ($Commit -cnotmatch '\A[0-9a-f]{40}\z') { throw 'Invalid release commit SHA.' }
+	if ($RunId -notmatch '\A[1-9][0-9]*\z') { throw 'Invalid release workflowRunId.' }
 	[ordered]@{
 		mod = $mod.Name
 		version = $mod.Version.ToString()
@@ -156,13 +82,17 @@ function Get-VerifiedReleaseManifest([string]$Directory, [string]$Tag, [string]$
 		if (($expected[$key] -join ',') -cne ($manifest[$key] -join ',')) { throw "Release manifest mismatch: $key" }
 	}
 	$checksum = (Get-Content -LiteralPath "$Directory/Everglow.tmod.sha256" -Raw).TrimEnd()
-	if ($checksum -cne "$($expected.sha256)  Everglow.tmod") { throw 'Invalid release checksum.' }
+	if ($checksum -cne "$($expected.sha256)  Everglow.tmod") { throw "Everglow.tmod.sha256 must contain '$($expected.sha256)  Everglow.tmod'." }
 	$expected
 }
 
 function Invoke-ReleaseGh {
 	$result = & gh @args
-	if ($LASTEXITCODE -ne 0) { throw "GitHub CLI failed ($($args[0]))." }
+	if ($LASTEXITCODE -ne 0) {
+		$operation = "gh $($args[0]) $($args[1])"
+		if ($args[0] -eq 'attestation') { $operation += " $([IO.Path]::GetFileName($args[2]))" }
+		throw "GitHub CLI failed running $operation (exit $LASTEXITCODE)."
+	}
 	$result
 }
 
@@ -175,9 +105,16 @@ function Get-VerifiedReleaseCommit([string]$Tag, [string]$ExpectedCommit, [switc
 	}
 	if ($object.type -ne 'commit' -or $object.sha -cnotmatch '\A[0-9a-f]{40}\z') { throw 'Invalid tag target.' }
 	$commit = $object.sha
-	if ($ExpectedCommit -and $commit -cne $ExpectedCommit) { throw 'The release tag moved.' }
-	$status = Invoke-ReleaseGh api "$repo/compare/$commit...1.4.4" --jq .status
-	if ($status -notin 'ahead','identical') { throw 'The tagged commit is not an ancestor of 1.4.4.' }
+	if ($ExpectedCommit -and $commit -cne $ExpectedCommit) { throw "The release tag moved. $Tag now points to $commit." }
+	# A queued or rerun workflow can outlive a default branch migration.
+	$branch = Invoke-ReleaseGh api $repo --jq .default_branch
+	if (!$branch) { throw 'GitHub did not return the default branch.' }
+	if ($branch -cne $env:DEFAULT_BRANCH) {
+		throw "Default branch changed from '$env:DEFAULT_BRANCH' to '$branch'. Start a new workflow run."
+	}
+	$encoded = [Uri]::EscapeDataString($branch)
+	$status = Invoke-ReleaseGh api "$repo/compare/$commit...$encoded" --jq .status
+	if ($status -notin 'ahead','identical') { throw "The tagged commit $commit is not an ancestor of $branch (compare status '$status')." }
 	if ($NewRelease) {
 		$tags = @(Invoke-ReleaseGh api "$repo/releases?per_page=100" --paginate --jq '.[].tag_name')
 		if ($tags -ccontains $Tag) { throw 'This release or draft already exists.' }
@@ -188,6 +125,32 @@ function Get-VerifiedReleaseCommit([string]$Tag, [string]$ExpectedCommit, [switc
 function Get-PublishedReleaseCommit([string]$Tag, [string]$ExpectedCommit) {
 	$commit = Get-VerifiedReleaseCommit $Tag $ExpectedCommit
 	$release = Invoke-ReleaseGh release view $Tag --json 'tagName,isDraft,isPrerelease' | ConvertFrom-Json
-	if ($release.tagName -cne $Tag -or $release.isDraft -or $release.isPrerelease) { throw 'Expected a published stable release.' }
+	if ($release.tagName -cne $Tag) { throw "GitHub returned a release with a different tag than $Tag." }
+	if ($release.isDraft) { throw "Expected a published stable release. $Tag is still a draft." }
+	if ($release.isPrerelease) { throw "Expected a published stable release. $Tag is a prerelease." }
 	$commit
+}
+
+function Assert-WorkshopDispatch {
+	if (!$env:DEFAULT_BRANCH) { throw 'GitHub did not provide the default branch.' }
+	if ($env:GITHUB_REF -cne "refs/heads/$env:DEFAULT_BRANCH" -or $env:GITHUB_EVENT_NAME -cne 'workflow_dispatch') {
+		throw "Uploads require a dispatch on the default branch '$env:DEFAULT_BRANCH'."
+	}
+}
+
+function Assert-WorkshopTarget([string]$AppId, [string]$WorkshopId, [string]$ModName, [string]$Environment) {
+	if ($AppId -cne '1281930') { throw 'STEAM_APP_ID must be 1281930 for tModLoader.' }
+	if ($WorkshopId -notmatch '\A[1-9][0-9]{0,18}\z') { throw 'STEAM_WORKSHOP_ID must contain 1 to 19 digits without leading zeros.' }
+	if ($ModName -cnotmatch '\A[A-Za-z][A-Za-z0-9_]*\z') { throw 'Invalid mod name. Check STEAM_TEST_MOD for a leading letter followed by letters, digits or underscores.' }
+	switch -CaseSensitive ($Environment) {
+		'steam-testing' {
+			if ($WorkshopId -eq '2906178094') { throw 'Testing requires a separate STEAM_WORKSHOP_ID.' }
+			if ($ModName -eq 'Everglow') { throw 'Testing requires a STEAM_TEST_MOD other than Everglow.' }
+		}
+		'steam-production' {
+			if ($WorkshopId -ne '2906178094') { throw 'Wrong production item. STEAM_WORKSHOP_ID must be 2906178094.' }
+			if ($ModName -cne 'Everglow') { throw 'Production mod name must be Everglow.' }
+		}
+		default { throw 'Unknown Steam environment.' }
+	}
 }
