@@ -294,7 +294,7 @@ public static class BackgroundHigherPerformanceHelper
 			case BackgroundColorStyle.TileMap:
 				c = Lighting.GetColor((worldPos + new Vector2(-8)).ToTileCoordinates());
 				break;
-			case BackgroundColorStyle.White:
+			case BackgroundColorStyle.Glow:
 				c = new Color(1f, 1f, 1f, 0);
 				break;
 		}
