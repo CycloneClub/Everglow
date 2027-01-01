@@ -1783,7 +1783,7 @@ public partial class YggdrasilTownGeneration
 		}
 
 		// 台阶
-		for (int k = 0;k < 32; k++)
+		for (int k = 0; k < 32; k++)
 		{
 			Point center = new Point(buildX + 35, step2Y + 8 + k * 16);
 			if (k > 2)
