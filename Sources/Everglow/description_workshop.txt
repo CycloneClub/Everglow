@@ -30,7 +30,7 @@ slime1024, Omnielement, 红茶, Doggo-go!!, Felixyang, Nomis, Domesticfoxcy, Set
 [b]Music[/b]
 東の明るさ, Dirty Octopus, Setnour6, SquidSine, als2336
 [b]Sound Effects[/b]
-Setnour6, Omnielement
+Setnour6, Omnielement, SquidSine
 [b]Building[/b]
 青枫
 [b]Writing[/b]

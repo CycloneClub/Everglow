@@ -25,7 +25,7 @@ Setnour6 · 迷途のこいし · 吞某 · 红尘 · 锈铁 · 絵
 [c/C9C1FF:音乐]
 東の明るさ · 脏渔歌 · Setnour6 · SquidSine · als2336
 [c/C9C1FF:音效]
-Setnour6 · 万象元素
+Setnour6 · 万象元素 · SquidSine
 [c/C9C1FF:建筑]
 青枫
 [c/C9C1FF:文案]
