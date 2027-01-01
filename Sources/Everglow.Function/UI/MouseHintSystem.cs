@@ -6,9 +6,17 @@ public sealed class MouseHintSystem : ModSystem
 {
 	private const int TicksPerFrame = 30;
 
-	private int rightClickTimeLeft;
+	private int clickTimeLeft;
 	private int animationTicks;
+	private ClickType clickType;
 	private LegacyGameInterfaceLayer hintLayer;
+
+	private enum ClickType
+	{
+		Left,
+		Middle,
+		Right,
+	}
 
 	public static MouseHintSystem Instance => ModContent.GetInstance<MouseHintSystem>();
 
@@ -20,32 +28,30 @@ public sealed class MouseHintSystem : ModSystem
 		}
 	}
 
-	public void ShowRightClick(int durationTicks)
-	{
-		if (!Main.dedServ)
-		{
-			rightClickTimeLeft = Math.Max(rightClickTimeLeft, durationTicks);
-		}
-	}
+	public void ShowLeftClick(int durationTicks) => ShowClick(ClickType.Left, durationTicks);
+
+	public void ShowMiddleClick(int durationTicks) => ShowClick(ClickType.Middle, durationTicks);
+
+	public void ShowRightClick(int durationTicks) => ShowClick(ClickType.Right, durationTicks);
 
 	public override void UpdateUI(GameTime gameTime)
 	{
-		if (rightClickTimeLeft > 0)
+		if (clickTimeLeft > 0)
 		{
-			rightClickTimeLeft--;
-			animationTicks = rightClickTimeLeft == 0 ? 0 : (animationTicks + 1) % (2 * TicksPerFrame);
+			clickTimeLeft--;
+			animationTicks = clickTimeLeft == 0 ? 0 : (animationTicks + 1) % (2 * TicksPerFrame);
 		}
 	}
 
 	public override void OnWorldUnload()
 	{
-		rightClickTimeLeft = 0;
+		clickTimeLeft = 0;
 		animationTicks = 0;
 	}
 
 	public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
 	{
-		if (rightClickTimeLeft == 0)
+		if (clickTimeLeft == 0)
 		{
 			return;
 		}
@@ -57,14 +63,25 @@ public sealed class MouseHintSystem : ModSystem
 		}
 	}
 
+	private void ShowClick(ClickType type, int durationTicks)
+	{
+		if (!Main.dedServ && durationTicks > 0)
+		{
+			clickType = type;
+			clickTimeLeft = Math.Max(clickTimeLeft, durationTicks);
+		}
+	}
+
 	private bool DrawHint()
 	{
-		Texture2D icon = ModAsset.RightClickFrames.Value;
-		Rectangle frame = icon.Frame(1, 2, 0, animationTicks / TicksPerFrame);
+		Texture2D icon = ModAsset.MouseClickFrames.Value;
+		Rectangle frame = icon.Frame(3, 2, (int)clickType, 1);
+		Rectangle frame_glow = icon.Frame(3, 2, (int)clickType, 0);
 		Vector2 mouse = Main.MouseScreen;
 		float x = mouse.X + 20 + frame.Width <= Main.screenWidth ? mouse.X + 20 : mouse.X - 20 - frame.Width;
 		float y = mouse.Y >= frame.Height + 8 ? mouse.Y - 8 - frame.Height : mouse.Y + 8;
-		Main.spriteBatch.Draw(icon, new Vector2(x, y), frame, Color.White);
+		Main.spriteBatch.Draw(icon, new Vector2(x, y), frame, Main.MouseBorderColor);
+		Main.spriteBatch.Draw(icon, new Vector2(x, y), frame_glow, Main.mouseColor * (MathF.Sin(animationTicks / (float)TicksPerFrame * MathHelper.TwoPi) * 0.5f + 0.5f));
 		return true;
 	}
 }
