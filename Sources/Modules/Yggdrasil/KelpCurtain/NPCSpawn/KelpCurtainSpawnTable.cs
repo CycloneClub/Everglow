@@ -121,7 +121,7 @@ public static class KelpCurtainSpawnTable
 
 		// rules.Add(new SubworldSpawnRule
 		// {
-		// 	Type = ModContent.NPCType<WaterStrider>(),
+		// 	Type = ModContent.NPCType<GiantWaterStrider>(),
 		// 	SpawnChance = spawnInfo => InKelpCurtain(spawnInfo) &&
 		// 		CanSpawnOnWaterSurface(spawnInfo)
 		// 		? 0.75f : 0f,

@@ -39,11 +39,11 @@ public static class KelpCurtainSpawnConditions
 		{
 			return false;
 		}
-		NPC sample = ModContent.GetInstance<WaterStrider>().NPC;
+		NPC sample = ModContent.GetInstance<GiantWaterStrider>().NPC;
 		return TryFindWaterSurface(info.SpawnTileX, info.SpawnTileY, sample.width, sample.height, out _);
 	}
 
-	/// <summary>水黾的中心位于最上层液体格，与它的水面 AI 判定一致；不缓存候选。</summary>
+	/// <summary>巨水黾的中心位于最上层液体格，与它的水面 AI 判定一致；不缓存候选。</summary>
 	public static bool TryFindWaterSurface(int tileX, int floorY, int width, int height, out Vector2 feet)
 	{
 		feet = default;

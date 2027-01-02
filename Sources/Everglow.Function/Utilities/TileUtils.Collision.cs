@@ -194,4 +194,23 @@ public static partial class TileUtils
 		bool flag = player.position.X / 16f - player.lastTileRangeX - sItem.tileBoost <= i && (player.position.X + player.width) / 16f + player.lastTileRangeX + sItem.tileBoost - 1f >= i && player.position.Y / 16f - player.lastTileRangeY - sItem.tileBoost <= j;
 		return flag && (player.position.Y + player.height) / 16f + player.lastTileRangeY + sItem.tileBoost - 2f >= j;
 	}
+
+	public static float GetLiquidSurface(Vector2 worldPos)
+	{
+		int tileX = worldPos.ToTileCoordinates().X;
+		int tileY = worldPos.ToTileCoordinates().Y;
+		if (SafeGetTile(tileX, tileY).LiquidAmount <= 0)
+		{
+			return -1;
+		}
+		if (!WorldGen.InWorld(tileX, tileY, 1))
+		{
+			return -1;
+		}
+		while (tileY > 20 && Main.tile[tileX, tileY].LiquidAmount >= 255)
+		{
+			tileY--;
+		}
+		return tileY * 16 + 16 - Main.tile[tileX, tileY].LiquidAmount / 16f;
+	}
 }

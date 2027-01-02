@@ -1,21 +1,20 @@
 using Everglow.Yggdrasil.Common;
-using Everglow.Yggdrasil.KelpCurtain.NPCSpawn;
 using Everglow.Yggdrasil.KelpCurtain.Dusts;
+using Everglow.Yggdrasil.KelpCurtain.Items.Critters;
+using Everglow.Yggdrasil.KelpCurtain.NPCSpawn;
 using Terraria.GameContent.ItemDropRules;
 
 namespace Everglow.Yggdrasil.KelpCurtain.NPCs.DeathJadeLake;
 
 /// <summary>
-/// 水黾（Water Strider），亡碧湖（Death Jade Lake）唯一只在水面上出现的陆生滑行者。
-/// Design row: 水黾, heading block id Gca8ddqq9on2lhxraxRcBNkmn6d,
+/// 巨水黾（Giant Water Strider），亡碧湖（Death Jade Lake）唯一只在水面上出现的陆生滑行者。
+/// Design row: 巨水黾, heading block id Gca8ddqq9on2lhxraxRcBNkmn6d,
 /// stats table SqdydxBlPoASZtx5drwc9mZcnfe, behavior Frl7dwvbGoXf8sxSJozc3QfCnF2 (D-28 full implementation).
-/// Approved artwork is missing from the repository, so the class requests the shared
-/// Commons.ModAsset.White_Mod fallback. The DeathJadeLake region subfolder is what tML's default
-/// (namespace-derived) texture resolution expects, so when the art arrives the migration is adding
-/// WaterStrider.png beside this .cs and deleting the Texture override (D-48/D-49); the runtime asset
-/// path is Everglow/Yggdrasil/KelpCurtain/NPCs/DeathJadeLake/WaterStrider.png.
+/// The approved artwork is beside this .cs file. The DeathJadeLake region subfolder is what tML's default
+/// (namespace-derived) texture resolution expects; the runtime asset path is
+/// Everglow/Yggdrasil/KelpCurtain/NPCs/DeathJadeLake/GiantWaterStrider.png.
 /// </summary>
-public class WaterStrider : ModNPC
+public class GiantWaterStrider : ModNPC
 {
 	/// <summary>
 	/// 以一小段一小段的无目的的水上冲刺作为移动方式（60~200帧随机一次）: the lower bound of the aimless
@@ -62,12 +61,14 @@ public class WaterStrider : ModNPC
 	/// <summary>The bounded vertical window, in tiles, of the same search, so water just below a lip counts.</summary>
 	private const int LandWaterScanDepth = 4;
 
+	public float DashAnimation = 0;
+
 	/// <summary>
 	/// The three states of the design's behaviour (D-31): the surface skim with its dash cadence, the
 	/// short burst itself, and the recovery used by both 移动到了陆地上 (小跳回最近的水面) and 出现在水底
 	/// (游回水面). No vanilla <c>aiStyle</c> provides this cadence, so the class owns its <c>AI()</c>.
 	/// </summary>
-	private enum WaterStriderState
+	private enum GiantWaterStriderState
 	{
 		Skating = 0,
 		Dashing = 1,
@@ -75,9 +76,9 @@ public class WaterStrider : ModNPC
 	}
 
 	/// <summary>Named wrapper over <c>NPC.ai[0]</c> so no bare numeric index is scattered through the class.</summary>
-	private WaterStriderState State
+	private GiantWaterStriderState State
 	{
-		get => (WaterStriderState)(int)NPC.ai[0];
+		get => (GiantWaterStriderState)(int)NPC.ai[0];
 		set => NPC.ai[0] = (int)value;
 	}
 
@@ -89,16 +90,6 @@ public class WaterStrider : ModNPC
 	{
 		get => (int)NPC.localAI[0];
 		set => NPC.localAI[0] = value;
-	}
-
-	/// <summary>
-	/// Named wrapper over <c>NPC.localAI[1]</c>: the chosen dash heading, stored as a rotation in
-	/// radians so the heading the authoritative side chose survives the round trip.
-	/// </summary>
-	private float DashAngle
-	{
-		get => NPC.localAI[1];
-		set => NPC.localAI[1] = value;
 	}
 
 	/// <summary>
@@ -114,14 +105,10 @@ public class WaterStrider : ModNPC
 	// No HJSON key is created for this class; localization stays deferred (D-20).
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.NPCs;
 
-	// Approved artwork is missing from the repository (D-48). The shared fallback keeps the class
-	// loadable, and the beside-.png the phase's gate asserts arrives with the D-49 migration.
-	public override string Texture => Commons.ModAsset.White_Mod;
-
 	public override void SetStaticDefaults()
 	{
 		// No approved sprite exists, so there is nothing to slice: the whole texture is one frame.
-		Main.npcFrameCount[NPC.type] = 1;
+		Main.npcFrameCount[NPC.type] = 5;
 
 		// 免疫 中毒、潮湿 (the design row's 免疫 cell): exactly these two immunities. The design's 潮湿
 		// maps to the vanilla BuffID.Wet, verified present in this tML build (04-DEVIATIONS.md section 10).
@@ -135,10 +122,8 @@ public class WaterStrider : ModNPC
 		// owns a small custom AI() (the documented case where a local AI() is warranted, D-31).
 		NPC.aiStyle = -1;
 
-		// 体型接近史莱姆 (the design's own comparison): no sprite exists to measure, so the hit box takes
-		// the slime proportion the design names and is recorded as a D-54 default.
-		NPC.width = 44;
-		NPC.height = 30;
+		NPC.width = 24;
+		NPC.height = 12;
 
 		NPC.lifeMax = 45; // 生命 45
 		NPC.life = 45;
@@ -148,6 +133,7 @@ public class WaterStrider : ModNPC
 		NPC.defDefense = 10;
 		NPC.knockBackResist = 0.6f; // 击退抗性 40 -> 1 - 0.40
 		NPC.value = 80; // 钱币（铜） 80, a 1:1 transpose (NPC.value is copper)
+		NPC.scale = Main.rand.NextFloat(0.85f, 1.15f);
 
 		// Conservative default: the design's 稀有度 cell is empty and 普通 is its 类型 cell, so no design
 		// rarity exists. NPC.rarity is the engine's only NPC rarity field and defaults to White, so this
@@ -157,8 +143,7 @@ public class WaterStrider : ModNPC
 		NPC.HitSound = SoundID.NPCHit1;
 		NPC.DeathSound = SoundID.NPCDeath1;
 
-		// 水黾 is not 可被捕捉, so no catch item, no Main.npcCatchable and no CountsAsCritter.
-		NPC.catchItem = 0;
+		NPC.catchItem = ModContent.ItemType<GiantWaterStrider_Item>();
 
 		// 水面上: the surface film carries the creature while it is in liquid; on land it falls and hops
 		// (both toggles are re-applied from world state in AI()).
@@ -174,30 +159,31 @@ public class WaterStrider : ModNPC
 	/// <summary>
 	/// The designer's three-way split of the lake: the surface band the creature skates on, dry land,
 	/// and below the surface band. Only the first runs the dash cadence; the other two both route
-	/// through <see cref="WaterStriderState.Returning"/>. The branch is derived from synced world state
+	/// through <see cref="GiantWaterStriderState.Returning"/>. The branch is derived from synced world state
 	/// on every side while the written state stays authoritative (D-55).
 	/// </summary>
 	public override void AI()
 	{
-		bool inLiquid = IsInLiquid();
-		bool underwater = IsUnderwater();
+		float surface = TileUtils.GetLiquidSurface(NPC.Center);
+		bool inLiquid = surface != -1 || TileUtils.GetLiquidSurface(NPC.Center + new Vector2(0, 8)) != -1;
+		bool underwater = surface != -1 && surface < NPC.Center.Y;
 		bool hasTarget = TryGetTarget(out float distance);
 
-		WaterStriderState state;
+		GiantWaterStriderState state;
 		if (!inLiquid || underwater)
 		{
 			// 移动到了陆地上 / 出现在水底: both leave the surface band.
-			state = WaterStriderState.Returning;
-			if (State != WaterStriderState.Returning)
+			state = GiantWaterStriderState.Returning;
+			if (State != GiantWaterStriderState.Returning)
 			{
 				EnterReturning();
 			}
 		}
-		else if (State == WaterStriderState.Returning)
+		else if (State == GiantWaterStriderState.Returning)
 		{
 			// 回到水面: the surface band is reached again, so the design's skate cadence resumes.
 			EnterSkating(hasTarget && distance <= NearbyPlayerRange);
-			state = WaterStriderState.Skating;
+			state = GiantWaterStriderState.Skating;
 		}
 		else
 		{
@@ -206,10 +192,10 @@ public class WaterStrider : ModNPC
 
 		switch (state)
 		{
-			case WaterStriderState.Dashing:
+			case GiantWaterStriderState.Dashing:
 				UpdateDashing(hasTarget, distance);
 				break;
-			case WaterStriderState.Returning:
+			case GiantWaterStriderState.Returning:
 				UpdateReturning();
 				break;
 			default:
@@ -218,43 +204,6 @@ public class WaterStrider : ModNPC
 		}
 
 		UpdateFacing();
-	}
-
-	/// <summary>
-	/// 只会在水面上刷新: a small surface ripple behind the skater. This is client-only work, so it sits
-	/// behind the dedicated-server guard (D-35/D-55) and reuses an existing Kelp Curtain dust rather
-	/// than creating a new dust class (D-51).
-	/// </summary>
-	public override void PostAI()
-	{
-		if (Main.dedServ || !IsInLiquid())
-		{
-			return;
-		}
-
-		if (Main.rand.NextBool(4))
-		{
-			int dust = Dust.NewDust(NPC.position, NPC.width, NPC.height, ModContent.DustType<KelpWaterDrop>(), 0f, 0f);
-			Main.dust[dust].noGravity = true;
-			Main.dust[dust].scale = Main.rand.NextFloat(0.6f, 1f);
-		}
-	}
-
-	/// <summary>
-	/// The design row's 减伤 cell is empty (stats table SqdydxBlPoASZtx5drwc9mZcnfe), so no
-	/// <c>FinalDamage</c> scaling is applied here. The omission is the design's, not the plan's.
-	/// </summary>
-	public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
-	{
-	}
-
-	/// <summary>
-	/// The design row names no drop at all, so no rule is added. 毒腺, 牛黄 and 软体甲壳碎片 have no class
-	/// in the repository, so no item type is referenced here: a <c>ModContent.ItemType&lt;X&gt;()</c> for an
-	/// absent <c>X</c> would fail the whole mod build (D-58, Pitfall 2).
-	/// </summary>
-	public override void ModifyNPCLoot(NPCLoot npcLoot)
-	{
 	}
 
 	/// <summary>仅自然生成时沿原生落地候选所在水柱移到水面，不影响召唤或 AI 创建。</summary>
@@ -281,11 +230,8 @@ public class WaterStrider : ModNPC
 	{
 		NPC.noGravity = true;
 
-		// 只会在水面上: the surface band IS the creature's current liquid tile, so its centre is the
-		// hold point and the correction only cancels drift out of the band.
-		int centerTileY = (int)(NPC.Center.Y / 16f);
-		float surfaceBandY = centerTileY * 16f + 8f;
-		NPC.velocity.Y = MathHelper.Clamp((surfaceBandY - NPC.Center.Y) * 0.2f, -2f, 2f);
+		float surface = TileUtils.GetLiquidSurface(NPC.Center);
+		NPC.velocity.Y = MathHelper.Clamp((surface - NPC.Center.Y) * 0.2f, -2f, 2f);
 
 		// Between dashes the creature coasts: a dash carries it, then the film slows it down.
 		NPC.velocity.X *= 0.94f;
@@ -303,6 +249,10 @@ public class WaterStrider : ModNPC
 
 		bool playerNearby = hasTarget && distance <= NearbyPlayerRange;
 		DashTimer--;
+		if (DashAnimation > 0)
+		{
+			DashAnimation--;
+		}
 		if (DashTimer <= 0)
 		{
 			// 无目的的水上冲刺 / 向玩家冲刺: with a player inside the near range the burst aims at the
@@ -311,16 +261,15 @@ public class WaterStrider : ModNPC
 			if (playerNearby)
 			{
 				Player target = Main.player[NPC.target];
-				direction = (target.Center - NPC.Center).SafeNormalize(Vector2.UnitX * NPC.direction);
+				direction = new Vector2(Math.Sign(target.Center.X - NPC.Center.X), 0);
 			}
 			else
 			{
 				direction = Vector2.UnitX * (Main.rand.NextBool() ? 1f : -1f);
 			}
-
-			DashAngle = direction.ToRotation();
+			DashAnimation = 16;
 			NPC.velocity = direction * DashSpeed;
-			State = WaterStriderState.Dashing;
+			State = GiantWaterStriderState.Dashing;
 			DashTimer = DashBurstTicks;
 			NPC.netUpdate = true;
 		}
@@ -342,7 +291,7 @@ public class WaterStrider : ModNPC
 		if (DashTimer <= 0)
 		{
 			// The burst is over: pick the next interval from the band the current situation implies.
-			State = WaterStriderState.Skating;
+			State = GiantWaterStriderState.Skating;
 			DashTimer = PickDashInterval(hasTarget && distance <= NearbyPlayerRange);
 			NPC.netUpdate = true;
 		}
@@ -354,7 +303,7 @@ public class WaterStrider : ModNPC
 	/// </summary>
 	private void UpdateReturning()
 	{
-		if (!IsInLiquid())
+		if (TileUtils.GetLiquidSurface(NPC.Center) == -1 && TileUtils.GetLiquidSurface(NPC.Center + new Vector2(0, 8)) == -1)
 		{
 			// 如果因为各种原因移动到了陆地上，会尝试小跳回最近的水面.
 			NPC.noGravity = false;
@@ -443,25 +392,7 @@ public class WaterStrider : ModNPC
 		{
 			return false;
 		}
-
 		return Main.tile[tileX, tileY].LiquidAmount > 0;
-	}
-
-	/// <summary>True when the creature's centre tile holds liquid, i.e. it is in the lake at all.</summary>
-	private bool IsInLiquid()
-	{
-		return HasLiquid((int)(NPC.Center.X / 16f), (int)(NPC.Center.Y / 16f));
-	}
-
-	/// <summary>
-	/// 出现在水底: the surface band is the top liquid tile, so liquid in the tile directly above the
-	/// creature means it is below that band and has to swim back up.
-	/// </summary>
-	private bool IsUnderwater()
-	{
-		int tileX = (int)(NPC.Center.X / 16f);
-		int tileY = (int)(NPC.Center.Y / 16f);
-		return HasLiquid(tileX, tileY) && HasLiquid(tileX, tileY - 1);
 	}
 
 	/// <summary>
@@ -497,7 +428,7 @@ public class WaterStrider : ModNPC
 	{
 		if (MathF.Abs(NPC.velocity.X) > 0.05f)
 		{
-			NPC.direction = NPC.velocity.X > 0f ? 1 : -1;
+			NPC.direction = NPC.velocity.X < 0f ? 1 : -1;
 		}
 
 		NPC.spriteDirection = NPC.direction;
@@ -524,7 +455,7 @@ public class WaterStrider : ModNPC
 			return;
 		}
 
-		State = WaterStriderState.Returning;
+		State = GiantWaterStriderState.Returning;
 		NPC.velocity = Vector2.Zero;
 		NPC.netUpdate = true;
 	}
@@ -538,8 +469,31 @@ public class WaterStrider : ModNPC
 			return;
 		}
 
-		State = WaterStriderState.Skating;
+		State = GiantWaterStriderState.Skating;
+		float surface = TileUtils.GetLiquidSurface(NPC.Center + new Vector2(0, 8));
+		if (NPC.Center.Y < surface - 4)
+		{
+			NPC.position.Y += 8;
+		}
 		DashTimer = PickDashInterval(playerNearby);
 		NPC.netUpdate = true;
+	}
+
+	public override void FindFrame(int frameHeight)
+	{
+		if (State == GiantWaterStriderState.Skating)
+		{
+			NPC.frame.Y = (int)((16 - DashAnimation) / 16f * 4) * frameHeight;
+		}
+		else
+		{
+			NPC.frame.Y = 0;
+		}
+	}
+
+	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+	{
+		NPC.gfxOffY = -10 + 2 * MathF.Sin(NPC.whoAmI);
+		return base.PreDraw(spriteBatch, screenPos, drawColor);
 	}
 }

@@ -20,7 +20,7 @@
 
 | 规则表 | 数量 | 内容 |
 | --- | ---: | --- |
-| [KelpCurtainSpawnTable](../../../Modules/Yggdrasil/KelpCurtain/NPCSpawn/KelpCurtainSpawnTable.cs) | 30 | 苍苔帘幕陆地、水中、水底、浅水和深水候选；包含装甲虾 2～5 只群体及水黾水面条件 |
+| [KelpCurtainSpawnTable](../../../Modules/Yggdrasil/KelpCurtain/NPCSpawn/KelpCurtainSpawnTable.cs) | 30 | 苍苔帘幕陆地、水中、水底、浅水和深水候选；包含装甲虾 2～5 只群体及巨水黾水面条件 |
 | [YggdrasilTownSpawnTable](../../../Modules/Yggdrasil/YggdrasilTown/NPCSpawn/YggdrasilTownSpawnTable.cs) | 27 | 20 种 NPC，按灯木白昼/夜晚、暮光林地、森林稀有、浅层/深层矿洞及球冻温床分组 |
 
 两张表由 [YggdrasilSpawnRegistration](../../../Modules/Yggdrasil/Common/NPCSpawn/YggdrasilSpawnRegistration.cs) 在 `PostSetupContent` 注册。建筑范围 `TownArea`、晶塔车站和连接轨道内禁止普通自然刷怪；镇外候选和群体成员也不能生成到该范围内；其余位置统一使用野外节奏。
@@ -92,7 +92,7 @@ SpawnChance = spawnInfo =>
 
 `spawnInfo.Player` 是原生本次选点对应的玩家，不使用 `Main.LocalPlayer` 或摄像机位置代替它。`SpawnTileX/Y` 是格坐标，`SpawnTileY` 通常指向地面；身体处的液体从地面上一格读取。可复用的基础条件见 [SpawnConditions](SpawnConditions.cs)。
 
-苍苔帘幕的水柱条件从地面向上测量：`InShallowWater` 为 1～6 格，`InDeepWater` 为超过 6 格，`NearWaterSurface` 为 1～16 格。水黾使用 `CanSpawnOnWaterSurface` 检查同列水面，再由自身 `SpawnNPC` 修正单只落点；不要在这个 hook 或 `OnSpawn` 中生成群体。
+苍苔帘幕的水柱条件从地面向上测量：`InShallowWater` 为 1～6 格，`InDeepWater` 为超过 6 格，`NearWaterSurface` 为 1～16 格。巨水黾使用 `CanSpawnOnWaterSurface` 检查同列水面，再由自身 `SpawnNPC` 修正单只落点；不要在这个 hook 或 `OnSpawn` 中生成群体。
 
 ### 注册新表或新世界
 

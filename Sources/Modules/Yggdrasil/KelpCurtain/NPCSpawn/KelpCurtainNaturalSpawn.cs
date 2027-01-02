@@ -2,7 +2,7 @@ using Everglow.Yggdrasil.Common.NPCSpawn;
 
 namespace Everglow.Yggdrasil.KelpCurtain.NPCSpawn;
 
-/// <summary>仅供水黾重定位使用；不调度或创建群体。</summary>
+/// <summary>仅供巨水黾重定位使用；不调度或创建群体。</summary>
 internal static class KelpCurtainNaturalSpawn
 {
 	public static bool CanPlace(Vector2 feet, int width, int height)

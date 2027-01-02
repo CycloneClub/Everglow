@@ -182,16 +182,9 @@ public class GlowSalamander : ModNPC
 	// No HJSON key is created for this class; localization stays deferred (D-20).
 	public override string LocalizationCategory => Everglow.Commons.Utilities.LocalizationUtils.Categories.NPCs;
 
-	// Approved artwork is missing from the repository (D-48). The shared fallback keeps the class
-	// loadable, and the beside-.png the phase's gate asserts arrives with the D-49 migration.
-	public override string Texture => Commons.ModAsset.White_Mod;
-
 	public override void SetStaticDefaults()
 	{
-		// No approved sprite exists, so there is nothing to slice - but 拥有三种颜色变种（灰蓝色、粉色、褐色）,
-		// so whichever sheet the D-49 migration lands must carry the variant frames the synced
-		// NPC.localAI[1] slot selects (OQ2).
-		Main.npcFrameCount[NPC.type] = 1;
+		Main.npcFrameCount[NPC.type] = 2;
 
 		// 免疫 中毒 (the design row's 免疫 cell): the poisoned debuff is the only immunity.
 		NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Poisoned] = true;
@@ -204,7 +197,7 @@ public class GlowSalamander : ModNPC
 		NPC.aiStyle = -1;
 
 		// No sprite exists to measure, so a conservative amphibian box is used (D-54 default).
-		NPC.width = 40;
+		NPC.width = 24;
 		NPC.height = 24;
 
 		NPC.lifeMax = 120; // 生命 120
@@ -351,13 +344,6 @@ public class GlowSalamander : ModNPC
 
 		Color tint = VariantColors[Math.Clamp(VariantIndex, 0, VariantColors.Length - 1)];
 		Lighting.AddLight(NPC.Center, tint.ToVector3() * 0.45f);
-
-		if (Main.rand.NextBool(6))
-		{
-			int dust = Dust.NewDust(NPC.position, NPC.width, NPC.height, ModContent.DustType<NoctilucentFluoriteLump_Dust>(), 0f, 0f);
-			Main.dust[dust].noGravity = true;
-			Main.dust[dust].scale = Main.rand.NextFloat(0.5f, 0.9f);
-		}
 	}
 
 	/// <summary>
@@ -828,7 +814,7 @@ public class GlowSalamander : ModNPC
 	{
 		if (MathF.Abs(NPC.velocity.X) > 0.05f)
 		{
-			NPC.direction = NPC.velocity.X > 0f ? 1 : -1;
+			NPC.direction = NPC.velocity.X < 0f ? 1 : -1;
 		}
 
 		NPC.spriteDirection = NPC.direction;
@@ -862,4 +848,32 @@ public class GlowSalamander : ModNPC
 		State = state;
 		NPC.netUpdate = true;
 	}
+
+	public override void FindFrame(int frameHeight)
+	{
+		NPC.frameCounter += 1.0;
+		if (NPC.frameCounter >= 8.0)
+		{
+			NPC.frameCounter = 0.0;
+			NPC.frame.Y += frameHeight;
+			if (NPC.frame.Y >= frameHeight * Main.npcFrameCount[NPC.type])
+			{
+				NPC.frame.Y = 0;
+			}
+		}
+	}
+
+	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+	{
+		Texture2D tex = ModContent.Request<Texture2D>(Texture).Value;
+		tex = ModAsset.GlowSalamander.Value;
+		Vector2 drawPos = NPC.Center - screenPos;
+		SpriteEffects spriteEffects = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		Rectangle frame = NPC.frame;
+		frame.Width /= 3;
+		spriteBatch.Draw(tex, drawPos, frame, drawColor, NPC.rotation, frame.Size() / 2f, NPC.scale, spriteEffects, 0f);
+		return false;
+	}
+
+	public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) => base.PostDraw(spriteBatch, screenPos, drawColor);
 }

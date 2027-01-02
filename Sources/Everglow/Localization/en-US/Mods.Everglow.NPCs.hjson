@@ -246,7 +246,8 @@ UmbrellaTailThief: {
 }
 VampireMat.DisplayName: Vampire Mat
 VerdantRods.DisplayName: Verdant Rod
-WaterStrider.DisplayName: Water Strider
+WaterStrider.DisplayName: Giant Water Strider
+GiantWaterStrider.DisplayName: Giant Water Strider
 WhisperingGhost: {
 	DisplayName: Whispering Ghost
 	Bestiary.Description: <No Description>

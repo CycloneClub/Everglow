@@ -246,7 +246,8 @@ UmbrellaTailThief: {
 }
 VampireMat.DisplayName: 吸血魔毯
 VerdantRods.DisplayName: 叶飞棍
-WaterStrider.DisplayName: 水黾
+WaterStrider.DisplayName: 巨水黾
+GiantWaterStrider.DisplayName: 巨水黾
 WhisperingGhost: {
 	DisplayName: 低语幽灵
 	Bestiary.Description: <No Description>
